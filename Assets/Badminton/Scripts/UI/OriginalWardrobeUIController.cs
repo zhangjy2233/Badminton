@@ -341,12 +341,14 @@ namespace Badminton.Battle
 
         private void UpdateRarityBackground(ItemRarity rarity)
         {
+            // Exact original Cadre_Store behavior: Store Background always stays on deep-blue BG Store
+            // (BG Rare/Epic/Legendary in Universal BG are only for Box Reveal screens, never for clothing switches!)
             if (_bgInst == null) return;
-            if (_bgStore != null) _bgStore.SetActive(rarity == ItemRarity.Common);
-            if (_bgBasic != null) _bgBasic.SetActive(false);
-            if (_bgRare != null) _bgRare.SetActive(rarity == ItemRarity.Rare);
-            if (_bgEpic != null) _bgEpic.SetActive(rarity == ItemRarity.Epic);
-            if (_bgLegendary != null) _bgLegendary.SetActive(rarity == ItemRarity.Legendary);
+            if (_bgStore != null && !_bgStore.activeSelf) _bgStore.SetActive(true);
+            if (_bgBasic != null && _bgBasic.activeSelf) _bgBasic.SetActive(false);
+            if (_bgRare != null && _bgRare.activeSelf) _bgRare.SetActive(false);
+            if (_bgEpic != null && _bgEpic.activeSelf) _bgEpic.SetActive(false);
+            if (_bgLegendary != null && _bgLegendary.activeSelf) _bgLegendary.SetActive(false);
         }
 
         // ==================== Cadre_Store Construction ====================

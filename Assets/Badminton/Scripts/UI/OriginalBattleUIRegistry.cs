@@ -35,6 +35,7 @@ namespace Badminton.Battle
         [Header("Tutorial UI & Gesture Animation Prefabs (Original)")]
         public GameObject swipeTutoScreenPrefab;
         public GameObject tutorialUIPrefab;
+        public GameObject tutorialTargetPrefab;
 
         [Header("Home Wardrobe / Skin Store Prefabs (Original)")]
         public GameObject cadreStorePrefab;
@@ -96,6 +97,8 @@ namespace Badminton.Battle
                 swipeTutoScreenPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Badminton/Prefabs/UI/Battle/SwipeTutoScreen.prefab");
             if (tutorialUIPrefab == null)
                 tutorialUIPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Badminton/Prefabs/UI/Battle/TutorialUI.prefab");
+            if (tutorialTargetPrefab == null)
+                tutorialTargetPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Badminton/Prefabs/Gameplay/TutorialTarget.prefab");
             if (chineseTtfFont == null)
                 chineseTtfFont = UnityEditor.AssetDatabase.LoadAssetAtPath<Font>("Assets/Badminton/Art/Fonts/NotoSansSC-Black.ttf");
             if (cadreStorePrefab == null)

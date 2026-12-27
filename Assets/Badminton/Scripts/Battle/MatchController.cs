@@ -203,6 +203,8 @@ namespace Badminton.Battle
                     tutObj.transform.SetParent(hudController.transform, false);
                     tutorialOverlay = tutObj.AddComponent<BattleTutorialOverlay>();
                     tutorialOverlay.Initialize(this, hudFont);
+                    tutorialOverlay.OnTutorialCompleted += () => StartStageMatch(SaveManager.Data.currentStage);
+                    tutorialOverlay.OnTutorialSkippedToHome += EnterHomeMenu;
                 }
             }
 
@@ -258,6 +260,7 @@ namespace Badminton.Battle
         {
             if (_phaseCoroutine != null) StopCoroutine(_phaseCoroutine);
             tutorialOverlay?.AbortAndRestoreTimeScale();
+            hudController?.SetTopScoreboardVisible(true);
 
             IsInHomeMenu = true;
             IsCurrentPointGolden = false;
@@ -362,6 +365,8 @@ namespace Badminton.Battle
                 CurrentStage.stageNumber > 0 ? $"第 {CurrentStage.stageNumber} 关 · {CurrentStage.opponentName}" : "自由练习赛",
                 CurrentStage.isBossStage);
             tutorialOverlay?.BeginForMatch(CurrentStage.stageNumber);
+            bool inTutorial = tutorialOverlay != null && tutorialOverlay.IsTutorialRunning;
+            hudController?.SetTopScoreboardVisible(!inTutorial);
             cameraController?.SetGameplayView();
             audioManager?.PlayMatchBGM();
 
@@ -493,6 +498,12 @@ namespace Badminton.Battle
             if (swipeInput != null) swipeInput.InputEnabled = false;
 
             PlacePlayersForServe();
+            if (tutorialOverlay != null && tutorialOverlay.IsTutorialRunning)
+            {
+                // Original TutorialUI hides GameCanvas and goes straight into Step 0 modal -> WaitingForServe
+                EnterWaitingForServe();
+                yield break;
+            }
             if (announceStage && CurrentStage.isBossStage)
             {
                 string bossDesc = CurrentStage.rewardSkinIndex >= 0 && CurrentStage.rewardSkinIndex < CharacterSkinCatalog.LocalSkins.Length
@@ -535,7 +546,7 @@ namespace Badminton.Battle
 
             ServeTimeRemaining = config.serveMaxDuration;
             Gadgets.OnNewPointStart(playerOne, playerTwo);
-            if (swipeInput != null) swipeInput.InputEnabled = true;
+            if (swipeInput != null) swipeInput.InputEnabled = !(tutorialOverlay != null && tutorialOverlay.IsModalOpen);
 
             hudController?.SetServePrompt(CurrentServer == PlayerType.PlayerOne, ServeTimeRemaining);
             aiController?.OnWaitingForServe(CurrentServer);
@@ -674,6 +685,17 @@ namespace Badminton.Battle
             _stats.totalRallies++;
             audioManager?.PlayShuttleDrop();
 
+            // During interactive 3-step Tutorial: never increment match score or end match;
+            // quickly reset shuttle to PlayerOne so player keeps practicing current step seamlessly!
+            if (tutorialOverlay != null && tutorialOverlay.IsTutorialRunning)
+            {
+                CurrentServer = PlayerType.PlayerOne;
+                playerOne?.SetState(PlayerStateKind.PointEnded);
+                playerTwo?.SetState(PlayerStateKind.PointEnded);
+                _phaseCoroutine = StartCoroutine(TutorialResetRallyRoutine());
+                return;
+            }
+
             // If shuttle landed OUT, the opponent of lastShooter wins the point; if IN, lastShooter wins!
             PlayerType pointWinner = isOut
                 ? (lastShooter == PlayerType.PlayerOne ? PlayerType.PlayerTwo : PlayerType.PlayerOne)
@@ -694,6 +716,16 @@ namespace Badminton.Battle
             playerTwo?.SetState(PlayerStateKind.PointEnded);
 
             _phaseCoroutine = StartCoroutine(PointEndedRoutine(pointWinner, isOut, prevP1, prevP2));
+        }
+
+        private IEnumerator TutorialResetRallyRoutine()
+        {
+            yield return new WaitForSeconds(0.65f);
+            shuttlecock?.HideInOutIndicator();
+            if (tutorialOverlay != null && tutorialOverlay.IsTutorialRunning)
+            {
+                EnterWaitingForServe();
+            }
         }
 
         private IEnumerator PointEndedRoutine(PlayerType pointWinner, bool isOut, int prevP1, int prevP2)

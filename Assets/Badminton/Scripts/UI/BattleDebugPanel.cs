@@ -609,7 +609,8 @@ namespace Badminton.Battle
             if (open)
                 matchController?.tutorialOverlay?.AbortSlowMoOnly();
 
-            Time.timeScale = open ? 0f : 1f;
+            bool tutModal = matchController != null && matchController.tutorialOverlay != null && matchController.tutorialOverlay.IsModalOpen;
+            Time.timeScale = (open || tutModal) ? 0f : 1f;
 
             if (_toggleText != null)
                 _toggleText.text = open ? "收起" : "GM 调试";

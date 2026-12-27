@@ -255,6 +255,11 @@ namespace Badminton.Battle
             if (_origCanvasRoot != null) _origCanvasRoot.SetActive(true);
         }
 
+        public void SetTopScoreboardVisible(bool visible)
+        {
+            if (_gameCanvasInst != null) _gameCanvasInst.SetActive(visible);
+        }
+
         public void Hide()
         {
             if (_origCanvasRoot != null) _origCanvasRoot.SetActive(false);

@@ -18,6 +18,7 @@ MonoBehaviour:
   messageScreenPrefab: {fileID: 1068, guid: Dn0avSqpBnj81e1ydx9uLbc0fhaECX/90Q1r4ga0EAmxtplTuDlhT2k=, type: 3}
   feedbackMessagePrefab: {fileID: 22, guid: CywbsSqoWirVIPdC4xq08OOwPQ/3hFm9KptMG+jDGpkzIe7sveN1iCo=, type: 3}
   swipeTutoScreenPrefab: {fileID: 1202, guid: WXlNt3ypVXzkJOEIfogBiHx/cV15k9L6GUbjG30rsTzx/bCvj2b766k=, type: 3}
+  tutorialTargetPrefab: {fileID: 721, guid: 5759f914973589ac51a0f16358ae4442, type: 3}
   tutorialUIPrefab: {fileID: 1240, guid: CCwW5CP5U3p0AlyyYcel+Yz+K75B70AQ3Xp1JUzqaPqZMBNXV0AHEcM=, type: 3}
   chineseTtfFont: {fileID: 12800000, guid: 891d03c8df0638742910cc790ba958fa, type: 3}
   cadreStorePrefab: {fileID: 1709254077376921, guid: ca36ed2ab26306747af7a222e8a94a71, type: 3}
