@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c826965442b2ea8f10517a60863c7b77, type: 3}
+  m_Name: OriginalBattleUIRegistry
+  m_EditorClassIdentifier: 
+  gameCanvasPrefab: {fileID: 1476, guid: BnMWsn//U349/7N+iM2NOpFH3hqDvjGLkOr7FoZslArRnVMnV8qOU98=, type: 3}
+  scoreScreenPrefab: {fileID: 1130, guid: 918fcb6c63d91e448819423b90a880de, type: 3}
+  serveCanvasPrefab: {fileID: 3, guid: DyxLvCn8Uyhgwcwt9jxfzUkPH8qj2YSVAjb3MhFGWa1mCDJHCFInY/o=, type: 3}
+  messageScreenPrefab: {fileID: 1068, guid: Dn0avSqpBnj81e1ydx9uLbc0fhaECX/90Q1r4ga0EAmxtplTuDlhT2k=, type: 3}
+  feedbackMessagePrefab: {fileID: 22, guid: CywbsSqoWirVIPdC4xq08OOwPQ/3hFm9KptMG+jDGpkzIe7sveN1iCo=, type: 3}
+  swipeTutoScreenPrefab: {fileID: 1202, guid: WXlNt3ypVXzkJOEIfogBiHx/cV15k9L6GUbjG30rsTzx/bCvj2b766k=, type: 3}
+  tutorialUIPrefab: {fileID: 1240, guid: CCwW5CP5U3p0AlyyYcel+Yz+K75B70AQ3Xp1JUzqaPqZMBNXV0AHEcM=, type: 3}

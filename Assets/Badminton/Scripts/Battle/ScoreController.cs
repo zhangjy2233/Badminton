@@ -35,10 +35,11 @@ namespace Badminton.Battle
 
         public int TotalScore => PlayerOneScore + PlayerTwoScore;
 
-        public void IncrementScore(PlayerType scorer)
+        public void IncrementScore(PlayerType scorer, int points = 1)
         {
-            if (scorer == PlayerType.PlayerOne) PlayerOneScore++;
-            else PlayerTwoScore++;
+            int add = Mathf.Max(1, points);
+            if (scorer == PlayerType.PlayerOne) PlayerOneScore = Mathf.Min(MatchPointsToWin, PlayerOneScore + add);
+            else PlayerTwoScore = Mathf.Min(MatchPointsToWin, PlayerTwoScore + add);
 
             if (IsMatchOver())
                 Winner = PlayerOneScore >= PlayerTwoScore ? PlayerType.PlayerOne : PlayerType.PlayerTwo;

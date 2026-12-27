@@ -1270,6 +1270,9 @@ MonoBehaviour:
   outIndicatorRoot: {fileID: 237611446}
   inOutIndicatorTransform: {fileID: 237611445}
   trailRenderer: {fileID: 1323730686}
+  goldenMaterials:
+  - {fileID: 2100000, guid: 99eaff2924314e6488b5bbfc5c063010, type: 2}
+  - {fileID: 2100000, guid: b39139c6b0046254cb35e3b35f2723df, type: 2}
 --- !u!96 &1323730686
 TrailRenderer:
   serializedVersion: 3

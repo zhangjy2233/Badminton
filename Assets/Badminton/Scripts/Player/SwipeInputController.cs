@@ -53,7 +53,7 @@ namespace Badminton.Battle
                 _swipeTriggered = false;
                 _startScreenPos = Input.mousePosition;
                 _currentScreenPos = _startScreenPos;
-                _startTime = Time.time;
+                _startTime = Time.unscaledTime;
                 UpdateSwipeVisual(true);
             }
 
@@ -64,7 +64,7 @@ namespace Badminton.Battle
 
                 // Only trigger mid-swipe once the player has made a decisive long flick (never cut short at 61px!)
                 Vector2 delta = _currentScreenPos - _startScreenPos;
-                float elapsed = Mathf.Max(Time.time - _startTime, 0.01f);
+                float elapsed = Mathf.Max(Time.unscaledTime - _startTime, 0.01f);
                 float fastTriggerDist = Mathf.Max(config.minSwipeDistPixels * 5.5f, Screen.height * 0.16f);
                 if (!_swipeTriggered && delta.magnitude >= fastTriggerDist && elapsed >= 0.05f)
                 {
@@ -80,7 +80,7 @@ namespace Badminton.Battle
             {
                 _currentScreenPos = Input.mousePosition;
                 Vector2 delta = _currentScreenPos - _startScreenPos;
-                float elapsed = Mathf.Max(Time.time - _startTime, 0.01f);
+                float elapsed = Mathf.Max(Time.unscaledTime - _startTime, 0.01f);
                 UpdateSwipeVisual(false);
 
                 if (!_swipeTriggered)

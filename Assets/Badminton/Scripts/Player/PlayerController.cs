@@ -172,6 +172,20 @@ namespace Badminton.Battle
             CurrentState = nextState;
             _stateTimer = 0f;
 
+            // Never allow airborne jump-smash height or dive inertia to leak into any non-Hit state!
+            if (nextState != PlayerStateKind.Hit)
+            {
+                _isJumpSmashing = false;
+                _jumpPeakHeight = 0f;
+                _hasHitGlide = false;
+                _lockHitFacing = false;
+                _inertiaVelocity = Vector3.zero;
+                if (Mathf.Abs(transform.position.y) > 0.0001f)
+                {
+                    transform.position = new Vector3(transform.position.x, 0f, transform.position.z);
+                }
+            }
+
             switch (nextState)
             {
                 case PlayerStateKind.Idle:
@@ -199,6 +213,24 @@ namespace Badminton.Battle
         {
             SetState(PlayerStateKind.MatchOver);
             PlayAnim(won ? "Victory" : "Defeat", 0.15f);
+        }
+
+        public void SetHomeShowcasePose(Vector3 pos, float yawDeg)
+        {
+            _isJumpSmashing = false;
+            _jumpPeakHeight = 0f;
+            _hasHitGlide = false;
+            _lockHitFacing = false;
+            _inertiaVelocity = Vector3.zero;
+            transform.position = new Vector3(pos.x, 0f, pos.z);
+            transform.rotation = Quaternion.Euler(0f, yawDeg, 0f);
+            CurrentState = PlayerStateKind.MatchOver; // Freeze auto-chase while idling on Home screen
+            PlayAnim("Offensive Idle", 0.12f);
+            if (animator != null)
+            {
+                animator.SetFloat(HashX, 0f);
+                animator.SetFloat(HashY, 0f);
+            }
         }
 
         private const float NetSafetyMargin = 0.58f;
@@ -314,10 +346,10 @@ namespace Badminton.Battle
                 {
                     animator.SetFloat(HashSmashHeight, smashParam);
                 }
-                // Airborne parabolic jump arc so the jump-smash visibly leaves the ground!
+                // Subtle airborne arc supplementing SmashHigh Prev.anim's built-in vertical foot lift
                 _isJumpSmashing = true;
-                _jumpPeakHeight = Mathf.Lerp(0.55f, 0.98f, heightT);
-                if (details.isSuper) _jumpPeakHeight += 0.16f;
+                _jumpPeakHeight = Mathf.Lerp(0.28f, 0.52f, heightT);
+                if (details.isSuper) _jumpPeakHeight += 0.10f;
 
                 // Glide slightly toward ideal smash contact point
                 if (toShuttleFlat.sqrMagnitude > 0.04f)
@@ -391,6 +423,16 @@ namespace Badminton.Battle
                 RegainEnergy(regenRate * Time.fixedDeltaTime);
             }
 
+            // Hard ground invariant: feet ALWAYS stay on y = 0 outside an active jump-smash!
+            if (CurrentState != PlayerStateKind.Hit || !_isJumpSmashing)
+            {
+                if (Mathf.Abs(transform.position.y) > 0.0001f)
+                {
+                    Vector3 grounded = transform.position;
+                    transform.position = new Vector3(grounded.x, 0f, grounded.z);
+                }
+            }
+
             switch (CurrentState)
             {
                 case PlayerStateKind.Hit:
@@ -409,7 +451,8 @@ namespace Badminton.Battle
                     }
                     if (_isJumpSmashing)
                     {
-                        float jumpT = Mathf.Clamp01(_stateTimer / Mathf.Max(_hitLockDuration, 0.25f));
+                        // Land cleanly at 85% of smash duration so feet are planted before recovery
+                        float jumpT = Mathf.Clamp01(_stateTimer / Mathf.Max(_hitLockDuration * 0.85f, 0.22f));
                         float yArc = Mathf.Sin(jumpT * Mathf.PI) * _jumpPeakHeight;
                         Vector3 p = transform.position;
                         transform.position = new Vector3(p.x, yArc, p.z);

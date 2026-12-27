@@ -21,10 +21,16 @@ namespace Badminton.Battle
         public Vector3 endEuler = new Vector3(15.36f, 0f, 0f);
         public float endFov = 42f;
 
+        [Header("Home Menu Showcase Camera")]
+        public Vector3 homePosition = new Vector3(0f, 1.95f, -7.25f);
+        public Vector3 homeEuler = new Vector3(11.5f, 0f, 0f);
+        public float homeFov = 42f;
+
         private Transform _playerOne;
         private Transform _shuttle;
         private Camera _cam;
         private bool _isEndView;
+        private bool _isHomeView;
         private float _smashPunch;
 
         private void Awake()
@@ -43,13 +49,21 @@ namespace Badminton.Battle
         public void SetGameplayView()
         {
             _isEndView = false;
+            _isHomeView = false;
             transform.position = gameplayBasePosition;
             transform.rotation = Quaternion.Euler(gameplayBaseEuler);
             if (_cam != null) _cam.fieldOfView = gameplayFov;
         }
 
+        public void SetHomeShowcaseView()
+        {
+            _isHomeView = true;
+            _isEndView = false;
+        }
+
         public void SetEndCameraView()
         {
+            _isHomeView = false;
             _isEndView = true;
         }
 
@@ -62,6 +76,14 @@ namespace Badminton.Battle
         {
             if (_smashPunch > 0f)
                 _smashPunch = Mathf.MoveTowards(_smashPunch, 0f, Time.deltaTime * 2.2f);
+
+            if (_isHomeView)
+            {
+                transform.position = Vector3.Lerp(transform.position, homePosition, Time.deltaTime * 4f);
+                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(homeEuler), Time.deltaTime * 4f);
+                if (_cam != null) _cam.fieldOfView = Mathf.Lerp(_cam.fieldOfView, homeFov, Time.deltaTime * 4f);
+                return;
+            }
 
             if (_isEndView)
             {

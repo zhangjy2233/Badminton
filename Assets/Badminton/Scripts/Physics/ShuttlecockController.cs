@@ -23,6 +23,9 @@ namespace Badminton.Battle
         public Transform inOutIndicatorTransform;
         public TrailRenderer trailRenderer;
 
+        [Header("Original Golden Shuttle Materials (Volant Golden + Plumes Golden)")]
+        public Material[] goldenMaterials;
+
         public event Action<ShootDetails> OnShuttleHit;
         public event Action<bool, Vector3, PlayerType> OnShuttleHitFloor; // (isOut, impactPos, lastShooter)
 
@@ -50,12 +53,135 @@ namespace Badminton.Battle
         private PlayerType _expectedLandingSide;
         private float _netClearanceCheckDone;
 
+        private bool _cachedVisualDefaults;
+        private Renderer _volantRenderer;
+        private Material[] _regularVolantMaterials;
+        private GameObject _goldenShineFx;
+        private GameObject _trailOriginObj;
+        private GameObject _normalTrailObj;
+        private GameObject _dropTrailObj;
+        private GameObject _flawTrailObj;
+        private GameObject _fireTrailObj;
+        private bool _isGoldenActive;
+
         public void Initialize(BattleConfig battleConfig)
         {
             config = battleConfig;
+            if (!_cachedVisualDefaults)
+            {
+                _cachedVisualDefaults = true;
+                EnsureOriginalGoldenMaterialsLoaded();
+                Transform root = shuttleVisual != null ? shuttleVisual : transform;
+                _volantRenderer = root.GetComponent<Renderer>() ?? root.GetComponentInChildren<Renderer>(true);
+                if (_volantRenderer != null)
+                    _regularVolantMaterials = _volantRenderer.sharedMaterials;
+
+                _goldenShineFx = FindDescendant(transform, "Shuttlecock Golden ShineFx");
+                _trailOriginObj = FindDescendant(transform, "TrailOrigin");
+                _normalTrailObj = FindDescendant(transform, "Trail");
+                _dropTrailObj = FindDescendant(transform, "TrailDrop");
+                _flawTrailObj = FindDescendant(transform, "Trail Flaw");
+                _fireTrailObj = FindDescendant(transform, "FireTrail");
+            }
+            SetGoldenVisual(false);
+            DeactivateShotTrails();
             HideInOutIndicator();
             if (targetIndicator != null) targetIndicator.gameObject.SetActive(false);
-            if (hitCircleObject != null) hitCircleObject.SetActive(false);
+            if (hitCircleObject != null) hitCircleObject.gameObject.SetActive(false);
+        }
+
+        private void EnsureOriginalGoldenMaterialsLoaded()
+        {
+#if UNITY_EDITOR
+            if (goldenMaterials == null || goldenMaterials.Length < 2 || goldenMaterials[0] == null || goldenMaterials[1] == null)
+            {
+                string m0 = UnityEditor.AssetDatabase.GUIDToAssetPath("99eaff2924314e6488b5bbfc5c063010"); // Volant Golden.mat
+                string m1 = UnityEditor.AssetDatabase.GUIDToAssetPath("b39139c6b0046254cb35e3b35f2723df"); // Plumes Golden.mat
+                Material mat0 = !string.IsNullOrEmpty(m0) ? UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(m0) : null;
+                Material mat1 = !string.IsNullOrEmpty(m1) ? UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(m1) : null;
+                if (mat0 != null && mat1 != null)
+                    goldenMaterials = new[] { mat0, mat1 };
+            }
+#endif
+        }
+
+        /// <summary>
+        /// Exact 1:1 port of original ShuttlecockGoldenSkin:
+        /// swaps Volant Renderer materials to [Volant Golden.mat, Plumes Golden.mat],
+        /// activates original 'Shuttlecock Golden ShineFx' (GlowTrail/Glow/Embers/Sunwheel),
+        /// and hides regular TrailOrigin trails while golden.
+        /// </summary>
+        public void SetGoldenVisual(bool isGolden)
+        {
+            _isGoldenActive = isGolden;
+
+            if (_volantRenderer != null)
+            {
+                if (isGolden && goldenMaterials != null && goldenMaterials.Length > 0)
+                {
+                    Material[] mats = new Material[_regularVolantMaterials != null ? _regularVolantMaterials.Length : goldenMaterials.Length];
+                    for (int i = 0; i < mats.Length; i++)
+                        mats[i] = goldenMaterials[Mathf.Min(i, goldenMaterials.Length - 1)];
+                    _volantRenderer.sharedMaterials = mats;
+                }
+                else if (_regularVolantMaterials != null)
+                {
+                    _volantRenderer.sharedMaterials = _regularVolantMaterials;
+                }
+            }
+
+            if (_goldenShineFx != null)
+                _goldenShineFx.SetActive(isGolden);
+
+            if (_trailOriginObj != null)
+                _trailOriginObj.SetActive(!isGolden);
+
+            if (trailRenderer != null && isGolden)
+            {
+                trailRenderer.Clear();
+                trailRenderer.emitting = false;
+            }
+        }
+
+        private void ActivateOriginalShotTrail(ShootDetails details)
+        {
+            DeactivateShotTrails();
+            if (_isGoldenActive) return; // Original ShuttlecockGoldenSkin uses its own GlowTrail inside ShineFx
+
+            if (_trailOriginObj != null) _trailOriginObj.SetActive(true);
+
+            // Exact 1:1 match to MainScene.unity ShuttlecockRendering (fileID: 5472):
+            // superTrail = FireTrail (SUPER SMASH ONLY!), failTrail = Trail Flaw, dropTrail = null, normalTrail = Trail
+            bool isSuperSmash = details.isSuper || details.feedback == FeedbackMessage.Super;
+            bool isFlaw = details.feedback == FeedbackMessage.TooEarly || details.feedback == FeedbackMessage.TooLate;
+
+            if (isSuperSmash && _fireTrailObj != null)
+                _fireTrailObj.SetActive(true);
+            else if (isFlaw && _flawTrailObj != null)
+                _flawTrailObj.SetActive(true);
+            else if (_normalTrailObj != null)
+                _normalTrailObj.SetActive(true);
+        }
+
+        private void DeactivateShotTrails()
+        {
+            if (_normalTrailObj != null) _normalTrailObj.SetActive(false);
+            if (_dropTrailObj != null) _dropTrailObj.SetActive(false);
+            if (_flawTrailObj != null) _flawTrailObj.SetActive(false);
+            if (_fireTrailObj != null) _fireTrailObj.SetActive(false);
+        }
+
+        private static GameObject FindDescendant(Transform root, string targetName)
+        {
+            if (root == null) return null;
+            for (int i = 0; i < root.childCount; i++)
+            {
+                Transform c = root.GetChild(i);
+                if (c.name == targetName) return c.gameObject;
+                GameObject found = FindDescendant(c, targetName);
+                if (found != null) return found;
+            }
+            return null;
         }
 
         public void AttachToPlayerHand(Transform handTransform, PlayerType server)
@@ -68,6 +194,7 @@ namespace Badminton.Battle
             _steps.Clear();
             Velocity = Vector3.zero;
 
+            DeactivateShotTrails();
             if (trailRenderer != null)
             {
                 trailRenderer.Clear();
@@ -166,10 +293,11 @@ namespace Badminton.Battle
                 targetIndicator.gameObject.SetActive(true);
                 targetIndicator.position = new Vector3(targetPoint.x, 0.03f, targetPoint.z);
             }
+            ActivateOriginalShotTrail(details);
             if (trailRenderer != null)
             {
                 trailRenderer.Clear();
-                trailRenderer.emitting = true;
+                trailRenderer.emitting = !_isGoldenActive;
             }
             HideInOutIndicator();
 
@@ -360,6 +488,7 @@ namespace Badminton.Battle
                 HasHitFloor = true;
                 IsInFlight = false;
                 Velocity = Vector3.zero;
+                DeactivateShotTrails();
                 if (trailRenderer != null) trailRenderer.emitting = false;
                 if (hitCircleObject != null) hitCircleObject.SetActive(false);
 

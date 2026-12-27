@@ -27,6 +27,14 @@ namespace Badminton.Battle
         private Transform _floatingLayer;
         private int _activePopupsP1;
         private int _activePopupsP2;
+        private bool _showCornerStrips = true;
+
+        public void SetCornerStripsVisible(bool visible)
+        {
+            _showCornerStrips = visible;
+            if (_p1StripRoot != null && !visible) _p1StripRoot.SetActive(false);
+            if (_p2StripRoot != null && !visible) _p2StripRoot.SetActive(false);
+        }
 
         private static readonly Dictionary<string, Texture2D> IconCache = new Dictionary<string, Texture2D>();
         private static readonly GadgetCategory[] SlotOrder = { GadgetCategory.Shoes, GadgetCategory.Strings, GadgetCategory.Drinks };
@@ -234,6 +242,12 @@ namespace Badminton.Battle
         public void RefreshStrips()
         {
             if (_match == null) return;
+            if (!_showCornerStrips)
+            {
+                if (_p1StripRoot != null && _p1StripRoot.activeSelf) _p1StripRoot.SetActive(false);
+                if (_p2StripRoot != null && _p2StripRoot.activeSelf) _p2StripRoot.SetActive(false);
+                return;
+            }
             RefreshSideStrip(PlayerType.PlayerOne, _p1StripRoot, _p1Cards);
             RefreshSideStrip(PlayerType.PlayerTwo, _p2StripRoot, _p2Cards);
         }

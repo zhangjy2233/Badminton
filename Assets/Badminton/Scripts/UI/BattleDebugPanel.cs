@@ -127,8 +127,8 @@ namespace Badminton.Battle
                 trt.anchorMin = new Vector2(1f, 1f);
                 trt.anchorMax = new Vector2(1f, 1f);
                 trt.pivot = new Vector2(1f, 1f);
-                trt.anchoredPosition = new Vector2(-20f, -20f);
-                trt.sizeDelta = new Vector2(168f, 68f);
+                trt.anchoredPosition = new Vector2(-14f, -8f);
+                trt.sizeDelta = new Vector2(146f, 52f);
 
                 Image tImg = toggleButton.GetComponent<Image>();
                 if (tImg != null) tImg.color = new Color(0.13f, 0.20f, 0.34f, 0.94f);
@@ -395,6 +395,42 @@ namespace Badminton.Battle
             // Section 5: Live Detailed Parameter Readout
             GameObject secDetail = CreateSection(parent, "SectionDetail", "5. 当前对手与 Buff 生效参数（实时）", font);
             _detailInfoText = CreateInfoBox(secDetail.transform, "DetailBox", font, 25, 390f);
+
+            // Section 6: P0 Progression & Save GM Tools
+            GameObject secSave = CreateSection(parent, "SectionSaveGM", "6. 抖音闯关存档快捷工具（GM）", font);
+            GameObject saveRow = CreateHorizontalRow(secSave.transform, "SaveGmRow", 70f, 12f);
+            Button addCoinsBtn = CreateStyledButton(saveRow.transform, "AddCoinsBtn", "+1000 金币", font, 24, new Color(0.82f, 0.56f, 0.14f, 1f), out _);
+            addCoinsBtn.onClick.AddListener(() => { SaveManager.AddCoins(1000); RefreshUI(); });
+
+            Button nextStageBtn = CreateStyledButton(saveRow.transform, "NextStageBtn", "跳下一关", font, 24, new Color(0.18f, 0.54f, 0.86f, 1f), out _);
+            nextStageBtn.onClick.AddListener(() =>
+            {
+                SaveManager.Data.currentStage++;
+                SaveManager.Save();
+                SetPanelOpen(false);
+                matchController?.StartStageMatch(SaveManager.Data.currentStage);
+            });
+
+            Button bossStageBtn = CreateStyledButton(saveRow.transform, "BossStageBtn", "直跳BOSS关", font, 24, new Color(0.76f, 0.24f, 0.20f, 1f), out _);
+            bossStageBtn.onClick.AddListener(() =>
+            {
+                int cur = SaveManager.Data.currentStage;
+                int nextBoss = ((cur - 1) / 5 + 1) * 5;
+                if (cur == nextBoss) nextBoss += 5;
+                SaveManager.Data.currentStage = nextBoss;
+                SaveManager.Save();
+                SetPanelOpen(false);
+                matchController?.StartStageMatch(nextBoss);
+            });
+
+            Button resetSaveBtn = CreateStyledButton(saveRow.transform, "ResetSaveBtn", "重置存档", font, 24, new Color(0.38f, 0.24f, 0.46f, 1f), out _);
+            resetSaveBtn.onClick.AddListener(() =>
+            {
+                SaveManager.ResetSave();
+                SetPanelOpen(false);
+                // Start Stage 1 immediately so testers can verify fresh-player FTUE flow right away
+                matchController?.StartStageMatch(1);
+            });
         }
 
         private void BuildSkinsTab(Transform parent, Font font)
@@ -569,6 +605,9 @@ namespace Badminton.Battle
             _isOpen = open;
             if (_modalRoot != null)
                 _modalRoot.SetActive(open);
+
+            if (open)
+                matchController?.tutorialOverlay?.AbortSlowMoOnly();
 
             Time.timeScale = open ? 0f : 1f;
 

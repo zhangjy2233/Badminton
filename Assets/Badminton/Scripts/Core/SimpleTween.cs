@@ -49,25 +49,25 @@ namespace Badminton.Core
 
         public static Coroutine ScaleTo(MonoBehaviour host, Transform target, Vector3 to, float duration, EaseType ease = EaseType.OutBack, Action onComplete = null)
         {
-            if (host == null || target == null) return null;
+            if (host == null || !host.isActiveAndEnabled || target == null) return null;
             return host.StartCoroutine(ScaleRoutine(target, target.localScale, to, duration, ease, onComplete));
         }
 
         public static Coroutine PunchScale(MonoBehaviour host, Transform target, Vector3 punch, float duration, Action onComplete = null)
         {
-            if (host == null || target == null) return null;
+            if (host == null || !host.isActiveAndEnabled || target == null) return null;
             return host.StartCoroutine(PunchScaleRoutine(target, target.localScale, punch, duration, onComplete));
         }
 
         public static Coroutine FadeCanvasGroup(MonoBehaviour host, CanvasGroup cg, float toAlpha, float duration, EaseType ease = EaseType.OutQuad, Action onComplete = null)
         {
-            if (host == null || cg == null) return null;
+            if (host == null || !host.isActiveAndEnabled || cg == null) return null;
             return host.StartCoroutine(FadeRoutine(cg, cg.alpha, toAlpha, duration, ease, onComplete));
         }
 
         public static Coroutine MoveLocal(MonoBehaviour host, Transform target, Vector3 to, float duration, EaseType ease = EaseType.OutQuad, Action onComplete = null)
         {
-            if (host == null || target == null) return null;
+            if (host == null || !host.isActiveAndEnabled || target == null) return null;
             return host.StartCoroutine(MoveLocalRoutine(target, target.localPosition, to, duration, ease, onComplete));
         }
 
