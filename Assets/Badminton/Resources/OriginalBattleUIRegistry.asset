@@ -19,3 +19,410 @@ MonoBehaviour:
   feedbackMessagePrefab: {fileID: 22, guid: CywbsSqoWirVIPdC4xq08OOwPQ/3hFm9KptMG+jDGpkzIe7sveN1iCo=, type: 3}
   swipeTutoScreenPrefab: {fileID: 1202, guid: WXlNt3ypVXzkJOEIfogBiHx/cV15k9L6GUbjG30rsTzx/bCvj2b766k=, type: 3}
   tutorialUIPrefab: {fileID: 1240, guid: CCwW5CP5U3p0AlyyYcel+Yz+K75B70AQ3Xp1JUzqaPqZMBNXV0AHEcM=, type: 3}
+  chineseTtfFont: {fileID: 12800000, guid: 891d03c8df0638742910cc790ba958fa, type: 3}
+  cadreStorePrefab: {fileID: 1709254077376921, guid: ca36ed2ab26306747af7a222e8a94a71, type: 3}
+  storeItemUIPrefab: {fileID: 1709254077376921, guid: 5a7cd0baf99e34c4992a537efe1d49fd, type: 3}
+  storeBackgroundPrefab: {fileID: 2330, guid: XS8esXj7UC+6jVopRahPDCiyFas7beZyLbHIb+JxZmZ15WSxWbPCTac=, type: 3}
+  characterSkinIcons:
+  - {fileID: 21300000, guid: 7ac97fe89a6f17844adeb640b9e055b1, type: 2}
+  - {fileID: 21300000, guid: f4d92f0c16fcbb84887ad366dbfb1d35, type: 2}
+  - {fileID: 21300000, guid: e2b5e1f9e0b8c1c488bebea56f87aa33, type: 2}
+  - {fileID: 21300000, guid: 0f5331432f3491d4ab215012eb9e64f9, type: 2}
+  - {fileID: 21300000, guid: 7c06ceba8437c7247aeb828a6556e02f, type: 2}
+  - {fileID: 21300000, guid: ee5dfdaf348aba8478c14ececec958f9, type: 2}
+  - {fileID: 21300000, guid: ee5dfdaf348aba8478c14ececec958f9, type: 2}
+  - {fileID: 21300000, guid: f0fc04ff7f33b6c4098d4ff9040aad66, type: 2}
+  - {fileID: 21300000, guid: f0fc04ff7f33b6c4098d4ff9040aad66, type: 2}
+  - {fileID: 21300000, guid: 8f58fb554a42a6c4983dd97d5c0e81ef, type: 2}
+  - {fileID: 21300000, guid: 8f58fb554a42a6c4983dd97d5c0e81ef, type: 2}
+  variantSwatchIcons:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 21300000, guid: f3e12e54152f8014fbae748381b15c36, type: 2}
+  - {fileID: 21300000, guid: ca505a0de7ccef04a829798c5d9d554d, type: 2}
+  - {fileID: 21300000, guid: 8b4b1ed7e0bc12e4da8c08ca6da778c6, type: 2}
+  - {fileID: 21300000, guid: 83fdff32d04db294990a2d921d6653b0, type: 2}
+  - {fileID: 21300000, guid: cde0119eb2d304e438d165f10a771f75, type: 2}
+  - {fileID: 21300000, guid: ac581ad344a53b649b94ffe8d66f5fc5, type: 2}
+  skinEntryIcon: {fileID: 21300000, guid: b4a1453dcbcca72499d847c811bebee5, type: 2}
+  topClothes:
+  - id: top_official_blue
+    chineseName: 官方蓝球衣
+    rarity: 0
+    coinCost: 0
+    freeDefault: 1
+    hasLocalTexture: 1
+    material: {fileID: 2100000, guid: 10f4ec88f46171d4faf61ac3fe260d85, type: 2}
+    icon: {fileID: 21300000, guid: b56e8833162d0d14599de442c5172fcf, type: 2}
+  - id: top_billy
+    chineseName: 比利猫
+    rarity: 1
+    coinCost: 500
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: 42eb2ac18620b5146815b515f95e49bd, type: 2}
+    icon: {fileID: 21300000, guid: 93ebe868116ce4543a1606574edaf20c, type: 2}
+  - id: top_bunny
+    chineseName: 酷兔潮衫
+    rarity: 1
+    coinCost: 500
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: 7065f8ded5797db49ad2391f1e1285a9, type: 2}
+    icon: {fileID: 21300000, guid: c8f2fc715391ab24bb67778c7cbf1147, type: 2}
+  - id: top_eagle
+    chineseName: 苍鹰展翅
+    rarity: 2
+    coinCost: 800
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: 250b06124c93e324ba158706d043d78e, type: 2}
+    icon: {fileID: 21300000, guid: 7d9b750a318c01d498bc72c3d7784e54, type: 2}
+  - id: top_fox
+    chineseName: 极简灵狐
+    rarity: 1
+    coinCost: 500
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: ae60dd729967e2248b6c3c104ca641d2, type: 2}
+    icon: {fileID: 21300000, guid: c165f8d787e57864aa31d612e040a299, type: 2}
+  - id: top_ghost
+    chineseName: 幽灵派对
+    rarity: 2
+    coinCost: 800
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: c27665f77e5dff841b91a3011cb8baab, type: 2}
+    icon: {fileID: 21300000, guid: 0b112530bde5eac4288242d91aacb731, type: 2}
+  - id: top_official_red
+    chineseName: 官方红球衣
+    rarity: 0
+    coinCost: 150
+    freeDefault: 0
+    hasLocalTexture: 1
+    material: {fileID: 2100000, guid: 3d3d3a888dfa19247b974818bd70f52f, type: 2}
+    icon: {fileID: 21300000, guid: 83ef2e9f7eb365042a1c9e694438b018, type: 2}
+  - id: top_dragon
+    chineseName: 神龙降世
+    rarity: 3
+    coinCost: 600
+    freeDefault: 0
+    hasLocalTexture: 1
+    material: {fileID: 2100000, guid: e7768b8e7f921294ca057986b6e50313, type: 2}
+    icon: {fileID: 21300000, guid: 428353ca964703d4591d55edaac202f4, type: 2}
+  - id: top_official_green
+    chineseName: 官方绿球衣
+    rarity: 0
+    coinCost: 150
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: ac2a5f8018b9ec043ab42dc3169e9f8b, type: 2}
+    icon: {fileID: 21300000, guid: 0ed4d0460bf379d4880a0e288e86079e, type: 2}
+  - id: top_flamingo
+    chineseName: 悠闲火烈鸟
+    rarity: 1
+    coinCost: 350
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: 12fd331b6c6e3fb47899ae8288dbb4d9, type: 2}
+    icon: {fileID: 21300000, guid: 83da352faf57f2a4f9eba35123810862, type: 2}
+  - id: top_bear
+    chineseName: 萌熊潮衫
+    rarity: 1
+    coinCost: 350
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: c9cfa6e23c8fdfd458f382e6e25524cc, type: 2}
+    icon: {fileID: 21300000, guid: 48e6b17a034c1114f9d98898dbacdefb, type: 2}
+  - id: top_panda
+    chineseName: 功夫熊猫
+    rarity: 1
+    coinCost: 350
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: e11d3d3766e499e418c229f8c1a39b96, type: 2}
+    icon: {fileID: 21300000, guid: 6ccb9ba19290e3649b9e08e064b7c6e0, type: 2}
+  - id: top_sakura
+    chineseName: 落樱纷飞
+    rarity: 2
+    coinCost: 650
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: d9c74b73420f8514681cfef0af9c5ee1, type: 2}
+    icon: {fileID: 21300000, guid: b1196b02e100c7e44aacd12e56ce891f, type: 2}
+  - id: top_wolf
+    chineseName: 孤狼啸月
+    rarity: 2
+    coinCost: 650
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: 01040bcc65cd23b4982cdadcb9b364e7, type: 2}
+    icon: {fileID: 21300000, guid: 144e83c295bdca14db8bd8313f944991, type: 2}
+  - id: top_jaguar
+    chineseName: 猎豹突袭
+    rarity: 2
+    coinCost: 650
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: fdbdb72f36ea9c94a93bd352e7c93505, type: 2}
+    icon: {fileID: 21300000, guid: 97d66483e463bdf4c858d703607fbfba, type: 2}
+  - id: top_nightowl
+    chineseName: 暗夜猫头鹰
+    rarity: 2
+    coinCost: 650
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: 0b0293190536e5749922d1fd31ff0917, type: 2}
+    icon: {fileID: 21300000, guid: d5cec8a61065d594b969890b5db7399d, type: 2}
+  - id: top_otter
+    chineseName: 海獭甜心
+    rarity: 1
+    coinCost: 350
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: 05771de4bda223a478f2b2ce22032622, type: 2}
+    icon: {fileID: 21300000, guid: 61f25a3446c9fe4479d2f046c3e894f6, type: 2}
+  - id: top_tree
+    chineseName: 自然之森
+    rarity: 1
+    coinCost: 350
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: e0823b606370a8d4f92e4e27cefa73b2, type: 2}
+    icon: {fileID: 21300000, guid: 435ada9d00f8a5c409cfa129ddb385fb, type: 2}
+  - id: top_devil
+    chineseName: 赤焰恶魔
+    rarity: 3
+    coinCost: 1200
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: b2d2d7efd02af304a82f1bc35e0eefae, type: 2}
+    icon: {fileID: 21300000, guid: dd5e2d00be5d17c49bca8e7c4d5007a7, type: 2}
+  - id: top_grad1
+    chineseName: 炫彩渐变·朝霞
+    rarity: 1
+    coinCost: 350
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: 4ad7e2fc78a81e5418ccb1532fb7c954, type: 2}
+    icon: {fileID: 21300000, guid: 54d7304f5ff81f544a478e5e7efc4db2, type: 2}
+  - id: top_grad2
+    chineseName: 炫彩渐变·海洋
+    rarity: 1
+    coinCost: 350
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: 305430b484a8d29468759be861ba18b4, type: 2}
+    icon: {fileID: 21300000, guid: ec188e0dce8722e4086036761ceeed44, type: 2}
+  - id: top_grad3
+    chineseName: 炫彩渐变·紫霞
+    rarity: 1
+    coinCost: 350
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: f3c3c970ee8af974cba1a08b44276ca4, type: 2}
+    icon: {fileID: 21300000, guid: bc8069eba0da6aa409a7b71ff72d2ee7, type: 2}
+  - id: top_grad4
+    chineseName: 炫彩渐变·极光
+    rarity: 1
+    coinCost: 350
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: f05228122f2a3494d856be25ae9b6462, type: 2}
+    icon: {fileID: 21300000, guid: 8e96abba033f15e4c89413e05cc74968, type: 2}
+  - id: top_grad5
+    chineseName: 炫彩渐变·烈日
+    rarity: 1
+    coinCost: 350
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: c29d2544c2fe991489e35d1e8088d699, type: 2}
+    icon: {fileID: 21300000, guid: 5f1f5371e6f9c0447b8d85697dfdf696, type: 2}
+  - id: top_classic_white
+    chineseName: 经典纯白
+    rarity: 0
+    coinCost: 150
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: 3935a560215e6404daaeb7ca152942c3, type: 2}
+    icon: {fileID: 21300000, guid: 1a2d8f0e0700aec46b2d57781b870ed5, type: 2}
+  - id: top_classic_black
+    chineseName: 经典曜黑
+    rarity: 0
+    coinCost: 150
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: d2117b4009b1ae74eab5d09f2ec6a9ad, type: 2}
+    icon: {fileID: 21300000, guid: e6439efc1198631448b985d51cdae6b0, type: 2}
+  - id: top_classic_black2
+    chineseName: 经典暗黑条纹
+    rarity: 0
+    coinCost: 150
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: c24ee0847a82e694882e8dca6e602a42, type: 2}
+    icon: {fileID: 21300000, guid: d47926e9afd2a77499f5917668b5ed6e, type: 2}
+  - id: top_classic_blue
+    chineseName: 经典海蓝
+    rarity: 0
+    coinCost: 150
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: 075d1b3b2ee6eaf49ba2942a670952be, type: 2}
+    icon: {fileID: 21300000, guid: 398a8ec8c6c39da40b927d58967b656a, type: 2}
+  - id: top_classic_lblue
+    chineseName: 经典天蓝
+    rarity: 0
+    coinCost: 150
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: 6804089c6055b844ab8d997251a58dc0, type: 2}
+    icon: {fileID: 21300000, guid: c9a839e27007c2d439977180bb55d472, type: 2}
+  - id: top_classic_orange
+    chineseName: 经典活力橙
+    rarity: 0
+    coinCost: 150
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: 91e0c85d373b70b44a87de389e409f39, type: 2}
+    icon: {fileID: 21300000, guid: a9b6f5fc1bfb80e46a20883ee218490a, type: 2}
+  - id: top_classic_purple
+    chineseName: 经典魅紫
+    rarity: 0
+    coinCost: 150
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: 63ac4427e9f61154e96613a1848c8ce3, type: 2}
+    icon: {fileID: 21300000, guid: 638d5596cc8b3254cba636ed0b27f56d, type: 2}
+  - id: top_classic_red
+    chineseName: 经典烈焰红
+    rarity: 0
+    coinCost: 150
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: e3744ae2b0f1bea47acb0b1a48a0ec32, type: 2}
+    icon: {fileID: 21300000, guid: 59e14f42ab1e2df47b4b6001e9a44c81, type: 2}
+  - id: top_classic_yellow
+    chineseName: 经典明黄
+    rarity: 0
+    coinCost: 150
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: 630962faf5ba5d74a9386c5712127f7c, type: 2}
+    icon: {fileID: 21300000, guid: e90d10b9669de1a4f9c410af43c2680a, type: 2}
+  - id: top_classic_yellow2
+    chineseName: 经典暖黄条纹
+    rarity: 0
+    coinCost: 150
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: 57ef390683d3c4b4e9111c14ccec0477, type: 2}
+    icon: {fileID: 21300000, guid: b1dc9b00ea1955c4bb731928d9070654, type: 2}
+  - id: top_green
+    chineseName: 森系青绿
+    rarity: 0
+    coinCost: 150
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: 54b981bf77fba3a4197ec02fcd6ad48d, type: 2}
+    icon: {fileID: 21300000, guid: bca90fc0cf594694cba59a62b32d5338, type: 2}
+  bottomClothes:
+  - id: short_blue
+    chineseName: 经典海蓝短裤
+    rarity: 0
+    coinCost: 0
+    freeDefault: 1
+    hasLocalTexture: 1
+    material: {fileID: 2100000, guid: 8c11b958d2e9d784c86cb9c60b03a662, type: 2}
+    icon: {fileID: 21300000, guid: 79050b1136439624998cb875a6946240, type: 2}
+  - id: short_red
+    chineseName: 烈焰红短裤
+    rarity: 1
+    coinCost: 200
+    freeDefault: 0
+    hasLocalTexture: 1
+    material: {fileID: 2100000, guid: d5392ad496554a74f9e4ace03daa4c33, type: 2}
+    icon: {fileID: 21300000, guid: d2e0548f0dd937744b89efa46d6f39a9, type: 2}
+  - id: short_black
+    chineseName: 经典曜黑短裤
+    rarity: 0
+    coinCost: 120
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: ab64d0c7d03c747409659dc3260839b5, type: 2}
+    icon: {fileID: 21300000, guid: 7d4614a3966ec924093845085bbee1fd, type: 2}
+  - id: short_yellow
+    chineseName: 明黄运动短裤
+    rarity: 0
+    coinCost: 120
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: 70cf75a06c535e543b2594c1b53f3868, type: 2}
+    icon: {fileID: 21300000, guid: a73c12a9320ef4c479ddb95779a81a44, type: 2}
+  - id: short_orange
+    chineseName: 活力橙短裤
+    rarity: 1
+    coinCost: 260
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: 69f90c18ead64ef40b14c3118b2f7a31, type: 2}
+    icon: {fileID: 21300000, guid: 0ea72dfcd48a05f4a889b0f1a334ea27, type: 2}
+  - id: short_purple
+    chineseName: 魅紫运动短裤
+    rarity: 1
+    coinCost: 260
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: 84c708c138aa8d8468fa13a3a780016b, type: 2}
+    icon: {fileID: 21300000, guid: 5b791c8f324c31d499213ae36f613d8c, type: 2}
+  - id: short_green
+    chineseName: 草绿运动短裤
+    rarity: 0
+    coinCost: 120
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: 7d7ee7a4dad7d79479008392f76fd9bd, type: 2}
+    icon: {fileID: 21300000, guid: 8b05869c38ed10745805179b285561bf, type: 2}
+  - id: short_darkgreen
+    chineseName: 墨绿运动短裤
+    rarity: 0
+    coinCost: 120
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: a5e8b5615be17ff45b2fd170bce7cc3e, type: 2}
+    icon: {fileID: 21300000, guid: 68d5bf67911de86409cd997c6ed0d729, type: 2}
+  - id: short_lightblue
+    chineseName: 晴空浅蓝短裤
+    rarity: 0
+    coinCost: 120
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: 10c75dcecc2e0fe45b131e75e931be1f, type: 2}
+    icon: {fileID: 21300000, guid: 2041d0345bf132b45b3c914383318ae3, type: 2}
+  - id: short_beige
+    chineseName: 米白休闲短裤
+    rarity: 0
+    coinCost: 120
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: 5896a2dd680894b4f9321c732a7e280e, type: 2}
+    icon: {fileID: 21300000, guid: 99289a0df2c711c49a3f0a6f57d8f359, type: 2}
+  - id: short_grey
+    chineseName: 深灰运动短裤
+    rarity: 0
+    coinCost: 120
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: 858faf1e83b3c5240b2a3c3474d7dc8a, type: 2}
+    icon: {fileID: 21300000, guid: bf0beffb519a5dd4fbfc6591d2257cab, type: 2}
+  - id: short_lightgrey
+    chineseName: 浅灰运动短裤
+    rarity: 0
+    coinCost: 120
+    freeDefault: 0
+    hasLocalTexture: 0
+    material: {fileID: 2100000, guid: 047b90d872e9f294b9a423aeb5932912, type: 2}
+    icon: {fileID: 21300000, guid: 3d33f5c04af5292418f73934eac694c1, type: 2}

@@ -69,13 +69,13 @@ namespace Badminton.Battle
 
         private static readonly BossTemplate[] BossRoster =
         {
-            new BossTemplate { title = "【BOSS】灵动之风 · 苏琪", skinIndex = 4, shoesId = "shoes_flex", stringsId = "strings_rookie", drinkId = "", rewardSkinIndex = 4 },
-            new BossTemplate { title = "【BOSS】樱花剑圣 · 香织", skinIndex = 5, shoesId = "shoes_messenger", stringsId = "strings_wise", drinkId = "drink_coffee", rewardSkinIndex = 5 },
-            new BossTemplate { title = "【BOSS】铁壁战神 · 鲁迪", skinIndex = 7, shoesId = "shoes_oceanic", stringsId = "strings_hothead", drinkId = "drink_soda", rewardSkinIndex = 7 },
-            new BossTemplate { title = "【BOSS】暗影宗师 · 幻影", skinIndex = 9, shoesId = "shoes_tahtan", stringsId = "strings_sacred", drinkId = "drink_poison", rewardSkinIndex = 9 },
-            new BossTemplate { title = "【BOSS】暗月传人 · 香织", skinIndex = 6, shoesId = "shoes_cosmic", stringsId = "strings_celestial", drinkId = "drink_smoothie", rewardSkinIndex = 6 },
-            new BossTemplate { title = "【BOSS】雷霆霸主 · 鲁迪", skinIndex = 8, shoesId = "shoes_rollers", stringsId = "strings_blackhole", drinkId = "drink_love", rewardSkinIndex = 8 },
-            new BossTemplate { title = "【BOSS】终极幻影 · 魔王", skinIndex = 10, shoesId = "shoes_tahtan", stringsId = "strings_sacred", drinkId = "drink_smoothie", rewardSkinIndex = 10 },
+            new BossTemplate { title = "【首领】灵动之风 · 苏琪", skinIndex = 4, shoesId = "shoes_flex", stringsId = "strings_rookie", drinkId = "", rewardSkinIndex = 4 },
+            new BossTemplate { title = "【首领】樱花剑圣 · 香织", skinIndex = 5, shoesId = "shoes_messenger", stringsId = "strings_wise", drinkId = "drink_coffee", rewardSkinIndex = 5 },
+            new BossTemplate { title = "【首领】铁壁战神 · 鲁迪", skinIndex = 7, shoesId = "shoes_oceanic", stringsId = "strings_hothead", drinkId = "drink_soda", rewardSkinIndex = 7 },
+            new BossTemplate { title = "【首领】暗影宗师 · 幻影", skinIndex = 9, shoesId = "shoes_tahtan", stringsId = "strings_sacred", drinkId = "drink_poison", rewardSkinIndex = 9 },
+            new BossTemplate { title = "【首领】暗月传人 · 香织", skinIndex = 6, shoesId = "shoes_cosmic", stringsId = "strings_celestial", drinkId = "drink_smoothie", rewardSkinIndex = 6 },
+            new BossTemplate { title = "【首领】雷霆霸主 · 鲁迪", skinIndex = 8, shoesId = "shoes_rollers", stringsId = "strings_blackhole", drinkId = "drink_love", rewardSkinIndex = 8 },
+            new BossTemplate { title = "【首领】终极幻影 · 魔王", skinIndex = 10, shoesId = "shoes_tahtan", stringsId = "strings_sacred", drinkId = "drink_smoothie", rewardSkinIndex = 10 },
         };
 
         public static StageConfig GetStage(int stageNumber, int arenaCount = 3)
@@ -152,7 +152,7 @@ namespace Badminton.Battle
             }
 
             string kindSuffix = kind == StageKind.BossFight
-                ? "BOSS 决战"
+                ? "首领决战"
                 : (kind == StageKind.GoldenShuttle
                     ? "黄金球赏金赛"
                     : (kind == StageKind.EliteChallenge ? "精英赛" : "排位赛"));

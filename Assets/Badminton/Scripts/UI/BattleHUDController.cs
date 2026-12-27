@@ -135,6 +135,7 @@ namespace Badminton.Battle
         private string _p2DisplayName = "埃莉诺";
 
         private static readonly Dictionary<string, Sprite> GadgetSpriteCache = new Dictionary<string, Sprite>();
+        private static TMP_FontAsset _dynamicChineseFallback;
         private static readonly Color EnergyNormal = new Color(0.24f, 0.88f, 0.44f);
         private static readonly Color EnergyLow = new Color(0.95f, 0.28f, 0.24f);
 
@@ -151,6 +152,8 @@ namespace Badminton.Battle
                 EnsureStageHeaderUI(fallbackFont, onBackHome);
                 return;
             }
+
+            EnsureDynamicChineseFallback(reg);
 
             // Ensure existing BattleUICanvas (HomeUI, MatchOverUI, BattleDebugPanel) stays on top of OriginalBattleUICanvas
             Canvas parentCanvas = GetComponentInParent<Canvas>();
@@ -281,7 +284,7 @@ namespace Badminton.Battle
 
             PlayerHudPanel p2 = ActiveP2Hud;
             if (p2.nameText != null) p2.nameText.text = _p2DisplayName;
-            if (p2.trophiesText != null) p2.trophiesText.text = isBoss ? "BOSS" : $"Lv.{p2BadgeNum}";
+            if (p2.trophiesText != null) p2.trophiesText.text = isBoss ? "首领" : $"{p2BadgeNum}级";
 
             // Replay original Bande Up intro slide-in animation!
             if (_bandeUpAnimator != null && _bandeUpAnimator.isActiveAndEnabled)
@@ -425,7 +428,7 @@ namespace Badminton.Battle
         public void SetRallyCount(int rally)
         {
             if (!IsUsingOriginalUI && rallyCountText != null)
-                rallyCountText.text = rally > 0 ? $"RALLY x{rally}" : "";
+                rallyCountText.text = rally > 0 ? $"连拍 ×{rally}" : "";
         }
 
         public void SetPlayerOneEnergy(float normalized)
@@ -493,18 +496,22 @@ namespace Badminton.Battle
 
         /// <summary>
         /// Plays the authentic original ScoreScreen ShowScore animation (1.95s) + GoldenShuttlePanel if golden round!
+        /// Matches original ScoreScreen: displays previous score first, then flips to new score at ~0.55s peak.
         /// </summary>
-        public void ShowPointScoreAnimation(int p1Score, int p2Score, bool p1Scored, bool wasGolden, int goldenCoins)
+        public void ShowPointScoreAnimation(int prevP1, int prevP2, int newP1, int newP2, bool p1Scored, bool wasGolden, int goldenCoins)
         {
             if (!IsUsingOriginalUI || _scoreRoot == null || !isActiveAndEnabled) return;
             if (_scoreScreenCo != null) StopCoroutine(_scoreScreenCo);
-            _scoreScreenCo = StartCoroutine(PointScoreRoutine(p1Score, p2Score, p1Scored, wasGolden, goldenCoins));
+            _scoreScreenCo = StartCoroutine(PointScoreRoutine(prevP1, prevP2, newP1, newP2, p1Scored, wasGolden, goldenCoins));
         }
 
-        private IEnumerator PointScoreRoutine(int p1Score, int p2Score, bool p1Scored, bool wasGolden, int goldenCoins)
+        private IEnumerator PointScoreRoutine(int prevP1, int prevP2, int newP1, int newP2, bool p1Scored, bool wasGolden, int goldenCoins)
         {
-            if (_scoreP1Num != null) _scoreP1Num.text = p1Score.ToString();
-            if (_scoreP2Num != null) _scoreP2Num.text = p2Score.ToString();
+            // Hide any MessageScreen overlays so ScoreScreen never overlaps them
+            HideAllMessagePanels();
+
+            if (_scoreP1Num != null) _scoreP1Num.text = prevP1.ToString();
+            if (_scoreP2Num != null) _scoreP2Num.text = prevP2.ToString();
             if (_scoreP1Name != null) _scoreP1Name.text = _p1DisplayName;
             if (_scoreP2Name != null) _scoreP2Name.text = _p2DisplayName;
 
@@ -543,11 +550,17 @@ namespace Badminton.Battle
                 ShowGoldenShuttleCollectedBanner(goldenCoins);
             }
 
-            yield return new WaitForSeconds(1.55f);
+            // Flip score digits at ShowScore.anim midpoint (0.55s) just like original ScoreScreen.IncrementScore()
+            yield return new WaitForSeconds(0.55f);
+            if (_scoreP1Num != null) _scoreP1Num.text = newP1.ToString();
+            if (_scoreP2Num != null) _scoreP2Num.text = newP2.ToString();
+
+            // Complete full original ShowScore.anim duration (1.95s total)
+            yield return new WaitForSeconds(1.38f);
             if (_scoreRoot != null) _scoreRoot.SetActive(false);
         }
 
-        public void ShowPointsToWinBanner(int pointsToWin, float duration = 1.0f)
+        public void ShowPointsToWinBanner(int pointsToWin, float duration = 1.05f)
         {
             if (!IsUsingOriginalUI || _pointsToWinObj == null || !isActiveAndEnabled) return;
             if (_messageCo != null) StopCoroutine(_messageCo);
@@ -557,24 +570,26 @@ namespace Badminton.Battle
         private IEnumerator PointsToWinRoutine(int pointsToWin, float duration)
         {
             HideAllMessagePanels();
-            if (_pointsToWinLabel != null) _pointsToWinLabel.text = "率先拿下";
-            if (_pointsToWinCount != null) _pointsToWinCount.text = $"{pointsToWin} 分制";
+            // Exact original layout: Points count = single big digit ("3"/"5"), Text points = label right below!
+            if (_pointsToWinCount != null) _pointsToWinCount.text = pointsToWin.ToString();
+            if (_pointsToWinLabel != null) _pointsToWinLabel.text = "分获胜";
             _pointsToWinObj.SetActive(true);
             if (_pointsToWinAnim != null)
             {
                 _pointsToWinAnim.Rebind();
                 _pointsToWinAnim.Play("Appear", 0, 0f);
             }
-            yield return new WaitForSeconds(Mathf.Max(0.55f, duration));
+            yield return new WaitForSeconds(Mathf.Clamp(duration, 0.75f, 1.50f));
             if (_pointsToWinAnim != null && _pointsToWinObj.activeInHierarchy)
             {
                 _pointsToWinAnim.Play("Disappear", 0, 0f);
-                yield return new WaitForSeconds(0.45f);
+                // Info Points disappear.anim is 0.667s (loop=1); stop at 0.60s so it never loops back!
+                yield return new WaitForSeconds(0.60f);
             }
             if (_pointsToWinObj != null) _pointsToWinObj.SetActive(false);
         }
 
-        public void ShowBossIntroBanner(string bossName, string description, float duration = 1.6f)
+        public void ShowBossIntroBanner(string bossName, string description, float duration = 1.85f)
         {
             if (!IsUsingOriginalUI || _bossIntroObj == null || !isActiveAndEnabled) return;
             if (_messageCo != null) StopCoroutine(_messageCo);
@@ -592,13 +607,15 @@ namespace Badminton.Battle
                 _bossIntroAnim.Rebind();
                 _bossIntroAnim.Play("Boss intro", 0, 0f);
             }
-            yield return new WaitForSeconds(Mathf.Max(1.0f, duration));
+            yield return new WaitForSeconds(Mathf.Clamp(duration, 1.2f, 2.9f));
             if (_bossIntroObj != null) _bossIntroObj.SetActive(false);
         }
 
         public void ShowMatchPointBanner(float duration = 1.25f)
         {
             if (!IsUsingOriginalUI || _matchPointObj == null || !isActiveAndEnabled) return;
+            if (_scoreScreenCo != null) { StopCoroutine(_scoreScreenCo); _scoreScreenCo = null; }
+            if (_scoreRoot != null) _scoreRoot.SetActive(false);
             if (_messageCo != null) StopCoroutine(_messageCo);
             _messageCo = StartCoroutine(MatchPointRoutine(duration));
         }
@@ -606,18 +623,19 @@ namespace Badminton.Battle
         private IEnumerator MatchPointRoutine(float duration)
         {
             HideAllMessagePanels();
-            if (_matchPointLabel != null) _matchPointLabel.text = "MATCH POINT!";
+            if (_matchPointLabel != null) _matchPointLabel.text = "赛点时刻！";
             _matchPointObj.SetActive(true);
             if (_matchPointAnim != null)
             {
                 _matchPointAnim.Rebind();
                 _matchPointAnim.Play("Appear", 0, 0f);
             }
-            yield return new WaitForSeconds(Mathf.Max(0.75f, duration));
+            yield return new WaitForSeconds(Mathf.Clamp(duration, 0.85f, 1.50f));
             if (_matchPointAnim != null && _matchPointObj.activeInHierarchy)
             {
                 _matchPointAnim.Play("Disappear", 0, 0f);
-                yield return new WaitForSeconds(0.45f);
+                // Info matchpoint disappear.anim is 0.667s (loop=1); stop at 0.60s so it never loops back!
+                yield return new WaitForSeconds(0.60f);
             }
             if (_matchPointObj != null) _matchPointObj.SetActive(false);
         }
@@ -695,19 +713,19 @@ namespace Badminton.Battle
             switch (msg)
             {
                 case FeedbackMessage.Super:
-                    if (_fbPerfect != null) { _fbPerfect.text = "SUPER!"; _fbPerfect.gameObject.SetActive(true); }
+                    if (_fbPerfect != null) { _fbPerfect.text = "超杀！"; _fbPerfect.gameObject.SetActive(true); }
                     break;
                 case FeedbackMessage.Perfect:
-                    if (_fbPerfect != null) { _fbPerfect.text = "Perfect"; _fbPerfect.gameObject.SetActive(true); }
+                    if (_fbPerfect != null) { _fbPerfect.text = "完美！"; _fbPerfect.gameObject.SetActive(true); }
                     break;
                 case FeedbackMessage.Good:
-                    if (_fbGood != null) { _fbGood.text = "Good"; _fbGood.gameObject.SetActive(true); }
+                    if (_fbGood != null) { _fbGood.text = "不错"; _fbGood.gameObject.SetActive(true); }
                     break;
                 case FeedbackMessage.TooLate:
-                    if (_fbTooLate != null) { _fbTooLate.text = "Too Late"; _fbTooLate.gameObject.SetActive(true); }
+                    if (_fbTooLate != null) { _fbTooLate.text = "太晚了"; _fbTooLate.gameObject.SetActive(true); }
                     break;
                 case FeedbackMessage.TooEarly:
-                    if (_fbTooEarly != null) { _fbTooEarly.text = "Too Early"; _fbTooEarly.gameObject.SetActive(true); }
+                    if (_fbTooEarly != null) { _fbTooEarly.text = "太早了"; _fbTooEarly.gameObject.SetActive(true); }
                     break;
             }
 
@@ -724,7 +742,17 @@ namespace Badminton.Battle
         private IEnumerator LegacyFeedbackRoutine(FeedbackMessage msg)
         {
             feedbackText.gameObject.SetActive(true);
-            feedbackText.text = msg.ToString().ToUpperInvariant();
+            switch (msg)
+            {
+                case FeedbackMessage.Super: feedbackText.text = "超杀！"; break;
+                case FeedbackMessage.Perfect: feedbackText.text = "完美！"; break;
+                case FeedbackMessage.Good: feedbackText.text = "不错"; break;
+                case FeedbackMessage.TooLate: feedbackText.text = "太晚了"; break;
+                case FeedbackMessage.TooEarly: feedbackText.text = "太早了"; break;
+                case FeedbackMessage.Out: feedbackText.text = "出界！"; break;
+                case FeedbackMessage.In: feedbackText.text = "界内！"; break;
+                default: feedbackText.text = ""; break;
+            }
             feedbackText.color = Color.white;
             yield return new WaitForSeconds(0.75f);
             feedbackText.gameObject.SetActive(false);
@@ -780,7 +808,59 @@ namespace Badminton.Battle
             {
                 graphics[i].raycastTarget = false;
             }
+            EnsureTMPChineseFallbackOnTree(inst);
             return inst;
+        }
+
+        public static TMP_FontAsset EnsureDynamicChineseFallback(OriginalBattleUIRegistry reg)
+        {
+            if (_dynamicChineseFallback != null) return _dynamicChineseFallback;
+            Font ttf = reg != null ? reg.chineseTtfFont : null;
+            if (ttf == null) return null;
+
+            _dynamicChineseFallback = TMP_FontAsset.CreateFontAsset(ttf);
+            if (_dynamicChineseFallback != null)
+            {
+                _dynamicChineseFallback.name = "Runtime_NotoSansSC_Black_SDF";
+                if (TMP_Settings.fallbackFontAssets != null && !TMP_Settings.fallbackFontAssets.Contains(_dynamicChineseFallback))
+                {
+                    TMP_Settings.fallbackFontAssets.Insert(0, _dynamicChineseFallback);
+                }
+            }
+            return _dynamicChineseFallback;
+        }
+
+        public static void EnsureTMPChineseFallbackOnTree(GameObject root)
+        {
+            if (root == null) return;
+            TMP_FontAsset cn = EnsureDynamicChineseFallback(OriginalBattleUIRegistry.Load());
+            TMP_Text[] tmps = root.GetComponentsInChildren<TMP_Text>(true);
+            for (int i = 0; i < tmps.Length; i++)
+            {
+                TMP_Text t = tmps[i];
+                if (t == null) continue;
+
+                // Repair any TMP material missing _MainTex (e.g., empty dynamic Noto preset)
+                if (t.fontSharedMaterial != null && t.fontSharedMaterial.HasProperty("_MainTex") && t.fontSharedMaterial.GetTexture("_MainTex") == null)
+                {
+                    if (t.font != null && t.font.atlasTexture != null)
+                    {
+                        t.fontSharedMaterial.SetTexture("_MainTex", t.font.atlasTexture);
+                    }
+                    else if (cn != null)
+                    {
+                        t.font = cn;
+                    }
+                }
+
+                if (cn != null && t.font != null && t.font != cn)
+                {
+                    if (t.font.fallbackFontAssetTable == null)
+                        t.font.fallbackFontAssetTable = new List<TMP_FontAsset>();
+                    if (!t.font.fallbackFontAssetTable.Contains(cn))
+                        t.font.fallbackFontAssetTable.Insert(0, cn);
+                }
+            }
         }
 
         private void HideLegacyPlaceholderChildren()
@@ -846,8 +926,8 @@ namespace Badminton.Battle
                 _gsAppearsAnim = gsApp.GetComponent<Animator>();
                 TMP_Text t1 = FindTMP(gsApp, "Panel_GS/TItleEvent");
                 TMP_Text t2 = FindTMP(gsApp, "Panel_GS/TItleEvent2");
-                if (t1 != null) t1.text = "黄金\n";
-                if (t2 != null) t2.text = "羽毛球!";
+                if (t1 != null) t1.text = "黄金";
+                if (t2 != null) t2.text = "羽毛球";
                 _gsAppearsObj.SetActive(false);
             }
         }
@@ -907,7 +987,7 @@ namespace Badminton.Battle
                 _scoreP1GsAmount = FindTMP(p1Gs, "Root/Amount");
                 TMP_Text t1 = FindTMP(p1Gs, "Root/TItle1");
                 TMP_Text t2 = FindTMP(p1Gs, "Root/TItle2");
-                if (t1 != null) t1.text = "黄金\n";
+                if (t1 != null) t1.text = "黄金";
                 if (t2 != null) t2.text = "羽毛球";
             }
 
@@ -921,7 +1001,7 @@ namespace Badminton.Battle
                 _scoreP2GsAmount = FindTMP(p2Gs, "Root/Amount");
                 TMP_Text t1 = FindTMP(p2Gs, "Root/TItle1");
                 TMP_Text t2 = FindTMP(p2Gs, "Root/TItle2");
-                if (t1 != null) t1.text = "黄金\n";
+                if (t1 != null) t1.text = "黄金";
                 if (t2 != null) t2.text = "羽毛球";
             }
 
@@ -987,6 +1067,7 @@ namespace Badminton.Battle
             }
             Graphic[] gs = inst.GetComponentsInChildren<Graphic>(true);
             for (int i = 0; i < gs.Length; i++) gs[i].raycastTarget = false;
+            EnsureTMPChineseFallbackOnTree(inst);
             inst.SetActive(false);
         }
 

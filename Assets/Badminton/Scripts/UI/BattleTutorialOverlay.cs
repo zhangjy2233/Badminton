@@ -154,6 +154,8 @@ namespace Badminton.Battle
             {
                 anims[i].updateMode = AnimatorUpdateMode.UnscaledTime;
             }
+
+            BattleHUDController.EnsureTMPChineseFallbackOnTree(inst);
         }
 
         private static void SetChildActive(Transform parent, string childName, bool active)

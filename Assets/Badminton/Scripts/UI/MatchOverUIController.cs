@@ -80,12 +80,12 @@ namespace Badminton.Battle
                 if (stage.stageNumber > 0)
                 {
                     titleText.text = won
-                        ? (stage.isBossStage ? $"BOSS 击破! 第 {stage.stageNumber} 关通关" : $"第 {stage.stageNumber} 关 通关!")
+                        ? (stage.isBossStage ? $"首领击破！第 {stage.stageNumber} 关通关" : $"第 {stage.stageNumber} 关 通关！")
                         : $"第 {stage.stageNumber} 关 惜败";
                 }
                 else
                 {
-                    titleText.text = won ? "VICTORY!" : "DEFEAT";
+                    titleText.text = won ? "比赛胜利！" : "惜败对手";
                 }
                 titleText.color = won ? new Color(1f, 0.84f, 0.18f) : new Color(1f, 0.38f, 0.32f);
             }
@@ -109,7 +109,7 @@ namespace Badminton.Battle
                 if (reward.unlockedSkinIndex >= 0 && reward.unlockedSkinIndex < CharacterSkinCatalog.LocalSkins.Length)
                 {
                     var sk = CharacterSkinCatalog.LocalSkins[reward.unlockedSkinIndex];
-                    rewardLine += $"\n★ 恭喜解锁新角色: {sk.chineseName} ({sk.displayName})!";
+                    rewardLine += $"\n★ 恭喜解锁新角色：{sk.chineseName}！";
                 }
                 else if (!won)
                 {

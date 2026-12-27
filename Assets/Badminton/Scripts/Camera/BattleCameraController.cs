@@ -26,11 +26,17 @@ namespace Badminton.Battle
         public Vector3 homeEuler = new Vector3(11.5f, 0f, 0f);
         public float homeFov = 42f;
 
+        [Header("Wardrobe 3D Preview Camera (Upper-Left Full-Body Frame above DownPanel)")]
+        public Vector3 wardrobePosition = new Vector3(0.50f, 0.72f, -8.75f);
+        public Vector3 wardrobeEuler = new Vector3(5.0f, 0f, 0f);
+        public float wardrobeFov = 40f;
+
         private Transform _playerOne;
         private Transform _shuttle;
         private Camera _cam;
         private bool _isEndView;
         private bool _isHomeView;
+        private bool _isWardrobeView;
         private float _smashPunch;
 
         private void Awake()
@@ -50,6 +56,7 @@ namespace Badminton.Battle
         {
             _isEndView = false;
             _isHomeView = false;
+            _isWardrobeView = false;
             transform.position = gameplayBasePosition;
             transform.rotation = Quaternion.Euler(gameplayBaseEuler);
             if (_cam != null) _cam.fieldOfView = gameplayFov;
@@ -58,12 +65,21 @@ namespace Badminton.Battle
         public void SetHomeShowcaseView()
         {
             _isHomeView = true;
+            _isWardrobeView = false;
+            _isEndView = false;
+        }
+
+        public void SetWardrobeShowcaseView()
+        {
+            _isWardrobeView = true;
+            _isHomeView = false;
             _isEndView = false;
         }
 
         public void SetEndCameraView()
         {
             _isHomeView = false;
+            _isWardrobeView = false;
             _isEndView = true;
         }
 
@@ -76,6 +92,14 @@ namespace Badminton.Battle
         {
             if (_smashPunch > 0f)
                 _smashPunch = Mathf.MoveTowards(_smashPunch, 0f, Time.deltaTime * 2.2f);
+
+            if (_isWardrobeView)
+            {
+                transform.position = Vector3.Lerp(transform.position, wardrobePosition, Time.deltaTime * 6f);
+                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(wardrobeEuler), Time.deltaTime * 6f);
+                if (_cam != null) _cam.fieldOfView = Mathf.Lerp(_cam.fieldOfView, wardrobeFov, Time.deltaTime * 6f);
+                return;
+            }
 
             if (_isHomeView)
             {

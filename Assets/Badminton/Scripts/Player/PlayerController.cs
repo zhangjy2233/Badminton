@@ -143,6 +143,42 @@ namespace Badminton.Battle
             }
         }
 
+        /// <summary>
+        /// Swaps the T-Shirt and/or Shorts material slots on customizable-clothes character meshes (BoyBody.005).
+        /// Matches slots dynamically by original material name prefix ("Tshirt" / "Short") so Lucas/Eleanor/Josh/Harvey/Suki
+        /// all work cleanly regardless of differing material slot order.
+        /// </summary>
+        public void ApplyClothingMaterials(Material topMaterial, Material shortMaterial)
+        {
+            if (topMaterial == null && shortMaterial == null) return;
+            SkinnedMeshRenderer[] renderers = GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            for (int r = 0; r < renderers.Length; r++)
+            {
+                SkinnedMeshRenderer smr = renderers[r];
+                if (smr == null) continue;
+                Material[] mats = smr.sharedMaterials;
+                if (mats == null || mats.Length == 0) continue;
+
+                bool changed = false;
+                for (int i = 0; i < mats.Length; i++)
+                {
+                    if (mats[i] == null) continue;
+                    string n = mats[i].name;
+                    if (topMaterial != null && n.StartsWith("Tshirt", System.StringComparison.OrdinalIgnoreCase))
+                    {
+                        mats[i] = topMaterial;
+                        changed = true;
+                    }
+                    else if (shortMaterial != null && n.StartsWith("Short", System.StringComparison.OrdinalIgnoreCase))
+                    {
+                        mats[i] = shortMaterial;
+                        changed = true;
+                    }
+                }
+                if (changed) smr.sharedMaterials = mats;
+            }
+        }
+
         public void ResetForPoint(Vector3 spawnPos, bool isServer)
         {
             transform.position = new Vector3(spawnPos.x, 0f, spawnPos.z);

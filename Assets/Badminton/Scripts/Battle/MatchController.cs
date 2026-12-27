@@ -248,6 +248,7 @@ namespace Badminton.Battle
             {
                 SetPlayerSkin(PlayerType.PlayerOne, d.equippedSkinIndex);
             }
+            ApplySavedPlayerClothing();
             Gadgets.SetLoadout(PlayerType.PlayerOne, d.ToGadgetLoadout());
             Gadgets.ReevaluateAll(playerOne, playerTwo);
             hudController?.RefreshGadgetMiniRacks();
@@ -438,12 +439,26 @@ namespace Badminton.Battle
             if (target != null)
             {
                 target.SwapCharacterSkin(prefab, defaultRacketPrefab);
+                if (side == PlayerType.PlayerOne)
+                {
+                    ApplySavedPlayerClothing();
+                }
                 // Re-attach shuttlecock if this player is currently holding it to serve
                 if (CurrentPhase == MatchPhase.WaitingForServe && CurrentServer == side && shuttlecock != null)
                 {
                     shuttlecock.AttachToPlayerHand(target.serveHandTransform, side);
                 }
             }
+        }
+
+        public void ApplySavedPlayerClothing()
+        {
+            if (playerOne == null) return;
+            OriginalBattleUIRegistry reg = OriginalBattleUIRegistry.Load();
+            if (reg == null) return;
+            Material topMat = reg.FindTopMaterial(SaveManager.Data.equippedTopId);
+            Material botMat = reg.FindBottomMaterial(SaveManager.Data.equippedBottomId);
+            playerOne.ApplyClothingMaterials(topMat, botMat);
         }
 
         public int GetPlayerSkinIndex(PlayerType side)
@@ -481,8 +496,8 @@ namespace Badminton.Battle
             if (announceStage && CurrentStage.isBossStage)
             {
                 string bossDesc = CurrentStage.rewardSkinIndex >= 0 && CurrentStage.rewardSkinIndex < CharacterSkinCatalog.LocalSkins.Length
-                    ? $"击败 BOSS 解锁新角色：{CharacterSkinCatalog.LocalSkins[CurrentStage.rewardSkinIndex].chineseName}！"
-                    : $"击败 BOSS 赢取 {CurrentStage.winCoins} 金币大奖！";
+                    ? $"击败首领解锁新角色：{CharacterSkinCatalog.LocalSkins[CurrentStage.rewardSkinIndex].chineseName}！"
+                    : $"击败首领赢取 {CurrentStage.winCoins} 金币大奖！";
                 hudController?.ShowBossIntroBanner(CurrentStage.opponentName, bossDesc, 1.55f);
                 hudController?.ShowBanner(CurrentStage.opponentName, new Color(1f, 0.34f, 0.20f), 1.15f);
                 audioManager?.PlayMatchPointBanner();
@@ -490,11 +505,11 @@ namespace Badminton.Battle
             }
             else
             {
-                hudController?.ShowPointsToWinBanner(Score.MatchPointsToWin, 0.85f);
-                string readyMsg = CurrentStage.stageNumber > 0 ? $"第 {CurrentStage.stageNumber} 关 · READY!" : "READY!";
+                hudController?.ShowPointsToWinBanner(Score.MatchPointsToWin, 1.05f);
+                string readyMsg = CurrentStage.stageNumber > 0 ? $"第 {CurrentStage.stageNumber} 关 · 准备开球！" : "准备开球！";
                 hudController?.ShowBanner(readyMsg, new Color(1f, 0.85f, 0.2f), 0.7f);
                 audioManager?.PlayIntroBanner();
-                yield return new WaitForSeconds(Mathf.Max(config.presentationDelay, 0.95f));
+                yield return new WaitForSeconds(1.68f);
             }
 
             EnterWaitingForServe();
@@ -665,6 +680,8 @@ namespace Badminton.Battle
                 : lastShooter;
 
             CurrentServer = pointWinner;
+            int prevP1 = Score.PlayerOneScore;
+            int prevP2 = Score.PlayerTwoScore;
             int pointValue = IsCurrentPointGolden ? 2 : 1;
             if (IsCurrentPointGolden && pointWinner == PlayerType.PlayerOne)
             {
@@ -676,10 +693,10 @@ namespace Badminton.Battle
             playerOne?.SetState(PlayerStateKind.PointEnded);
             playerTwo?.SetState(PlayerStateKind.PointEnded);
 
-            _phaseCoroutine = StartCoroutine(PointEndedRoutine(pointWinner, isOut));
+            _phaseCoroutine = StartCoroutine(PointEndedRoutine(pointWinner, isOut, prevP1, prevP2));
         }
 
-        private IEnumerator PointEndedRoutine(PlayerType pointWinner, bool isOut)
+        private IEnumerator PointEndedRoutine(PlayerType pointWinner, bool isOut, int prevP1, int prevP2)
         {
             hudController?.ShowFeedback(isOut ? FeedbackMessage.Out : FeedbackMessage.In);
             yield return new WaitForSeconds(config.lookInOutDuration);
@@ -692,24 +709,28 @@ namespace Badminton.Battle
 
             bool p1Scored = pointWinner == PlayerType.PlayerOne;
             int goldenCoinsThisPoint = (IsCurrentPointGolden && p1Scored) ? 40 : 0;
-            hudController?.ShowPointScoreAnimation(Score.PlayerOneScore, Score.PlayerTwoScore, p1Scored, IsCurrentPointGolden, goldenCoinsThisPoint);
 
-            string msg = p1Scored ? "POINT!" : "OPPONENT POINT";
-            Color col = p1Scored ? new Color(0.25f, 0.95f, 0.45f) : new Color(1f, 0.38f, 0.32f);
+            // Exact 1:1 original PointEnded.GoToNextPoint() logic (verified from PointEnded.c lines 80-110):
+            // - If Match Point: ONLY show MessageScreen -> MatchPoint (NEVER show ScoreScreen!)
+            // - Else: ONLY show ScoreScreen (ShowScore 1.95s anim, flipping prev -> new score at 0.55s)
             if (Score.IsMatchPoint())
             {
-                msg = "MATCH POINT!";
-                col = new Color(1f, 0.78f, 0.12f);
-                hudController?.ShowMatchPointBanner(1.15f);
+                hudController?.ShowMatchPointBanner(1.25f);
+                if (goldenCoinsThisPoint > 0)
+                    hudController?.ShowGoldenShuttleCollectedBanner(goldenCoinsThisPoint);
+                hudController?.ShowBanner("赛点时刻！", new Color(1f, 0.78f, 0.12f), config.scoreDuration * 0.85f);
                 audioManager?.PlayMatchPointBanner();
+                yield return new WaitForSeconds(1.90f);
             }
             else
             {
+                hudController?.ShowPointScoreAnimation(prevP1, prevP2, Score.PlayerOneScore, Score.PlayerTwoScore, p1Scored, IsCurrentPointGolden, goldenCoinsThisPoint);
+                string msg = p1Scored ? "我方得分！" : "对手得分";
+                Color col = p1Scored ? new Color(0.25f, 0.95f, 0.45f) : new Color(1f, 0.38f, 0.32f);
+                hudController?.ShowBanner(msg, col, config.scoreDuration * 0.85f);
                 audioManager?.PlayScoreBanner();
+                yield return new WaitForSeconds(1.98f);
             }
-
-            hudController?.ShowBanner(msg, col, config.scoreDuration * 0.85f);
-            yield return new WaitForSeconds(Mathf.Max(config.scoreDuration, 1.55f));
 
             CurrentPhase = MatchPhase.PrepareNextPoint;
             shuttlecock?.HideInOutIndicator();

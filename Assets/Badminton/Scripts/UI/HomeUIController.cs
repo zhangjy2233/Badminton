@@ -46,7 +46,8 @@ namespace Badminton.Battle
         private Text[] _statCostTexts;
         private Image[] _statCostBgs;
 
-        // Skin wardrobe drawer
+        // Skin wardrobe drawer (1:1 Original Cadre_Store + fallback)
+        private OriginalWardrobeUIController _originalWardrobe;
         private GameObject _skinModalRoot;
         private Image[] _wardrobeCardImgs;
         private Text[] _wardrobeSubTexts;
@@ -66,6 +67,27 @@ namespace Badminton.Battle
             _match = match;
             _font = font != null ? font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             BuildUI();
+
+            GameObject wObj = new GameObject("OriginalWardrobeController");
+            wObj.transform.SetParent(transform.parent, false);
+            _originalWardrobe = wObj.AddComponent<OriginalWardrobeUIController>();
+            if (_originalWardrobe.Initialize(_match))
+            {
+                _originalWardrobe.OnSkinEquipped += idx => OnSkinEquipped?.Invoke(idx);
+                _originalWardrobe.OnClosed += () =>
+                {
+                    if (_match != null && _match.IsInHomeMenu)
+                    {
+                        Show();
+                    }
+                };
+            }
+            else
+            {
+                Destroy(wObj);
+                _originalWardrobe = null;
+            }
+
             SaveManager.OnSaveChanged += RefreshUI;
             RefreshUI();
         }
@@ -93,6 +115,7 @@ namespace Badminton.Battle
 
         public void Hide()
         {
+            if (_originalWardrobe != null && _originalWardrobe.IsOpen) _originalWardrobe.Close();
             if (_skinModalRoot != null) _skinModalRoot.SetActive(false);
             gameObject.SetActive(false);
         }
@@ -120,16 +143,55 @@ namespace Badminton.Battle
             _streakText = CreateText(_streakPill.transform, "StreakText", "连胜 ×2", _font, 25, Color.white, TextAnchor.MiddleCenter);
             StretchFull(_streakText.GetComponent<RectTransform>());
 
-            Button skinBtn = CreateButton(topBar.transform, "WardrobeBtn", "换角色", _font, 27, new Color(0.46f, 0.28f, 0.78f, 0.92f), out _);
-            RectTransform skRt = skinBtn.GetComponent<RectTransform>();
+            // Top-right Skin Wardrobe entry button (uses authentic original T-Shirt icon + Chinese label)
+            GameObject skinBtnObj = new GameObject("WardrobeBtn", typeof(RectTransform), typeof(Image), typeof(Button));
+            skinBtnObj.transform.SetParent(topBar.transform, false);
+            RectTransform skRt = skinBtnObj.GetComponent<RectTransform>();
             skRt.anchorMin = new Vector2(1f, 0.5f);
             skRt.anchorMax = new Vector2(1f, 0.5f);
             skRt.pivot = new Vector2(1f, 0.5f);
-            skRt.anchoredPosition = new Vector2(-202f, 0f);
-            skRt.sizeDelta = new Vector2(146f, 62f);
+            skRt.anchoredPosition = new Vector2(-22f, 0f);
+            skRt.sizeDelta = new Vector2(168f, 64f);
+            Image skBg = skinBtnObj.GetComponent<Image>();
+            skBg.color = new Color(0.14f, 0.54f, 0.92f, 0.96f);
+            Outline skOl = skinBtnObj.AddComponent<Outline>();
+            skOl.effectColor = new Color(0.05f, 0.14f, 0.30f, 0.92f);
+            skOl.effectDistance = new Vector2(2f, -2f);
+
+            OriginalBattleUIRegistry reg = OriginalBattleUIRegistry.Load();
+            if (reg != null && reg.skinEntryIcon != null)
+            {
+                GameObject icoObj = new GameObject("Icon", typeof(RectTransform), typeof(Image));
+                icoObj.transform.SetParent(skinBtnObj.transform, false);
+                RectTransform irt = icoObj.GetComponent<RectTransform>();
+                irt.anchorMin = new Vector2(0f, 0.5f);
+                irt.anchorMax = new Vector2(0f, 0.5f);
+                irt.pivot = new Vector2(0f, 0.5f);
+                irt.anchoredPosition = new Vector2(14f, 0f);
+                irt.sizeDelta = new Vector2(44f, 44f);
+                Image iimg = icoObj.GetComponent<Image>();
+                iimg.sprite = reg.skinEntryIcon;
+                iimg.preserveAspect = true;
+                iimg.raycastTarget = false;
+            }
+
+            Text skTxt = CreateOutlinedText(skinBtnObj.transform, "Label", "皮肤", _font, 29, Color.white, TextAnchor.MiddleCenter);
+            RectTransform stRt = skTxt.GetComponent<RectTransform>();
+            stRt.anchorMin = new Vector2(0.32f, 0f);
+            stRt.anchorMax = new Vector2(0.96f, 1f);
+            stRt.offsetMin = Vector2.zero;
+            stRt.offsetMax = Vector2.zero;
+
+            Button skinBtn = skinBtnObj.GetComponent<Button>();
+            skinBtn.targetGraphic = skBg;
             skinBtn.onClick.AddListener(() =>
             {
-                if (_skinModalRoot != null)
+                if (_originalWardrobe != null)
+                {
+                    gameObject.SetActive(false);
+                    _originalWardrobe.Open();
+                }
+                else if (_skinModalRoot != null)
                 {
                     _skinModalRoot.SetActive(true);
                     RefreshWardrobeUI();
@@ -311,7 +373,7 @@ namespace Badminton.Battle
                 desc.verticalOverflow = VerticalWrapMode.Overflow;
                 AddLayoutHeight(desc.gameObject, 28f);
 
-                _statLvTexts[i] = CreateText(card.transform, "Lv", "Lv.0", _font, 28, StatAccent[i], TextAnchor.MiddleCenter);
+                _statLvTexts[i] = CreateText(card.transform, "Lv", "0级", _font, 28, StatAccent[i], TextAnchor.MiddleCenter);
                 _statLvTexts[i].verticalOverflow = VerticalWrapMode.Overflow;
                 AddLayoutHeight(_statLvTexts[i].gameObject, 36f);
 
@@ -532,7 +594,7 @@ namespace Badminton.Battle
                     _nodeRects[i].localScale = current ? Vector3.one * 1.18f : Vector3.one;
 
                     string lbl = cleared ? "✓"
-                        : (isBossNode ? "BOSS" : (isGoldNode ? "金球" : nodeStage.ToString()));
+                        : (isBossNode ? "首领" : (isGoldNode ? "金球" : nodeStage.ToString()));
                     _nodeTexts[i].text = lbl;
 
                     if (i < 4 && _connectorImgs != null)
@@ -564,7 +626,7 @@ namespace Badminton.Battle
 
             if (_playButtonText != null && _playButtonImg != null)
             {
-                _playButtonText.text = st.isBossStage ? $"挑战 BOSS（第 {st.stageNumber} 关）" : $"开始第 {st.stageNumber} 关";
+                _playButtonText.text = st.isBossStage ? $"挑战首领（第 {st.stageNumber} 关）" : $"开始第 {st.stageNumber} 关";
                 _playButtonImg.color = st.isBossStage ? new Color(0.88f, 0.28f, 0.16f, 1f) : new Color(0.14f, 0.72f, 0.38f, 1f);
             }
 
@@ -578,7 +640,7 @@ namespace Badminton.Battle
                 bool canAfford = !isMax && d.coins >= cost;
                 if (canAfford) anyAffordable = true;
 
-                _statLvTexts[i].text = isMax ? "Lv.25 MAX" : $"Lv.{lv}";
+                _statLvTexts[i].text = isMax ? "25级 满级" : $"{lv}级";
                 _statCostTexts[i].text = isMax ? "已满级" : (canAfford ? $"▲ {cost}" : $"{cost}");
                 _statCostBgs[i].color = isMax
                     ? new Color(0.86f, 0.62f, 0.14f, 1f)

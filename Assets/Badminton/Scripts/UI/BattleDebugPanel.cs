@@ -124,11 +124,11 @@ namespace Badminton.Battle
             if (toggleButton != null)
             {
                 RectTransform trt = toggleButton.GetComponent<RectTransform>();
-                trt.anchorMin = new Vector2(1f, 1f);
-                trt.anchorMax = new Vector2(1f, 1f);
-                trt.pivot = new Vector2(1f, 1f);
-                trt.anchoredPosition = new Vector2(-14f, -8f);
-                trt.sizeDelta = new Vector2(146f, 52f);
+                trt.anchorMin = new Vector2(0.5f, 1f);
+                trt.anchorMax = new Vector2(0.5f, 1f);
+                trt.pivot = new Vector2(0.5f, 1f);
+                trt.anchoredPosition = new Vector2(0f, -10f);
+                trt.sizeDelta = new Vector2(138f, 48f);
 
                 Image tImg = toggleButton.GetComponent<Image>();
                 if (tImg != null) tImg.color = new Color(0.13f, 0.20f, 0.34f, 0.94f);

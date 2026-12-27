@@ -31,6 +31,12 @@ namespace Badminton.Battle
         public int equippedSkinIndex = 0;
         public List<int> unlockedSkinIndices = new List<int> { 0, 1, 2, 3 };
 
+        // Top (T-Shirt) & Bottom (Shorts) clothing customization
+        public string equippedTopId = "top_official_blue";
+        public string equippedBottomId = "short_blue";
+        public List<string> unlockedTopIds = new List<string> { "top_official_blue" };
+        public List<string> unlockedBottomIds = new List<string> { "short_blue" };
+
         // Gadget loadout (34 official Gadgets)
         public string equippedShoesId = "";
         public string equippedStringsId = "";
@@ -98,6 +104,20 @@ namespace Badminton.Battle
             if (unlockedSkinIndices.Contains(index)) return false;
             unlockedSkinIndices.Add(index);
             return true;
+        }
+
+        public bool IsTopUnlocked(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return false;
+            if (id == "top_official_blue") return true;
+            return unlockedTopIds != null && unlockedTopIds.Contains(id);
+        }
+
+        public bool IsBottomUnlocked(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return false;
+            if (id == "short_blue") return true;
+            return unlockedBottomIds != null && unlockedBottomIds.Contains(id);
         }
     }
 
@@ -229,6 +249,36 @@ namespace Badminton.Battle
             }
 
             Data.equippedSkinIndex = skinIndex;
+            Save();
+            return true;
+        }
+
+        public static bool TryBuyOrEquipTop(string topId, int cost)
+        {
+            if (string.IsNullOrEmpty(topId)) return false;
+            if (!Data.IsTopUnlocked(topId))
+            {
+                if (Data.coins < cost) return false;
+                Data.coins -= cost;
+                if (Data.unlockedTopIds == null) Data.unlockedTopIds = new List<string>();
+                if (!Data.unlockedTopIds.Contains(topId)) Data.unlockedTopIds.Add(topId);
+            }
+            Data.equippedTopId = topId;
+            Save();
+            return true;
+        }
+
+        public static bool TryBuyOrEquipBottom(string bottomId, int cost)
+        {
+            if (string.IsNullOrEmpty(bottomId)) return false;
+            if (!Data.IsBottomUnlocked(bottomId))
+            {
+                if (Data.coins < cost) return false;
+                Data.coins -= cost;
+                if (Data.unlockedBottomIds == null) Data.unlockedBottomIds = new List<string>();
+                if (!Data.unlockedBottomIds.Contains(bottomId)) Data.unlockedBottomIds.Add(bottomId);
+            }
+            Data.equippedBottomId = bottomId;
             Save();
             return true;
         }
