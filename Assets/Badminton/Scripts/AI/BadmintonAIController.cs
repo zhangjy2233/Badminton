@@ -14,6 +14,7 @@ namespace Badminton.Battle
         public PlayerController opponentPlayer;
         public ShuttlecockController shuttlecock;
         public BotTier botTier = BotTier.Bot_3; // Matches MatchMakingModuleSettings.defaultBot = bot_3
+        public bool IsTutorialTrainerMode { get; set; }
 
         public BotTierProfile CurrentProfile => BotTierCatalog.GetProfile(botTier);
 
@@ -49,6 +50,15 @@ namespace Badminton.Battle
         private void ApplyTierSettings()
         {
             if (aiPlayer == null) return;
+            if (IsTutorialTrainerMode)
+            {
+                // Exact 1:1 PlayerPropertiesTrainer.asset: movingSpeed=0, replaceSpeed=0 (trainer stands still & feeds serves)
+                aiPlayer.moveSpeedMultiplier = 1f;
+                aiPlayer.baseMoveSpeedOverride = 0f;
+                aiPlayer.baseReplaceSpeedOverride = 0f;
+                aiPlayer.autoReplaceAfterHit = false;
+                return;
+            }
             BotTierProfile p = CurrentProfile;
             aiPlayer.moveSpeedMultiplier = 1f;
             aiPlayer.baseMoveSpeedOverride = p.baseMovingSpeed;
@@ -68,9 +78,17 @@ namespace Badminton.Battle
 
             if (server == aiPlayer.playerType)
             {
-                BotTierProfile p = CurrentProfile;
                 _waitingToServe = true;
-                _serveDelayTimer = Random.Range(p.serveDelayMin, p.serveDelayMax);
+                if (IsTutorialTrainerMode)
+                {
+                    // Original TutorialTrainerStrategy.asset: serveDelay [1.0, 1.5], slightly brisker 0.8~1.1s
+                    _serveDelayTimer = Random.Range(0.8f, 1.1f);
+                }
+                else
+                {
+                    BotTierProfile p = CurrentProfile;
+                    _serveDelayTimer = Random.Range(p.serveDelayMin, p.serveDelayMax);
+                }
             }
             else
             {
@@ -80,6 +98,13 @@ namespace Badminton.Battle
 
         public void OnOpponentHitShuttle(ShootDetails details)
         {
+            if (IsTutorialTrainerMode)
+            {
+                // Original TutorialTrainer (movingSpeed=0) lets player's tutorial shots land cleanly on court / target!
+                _willMissCurrentShuttle = true;
+                _plannedShotForCurrentShuttle = true;
+                return;
+            }
             _plannedShotForCurrentShuttle = true;
             _postHitReplaceDelay = -1f;
             _missEarlyThisShuttle = false;
@@ -299,20 +324,38 @@ namespace Badminton.Battle
                 if (_serveDelayTimer <= 0f)
                 {
                     _waitingToServe = false;
-                    BotTierProfile p = CurrentProfile;
-                    float xSpread = p.intelligentDirection ? 0.55f : 0.25f;
-                    float xAim = Random.Range(-xSpread, xSpread);
-                    matchController.RequestPlayerShoot(aiPlayer, new ShouldShootDetails
+                    if (IsTutorialTrainerMode)
                     {
-                        swipeDirection = new Vector3(xAim, 0f, -1f).normalized,
-                        normalizedSpeed = Random.Range(p.serveStrengthMin, p.serveStrengthMax),
-                        isServe = true,
-                        angleModifier = p.angleModifier,
-                        allowPerfectBonus = false
-                    });
+                        // Original TutorialTrainerStrategy.asset: high gentle centered feed right to PlayerOne
+                        matchController.RequestPlayerShoot(aiPlayer, new ShouldShootDetails
+                        {
+                            swipeDirection = new Vector3(0f, 0f, -1f),
+                            normalizedSpeed = 0.50f,
+                            isServe = true,
+                            angleModifier = 14f,
+                            allowPerfectBonus = false
+                        });
+                    }
+                    else
+                    {
+                        BotTierProfile p = CurrentProfile;
+                        float xSpread = p.intelligentDirection ? 0.55f : 0.25f;
+                        float xAim = Random.Range(-xSpread, xSpread);
+                        matchController.RequestPlayerShoot(aiPlayer, new ShouldShootDetails
+                        {
+                            swipeDirection = new Vector3(xAim, 0f, -1f).normalized,
+                            normalizedSpeed = Random.Range(p.serveStrengthMin, p.serveStrengthMax),
+                            isServe = true,
+                            angleModifier = p.angleModifier,
+                            allowPerfectBonus = false
+                        });
+                    }
                 }
                 return;
             }
+
+            if (IsTutorialTrainerMode)
+                return;
 
             if (matchController.CurrentPhase != MatchPhase.Playing)
                 return;

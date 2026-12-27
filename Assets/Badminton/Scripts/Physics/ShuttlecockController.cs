@@ -32,6 +32,8 @@ namespace Badminton.Battle
         public bool IsInFlight { get; private set; }
         public bool HasHitFloor { get; private set; }
         public bool IsAttachedToHand { get; private set; }
+        public bool IsTutorialPaused { get; private set; }
+        public bool IsGoingDown => Velocity.y < -0.05f;
         public PlayerType LastShooter { get; private set; }
         public ShootDetails CurrentShootDetails { get; private set; }
         public Vector3 PredictedTargetPoint { get; private set; }
@@ -184,8 +186,14 @@ namespace Badminton.Battle
             return null;
         }
 
+        public void SetTutorialPaused(bool paused)
+        {
+            IsTutorialPaused = paused;
+        }
+
         public void AttachToPlayerHand(Transform handTransform, PlayerType server)
         {
+            IsTutorialPaused = false;
             _attachedHand = handTransform;
             IsAttachedToHand = true;
             IsInFlight = false;
@@ -210,6 +218,7 @@ namespace Badminton.Battle
         {
             if (config == null) return details;
 
+            IsTutorialPaused = false;
             IsAttachedToHand = false;
             _attachedHand = null;
             IsInFlight = true;
@@ -333,9 +342,14 @@ namespace Badminton.Battle
             PlayerType oppSide = details.shooter == PlayerType.PlayerOne ? PlayerType.PlayerTwo : PlayerType.PlayerOne;
             float zSign = oppSide == PlayerType.PlayerTwo ? 1f : -1f;
 
-            // Serving targets the valid diagonal service box
+            // Serving targets the valid diagonal service box (or centered tutorial feed when serveSideSign == 0)
             if (details.isServe)
             {
+                if (serveSideSign == 0)
+                {
+                    float tutZ = zSign > 0f ? 2.85f : -2.85f;
+                    return new Vector3(0f, 0f, tutZ);
+                }
                 Bounds svc = config.GetServiceZoneBounds(oppSide, serveSideSign);
                 float xBias = Mathf.Clamp(details.swipeDirection.x * 1.2f, -0.75f, 0.75f);
                 float depthT = Mathf.Clamp01(0.25f + details.normalizedSpeed * 0.65f);
@@ -477,6 +491,9 @@ namespace Badminton.Battle
             }
 
             if (!IsInFlight || HasHitFloor || _steps == null || _steps.Count < 2)
+                return;
+
+            if (IsTutorialPaused)
                 return;
 
             _flightElapsed += Time.deltaTime * _flightSpeedMultiplier;

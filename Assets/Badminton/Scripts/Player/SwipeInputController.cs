@@ -110,6 +110,10 @@ namespace Badminton.Battle
 
         private void HandleTap(Vector2 screenPos)
         {
+            // During frozen mid-air first-swipe tutorial, ignore accidental taps so player performs actual upward swipe
+            if (matchController.shuttlecock != null && matchController.shuttlecock.IsTutorialPaused)
+                return;
+
             // During serve, tapping also performs a quick normal serve if user prefers
             if (matchController.CurrentPhase == MatchPhase.WaitingForServe && matchController.CurrentServer == PlayerType.PlayerOne)
             {
@@ -147,6 +151,14 @@ namespace Badminton.Battle
         private void DispatchSwipe(Vector2 screenDelta, float duration)
         {
             bool isDropSwipe = screenDelta.y < 0f;
+
+            // During Step 0 SubStep 0 frozen mid-air swipe prompt: require upward swipe, then immediately unpause & strike!
+            if (matchController.shuttlecock != null && matchController.shuttlecock.IsTutorialPaused)
+            {
+                if (isDropSwipe) return;
+                matchController.NotifyTutorialFirstSwipeTriggered();
+            }
+
             Vector2 effectiveDelta = screenDelta;
 
             if (isDropSwipe)

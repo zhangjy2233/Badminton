@@ -203,7 +203,14 @@ namespace Badminton.Battle
                     tutObj.transform.SetParent(hudController.transform, false);
                     tutorialOverlay = tutObj.AddComponent<BattleTutorialOverlay>();
                     tutorialOverlay.Initialize(this, hudFont);
-                    tutorialOverlay.OnTutorialCompleted += () => StartStageMatch(SaveManager.Data.currentStage);
+                    tutorialOverlay.OnStepStarted += BeginTutorialWaitingForServe;
+                    tutorialOverlay.OnEnterStepPresentation += EnterTutorialPresentation;
+                    tutorialOverlay.OnTutorialCompleted += () =>
+                    {
+                        if (aiController != null) aiController.IsTutorialTrainerMode = false;
+                        shuttlecock?.SetTutorialPaused(false);
+                        StartStageMatch(SaveManager.Data.currentStage);
+                    };
                     tutorialOverlay.OnTutorialSkippedToHome += EnterHomeMenu;
                 }
             }
@@ -260,6 +267,8 @@ namespace Badminton.Battle
         {
             if (_phaseCoroutine != null) StopCoroutine(_phaseCoroutine);
             tutorialOverlay?.AbortAndRestoreTimeScale();
+            if (aiController != null) aiController.IsTutorialTrainerMode = false;
+            shuttlecock?.SetTutorialPaused(false);
             hudController?.SetTopScoreboardVisible(true);
 
             IsInHomeMenu = true;
@@ -366,6 +375,9 @@ namespace Badminton.Battle
                 CurrentStage.isBossStage);
             tutorialOverlay?.BeginForMatch(CurrentStage.stageNumber);
             bool inTutorial = tutorialOverlay != null && tutorialOverlay.IsTutorialRunning;
+            if (aiController != null) aiController.IsTutorialTrainerMode = inTutorial;
+            shuttlecock?.SetTutorialPaused(false);
+            if (inTutorial) CurrentServer = PlayerType.PlayerTwo; // Original WaitingForServeTutorial: Trainer serves!
             hudController?.SetTopScoreboardVisible(!inTutorial);
             cameraController?.SetGameplayView();
             audioManager?.PlayMatchBGM();
@@ -500,8 +512,8 @@ namespace Badminton.Battle
             PlacePlayersForServe();
             if (tutorialOverlay != null && tutorialOverlay.IsTutorialRunning)
             {
-                // Original TutorialUI hides GameCanvas and goes straight into Step 0 modal -> WaitingForServe
-                EnterWaitingForServe();
+                // Original PresentationTutorial: stay in Presentation while current step modal is shown;
+                // clicking OkButton invokes OnStepStarted -> BeginTutorialWaitingForServe().
                 yield break;
             }
             if (announceStage && CurrentStage.isBossStage)
@@ -526,14 +538,40 @@ namespace Badminton.Battle
             EnterWaitingForServe();
         }
 
+        public void BeginTutorialWaitingForServe()
+        {
+            if (_phaseCoroutine != null) StopCoroutine(_phaseCoroutine);
+            CurrentServer = PlayerType.PlayerTwo; // Original WaitingForServeTutorial: Trainer always serves!
+            shuttlecock?.HideInOutIndicator();
+            EnterWaitingForServe();
+        }
+
+        public void EnterTutorialPresentation()
+        {
+            if (_phaseCoroutine != null) StopCoroutine(_phaseCoroutine);
+            CurrentPhase = MatchPhase.Presentation;
+            if (swipeInput != null) swipeInput.InputEnabled = false;
+            shuttlecock?.SetTutorialPaused(false);
+            shuttlecock?.HideInOutIndicator();
+            CurrentServer = PlayerType.PlayerTwo;
+            PlacePlayersForServe();
+        }
+
+        public void NotifyTutorialFirstSwipeTriggered()
+        {
+            tutorialOverlay?.OnFirstSwipeTriggered();
+        }
+
         private void EnterWaitingForServe()
         {
             CurrentPhase = MatchPhase.WaitingForServe;
             _currentRallyShots = 0;
             hudController?.SetRallyCount(0);
 
+            bool inTutorial = tutorialOverlay != null && tutorialOverlay.IsTutorialRunning;
+
             // Golden Shuttlecock triggers immediately on rally 1 (0:0) and every other rally in GoldenShuttle stages!
-            IsCurrentPointGolden = CurrentStage.hasGoldenShuttle && (Score.TotalScore % 2 == 0);
+            IsCurrentPointGolden = !inTutorial && CurrentStage.hasGoldenShuttle && (Score.TotalScore % 2 == 0);
             shuttlecock?.SetGoldenVisual(IsCurrentPointGolden);
             hudController?.SetGoldenRound(IsCurrentPointGolden);
             if (IsCurrentPointGolden)
@@ -542,25 +580,40 @@ namespace Badminton.Battle
             }
 
             PlacePlayersForServe();
-            UpdateServiceZoneVisual(true);
+            UpdateServiceZoneVisual(!inTutorial);
 
             ServeTimeRemaining = config.serveMaxDuration;
             Gadgets.OnNewPointStart(playerOne, playerTwo);
             if (swipeInput != null) swipeInput.InputEnabled = !(tutorialOverlay != null && tutorialOverlay.IsModalOpen);
 
-            hudController?.SetServePrompt(CurrentServer == PlayerType.PlayerOne, ServeTimeRemaining);
+            if (inTutorial)
+                hudController?.HideServePrompt();
+            else
+                hudController?.SetServePrompt(CurrentServer == PlayerType.PlayerOne, ServeTimeRemaining);
             aiController?.OnWaitingForServe(CurrentServer);
             tutorialOverlay?.OnWaitingForServe(CurrentServer);
         }
 
         private void PlacePlayersForServe()
         {
-            int sideSign = CurrentServeSideSign; // +1 right of P1, -1 left of P1
-            Vector3 off = config.defaultServeOffset; // (0.6, 0, 3.0)
-
-            // Server & Receiver stand diagonally opposite in badminton!
-            Vector3 p1Pos = new Vector3(off.x * sideSign, 0f, -off.z);
-            Vector3 p2Pos = new Vector3(-off.x * sideSign, 0f, off.z);
+            bool inTutorial = tutorialOverlay != null && tutorialOverlay.IsTutorialRunning;
+            Vector3 p1Pos;
+            Vector3 p2Pos;
+            if (inTutorial)
+            {
+                // Original WaitingForServeTutorial: center both players cleanly so Trainer feeds straight to PlayerOne
+                CurrentServer = PlayerType.PlayerTwo;
+                p1Pos = new Vector3(0f, 0f, -3.0f);
+                p2Pos = new Vector3(0f, 0f, 3.0f);
+            }
+            else
+            {
+                int sideSign = CurrentServeSideSign; // +1 right of P1, -1 left of P1
+                Vector3 off = config.defaultServeOffset; // (0.6, 0, 3.0)
+                // Server & Receiver stand diagonally opposite in badminton!
+                p1Pos = new Vector3(off.x * sideSign, 0f, -off.z);
+                p2Pos = new Vector3(-off.x * sideSign, 0f, off.z);
+            }
 
             playerOne?.ResetForPoint(p1Pos, CurrentServer == PlayerType.PlayerOne);
             playerTwo?.ResetForPoint(p2Pos, CurrentServer == PlayerType.PlayerTwo);
@@ -593,7 +646,8 @@ namespace Badminton.Battle
             {
                 if (shooter.playerType != CurrentServer) return false;
                 request.isServe = true;
-                int targetSideSign = CurrentServer == PlayerType.PlayerOne ? -CurrentServeSideSign : CurrentServeSideSign;
+                bool inTutorial = tutorialOverlay != null && tutorialOverlay.IsTutorialRunning;
+                int targetSideSign = inTutorial ? 0 : (CurrentServer == PlayerType.PlayerOne ? -CurrentServeSideSign : CurrentServeSideSign);
                 bool ok = shooter.TryShoot(request, targetSideSign);
                 if (ok)
                 {
@@ -685,14 +739,20 @@ namespace Badminton.Battle
             _stats.totalRallies++;
             audioManager?.PlayShuttleDrop();
 
-            // During interactive 3-step Tutorial: never increment match score or end match;
-            // quickly reset shuttle to PlayerOne so player keeps practicing current step seamlessly!
+            // Exact 1:1 original PlayingTutorialState.ShuttlecockHitFloor (verified from libil2cpp.so 0x4af8b40):
+            // Judge on actual floor impact (Target.ContainsTarget or InOpponentCourt), then:
+            // - If step finished -> wait 2.0s (_GoPresentation) -> NextStep() -> Presentation modal
+            // - Else -> wait 1.0s (GoToStateDelayed) -> WaitingForServeTutorial (Trainer serves again)
             if (tutorialOverlay != null && tutorialOverlay.IsTutorialRunning)
             {
-                CurrentServer = PlayerType.PlayerOne;
+                CurrentServer = PlayerType.PlayerTwo;
                 playerOne?.SetState(PlayerStateKind.PointEnded);
                 playerTwo?.SetState(PlayerStateKind.PointEnded);
-                _phaseCoroutine = StartCoroutine(TutorialResetRallyRoutine());
+                bool stepFinished = tutorialOverlay.OnShuttleHitFloor(isOut, impactPos, lastShooter);
+                if (!stepFinished)
+                {
+                    _phaseCoroutine = StartCoroutine(TutorialResetRallyRoutine(1.0f));
+                }
                 return;
             }
 
@@ -718,12 +778,13 @@ namespace Badminton.Battle
             _phaseCoroutine = StartCoroutine(PointEndedRoutine(pointWinner, isOut, prevP1, prevP2));
         }
 
-        private IEnumerator TutorialResetRallyRoutine()
+        private IEnumerator TutorialResetRallyRoutine(float delaySeconds)
         {
-            yield return new WaitForSeconds(0.65f);
+            yield return new WaitForSeconds(delaySeconds);
             shuttlecock?.HideInOutIndicator();
-            if (tutorialOverlay != null && tutorialOverlay.IsTutorialRunning)
+            if (tutorialOverlay != null && tutorialOverlay.IsTutorialRunning && !tutorialOverlay.IsModalOpen)
             {
+                tutorialOverlay.OnPrepareNextTutorialServe();
                 EnterWaitingForServe();
             }
         }
