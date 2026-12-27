@@ -1,0 +1,496 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 557123632, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: PlayerStrategyDifficulty TrainingBotOld
+  m_EditorClassIdentifier:
+  serveDelay:
+    Min: 1
+    Max: 1
+  serveDelayProbaRepartition:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  toCopy: {fileID: 11400000, guid: aab544e9325bbd4428352202c80b0aea, type: 2}
+  fieldIgnoreCopies:
+  - name: attackRangeHeight
+    ignore: 0
+  - name: delayBetweenMissShoots
+    ignore: 0
+  - name: delayBetweenShoots
+    ignore: 0
+  - name: shootStrength
+    ignore: 0
+  - name: shootHeightOnFailProbaDistribution
+    ignore: 0
+  - name: shootHeightProbaDistribution
+    ignore: 0
+  - name: shootHeightProbaReductionSpeedBased
+    ignore: 0
+  - name: shootDelayIncreaseNextToNet
+    ignore: 0
+  - name: shootDelayProbaDistributionNextToNet
+    ignore: 0
+  - name: minShootDelayNextToNet
+    ignore: 0
+  - name: maxShootDelayNextToNet
+    ignore: 0
+  - name: shootOnMinDistanceFloor
+    ignore: 0
+  - name: shootProbability
+    ignore: 0
+  - name: tryForcePerfectChances
+    ignore: 0
+  - name: tryForcePerfectChancesEnemyExhausted
+    ignore: 0
+  - name: angleModifier
+    ignore: 0
+  - name: chanceReturnFailedShuttlecock
+    ignore: 0
+  - name: canMissService
+    ignore: 0
+  - name: missEarlyRange
+    ignore: 0
+  - name: missEarlyHeightRange
+    ignore: 0
+  - name: missEarlyProbabilities
+    ignore: 0
+  - name: missEarlyProbabilitiesDistribution
+    ignore: 0
+  - name: missLateProbabilities
+    ignore: 0
+  - name: missLateProbabilitiesDistribution
+    ignore: 0
+  - name: replaceAtCenterProbability
+    ignore: 0
+  - name: replaceAtCenterProbabilityAfterServeReception
+    ignore: 0
+  - name: replaceAtCenterAfterJumpedProbability
+    ignore: 0
+  - name: replaceAtCenterDelayAfterShoot
+    ignore: 0
+  - name: replaceAtCenterDistanceRange
+    ignore: 0
+  - name: replaceDistanceFromNetRange
+    ignore: 0
+  - name: replaceProbaDistribution
+    ignore: 0
+  - name: strategicReplacementProbability
+    ignore: 0
+  - name: strategicReplacementPrecision
+    ignore: 0
+  - name: strategicReplacementFurthestWeight
+    ignore: 0
+  - name: chanceToReturnSuperSmash
+    ignore: 0
+  - name: serveStrengthProbaDistribution
+    ignore: 0
+  - name: shootAfterHitFloorProbability
+    ignore: 0
+  - name: serveAngle
+    ignore: 0
+  - name: serveStrength
+    ignore: 0
+  - name: canJump
+    ignore: 0
+  - name: jumpChances
+    ignore: 0
+  - name: smashChances
+    ignore: 0
+  - name: jumpAtShuttleHeight
+    ignore: 0
+  - name: intelligentDirection
+    ignore: 0
+  - name: intelligentDirectionProbability
+    ignore: 0
+  - name: intelligentShootAngleProbability
+    ignore: 0
+  - name: intelligentDirectionShootAngleInternRepartition
+    ignore: 0
+  - name: intelligentSendFarOnEnemyDistanceFromCenter
+    ignore: 0
+  - name: intelligentSendFarOnEnemyNearCenterProba
+    ignore: 0
+  - name: intelligentDirectionDistance
+    ignore: 0
+  - name: intelligentShootAngle
+    ignore: 0
+  - name: intelligentDirectionFarFromEnemyProba
+    ignore: 0
+  - name: intelligentDirectionExcludeCenter
+    ignore: 0
+  - name: targetCenter
+    ignore: 0
+  - name: forceTargetInsideTerrainProba
+    ignore: 0
+  - name: targetCenterChances
+    ignore: 0
+  - name: shootAngle
+    ignore: 0
+  - name: intelligentStrength
+    ignore: 0
+  - name: intelligentStrengthProbability
+    ignore: 0
+  - name: intelligentStrengthPrecision
+    ignore: 0
+  - name: intelligentStrengthAdaptivePrecision
+    ignore: 0
+  - name: intelligentStrengthPrecisionProbaDistribution
+    ignore: 0
+  - name: anticipateFault
+    ignore: 0
+  - name: anticipateFaultProbability
+    ignore: 0
+  - name: falsePositiveProbability
+    ignore: 0
+  - name: serveDelayProbaRepartition
+    ignore: 0
+  - name: falsePositivePrecision
+    ignore: 0
+  - name: serveDelay
+    ignore: 0
+  - name: fieldIgnoreCopies
+    ignore: 1
+  - name: toCopy
+    ignore: 1
+  attackRangeHeight:
+    Min: 0.2
+    Max: 0.8
+  delayBetweenMissShoots:
+    Min: 0.5
+    Max: 1.5
+  shootStrength:
+    Min: 2
+    Max: 6
+  shootHeightProbaDistribution:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1.002533
+      inSlope: -0.707149
+      outSlope: -0.707149
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1.0039062
+      value: 0.2926216
+      inSlope: -0.707149
+      outSlope: -0.707149
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  shootHeightOnFailProbaDistribution:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1.002533
+      inSlope: -0.707149
+      outSlope: -0.707149
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1.0039062
+      value: 0.2926216
+      inSlope: -0.707149
+      outSlope: -0.707149
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  shootHeightProbaReductionSpeedBased:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  shootOnMinDistanceFloor: 1.5
+  shootDelayIncreaseNextToNet:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: -1
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: -1
+      outSlope: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  shootDelayProbaDistributionNextToNet:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  minShootDelayNextToNet: 0.05
+  maxShootDelayNextToNet: 0.5
+  shootProbability: 1
+  angleModifier: 10
+  tryForcePerfectChances: 0
+  tryForcePerfectChancesEnemyExhausted: 0
+  chanceReturnFailedShuttlecock: 0
+  canMissService: 0
+  missEarlyRange:
+    Min: 0.5
+    Max: 1.5
+  missEarlyProbabilities:
+    minSpeedProba: 0
+    maxSpeedProba: 0
+  missEarlyProbabilitiesDistribution:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  missLateProbabilities:
+    minSpeedProba: 0
+    maxSpeedProba: 0
+  missLateProbabilitiesDistribution:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 2
+      outSlope: 2
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  chanceToReturnSuperSmash: 0.05
+  shootAfterHitFloorProbability: 0.8
+  replaceAtCenterProbability: 0
+  replaceAtCenterProbabilityAfterServeReception: 0
+  replaceAtCenterAfterJumpedProbability: 0
+  replaceAtCenterDelayAfterShoot: 0.9
+  replaceAtCenterDistanceRange: 0.5
+  replaceDistanceFromNetRange:
+    Min: 2
+    Max: 2
+  replaceProbaDistribution:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  strategicReplacementProbability: 0
+  strategicReplacementPrecision: 0.2
+  strategicReplacementFurthestWeight: 10
+  serveAngle: 10
+  serveStrengthProbaDistribution:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  serveStrength:
+    Min: 2
+    Max: 6
+  canJump: 1
+  jumpChances: 0.8
+  jumpAtShuttleHeight:
+    Min: 0.2
+    Max: 0.8
+  shootAngle: 15
+  smashChances: 0
+  targetCenter: 1
+  targetCenterChances: 0.8
+  intelligentShootAngle: 0
+  intelligentShootAngleProbability: 0
+  intelligentDirectionShootAngleInternRepartition:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  intelligentDirection: 0
+  intelligentDirectionProbability: 0.8
+  intelligentSendFarOnEnemyDistanceFromCenter: 0.5
+  intelligentSendFarOnEnemyNearCenterProba: 0.5
+  intelligentDirectionFarFromEnemyProba: 1
+  intelligentDirectionExcludeCenter: 0
+  intelligentDirectionDistance:
+    Min: 0.5
+    Max: 2
+  forceTargetInsideTerrainProba: 0
+  intelligentStrength: 0
+  intelligentStrengthProbability: 1
+  intelligentStrengthPrecision: 5
+  intelligentStrengthAdaptivePrecision: 1
+  intelligentStrengthPrecisionProbaDistribution:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 1
+      outSlope: 1
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 1
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  anticipateFault: 0
+  anticipateFaultProbability: 0
+  falsePositiveProbability: 0.2
+  falsePositivePrecision: 0.2

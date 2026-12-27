@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1193474575, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: ShoesMessenger
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enable: 1
+  consumable: 1
+  image: {fileID: 21300000, guid: d96607a22f7050a45ae4dca202de7bba, type: 2}
+  imageAlt: {fileID: 0}
+  id: shoes_messenger
+  productName: shoes_messenger_title
+  productType: Shoes
+  info: messenger_shoes_info
+  icon2D: {fileID: 1709254077376921, guid: 1209f7510bca1fc4d8cb59e8f9361646, type: 2}
+  renderPrefab: {fileID: 1709254077376921, guid: 69502dc3e1c2a194da8b590c5e0446d1, type: 2}
+  effectTitle: gadget_effect_bonus
+  gadgetEffectDescription: messenger_shoes_info_effect
+  gadgetCategory: 0
+  rarity: 2
+  gadgetTags:
+  - {fileID: 11400000, guid: f113135eedbb8d24aa9b1a76c730c639, type: 2}
+  - {fileID: 11400000, guid: f8b7a3d2b068bc149a5cba3c3fa271f1, type: 2}
+  defaultOwned: 0
+  availabilityIndex: 1
+  lockInStoreIfNotOwned: 0
+  lockReason:

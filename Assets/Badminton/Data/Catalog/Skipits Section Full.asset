@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1301090138, guid: 271ffc8acf60d6c23b8f0e9ddb1b6f39, type: 3}
+  m_Name: Skipits Section Full
+  m_EditorClassIdentifier:
+  useSoForDisable: 0
+  disabled: 0
+  enableSo: {fileID: 0}
+  showType: 0
+  id: skipits_sections
+  sectionName: skipits_section
+  spaceBefore: 0
+  spaceAfter: 0
+  detailsPrefab: {fileID: 1709254077376921, guid: b9182768665170f48aa3d0b67e5961e6, type: 2}
+  sectionType: {fileID: 11400000, guid: bf36152f9148da64d93721aa786a90c9, type: 2}
+  products:
+  - {fileID: 11400000, guid: cfe7bc842a4eff54191ffc1a32f855be, type: 2}
+  - {fileID: 11400000, guid: 734cec8c8bee53f4996a08325b41d65d, type: 2}
+  - {fileID: 11400000, guid: 4cabf2ed6476654469990dd1f7e73395, type: 2}

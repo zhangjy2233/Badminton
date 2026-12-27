@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 669452940, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: P - Character Naya
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enable: 1
+  consumable: 1
+  image: {fileID: 21300000, guid: bf4b49af8e8bc4643a06faa75472add9, type: 2}
+  imageAlt: {fileID: 21300000, guid: 6a477417784417e44ba539b6b3ddba56, type: 2}
+  id: character_naya
+  productName: Naya
+  productType:
+  info: character_description_naya
+  icon2D: {fileID: 0}
+  renderPrefab: {fileID: 1709254077376921, guid: 5a02743154b356548a855ac2e7015834, type: 2}
+  storeCategory: 0
+  defaultOwned: 0
+  hideInStoreIfNotOwned: 0
+  lockInStoreIfNotOwned: 0
+  lockReason:
+  compatibleNewNotif: 0
+  ThemeTags:
+  ColorTags:
+  rarity: 3
+  order: 0
+  characterPrefabRef:
+    m_AssetGUID: 9872bd146e3b33747a6863f8964913db
+    m_SubObjectName:
+    m_SubObjectType:
+  linkedAccessories:
+  - {fileID: 11400000, guid: cd0ef2896dab84e4aa791d3c494cf1da, type: 2}
+  - {fileID: 11400000, guid: 94bbe2d069755864dbb16478dce104ac, type: 2}
+  genre: 0
+  variants:
+  - {fileID: 11400000, guid: 011749faa8376ea448cd01a28d744b0f, type: 2}
+  baseCharacter: {fileID: 0}
+  lockedCategories: 0100000002000000
+  lockedAccessories:
+  - {fileID: 11400000, guid: 4456d104012a1fc4a8bdb716be8a78f0, type: 2}
+  - {fileID: 11400000, guid: 73e021376ba070b43bf6e40267792f7c, type: 2}
+  - {fileID: 11400000, guid: 0614edea047792841b6b5096c8df7c4b, type: 2}
+  - {fileID: 11400000, guid: dfe6a6c0362a11348ae337bff1a6e985, type: 2}
+  - {fileID: 11400000, guid: 9c80c3d905be8ff4fbcc2cd12b8bbb1a, type: 2}

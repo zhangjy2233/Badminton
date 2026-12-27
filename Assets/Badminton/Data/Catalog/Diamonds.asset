@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1571105905, guid: 271ffc8acf60d6c23b8f0e9ddb1b6f39, type: 3}
+  m_Name: Diamonds
+  m_EditorClassIdentifier:
+  currencyName: 10
+  uniqueKey: diamond
+  description: Diamonds
+  defaultOwnedAmount: 0
+  defaultEditorOwnedAmount: 0
+  currentLevelCollectedAmount: 21148
+  currencyIconGameObject: {fileID: 1709254077376921, guid: 8caef35370d1cbd4fb96b120d1050f1a, type: 2}
+  currencyIcon: {fileID: 21300000, guid: c45911b4b7b43254596c92d4aa455637, type: 2}
+  gainSound: {fileID: 8300000, guid: ca47391342bab8d4ba1aa409d3c04332, type: 3}
+  playGainSoundOnce: 1
+  collectSound: {fileID: 8300000, guid: c618bc979d5adb84f9f6a89e85759d78, type: 3}

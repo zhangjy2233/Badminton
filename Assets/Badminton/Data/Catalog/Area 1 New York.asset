@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1888732543, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: Area 1 New York
+  m_EditorClassIdentifier:
+  areaName: New York
+  minTrophy: 0
+  maxTrophy: 200
+  minLoseTrophy:
+    Min: 10
+    Max: 10
+  maxLoseTrophy:
+    Min: 25
+    Max: 25
+  minWinTrophy:
+    Min: 10
+    Max: 10
+  maxWinTrophy:
+    Min: 25
+    Max: 25
+  botsData:
+  - botData: {fileID: 11400000, guid: 527342e07eba4ff4c97f668c9cecd3e7, type: 2}
+    weightProbability:
+      Min: 10
+      Max: 1
+  - botData: {fileID: 11400000, guid: 9254aa4663f826e479db4f9b1d109338, type: 2}
+    weightProbability:
+      Min: 5
+      Max: 10
+  - botData: {fileID: 11400000, guid: 5faa0bbaa0f2086429813b5e49cb9ac0, type: 2}
+    weightProbability:
+      Min: 0
+      Max: 5
+  searchRangeGaussianRepartition:
+    mean: 0.5
+    standardDeviation: 0.5
+  searchingTrophiesRange:
+    Min: -5
+    Max: 15
+  priceToEnter:
+    amount: 0
+    defaultCurrency: 0
+    currencyName: 0
+  winPrice:
+    amount: 40
+    defaultCurrency: 0
+    currencyName: 0
+  priceToPlay:
+    amount: 0
+    defaultCurrency: 0
+    currencyName: 0
+  areaPrefab: {fileID: 114121005239445321, guid: 4d9c9b5733beae84da8259211c543922, type: 2}
+  areaImage: {fileID: 21300000, guid: d89d2f962e81c094ebc40c9410831c4b, type: 2}
+  areaIcon: {fileID: 21300000, guid: be6971b11c0ca3b4da289f806593514b, type: 2}
+  sceneName:
+    m_AssetGUID: 8cb6e9ec23f2ebd42bb2f33eadcfe435
+    m_SubObjectName:
+    m_SubObjectType:
+  sceneNames: []
+  defaultUnlocked: 1
+  autoEnter: 0
+  percentageOfPlayers: 100
+  gameSpecificData: {fileID: 0}

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1641593577, guid: 60b417dc663c85b6d1493cea55eb27b8, type: 3}
+  m_Name: Coins 2500
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enabled: 1
+  defaultAmount: 2500
+  randomAmount: 0
+  min: 1
+  max: 1
+  identifier: rewards_coins_2500
+  rewardName: 2500 Coins
+  description:
+  unit:
+  values: []
+  <Rarity>k__BackingField: 0
+  icon: {fileID: 21300000, guid: 3281d3974a526224c8f1effc9a0d6f59, type: 2}
+  reward2DIcon: {fileID: 0}
+  rewardPrefab: {fileID: 1709254077376921, guid: bc0316175d45e1741a9ffd5426bae020, type: 2}
+  collectSound: {fileID: 0}
+  isAvailable: 1
+  obtainedAmount: 0
+  useConsumableData: 0
+  useConsumableDescription: 0
+  hasBonusRewards: 0
+  product: {fileID: 11400000, guid: ff2b618140490584ba29ab78d7d1760a, type: 2}

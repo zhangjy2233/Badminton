@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1508774269, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: QuestsAndAchievements
+  m_EditorClassIdentifier:
+  systemModules: []
+  <AchievementCategories>k__BackingField:
+  - {fileID: 11400000, guid: aaf0986196f6c014e8204ab86fc481ba, type: 2}
+  - {fileID: 11400000, guid: 07f80c0c0b39d0b46a14c066daea470f, type: 2}
+  - {fileID: 11400000, guid: b9609efce7ae91a40847fbf2c47cc58b, type: 2}
+  - {fileID: 11400000, guid: d14e6d7e516b7fe4a83c36f7f160c6f7, type: 2}
+  - {fileID: 11400000, guid: 835011803f33f7848b6f4fe156897346, type: 2}
+  - {fileID: 11400000, guid: 5c1d23fbe5685a2429426a9ca10e1380, type: 2}

@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1891890460, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: Bag Season Racket Chest
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enabled: 1
+  defaultAmount: 1
+  randomAmount: 0
+  min: 1
+  max: 1
+  identifier: bag_season_racket_chest
+  rewardName: Season Racket Chest
+  description: A racket from a previous season you don't already own
+  unit:
+  values: []
+  <Rarity>k__BackingField: 3
+  icon: {fileID: 21300000, guid: 5a1e7a7e9feef444fb9d2738705f20b0, type: 2}
+  reward2DIcon: {fileID: 1709254077376921, guid: eb512123c202d444b8a86de25399f5a0, type: 2}
+  rewardPrefab: {fileID: 1709254077376921, guid: 6eedd35bd4e584c43be25be5b84e6a8f, type: 2}
+  collectSound: {fileID: 0}
+  isAvailable: 1
+  obtainedAmount: 0
+  revealPrefab: {fileID: 114884547391421755, guid: 6eedd35bd4e584c43be25be5b84e6a8f, type: 2}
+  rollBasedProbability: 1
+  rewards:
+  - reward: {fileID: 11400000, guid: b16da72947f58c24b83f2f4fe98733eb, type: 2}
+    probability: 1
+    overrideAmount: 1
+    amount: 1
+    overrideValues: 0
+    values: []
+  useValuesFromRemoteConfig: 0
+  bagType: 2
+  preReward: []
+  bonusRewardRollBasedProbability: 0
+  bonusReward: []
+  useAreaMultiplier: 0

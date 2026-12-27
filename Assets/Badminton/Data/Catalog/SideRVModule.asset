@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -955345105, guid: 76b2e45e676d4dfc25d7709f0d65df83, type: 3}
+  m_Name: SideRVModule
+  m_EditorClassIdentifier:
+  sideRvConfigs:
+  - id: side_rv_coins
+    firstRvFrequencySeconds:
+      Min: 200
+      Max: 300
+    rvFrequencySeconds:
+      Min: 600
+      Max: 900
+    limitPerDay: 2
+    customEventCount: 2
+    showDelay: 1
+    minCheckCount: 1
+    maxCheckCount: 99
+    rvPlacementName: side_rv
+    rewardId: reward.siderv.coins
+    durationSeconds:
+      Min: 15
+      Max: 15
+    alternativePrice:
+      currencyName: 10
+      amount: 25
+    priority: 2
+  - id: side_rv_coins_store
+    firstRvFrequencySeconds:
+      Min: 0
+      Max: 0
+    rvFrequencySeconds:
+      Min: 360
+      Max: 480
+    limitPerDay: 2
+    customEventCount: 0
+    showDelay: 5
+    minCheckCount: 0
+    maxCheckCount: 99
+    rvPlacementName: side_rv_store
+    rewardId: reward.siderv.coins
+    durationSeconds:
+      Min: 15
+      Max: 15
+    alternativePrice:
+      currencyName: 10
+      amount: 25
+    priority: 0
+  - id: side_rv_skill_store
+    firstRvFrequencySeconds:
+      Min: 120
+      Max: 120
+    rvFrequencySeconds:
+      Min: 360
+      Max: 480
+    limitPerDay: 2
+    customEventCount: 0
+    showDelay: 2
+    minCheckCount: 0
+    maxCheckCount: 99
+    rvPlacementName: side_rv_skill_store
+    rewardId: reward.siderv.skillpoints
+    durationSeconds:
+      Min: 15
+      Max: 15
+    alternativePrice:
+      currencyName: 10
+      amount: 25
+    priority: 0
+  - id: side_rv_skill_home
+    firstRvFrequencySeconds:
+      Min: 300
+      Max: 300
+    rvFrequencySeconds:
+      Min: 600
+      Max: 900
+    limitPerDay: 2
+    customEventCount: 2
+    showDelay: 1
+    minCheckCount: 1
+    maxCheckCount: 99
+    rvPlacementName: side_rv_skill_home
+    rewardId: reward.siderv.skillpoints
+    durationSeconds:
+      Min: 14
+      Max: 14
+    alternativePrice:
+      currencyName: 10
+      amount: 25
+    priority: 0
+  sideRvItemUI: {fileID: 114589667821646929, guid: 1e3d1b6c18f773f4fb80e834c8a7ae93, type: 2}
+  simultaneousRvMaximal: 2

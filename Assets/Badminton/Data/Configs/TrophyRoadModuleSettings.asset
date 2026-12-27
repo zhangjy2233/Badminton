@@ -1,0 +1,662 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 697651867, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: TrophyRoadModuleSettings
+  m_EditorClassIdentifier:
+  trophyRoadRewards:
+  - TrophiesRequired: 150
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 200
+    Reward: {fileID: 11400000, guid: 581feee8f9404d1488714a2937e61a46, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 300
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 450
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 550
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 600
+    Reward: {fileID: 11400000, guid: 017c2c871dd868d4bba6b3bd87806a93, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 650
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 800
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 950
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 1100
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 1200
+    Reward: {fileID: 11400000, guid: 9951c7d58a7b3e246903362857c685aa, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 1205
+    Reward: {fileID: 11400000, guid: 2b3ccb9770ff78d4e92c45df414b6ba9, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 1350
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 1450
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 1550
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 1700
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 1800
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 1950
+    Reward: {fileID: 11400000, guid: 4b0451331112736438fcd7b917b89b5c, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 2000
+    Reward: {fileID: 11400000, guid: 5fb09f2031017aa4b9d66e581598cc8f, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 2100
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 2250
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 2400
+    Reward: {fileID: 11400000, guid: 2b3ccb9770ff78d4e92c45df414b6ba9, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 2550
+    Reward: {fileID: 11400000, guid: 49aeaa372b443464bb635f2dd2977727, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 2750
+    Reward: {fileID: 11400000, guid: 4b0451331112736438fcd7b917b89b5c, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 2900
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 3000
+    Reward: {fileID: 11400000, guid: 535efb7d58cc8dc4cba0a5f9c42e43e9, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 3050
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 3200
+    Reward: {fileID: 11400000, guid: 49aeaa372b443464bb635f2dd2977727, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 3350
+    Reward: {fileID: 11400000, guid: d1b3252741bcf934f85435eb4c5a8adc, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 3500
+    Reward: {fileID: 11400000, guid: 49aeaa372b443464bb635f2dd2977727, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 3700
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 3850
+    Reward: {fileID: 11400000, guid: 49aeaa372b443464bb635f2dd2977727, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 4000
+    Reward: {fileID: 11400000, guid: 49aeaa372b443464bb635f2dd2977727, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 4300
+    Reward: {fileID: 11400000, guid: e49d5eb29ae434a468665a845fc66be0, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 4400
+    Reward: {fileID: 11400000, guid: 49aeaa372b443464bb635f2dd2977727, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 4500
+    Reward: {fileID: 11400000, guid: 49aeaa372b443464bb635f2dd2977727, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 4650
+    Reward: {fileID: 11400000, guid: 99e624129aea21749acb0f1790b985bb, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 4800
+    Reward: {fileID: 11400000, guid: 49aeaa372b443464bb635f2dd2977727, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 4900
+    Reward: {fileID: 11400000, guid: c2fcd118ea928da41b3f704766d011ae, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 5000
+    Reward: {fileID: 11400000, guid: 71d7cb8f3c7143342bc59f9a6e480060, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 5050
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 5150
+    Reward: {fileID: 11400000, guid: 49aeaa372b443464bb635f2dd2977727, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 5300
+    Reward: {fileID: 11400000, guid: 49aeaa372b443464bb635f2dd2977727, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 5450
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 5600
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 5700
+    Reward: {fileID: 11400000, guid: 49aeaa372b443464bb635f2dd2977727, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 5900
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 6200
+    Reward: {fileID: 11400000, guid: e49d5eb29ae434a468665a845fc66be0, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 6350
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 6500
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 6650
+    Reward: {fileID: 11400000, guid: 067ddfe004fb40b4a8e6e8c4f36dcb85, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 6800
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 7000
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 7150
+    Reward: {fileID: 11400000, guid: 49aeaa372b443464bb635f2dd2977727, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 7300
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 7500
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 7700
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 7900
+    Reward: {fileID: 11400000, guid: f19453da42a61bd42a0e7cacbcdfea35, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 8000
+    Reward: {fileID: 11400000, guid: b1b4381805772134faa7a1f88803c494, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 8100
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 8250
+    Reward: {fileID: 11400000, guid: 2b3ccb9770ff78d4e92c45df414b6ba9, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 8400
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 8600
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 8750
+    Reward: {fileID: 11400000, guid: e49d5eb29ae434a468665a845fc66be0, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 8900
+    Reward: {fileID: 11400000, guid: d1b3252741bcf934f85435eb4c5a8adc, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 9100
+    Reward: {fileID: 11400000, guid: 24860b81110848946bb5c6e7bbf30942, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 9300
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 9450
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 9600
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 9750
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 10000
+    Reward: {fileID: 11400000, guid: e49d5eb29ae434a468665a845fc66be0, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 10150
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 10300
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 10450
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 10600
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 10800
+    Reward: {fileID: 11400000, guid: f19453da42a61bd42a0e7cacbcdfea35, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 11000
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 11200
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 11350
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 11500
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 11700
+    Reward: {fileID: 11400000, guid: e49d5eb29ae434a468665a845fc66be0, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 11900
+    Reward: {fileID: 11400000, guid: 24860b81110848946bb5c6e7bbf30942, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 12000
+    Reward: {fileID: 11400000, guid: 3385dc52a46a0664e81b39c1a2301da7, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 12200
+    Reward: {fileID: 11400000, guid: 24860b81110848946bb5c6e7bbf30942, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 12400
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 12600
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 12800
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 13000
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 13200
+    Reward: {fileID: 11400000, guid: 24860b81110848946bb5c6e7bbf30942, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 13500
+    Reward: {fileID: 11400000, guid: e49d5eb29ae434a468665a845fc66be0, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 13700
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 13800
+    Reward: {fileID: 11400000, guid: d1b3252741bcf934f85435eb4c5a8adc, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 14000
+    Reward: {fileID: 11400000, guid: 24860b81110848946bb5c6e7bbf30942, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 14150
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 14300
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 14500
+    Reward: {fileID: 11400000, guid: 6c0dd16ddbc8a9d41862aecfecc30f65, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 14700
+    Reward: {fileID: 11400000, guid: f19453da42a61bd42a0e7cacbcdfea35, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 15000
+    Reward: {fileID: 11400000, guid: e49d5eb29ae434a468665a845fc66be0, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 15200
+    Reward: {fileID: 11400000, guid: 24860b81110848946bb5c6e7bbf30942, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 15400
+    Reward: {fileID: 11400000, guid: d1b3252741bcf934f85435eb4c5a8adc, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 15600
+    Reward: {fileID: 11400000, guid: 24860b81110848946bb5c6e7bbf30942, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 15800
+    Reward: {fileID: 11400000, guid: 24860b81110848946bb5c6e7bbf30942, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 16000
+    Reward: {fileID: 11400000, guid: b005ba37e127c0848a65d5eb55b6ef7b, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 16000
+    Reward: {fileID: 11400000, guid: 8858c48ca37737f459213bd88e3a0481, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 17000
+    Reward: {fileID: 11400000, guid: a9930eac5e5b2124dae62391279432fc, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 21000
+    Reward: {fileID: 11400000, guid: 506ca87ee6c2be9469ddc0cad733e0b5, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 31000
+    Reward: {fileID: 11400000, guid: 98f327be47d652547aa22b69d241cee3, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 66000
+    Reward: {fileID: 11400000, guid: 1fc123f0ce748bd4681cfd4e4e1e586a, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 66001
+    Reward: {fileID: 11400000, guid: 48473535be052ed4c9df4779650291da, type: 2}
+    rewardPrefab: {fileID: 0}
+  trophyFallbackRewards:
+  - TrophiesRequired: 100
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 300
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 450
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 550
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 650
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 800
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 950
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 1100
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 1205
+    Reward: {fileID: 11400000, guid: eb5cbcca26c194245b83d53641066079, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 1350
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 1450
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 1550
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 1700
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 1800
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 1950
+    Reward: {fileID: 11400000, guid: 4b0451331112736438fcd7b917b89b5c, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 2100
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 2250
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 2400
+    Reward: {fileID: 11400000, guid: 2b3ccb9770ff78d4e92c45df414b6ba9, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 2550
+    Reward: {fileID: 11400000, guid: 49aeaa372b443464bb635f2dd2977727, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 2750
+    Reward: {fileID: 11400000, guid: 4b0451331112736438fcd7b917b89b5c, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 2900
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 3050
+    Reward: {fileID: 11400000, guid: 59d11ec0ff3a68f4c9be250198d4b201, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 3200
+    Reward: {fileID: 11400000, guid: 49aeaa372b443464bb635f2dd2977727, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 3350
+    Reward: {fileID: 11400000, guid: d1b3252741bcf934f85435eb4c5a8adc, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 3500
+    Reward: {fileID: 11400000, guid: 49aeaa372b443464bb635f2dd2977727, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 3700
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 3850
+    Reward: {fileID: 11400000, guid: 49aeaa372b443464bb635f2dd2977727, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 4000
+    Reward: {fileID: 11400000, guid: 49aeaa372b443464bb635f2dd2977727, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 4300
+    Reward: {fileID: 11400000, guid: e49d5eb29ae434a468665a845fc66be0, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 4400
+    Reward: {fileID: 11400000, guid: 49aeaa372b443464bb635f2dd2977727, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 4500
+    Reward: {fileID: 11400000, guid: 49aeaa372b443464bb635f2dd2977727, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 4650
+    Reward: {fileID: 11400000, guid: 99e624129aea21749acb0f1790b985bb, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 4800
+    Reward: {fileID: 11400000, guid: 49aeaa372b443464bb635f2dd2977727, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 4900
+    Reward: {fileID: 11400000, guid: c2fcd118ea928da41b3f704766d011ae, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 5050
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 5150
+    Reward: {fileID: 11400000, guid: 49aeaa372b443464bb635f2dd2977727, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 5300
+    Reward: {fileID: 11400000, guid: 49aeaa372b443464bb635f2dd2977727, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 5450
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 5600
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 5700
+    Reward: {fileID: 11400000, guid: 49aeaa372b443464bb635f2dd2977727, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 5900
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 6200
+    Reward: {fileID: 11400000, guid: e49d5eb29ae434a468665a845fc66be0, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 6350
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 6500
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 6650
+    Reward: {fileID: 11400000, guid: 067ddfe004fb40b4a8e6e8c4f36dcb85, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 6800
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 7000
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 7150
+    Reward: {fileID: 11400000, guid: 49aeaa372b443464bb635f2dd2977727, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 7300
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 7500
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 7700
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 7900
+    Reward: {fileID: 11400000, guid: f19453da42a61bd42a0e7cacbcdfea35, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 8100
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 8250
+    Reward: {fileID: 11400000, guid: 2b3ccb9770ff78d4e92c45df414b6ba9, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 8400
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 8600
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 8750
+    Reward: {fileID: 11400000, guid: e49d5eb29ae434a468665a845fc66be0, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 8900
+    Reward: {fileID: 11400000, guid: d1b3252741bcf934f85435eb4c5a8adc, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 9100
+    Reward: {fileID: 11400000, guid: 24860b81110848946bb5c6e7bbf30942, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 9300
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 9450
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 9600
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 9750
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 10000
+    Reward: {fileID: 11400000, guid: e49d5eb29ae434a468665a845fc66be0, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 10150
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 10300
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 10450
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 10600
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 10800
+    Reward: {fileID: 11400000, guid: f19453da42a61bd42a0e7cacbcdfea35, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 11000
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 11200
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 11350
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 11500
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 11700
+    Reward: {fileID: 11400000, guid: e49d5eb29ae434a468665a845fc66be0, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 11900
+    Reward: {fileID: 11400000, guid: 24860b81110848946bb5c6e7bbf30942, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 12200
+    Reward: {fileID: 11400000, guid: 24860b81110848946bb5c6e7bbf30942, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 12400
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 12600
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 12800
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 13000
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 13200
+    Reward: {fileID: 11400000, guid: 24860b81110848946bb5c6e7bbf30942, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 13500
+    Reward: {fileID: 11400000, guid: e49d5eb29ae434a468665a845fc66be0, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 13700
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 13800
+    Reward: {fileID: 11400000, guid: d1b3252741bcf934f85435eb4c5a8adc, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 14000
+    Reward: {fileID: 11400000, guid: 24860b81110848946bb5c6e7bbf30942, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 14150
+    Reward: {fileID: 11400000, guid: de7f4738c095e9e42b8d83d888eaca79, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 14300
+    Reward: {fileID: 11400000, guid: b511d9d10b6517f4898bb83f26853b51, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 14500
+    Reward: {fileID: 11400000, guid: 6c0dd16ddbc8a9d41862aecfecc30f65, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 14700
+    Reward: {fileID: 11400000, guid: f19453da42a61bd42a0e7cacbcdfea35, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 15000
+    Reward: {fileID: 11400000, guid: e49d5eb29ae434a468665a845fc66be0, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 15200
+    Reward: {fileID: 11400000, guid: 24860b81110848946bb5c6e7bbf30942, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 15400
+    Reward: {fileID: 11400000, guid: d1b3252741bcf934f85435eb4c5a8adc, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 15600
+    Reward: {fileID: 11400000, guid: 24860b81110848946bb5c6e7bbf30942, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 15800
+    Reward: {fileID: 11400000, guid: 24860b81110848946bb5c6e7bbf30942, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 16000
+    Reward: {fileID: 11400000, guid: b005ba37e127c0848a65d5eb55b6ef7b, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 17000
+    Reward: {fileID: 11400000, guid: a9930eac5e5b2124dae62391279432fc, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 21000
+    Reward: {fileID: 11400000, guid: 506ca87ee6c2be9469ddc0cad733e0b5, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 31000
+    Reward: {fileID: 11400000, guid: 98f327be47d652547aa22b69d241cee3, type: 2}
+    rewardPrefab: {fileID: 0}
+  - TrophiesRequired: 66000
+    Reward: {fileID: 11400000, guid: 1fc123f0ce748bd4681cfd4e4e1e586a, type: 2}
+    rewardPrefab: {fileID: 0}
+  endReward: {fileID: 11400000, guid: 48473535be052ed4c9df4779650291da, type: 2}
+  RewardPrefabs:
+  - prefab: {fileID: 114017697238300914, guid: 9d2db808f9568e944af8b2fbac8ba623, type: 2}
+    type: 0
+  - prefab: {fileID: 114621510681728303, guid: e92c6ad40f0d19c499911b8c0fb7f051, type: 2}
+    type: 1
+  - prefab: {fileID: 114220653531496868, guid: 375a530dcded7ad429f7b0516e65829d, type: 2}
+    type: 2
+  - prefab: {fileID: 114705390221481576, guid: e85b6759fc5c5e0418f2a315989df3ed, type: 2}
+    type: 3
+  - prefab: {fileID: 114760480127920944, guid: 0ebebbc9be65f8f4684a35d9eb1768ec, type: 2}
+    type: 4
+  areaRewards:
+  - {fileID: 11400000, guid: 581feee8f9404d1488714a2937e61a46, type: 2}
+  - {fileID: 11400000, guid: 017c2c871dd868d4bba6b3bd87806a93, type: 2}
+  - {fileID: 11400000, guid: 9951c7d58a7b3e246903362857c685aa, type: 2}
+  - {fileID: 11400000, guid: 5fb09f2031017aa4b9d66e581598cc8f, type: 2}
+  - {fileID: 11400000, guid: 535efb7d58cc8dc4cba0a5f9c42e43e9, type: 2}
+  - {fileID: 11400000, guid: 71d7cb8f3c7143342bc59f9a6e480060, type: 2}
+  - {fileID: 11400000, guid: b1b4381805772134faa7a1f88803c494, type: 2}
+  - {fileID: 11400000, guid: 3385dc52a46a0664e81b39c1a2301da7, type: 2}
+  - {fileID: 11400000, guid: 8858c48ca37737f459213bd88e3a0481, type: 2}

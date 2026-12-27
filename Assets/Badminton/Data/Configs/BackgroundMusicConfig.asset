@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -98050847, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: BackgroundMusicConfig
+  m_EditorClassIdentifier:
+  sceneMusicMappings:
+  - sceneName: LoadingScene
+    behaviour: 0
+    clip: {fileID: 8300000, guid: e163b41e92a88df41a98f583525372a6, type: 3}
+    crossfadeDurationOverride: -1
+    volumeOverride: 0.13
+    skipFirstPlay: 1
+  - sceneName: HomeScene
+    behaviour: 0
+    clip: {fileID: 8300000, guid: e163b41e92a88df41a98f583525372a6, type: 3}
+    crossfadeDurationOverride: -1
+    volumeOverride: 0.13
+    skipFirstPlay: 0
+  - sceneName: MainScene
+    behaviour: 0
+    clip: {fileID: 8300000, guid: 26d173cc35b445541a011fdb4ab34579, type: 3}
+    crossfadeDurationOverride: -1
+    volumeOverride: 0.5
+    skipFirstPlay: 0
+  screenMusicMappings:
+  - screenId: SHOP
+    clip: {fileID: 8300000, guid: 309ff82edfa818e4889e821fcf84fc92, type: 3}
+    crossfadeDurationOverride: -1
+    volumeOverride: 0.15
+  - screenId: STORE
+    clip: {fileID: 8300000, guid: 309ff82edfa818e4889e821fcf84fc92, type: 3}
+    crossfadeDurationOverride: -1
+    volumeOverride: 0.15
+  - screenId: STATS
+    clip: {fileID: 8300000, guid: 309ff82edfa818e4889e821fcf84fc92, type: 3}
+    crossfadeDurationOverride: -1
+    volumeOverride: 0.15
+  defaultCrossfadeDuration: 0.8
+  defaultVolume: 1.2
+  syncSceneMusicByTime: 1

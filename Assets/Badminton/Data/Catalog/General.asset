@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1526670530, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: General
+  m_EditorClassIdentifier:
+  category: 0
+  icon: {fileID: 21300000, guid: d088f2b28ebf018488b3a839fd3d810b, type: 2}
+  bgSprite: {fileID: 21300000, guid: 31ddfa0542bb425458b7804b8b592619, type: 2}
+  defaultTitle: achievement_category_general
+  defaultColor: 0

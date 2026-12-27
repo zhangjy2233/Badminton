@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 2071633240, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: ShoesTahTanTriggerMalusProba
+  m_EditorClassIdentifier:
+  subTriggerSo: {fileID: 11400000, guid: 68b8ff1a3d35de944a426445f6af83d1, type: 2}
+  probabilities:
+    expression: 0
+    defaultValue: 0
+    preCalculatedSize: 0
+    preCalculatedValues: []
+    floatingPointPrecision: 2
+    valuesFromGadgetUpgradeId: malus_proba

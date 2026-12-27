@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 328530016, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: P - TopCloth Chill Flamingo
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enable: 1
+  consumable: 1
+  image: {fileID: 21300000, guid: 83da352faf57f2a4f9eba35123810862, type: 2}
+  imageAlt: {fileID: 0}
+  id: topcloth_chill_flamingo
+  productName: Chill Flamingo
+  productType:
+  info: teeshirt_description_chill_flamingo
+  icon2D: {fileID: 0}
+  renderPrefab: {fileID: 1709254077376921, guid: 5a02743154b356548a855ac2e7015834, type: 2}
+  storeCategory: 1
+  defaultOwned: 0
+  hideInStoreIfNotOwned: 0
+  lockInStoreIfNotOwned: 0
+  lockReason:
+  compatibleNewNotif: 0
+  ThemeTags: 01000000
+  ColorTags: 03000000
+  rarity: 1
+  order: 1
+  clothMaterial: {fileID: 0}
+  clothMaterialRef:
+    m_AssetGUID: 0547b1f606dccf24283680e168e60d3d
+    m_SubObjectName:
+    m_SubObjectType:

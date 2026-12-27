@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1249011201, guid: 271ffc8acf60d6c23b8f0e9ddb1b6f39, type: 3}
+  m_Name: Buyable IAP No Ads Bundle
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  product: {fileID: 11400000, guid: 1e3d95a6e445b704a8212e83e9406ade, type: 2}
+  overrideProductPrefab: {fileID: 1709254077376921, guid: a898abf2276be9144bd60c29a4f563c1, type: 2}
+  iapProduct: {fileID: 11400000, guid: 4ec72a4425d53f34394249ccc707f78e, type: 2}
+  fallbackErrorPrice:
+    amount: 9
+    defaultCurrency: 0
+    currencyName: 11

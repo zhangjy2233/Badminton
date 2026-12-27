@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -408241252, guid: 5271ff71156d86dbeb50fcac245d183b, type: 3}
+  m_Name: UISettings
+  m_EditorClassIdentifier:
+  systemModules: []
+  interactionIdsSos: []
+  interactionCategoriesIdsSos: []
+  screenIds:
+  - {fileID: 11400000, guid: 1769cb28b0eb39b40bcfe0501d0f851e, type: 2}
+  - {fileID: 11400000, guid: 3fcdef994f210734cbcf52fc8c20645d, type: 2}
+  - {fileID: 11400000, guid: 26f4af78642341941a9bbf37f4c1be33, type: 2}

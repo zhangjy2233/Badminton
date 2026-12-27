@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1450224328, guid: ae828e69198fc0d914077d86a361f5c3, type: 3}
+  m_Name: ApiSettings
+  m_EditorClassIdentifier:
+  systemModules:
+  - {fileID: 11400000, guid: 229f885742fbbc741b8b636e3a0152b4, type: 2}
+  disableProductionInEditor: 1
+  disableProductionInDevBuild: 1
+  editorForceEnvironment: 1
+  forcedEnvironment: 1
+  environments:
+  - environment: 0
+    host: smash.bluemonkey.studio
+    https: 1
+    apiKey:
+  - environment: 1
+    host: 194.164.197.19:3001
+    https: 0
+    apiKey:
+  - environment: 2
+    host: localhost:3000
+    https: 0
+    apiKey:
+  generateKey: 1

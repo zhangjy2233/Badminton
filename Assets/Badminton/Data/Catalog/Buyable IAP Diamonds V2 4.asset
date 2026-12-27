@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1249011201, guid: 271ffc8acf60d6c23b8f0e9ddb1b6f39, type: 3}
+  m_Name: Buyable IAP Diamonds V2 4
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  product: {fileID: 11400000, guid: 8611a8c6f88ef5a4280c4fd2b8ad575f, type: 2}
+  overrideProductPrefab: {fileID: 1709254077376921, guid: 3585f3883191d5f42b1263de49952bc7, type: 2}
+  iapProduct: {fileID: 11400000, guid: f06418ecceacbf449bc1bbb3c1d673d3, type: 2}
+  fallbackErrorPrice:
+    amount: 9
+    defaultCurrency: 0
+    currencyName: 11

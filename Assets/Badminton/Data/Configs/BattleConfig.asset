@@ -1,0 +1,150 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92fd318b9cba9429f9dbb772733a6c88, type: 3}
+  m_Name: BattleConfig
+  m_EditorClassIdentifier: 
+  terrainDimensions: {x: 5.67, y: 0.05, z: 6.66}
+  terrainCenter: {x: 0, y: 0, z: 3.37}
+  serviceZoneDimensions: {x: 2.87, y: 0.05, z: 4.72}
+  serviceZoneCenter: {x: 1.41, y: 0, z: 4.34}
+  terrainSwipeTargetDimensions: {x: 5.5, y: 0.05, z: 6.32}
+  terrainSwipeTargetCenter: {x: 0, y: 0, z: 3.47}
+  shuttleFloorHitWidth: 0.1
+  shuttleFloorHitWidthTolerance: 0.01
+  matchPointsToWin: 5
+  serveMaxDuration: 10
+  presentationDelay: 0.6
+  scoreDuration: 1.6
+  lookInOutDuration: 0.5
+  netHeight: 1.6
+  minHeight: 0.5
+  maxHeight: 3
+  gravity: 9.81
+  drag: 1.8
+  v0Ref: 20
+  v0Delta: 8
+  ballisticPrecision: 25
+  shuttleCockSpeed: 1.15
+  smashSpeedAmount: 0.4
+  perfectSpeedAmount: 0.2
+  goodSpeedAmount: 0
+  failSpeedAmount: -0.1
+  superAngleReduction: 4
+  forceOnFall: 3
+  angleBottomNearShort: 75
+  angleBottomNearLong: 57.8
+  angleBottomFarShort: 32
+  angleBottomFarLong: 32
+  angleTopNearShort: 15
+  angleTopNearLong: -15
+  angleTopFarShort: 15
+  angleTopFarLong: 0
+  optimizeDiags: 1
+  diagAngleReductionMin: 10
+  diagAngleReductionMax: 35
+  diagsEfficiency: 0.2
+  diagAngleReductionCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.5
+      value: 0.001
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  swipeSensitivity: 0.75
+  swipeDownSensitivityReduction: 0.15
+  minSwipeDistPixels: 28
+  maxSwipeDistPixels: 420
+  tapMaxPixels: 30
+  tapMaxDuration: 0.25
+  smashMinSpeed: 0.394
+  dropShotMaxSpeed: 0.198
+  dropShotDistanceNet: 2
+  movingSpeed: 3.5
+  servingReplaceSpeed: 5
+  replaceSpeedTap: 4
+  replaceSpeed: 2
+  replaceAtDistanceFromNet: 3.5
+  rotateSpeed: 8
+  stopDistance: 0.2
+  goToOffsetSpeed: 5.5
+  hitDuration: 0.4
+  smashDuration: 0.4
+  throwDuration: 0.85
+  failShuttleHeight: 0.6
+  defaultServeOffset: {x: 0.6, y: 0, z: 3}
+  baseEnergy: 100
+  energyRegenPercentPerSec: 5.5
+  exhaustedEnergyThresholdPercent: 10
+  exhaustedEnergySlowPercent: 45
+  energyCostPerSmash: 4
+  energyCostPerJump: 8
+  energyCostPerHit: 2
+  energyCostMovingPerSec: 3
+  energyCostReplacePerSec: 1.5
+  hitFrontBoundaries:
+  - min: {x: -0.6, y: 0, z: 1.5}
+    max: {x: 0.6, y: 2, z: 3}
+  hitFrontMissBoundaries:
+  - min: {x: -0.6, y: 0, z: 3}
+    max: {x: 0.6, y: 2, z: 6}
+  hitSmashBoundaries:
+    min: {x: -1, y: 2, z: -1}
+    max: {x: 1, y: 3.7, z: 2}
+  hitSuperSmashBoundaries:
+    min: {x: -1.2, y: 2, z: -1}
+    max: {x: 1.2, y: 3.6, z: 2}
+  hitCenterBoundaries:
+    min: {x: -0.25, y: 0, z: -1}
+    max: {x: 0.25, y: 2, z: 1.5}
+  hitRightBoundaries:
+    min: {x: 0.25, y: 0, z: -1}
+    max: {x: 1.45, y: 2, z: 1.5}
+  hitLeftBoundaries:
+    min: {x: -1.45, y: 0, z: -1}
+    max: {x: -0.25, y: 2, z: 1.5}
+  smashHitOffset: {x: 0, y: 2.72, z: 0.3}
+  rightHitOffset: {x: 1.21, y: 0.9, z: 0}
+  middleHitOffset: {x: 0, y: 0.75, z: 0.57}
+  throwShotOffset: {x: 0, y: 0.63, z: 1.35}
+  leftHitOffset: {x: -0.85, y: 0.9, z: 0}
+  lobDistanceFarRatio: 0.7
+  lobDistanceNearRatio: 1
+  dropShotNearEfficiency: 0.8
+  dropShotFarEfficiency: 0.8
+  outTerrainAmount: 0.45
+  precisionScatterRadius: 0.28

@@ -1,0 +1,513 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Badminton.Battle
+{
+    /// <summary>
+    /// Exact 1:1 port of Shuttlecock + AngleShootStrategy + CourtTargetCalculator.
+    /// Computes aerodynamic ballistic curves, moves and orients the shuttlecock along the trajectory,
+    /// updates ground shadow / landing target / hit circle, and checks court In/Out boundaries on floor impact.
+    /// </summary>
+    public class ShuttlecockController : MonoBehaviour
+    {
+        public BattleConfig config;
+
+        [Header("Scene Visual References")]
+        public Transform shuttleVisual;
+        public Transform shadowTransform;
+        public Transform targetIndicator;
+        public GameObject hitCircleObject;
+        public GameObject inIndicatorRoot;
+        public GameObject outIndicatorRoot;
+        public Transform inOutIndicatorTransform;
+        public TrailRenderer trailRenderer;
+
+        public event Action<ShootDetails> OnShuttleHit;
+        public event Action<bool, Vector3, PlayerType> OnShuttleHitFloor; // (isOut, impactPos, lastShooter)
+
+        public bool IsInFlight { get; private set; }
+        public bool HasHitFloor { get; private set; }
+        public bool IsAttachedToHand { get; private set; }
+        public PlayerType LastShooter { get; private set; }
+        public ShootDetails CurrentShootDetails { get; private set; }
+        public Vector3 PredictedTargetPoint { get; private set; }
+        public Vector3 Velocity { get; private set; }
+        public float RealSpeedNormalized { get; private set; }
+        public float ElapsedNormalized => _totalFlightTime > 0.0001f ? Mathf.Clamp01(_flightElapsed / _totalFlightTime) : 0f;
+
+        private Transform _attachedHand;
+        private Vector3 _attachLocalOffset = new Vector3(0f, 0.05f, 0.12f);
+
+        private List<BallisticStep> _steps = new List<BallisticStep>();
+        private Vector3 _startWorldPos;
+        private Vector3 _horizontalDir;
+        private float _flightElapsed;
+        private float _totalFlightTime;
+        private float _flightSpeedMultiplier = 1.15f;
+        private bool _currentIsServe;
+        private int _currentServeSideSign = 1;
+        private PlayerType _expectedLandingSide;
+        private float _netClearanceCheckDone;
+
+        public void Initialize(BattleConfig battleConfig)
+        {
+            config = battleConfig;
+            HideInOutIndicator();
+            if (targetIndicator != null) targetIndicator.gameObject.SetActive(false);
+            if (hitCircleObject != null) hitCircleObject.SetActive(false);
+        }
+
+        public void AttachToPlayerHand(Transform handTransform, PlayerType server)
+        {
+            _attachedHand = handTransform;
+            IsAttachedToHand = true;
+            IsInFlight = false;
+            HasHitFloor = false;
+            LastShooter = server == PlayerType.PlayerOne ? PlayerType.PlayerTwo : PlayerType.PlayerOne; // allow server to hit
+            _steps.Clear();
+            Velocity = Vector3.zero;
+
+            if (trailRenderer != null)
+            {
+                trailRenderer.Clear();
+                trailRenderer.emitting = false;
+            }
+            if (targetIndicator != null) targetIndicator.gameObject.SetActive(false);
+            if (hitCircleObject != null) hitCircleObject.SetActive(false);
+            HideInOutIndicator();
+            UpdateAttachedPosition();
+        }
+
+        public ShootDetails Shoot(ShootDetails details, int serveSideSign = 1)
+        {
+            if (config == null) return details;
+
+            IsAttachedToHand = false;
+            _attachedHand = null;
+            IsInFlight = true;
+            HasHitFloor = false;
+            LastShooter = details.shooter;
+            _currentIsServe = details.isServe;
+            _currentServeSideSign = serveSideSign;
+            _expectedLandingSide = details.shooter == PlayerType.PlayerOne ? PlayerType.PlayerTwo : PlayerType.PlayerOne;
+
+            Vector3 startPos = transform.position;
+            if (startPos.y < 0.35f) startPos.y = 0.75f;
+            _startWorldPos = startPos;
+            details.startPosition = startPos;
+
+            Vector3 targetPoint = ComputeTargetPoint(details, serveSideSign);
+            details.targetPosition = targetPoint;
+            PredictedTargetPoint = targetPoint;
+            CurrentShootDetails = details;
+
+            Vector3 flatDelta = new Vector3(targetPoint.x - startPos.x, 0f, targetPoint.z - startPos.z);
+            float horizDist = Mathf.Max(flatDelta.magnitude, 0.5f);
+            _horizontalDir = flatDelta / horizDist;
+
+            float launchAngle = ComputeShootAngle(startPos, targetPoint, details);
+
+            // Ensure trajectory clears net height (1.6m) cleanly for non-fail shots
+            float v0 = BallisticShuttle.EstimateV0(
+                0f,
+                horizDist,
+                config.v0Ref,
+                config.v0Delta,
+                launchAngle,
+                config.gravity,
+                config.drag,
+                new Vector2(0f, startPos.y),
+                config.ballisticPrecision);
+
+            BallisticShuttle.EvaluateBallisticCoords(
+                0f,
+                v0,
+                launchAngle,
+                config.gravity,
+                config.drag,
+                new Vector2(0f, startPos.y),
+                out _steps,
+                config.ballisticPrecision);
+
+            // Verify net clearance; if shuttle dips below net at z=0, raise angle slightly and re-solve
+            if (details.shotType != ShotType.Miss && !ClearsNet(startPos, _horizontalDir, config.netHeight))
+            {
+                float bumpedAngle = Mathf.Min(launchAngle + 14f, 72f);
+                v0 = BallisticShuttle.EstimateV0(0f, horizDist, config.v0Ref, config.v0Delta, bumpedAngle, config.gravity, config.drag, new Vector2(0f, startPos.y), config.ballisticPrecision);
+                BallisticShuttle.EvaluateBallisticCoords(0f, v0, bumpedAngle, config.gravity, config.drag, new Vector2(0f, startPos.y), out _steps, config.ballisticPrecision);
+            }
+
+            _flightElapsed = 0f;
+            _totalFlightTime = _steps.Count > 0 ? Mathf.Max(_steps[_steps.Count - 1].tReal, 0.2f) : 1.0f;
+
+            // Speed multiplier matching original Shuttlecock.Shoot + Player.ApplyStatsAndSpecials
+            float spd = config.shuttleCockSpeed;
+            if ((details.shotType & ShotType.Smash) != 0)
+                spd += config.smashSpeedAmount * Mathf.Lerp(0.35f, 1.0f, details.normalizedSpeed);
+            if (details.feedback == FeedbackMessage.Perfect || details.feedback == FeedbackMessage.Super)
+                spd += config.perfectSpeedAmount;
+            else if (details.feedback == FeedbackMessage.TooEarly || details.feedback == FeedbackMessage.TooLate)
+                spd += config.failSpeedAmount;
+            if ((details.shotType & (ShotType.DropShot | ShotType.LongDropShot | ShotType.HighDropShot)) != 0)
+                spd *= 0.92f;
+            if (details.isServe)
+                spd *= 0.9f;
+            _flightSpeedMultiplier = Mathf.Clamp(spd + details.speedBonus, 0.7f, 2.5f);
+
+            // Exact original Shuttlecock realSpeedRange = [5, 20] m/s based on actual court transit speed
+            // (horizDist / effectiveFlightTime). Using raw drag-compensated v0 (~22-35 m/s) saturated at 1.0 even for Lv.0!
+            float effectiveFlightSeconds = Mathf.Max(_totalFlightTime / Mathf.Max(_flightSpeedMultiplier, 0.25f), 0.15f);
+            float avgTransitSpeed = horizDist / effectiveFlightSeconds;
+            RealSpeedNormalized = Mathf.Clamp01((avgTransitSpeed - 5f) / 15f);
+
+            if (targetIndicator != null)
+            {
+                targetIndicator.gameObject.SetActive(true);
+                targetIndicator.position = new Vector3(targetPoint.x, 0.03f, targetPoint.z);
+            }
+            if (trailRenderer != null)
+            {
+                trailRenderer.Clear();
+                trailRenderer.emitting = true;
+            }
+            HideInOutIndicator();
+
+            OnShuttleHit?.Invoke(details);
+            return details;
+        }
+
+        private bool ClearsNet(Vector3 startPos, Vector3 flatDir, float netH)
+        {
+            if (Mathf.Abs(flatDir.z) < 0.001f) return true;
+            float distToNet = -startPos.z / flatDir.z;
+            if (distToNet <= 0f) return true;
+
+            for (int i = 1; i < _steps.Count; i++)
+            {
+                if (_steps[i].coord.x >= distToNet)
+                {
+                    BallisticStep a = _steps[i - 1];
+                    BallisticStep b = _steps[i];
+                    float frac = Mathf.InverseLerp(a.coord.x, b.coord.x, distToNet);
+                    float yAtNet = Mathf.Lerp(a.coord.y, b.coord.y, frac);
+                    return yAtNet >= netH - 0.12f;
+                }
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// Exact 1:1 port of CourtTargetCalculator.TargetPoint & ApplyPrecision.
+        /// </summary>
+        private Vector3 ComputeTargetPoint(ShootDetails details, int serveSideSign)
+        {
+            PlayerType oppSide = details.shooter == PlayerType.PlayerOne ? PlayerType.PlayerTwo : PlayerType.PlayerOne;
+            float zSign = oppSide == PlayerType.PlayerTwo ? 1f : -1f;
+
+            // Serving targets the valid diagonal service box
+            if (details.isServe)
+            {
+                Bounds svc = config.GetServiceZoneBounds(oppSide, serveSideSign);
+                float xBias = Mathf.Clamp(details.swipeDirection.x * 1.2f, -0.75f, 0.75f);
+                float depthT = Mathf.Clamp01(0.25f + details.normalizedSpeed * 0.65f);
+                float tx = Mathf.Lerp(svc.min.x + 0.35f, svc.max.x - 0.35f, (xBias + 1f) * 0.5f);
+                float tz = zSign > 0f
+                    ? Mathf.Lerp(svc.min.z + 0.35f, svc.max.z - 0.35f, depthT)
+                    : Mathf.Lerp(svc.max.z - 0.35f, svc.min.z + 0.35f, depthT);
+                return new Vector3(tx, 0f, tz);
+            }
+
+            Bounds targetBox = config.GetSwipeTargetBounds(oppSide);
+            Vector3 swipeDir = details.swipeDirection;
+            swipeDir.y = 0f;
+            if (swipeDir.sqrMagnitude < 0.0001f)
+                swipeDir = new Vector3(0f, 0f, zSign);
+            else
+                swipeDir.Normalize();
+
+            // Force forward direction toward opponent half
+            if (swipeDir.z * zSign < 0.25f)
+            {
+                swipeDir.z = zSign * 0.65f;
+                swipeDir.Normalize();
+            }
+
+            // Determine depth ratio from shot type & swipe speed
+            float minZ = zSign > 0f ? targetBox.min.z : targetBox.max.z; // near net
+            float maxZ = zSign > 0f ? targetBox.max.z : targetBox.min.z; // far baseline
+
+            float depthRatio;
+            if ((details.shotType & (ShotType.DropShot | ShotType.LongDropShot | ShotType.HighDropShot)) != 0 || details.isDropSwipe)
+            {
+                depthRatio = Mathf.Lerp(0.08f, 0.34f, details.normalizedSpeed);
+            }
+            else if ((details.shotType & ShotType.Smash) != 0)
+            {
+                depthRatio = Mathf.Lerp(0.45f, 0.88f, details.normalizedSpeed);
+            }
+            else if ((details.shotType & ShotType.ThrowShot) != 0)
+            {
+                depthRatio = Mathf.Lerp(0.35f, 0.68f, details.normalizedSpeed);
+            }
+            else
+            {
+                float halfCourt = Mathf.Max(config.terrainDimensions.z, 1f);
+                float senderDepthT = Mathf.Clamp01(Mathf.Abs(_startWorldPos.z) / halfCourt);
+                float nearCap = details.lobNearDistance > 0.01f ? details.lobNearDistance : config.lobDistanceNearRatio;
+                float farCap = details.lobFarDistance > 0.01f ? details.lobFarDistance : config.lobDistanceFarRatio;
+                float maxLobDepth = Mathf.Lerp(nearCap, farCap, senderDepthT);
+                depthRatio = Mathf.Lerp(0.32f, maxLobDepth, Mathf.Clamp01(details.normalizedSpeed));
+            }
+
+            float desiredZ = Mathf.Lerp(minZ, maxZ, depthRatio);
+
+            // Project horizontal ray from shuttle start along swipeDir to desiredZ
+            float dz = desiredZ - _startWorldPos.z;
+            float rayT = Mathf.Abs(swipeDir.z) > 0.05f ? dz / swipeDir.z : 4f;
+            float projectedX = _startWorldPos.x + swipeDir.x * Mathf.Max(rayT, 1f);
+
+            // Allow slight sideline risk (outTerrainAmount) on extreme angles or poor timing
+            float maxX = targetBox.extents.x + (details.feedback == FeedbackMessage.TooEarly || details.feedback == FeedbackMessage.TooLate ? config.outTerrainAmount : 0.08f);
+            float clampedX = Mathf.Clamp(projectedX, -maxX, maxX);
+            float clampedZ = zSign > 0f
+                ? Mathf.Clamp(desiredZ, targetBox.min.z + 0.15f, targetBox.max.z + (details.feedback == FeedbackMessage.TooLate ? 0.35f : -0.1f))
+                : Mathf.Clamp(desiredZ, targetBox.min.z - (details.feedback == FeedbackMessage.TooLate ? 0.35f : -0.1f), targetBox.max.z - 0.15f);
+
+            // Precision scatter scaled by Technique precision_efficiency (1.0 at Lv0 -> 0.57 at Lv25)
+            float precEff = details.precisionEfficiency > 0.01f ? details.precisionEfficiency : 1.0f;
+            float scatter = config.precisionScatterRadius * precEff;
+            if (details.feedback == FeedbackMessage.Perfect || details.feedback == FeedbackMessage.Super) scatter *= 0.25f;
+            else if (details.feedback == FeedbackMessage.Good) scatter *= 0.55f;
+
+            clampedX += UnityEngine.Random.Range(-scatter, scatter);
+            clampedZ += UnityEngine.Random.Range(-scatter * 0.6f, scatter * 0.6f);
+
+            return new Vector3(clampedX, 0f, clampedZ);
+        }
+
+        /// <summary>
+        /// Exact 1:1 port of AngleShootStrategy.CurrentShootAngle (trilinear interpolation across 8 angles + diag optimization).
+        /// </summary>
+        private float ComputeShootAngle(Vector3 senderPos, Vector3 targetPos, ShootDetails details)
+        {
+            float halfLen = Mathf.Max(config.terrainDimensions.z, 1f);
+            float tTarget = Mathf.Clamp01(Mathf.Abs(targetPos.z) / halfLen);
+            float tSender = Mathf.Clamp01(Mathf.Abs(senderPos.z) / halfLen);
+            float tHeight = Mathf.Clamp01((senderPos.y - config.minHeight) / Mathf.Max(config.maxHeight - config.minHeight, 0.1f));
+
+            float bottomNear = Mathf.Lerp(config.angleBottomNearShort, config.angleBottomNearLong, tTarget);
+            float bottomFar = Mathf.Lerp(config.angleBottomFarShort, config.angleBottomFarLong, tTarget);
+            float topNear = Mathf.Lerp(config.angleTopNearShort, config.angleTopNearLong, tTarget);
+            float topFar = Mathf.Lerp(config.angleTopFarShort, config.angleTopFarLong, tTarget);
+
+            float nearAngle = Mathf.Lerp(bottomNear, topNear, tHeight);
+            float farAngle = Mathf.Lerp(bottomFar, topFar, tHeight);
+            float angle = Mathf.Lerp(nearAngle, farAngle, tSender) + details.angleModifier;
+
+            // Drop shots use crisper net-skimming loft
+            if ((details.shotType & (ShotType.DropShot | ShotType.LongDropShot | ShotType.HighDropShot)) != 0 || details.isDropSwipe)
+            {
+                angle = Mathf.Lerp(angle, 22f, 0.45f);
+            }
+            // Smash drives steeply downward from high contact
+            if ((details.shotType & ShotType.Smash) != 0)
+            {
+                angle = Mathf.Min(angle, -4f);
+                if (details.isSuper) angle -= config.superAngleReduction;
+            }
+            if (details.isServe)
+            {
+                angle = Mathf.Clamp(angle, 28f, 52f);
+            }
+
+            if (config.optimizeDiags)
+            {
+                float diagEff = details.diagsEfficiency > 0.001f ? details.diagsEfficiency : config.diagsEfficiency;
+                float diagAmt = Mathf.Lerp(config.diagAngleReductionMin, config.diagAngleReductionMax, diagEff);
+                angle = BallisticShuttle.ApplyAngleDiagOptimization(
+                    diagAmt,
+                    angle,
+                    tTarget,
+                    tSender,
+                    targetPos,
+                    senderPos,
+                    config.terrainDimensions.x,
+                    config.diagAngleReductionCurve);
+            }
+
+            return Mathf.Clamp(angle, -24f, 75f);
+        }
+
+        private void Update()
+        {
+            if (IsAttachedToHand)
+            {
+                UpdateAttachedPosition();
+                UpdateShadow();
+                return;
+            }
+
+            if (!IsInFlight || HasHitFloor || _steps == null || _steps.Count < 2)
+                return;
+
+            _flightElapsed += Time.deltaTime * _flightSpeedMultiplier;
+
+            if (_flightElapsed >= _totalFlightTime)
+            {
+                Vector3 impact = new Vector3(PredictedTargetPoint.x, 0.04f, PredictedTargetPoint.z);
+                transform.position = impact;
+                HasHitFloor = true;
+                IsInFlight = false;
+                Velocity = Vector3.zero;
+                if (trailRenderer != null) trailRenderer.emitting = false;
+                if (hitCircleObject != null) hitCircleObject.SetActive(false);
+
+                bool isOut = CheckIsShuttleOut(impact);
+                ShowInOutIndicator(isOut, impact);
+                UpdateShadow();
+                OnShuttleHitFloor?.Invoke(isOut, impact, LastShooter);
+                return;
+            }
+
+            Vector3 pos = EvaluateWorldPositionAtTime(_flightElapsed, out Vector3 vel);
+            transform.position = pos;
+            Velocity = vel;
+
+            // Orient shuttlecock cork along flight velocity vector
+            if (vel.sqrMagnitude > 0.01f)
+            {
+                transform.rotation = Quaternion.LookRotation(vel.normalized, Vector3.up);
+            }
+
+            // Toggle visual hit circle when shuttle is in PlayerOne's hittable zone
+            if (hitCircleObject != null)
+            {
+                bool nearPlayerOne = pos.z < -0.2f && LastShooter == PlayerType.PlayerTwo && pos.y < 3.6f;
+                if (hitCircleObject.activeSelf != nearPlayerOne)
+                    hitCircleObject.SetActive(nearPlayerOne);
+            }
+
+            UpdateShadow();
+        }
+
+        private void UpdateAttachedPosition()
+        {
+            if (_attachedHand != null)
+            {
+                transform.position = _attachedHand.TransformPoint(_attachLocalOffset);
+                transform.rotation = Quaternion.Euler(-90f, 0f, 0f);
+            }
+        }
+
+        private void UpdateShadow()
+        {
+            if (shadowTransform == null) return;
+            Vector3 p = transform.position;
+            shadowTransform.position = new Vector3(p.x, 0.015f, p.z);
+            float scaleFactor = Mathf.Clamp(1f - p.y * 0.14f, 0.35f, 1f);
+            shadowTransform.localScale = Vector3.one * (0.35f * scaleFactor);
+        }
+
+        public Vector3 EvaluateWorldPositionAtTime(float t, out Vector3 worldVel)
+        {
+            if (_steps == null || _steps.Count == 0)
+            {
+                worldVel = Vector3.zero;
+                return transform.position;
+            }
+
+            if (t <= 0f)
+            {
+                BallisticStep s0 = _steps[0];
+                worldVel = _horizontalDir * s0.velocityX + Vector3.up * s0.velocityY;
+                return _startWorldPos;
+            }
+
+            int lastIdx = _steps.Count - 1;
+            if (t >= _steps[lastIdx].tReal)
+            {
+                worldVel = Vector3.down * 4f;
+                return new Vector3(PredictedTargetPoint.x, 0.04f, PredictedTargetPoint.z);
+            }
+
+            // Binary / direct step index lookup (uniform dt = 1/precision)
+            float dt = _steps.Count > 1 ? _steps[1].tReal : 0.04f;
+            int idx = Mathf.Clamp(Mathf.FloorToInt(t / Mathf.Max(dt, 0.0001f)), 0, lastIdx - 1);
+            BallisticStep a = _steps[idx];
+            BallisticStep b = _steps[idx + 1];
+            float frac = Mathf.InverseLerp(a.tReal, b.tReal, t);
+
+            float dist2D = Mathf.Lerp(a.coord.x, b.coord.x, frac);
+            float heightY = Mathf.Max(0.02f, Mathf.Lerp(a.coord.y, b.coord.y, frac));
+            float vx = Mathf.Lerp(a.velocityX, b.velocityX, frac);
+            float vy = Mathf.Lerp(a.velocityY, b.velocityY, frac);
+
+            worldVel = _horizontalDir * vx + Vector3.up * vy;
+            return new Vector3(
+                _startWorldPos.x + _horizontalDir.x * dist2D,
+                heightY,
+                _startWorldPos.z + _horizontalDir.z * dist2D);
+        }
+
+        /// <summary>
+        /// Finds the best intercept point on the current trajectory inside a player's court for auto-movement.
+        /// </summary>
+        public Vector3 GetInterceptPointOnFloor(PlayerType receiver, float preferredHitHeight = 1.15f)
+        {
+            if (!IsInFlight || _steps == null || _steps.Count < 2)
+                return PredictedTargetPoint;
+
+            float sideSign = receiver == PlayerType.PlayerOne ? -1f : 1f;
+            Vector3 best = PredictedTargetPoint;
+            float bestScore = float.MaxValue;
+
+            for (int i = 1; i < _steps.Count; i++)
+            {
+                float d = _steps[i].coord.x;
+                float y = _steps[i].coord.y;
+                Vector3 wp = new Vector3(_startWorldPos.x + _horizontalDir.x * d, y, _startWorldPos.z + _horizontalDir.z * d);
+                if (wp.z * sideSign <= 0.35f) continue; // not on receiver side yet
+                if (_steps[i].velocityY > 0.5f && y < 1.8f) continue; // prefer descending arc
+
+                float diff = Mathf.Abs(y - preferredHitHeight);
+                if (diff < bestScore)
+                {
+                    bestScore = diff;
+                    best = new Vector3(wp.x, 0f, wp.z);
+                }
+            }
+            return best;
+        }
+
+        public bool CheckIsShuttleOut(Vector3 impact)
+        {
+            float tol = config.shuttleFloorHitWidth + config.shuttleFloorHitWidthTolerance;
+            Bounds court = config.GetCourtBounds(_expectedLandingSide);
+
+            if (_currentIsServe)
+            {
+                Bounds svc = config.GetServiceZoneBounds(_expectedLandingSide, _currentServeSideSign);
+                svc.Expand(new Vector3(tol * 2f, 2f, tol * 2f));
+                return !svc.Contains(new Vector3(impact.x, svc.center.y, impact.z));
+            }
+
+            court.Expand(new Vector3(tol * 2f, 2f, tol * 2f));
+            return !court.Contains(new Vector3(impact.x, court.center.y, impact.z));
+        }
+
+        private void ShowInOutIndicator(bool isOut, Vector3 pos)
+        {
+            if (inOutIndicatorTransform != null)
+                inOutIndicatorTransform.position = new Vector3(pos.x, 0.03f, pos.z);
+            if (inIndicatorRoot != null) inIndicatorRoot.SetActive(!isOut);
+            if (outIndicatorRoot != null) outIndicatorRoot.SetActive(isOut);
+        }
+
+        public void HideInOutIndicator()
+        {
+            if (inIndicatorRoot != null) inIndicatorRoot.SetActive(false);
+            if (outIndicatorRoot != null) outIndicatorRoot.SetActive(false);
+        }
+    }
+}

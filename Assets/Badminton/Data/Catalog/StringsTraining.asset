@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 638848212, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: StringsTraining
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enable: 1
+  consumable: 1
+  image: {fileID: 21300000, guid: b40a3dbacb6e0b7499a1405a370f5dfd, type: 2}
+  imageAlt: {fileID: 0}
+  id: strings_training
+  productName: strings_training_title
+  productType: Strings
+  info: training_strings_info
+  icon2D: {fileID: 1709254077376921, guid: 2bf1892311f668247860ebf78af0295a, type: 2}
+  renderPrefab: {fileID: 1709254077376921, guid: 900b9026019d26e44b1bb97bbfd84a94, type: 2}
+  effectTitle: gadget_effect_bonus
+  gadgetEffectDescription: training_strings_info_effect
+  gadgetCategory: 2
+  rarity: 0
+  gadgetTags:
+  - {fileID: 11400000, guid: c3d27f977a79d61478de65e6d1758c18, type: 2}
+  defaultOwned: 0
+  availabilityIndex: 1
+  lockInStoreIfNotOwned: 0
+  lockReason:

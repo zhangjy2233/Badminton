@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1523646309, guid: 48301a3268fe8bb34e8d379d4c5bdb21, type: 3}
+  m_Name: VFXSettings
+  m_EditorClassIdentifier:
+  systemModules: []
+  allVfx:
+  - vfxId: shot_vfx
+    vfx: {fileID: 1709254077376921, guid: e32ca2baa454d294aa23218a6236e916, type: 2}
+    preloadAmount: 2
+  - vfxId: smash_shot_vfx
+    vfx: {fileID: 1709254077376921, guid: 5f2fa2c1db3f53f4c92ede7fa4a21ffc, type: 2}
+    preloadAmount: 2
+  vfxAnchors: []

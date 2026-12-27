@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1819036515, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: P - Drone K2
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enable: 1
+  consumable: 1
+  image: {fileID: 21300000, guid: fb7aff94f5443534a8a68717fb7a6231, type: 2}
+  imageAlt: {fileID: 0}
+  id: bag_drone_k2
+  productName: K2 Drone
+  productType:
+  info: back_description_done_k2
+  icon2D: {fileID: 0}
+  renderPrefab: {fileID: 1709254077376921, guid: 5a02743154b356548a855ac2e7015834, type: 2}
+  storeCategory: 5
+  defaultOwned: 0
+  hideInStoreIfNotOwned: 0
+  lockInStoreIfNotOwned: 1
+  lockReason: lock_reason_back_drone_k2
+  compatibleNewNotif: 0
+  ThemeTags:
+  ColorTags: 0000000002000000
+  rarity: 2
+  order: 0
+  equipmentPrefab: {fileID: 0, guid: 0000000deadbeef15deadf00d0000000, type: 2}
+  equipmentPrefabRef:
+    m_AssetGUID: 460c3254a30f635438682c0eb50ef88b
+    m_SubObjectName:
+    m_SubObjectType:
+  hideHairs: 0

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -123886446, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: Elite Starter Pack Section
+  m_EditorClassIdentifier:
+  useSoForDisable: 0
+  disabled: 0
+  enableSo: {fileID: 0}
+  showType: 0
+  id: elite_starter_pack
+  sectionName: elite_starter_pack
+  spaceBefore: 0
+  spaceAfter: 0
+  detailsPrefab: {fileID: 0}
+  sectionType: {fileID: 11400000, guid: 03e6641665e4f0143a019c56e6f82c5f, type: 2}
+  buyable: {fileID: 11400000, guid: 8e0abb88eb98db04b95d52f5b3538e75, type: 2}
+  buyableOnce: 1
+  tamponMainMessage:
+  tamponSecondaryMessage:
+  hideProductsIndexes:
+  requiredFeatureId: gadgets
+  minUnlockedAtTrophies: 1201
+  linkedTimedOfferId: super_starter_pack_offer

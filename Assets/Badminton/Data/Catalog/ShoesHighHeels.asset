@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1193474575, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: ShoesHighHeels
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enable: 1
+  consumable: 1
+  image: {fileID: 21300000, guid: 4d79786dc71d0a143ac21902fcdc4ebc, type: 2}
+  imageAlt: {fileID: 0}
+  id: shoes_high_heels
+  productName: shoes_high_heels_title
+  productType: Shoes
+  info: high_heels_shoes_info
+  icon2D: {fileID: 1709254077376921, guid: 0e1b5a845d0d07947ba9f55a085ce447, type: 2}
+  renderPrefab: {fileID: 1709254077376921, guid: 189f8abce2915c14984760ef5158d7d2, type: 2}
+  effectTitle: gadget_effect_bonus
+  gadgetEffectDescription: high_heels_shoes_info_effect
+  gadgetCategory: 0
+  rarity: 3
+  gadgetTags: []
+  defaultOwned: 0
+  availabilityIndex: 4
+  lockInStoreIfNotOwned: 0
+  lockReason:

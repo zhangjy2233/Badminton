@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 978497632, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: Reward Shoes Rollers
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enabled: 1
+  defaultAmount: 1
+  randomAmount: 0
+  min: 1
+  max: 1
+  identifier: reward_shoes_rollers
+  rewardName: shoes_rollers_title
+  description: rollers_shoes_info
+  unit:
+  values: []
+  <Rarity>k__BackingField: 4
+  icon: {fileID: 21300000, guid: c7bc0c1762734904f9e2a29dc8e89e4c, type: 2}
+  reward2DIcon: {fileID: 1709254077376921, guid: 4246bde69f0f34e4291c9489c6f6dbb9, type: 2}
+  rewardPrefab: {fileID: 1709254077376921, guid: 329bb952ae216c24fa39cf21ce736f26, type: 2}
+  collectSound: {fileID: 0}
+  isAvailable: 1
+  obtainedAmount: 0
+  useConsumableData: 1
+  useConsumableDescription: 1
+  hasBonusRewards: 0
+  product: {fileID: 11400000, guid: dc5ee402284e2904c93bac96a791c71f, type: 2}
+  useGadgetData: 1
+  gadgetSo: {fileID: 11400000, guid: 1b036372534457b439c1a1ccaceabb97, type: 2}

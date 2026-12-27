@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -996534038, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: Gadget Reward Super Rare New Or Owned
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enabled: 1
+  defaultAmount: 1
+  randomAmount: 0
+  min: 1
+  max: 1
+  identifier: gadget_reward_superrare_new_or_owned
+  rewardName:
+  description:
+  unit:
+  values: []
+  <Rarity>k__BackingField: 2
+  icon: {fileID: 0}
+  reward2DIcon: {fileID: 0}
+  rewardPrefab: {fileID: 0}
+  collectSound: {fileID: 0}
+  isAvailable: 1
+  obtainedAmount: 0
+  type: 0
+  noMatchOutcomes:
+  - outcome: 1
+    probabilityWeight: 1
+    fallbackOutcome: 2
+  - outcome: 2
+    probabilityWeight: 1
+    fallbackOutcome: 0
+  - outcome: 0
+    probabilityWeight: 1
+    fallbackOutcome: 1

@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1246296292, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: DrinkMilkUpgrade
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes: 2d01100000004f006e0055007000670072006100640065005500700064006100740065006400
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  product: {fileID: 11400000, guid: 3a99dc1889fedc649a20dcecc39a10a4, type: 2}
+  overrideProductPrefab: {fileID: 0}
+  price:
+    amount: 0
+    defaultCurrency: 0
+    currencyName: 4
+  freeQuantity: 0
+  enable: 1
+  unlockable: {fileID: 0}
+  synchronizeSaveKey: 1
+  differentDescriptionOnMax: 0
+  maxDescription:
+  copyProductDescription: 1
+  upgradeDescription:
+  order: 0
+  defaultLevel: 1
+  hasMaxLevel: 1
+  saveBetweenSessions: 1
+  maxLevel: 13
+  save_key: drink_milk
+  values:
+  - name: amount_of_points
+    value:
+      expression:
+      defaultValue: 0
+      preCalculatedSize: 13
+      preCalculatedValues:
+      - 0
+      - 0
+      - 1
+      - 2
+      - 2
+      - 3
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      floatingPointPrecision: 1
+    hideInGame: 0
+    upgradeType: 1
+  priceValue:
+    expression:
+    defaultValue: 0
+    preCalculatedSize: 0
+    preCalculatedValues:
+    floatingPointPrecision: 1
+  currencyName: 0
+  gadgetDetails: []

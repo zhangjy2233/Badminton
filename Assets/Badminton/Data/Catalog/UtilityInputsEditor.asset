@@ -1,0 +1,1301 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1761550702, guid: 12a7db719fd75ad3a99ffad9d5243c9b, type: 3}
+  m_Name: UtilityInputsEditor
+  m_EditorClassIdentifier:
+  decisionStrategyEnum: 2
+  defaultActionCoolDown: 0.05
+  configRandomAmongBest:
+    DefaultActionIndex: -1
+    TopPercentage: 0.5
+    UseWeights: 0
+  configRandomAmongBestBucket:
+    DefaultActionIndex: 0
+    BucketNames:
+    - hit
+    - idle
+    - movement
+    - serve_hit
+    - serve_idle
+    TopPercentage: 0
+    topPercentageContextVariableKey:
+    topPercentageCurve:
+    - time: 0
+      value: 1
+      inTangent: 0
+      outTangent: 0
+    - time: 0.8
+      value: 1
+      inTangent: 0
+      outTangent: 0
+    - time: 1
+      value: 0
+      inTangent: 0
+      outTangent: 0
+    UseWeights: 0
+    maxDifferenceSelection: 0
+  keysProvider: {fileID: 11400000, guid: 96b9df02e04d7054299612915ccd06f9, type: 2}
+  utilityActionInputs:
+  - actionName:
+      name: idle
+    probability: 1
+    overrideActionCooldown: 0
+    actionCooldown: 0
+    weight: 1
+    buckets:
+    - playing
+    - idle
+    decisionFactorCurves:
+    - key: shuttlecock_low
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: -0.7006118
+          outSlope: -0.7006118
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.0659824
+        - serializedVersion: 3
+          time: 1
+          value: 0.1
+          inSlope: 0.11477153
+          outSlope: 0.11477153
+          weightedMode: 0
+          inWeight: 0.08211142
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - key: distance_to_perfect_shoot
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0.2
+          inSlope: 0
+          outSlope: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - key: shuttlecock_out_distance
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: 27.949602
+          outSlope: 27.949602
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.035019454
+        - serializedVersion: 3
+          time: 0.033733234
+          value: 30
+          inSlope: 200.27753
+          outSlope: 20.656466
+          weightedMode: 0
+          inWeight: 0.91289663
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1.0019531
+          value: 50
+          inSlope: -0
+          outSlope: -0
+          weightedMode: 0
+          inWeight: 0.10486113
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    parameters: []
+  - actionName:
+      name: replace_center
+    probability: 1
+    overrideActionCooldown: 0
+    actionCooldown: 0
+    weight: 1
+    buckets:
+    - playing
+    - movement
+    decisionFactorCurves:
+    - key: far_from_center
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: -0.0019454956
+          value: 0.010173798
+          inSlope: 17.33014
+          outSlope: 17.33014
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.051311377
+        - serializedVersion: 3
+          time: 0.13609949
+          value: 0.99965703
+          inSlope: 0.0024813067
+          outSlope: 0.0024813067
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.15999477
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0.00039699607
+          outSlope: 0.00039699607
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - key: last_shoot_age
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: -0.0019454956
+          value: 0.010173798
+          inSlope: 0
+          outSlope: 1.9719795
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.5
+          value: 1
+          inSlope: 1.9719795
+          outSlope: 0.0024813067
+          weightedMode: 0
+          inWeight: 0.13759749
+          outWeight: 0.15999477
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - key: is_next_player_to_shoot
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: -1
+          outSlope: -1
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 0
+          inSlope: -1
+          outSlope: -1
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - key: match_difficulty_curve
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0.0026245117
+          inSlope: 0.026578562
+          outSlope: 0.026578562
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.09824047
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0.9973755
+          outSlope: 0.9973755
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    parameters: []
+  - actionName:
+      name: long_left
+    probability: 1
+    overrideActionCooldown: 0
+    actionCooldown: 0
+    weight: 1
+    buckets:
+    - playing
+    - hit
+    decisionFactorCurves:
+    - key: distance_with_shoot_zone
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.95
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 0
+          inSlope: -19.999996
+          outSlope: -19.999996
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - key: shuttlecock_failing
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: 1
+          outSlope: 1
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 2
+          inSlope: 1
+          outSlope: 1
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - key: shuttlecock_low
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1.0026245
+          inSlope: 0.29677328
+          outSlope: 0.29677328
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.079178885
+        - serializedVersion: 3
+          time: 1
+          value: 2
+          inSlope: 3.2188787
+          outSlope: 3.2188787
+          weightedMode: 0
+          inWeight: 0.03812319
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - key: distance_to_perfect_shoot
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0.8
+          inSlope: 0
+          outSlope: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.39868036
+          value: 0.9979058
+          inSlope: 0
+          outSlope: -4.4453554
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.034381825
+        - serializedVersion: 3
+          time: 0.42461643
+          value: 0.2
+          inSlope: -30.764334
+          outSlope: Infinity
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 0.2
+          inSlope: 0
+          outSlope: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - key: opponent_far_from_left
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0.2
+          inSlope: 0.8
+          outSlope: 0.8
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0.8
+          outSlope: 0.8
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - key: opponent_far_from_net
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0.2
+          inSlope: 1.8883722
+          outSlope: 1.8883722
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.101890974
+        - serializedVersion: 3
+          time: 0.5007353
+          value: 0.9994971
+          inSlope: 0.07894105
+          outSlope: 0.07894105
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 0.2
+          inSlope: -2.0525756
+          outSlope: -2.0525756
+          weightedMode: 0
+          inWeight: 0.094015926
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - key: last_shoot_age
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0.2
+          inSlope: 0.8
+          outSlope: 0.8
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0.8
+          outSlope: 0.8
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    parameters: []
+  - actionName:
+      name: long_right
+    probability: 1
+    overrideActionCooldown: 0
+    actionCooldown: 0
+    weight: 1
+    buckets:
+    - playing
+    - hit
+    decisionFactorCurves:
+    - key: distance_with_shoot_zone
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.95
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 0
+          inSlope: -19.999996
+          outSlope: -19.999996
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - key: shuttlecock_failing
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: 1
+          outSlope: 1
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 2
+          inSlope: 1
+          outSlope: 1
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - key: shuttlecock_low
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: -0.030781439
+          outSlope: -0.030781439
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.08504399
+        - serializedVersion: 3
+          time: 1
+          value: 2
+          inSlope: 2.4867241
+          outSlope: 2.4867241
+          weightedMode: 0
+          inWeight: 0.04105574
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - key: distance_to_perfect_shoot
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0.8
+          inSlope: 0
+          outSlope: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.39868036
+          value: 0.9979058
+          inSlope: 0
+          outSlope: -4.4453554
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.034381825
+        - serializedVersion: 3
+          time: 0.45247898
+          value: 0.2
+          inSlope: -14.831345
+          outSlope: Infinity
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 0.2
+          inSlope: 0
+          outSlope: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - key: opponent_far_from_right
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0.2
+          inSlope: 0.8
+          outSlope: 0.8
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0.8
+          outSlope: 0.8
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - key: opponent_far_from_net
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0.2
+          inSlope: 1.8883722
+          outSlope: 1.8883722
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.101890974
+        - serializedVersion: 3
+          time: 0.5007353
+          value: 0.9994971
+          inSlope: 0.07894105
+          outSlope: 0.07894105
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 0.2
+          inSlope: -2.0525756
+          outSlope: -2.0525756
+          weightedMode: 0
+          inWeight: 0.094015926
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - key: last_shoot_age
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 1
+          outSlope: 1
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 1
+          outSlope: 1
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    parameters: []
+  - actionName:
+      name: short_left
+    probability: 1
+    overrideActionCooldown: 0
+    actionCooldown: 0
+    weight: 1
+    buckets:
+    - playing
+    - hit
+    decisionFactorCurves:
+    - key: distance_with_shoot_zone
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.95
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 0
+          inSlope: -19.999996
+          outSlope: -19.999996
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - key: distance_to_perfect_shoot
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0.8
+          inSlope: 0
+          outSlope: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.39868036
+          value: 0.9979058
+          inSlope: 0
+          outSlope: -4.4453554
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.034381825
+        - serializedVersion: 3
+          time: 0.45247898
+          value: 0.2
+          inSlope: -14.831345
+          outSlope: Infinity
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 0.2
+          inSlope: 0
+          outSlope: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - key: opponent_far_from_net
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0.2
+          inSlope: 2.0342052
+          outSlope: 2.0342052
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.048387095
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0.1298447
+          outSlope: 0.1298447
+          weightedMode: 0
+          inWeight: 0.080645144
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - key: opponent_far_from_left
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0.2
+          inSlope: 0.8
+          outSlope: 0.8
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0.8
+          outSlope: 0.8
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - key: last_shoot_age
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 1
+          outSlope: 1
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 1
+          outSlope: 1
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    parameters: []
+  - actionName:
+      name: short_right
+    probability: 1
+    overrideActionCooldown: 0
+    actionCooldown: 0
+    weight: 1
+    buckets:
+    - playing
+    - hit
+    decisionFactorCurves:
+    - key: distance_with_shoot_zone
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.95
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 0
+          inSlope: -19.999996
+          outSlope: -19.999996
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - key: distance_to_perfect_shoot
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0.8
+          inSlope: 0
+          outSlope: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.39868036
+          value: 0.9979058
+          inSlope: 0
+          outSlope: -4.4453554
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.034381825
+        - serializedVersion: 3
+          time: 0.45247898
+          value: 0.2
+          inSlope: -14.831345
+          outSlope: Infinity
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 0.2
+          inSlope: 0
+          outSlope: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - key: opponent_far_from_net
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0.2
+          inSlope: 2.0342052
+          outSlope: 2.0342052
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.048387095
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0.1298447
+          outSlope: 0.1298447
+          weightedMode: 0
+          inWeight: 0.080645144
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - key: opponent_far_from_right
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 1
+          outSlope: 1
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 1
+          outSlope: 1
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - key: last_shoot_age
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 1
+          outSlope: 1
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 1
+          outSlope: 1
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    parameters: []
+  - actionName:
+      name: idle_serve
+    probability: 1
+    overrideActionCooldown: 0
+    actionCooldown: 0
+    weight: 1
+    buckets:
+    - serve
+    - serve_idle
+    decisionFactorCurves:
+    - key: serve_duration
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: -3.4084883
+          outSlope: -3.4084883
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.046692606
+        - serializedVersion: 3
+          time: 1
+          value: 0.0026550293
+          inSlope: 2.2238906E-05
+          outSlope: 2.2238906E-05
+          weightedMode: 0
+          inWeight: 0.11284047
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    parameters: []
+  - actionName:
+      name: serve_middle
+    probability: 0.5
+    overrideActionCooldown: 0
+    actionCooldown: 0
+    weight: 1
+    buckets:
+    - serve
+    - serve_hit
+    decisionFactorCurves:
+    - key: serve_duration
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.2
+          value: 0
+          inSlope: -0
+          outSlope: 3.4459443
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.044260696
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0.020049974
+          outSlope: 0.020049974
+          weightedMode: 0
+          inWeight: 0.16536966
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    parameters: []
+  - actionName:
+      name: serve_long_right
+    probability: 1
+    overrideActionCooldown: 0
+    actionCooldown: 0
+    weight: 1
+    buckets:
+    - serve
+    - serve_hit
+    decisionFactorCurves:
+    - key: serve_duration
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.2
+          value: 0
+          inSlope: -0
+          outSlope: 3.4459443
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.044260696
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0.020049974
+          outSlope: 0.020049974
+          weightedMode: 0
+          inWeight: 0.16536966
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    parameters: []
+  - actionName:
+      name: serve_long_left
+    probability: 1
+    overrideActionCooldown: 0
+    actionCooldown: 0
+    weight: 1
+    buckets:
+    - serve
+    - serve_hit
+    decisionFactorCurves:
+    - key: serve_duration
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.2
+          value: 0
+          inSlope: -0
+          outSlope: 3.4459443
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.044260696
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0.020049974
+          outSlope: 0.020049974
+          weightedMode: 0
+          inWeight: 0.16536966
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    parameters: []
+  - actionName:
+      name: serve_short_left
+    probability: 1
+    overrideActionCooldown: 0
+    actionCooldown: 0
+    weight: 1
+    buckets:
+    - serve
+    - serve_hit
+    decisionFactorCurves:
+    - key: serve_duration
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.2
+          value: 0
+          inSlope: -0
+          outSlope: 3.4459443
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.044260696
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0.020049974
+          outSlope: 0.020049974
+          weightedMode: 0
+          inWeight: 0.16536966
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - key: normalized_technique
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 1
+          outSlope: 1
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 1
+          outSlope: 1
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    parameters: []
+  - actionName:
+      name: serve_short_right
+    probability: 1
+    overrideActionCooldown: 0
+    actionCooldown: 0
+    weight: 1
+    buckets:
+    - serve
+    - serve_hit
+    decisionFactorCurves:
+    - key: serve_duration
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.2
+          value: 0
+          inSlope: -0
+          outSlope: 3.4459443
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.044260696
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0.020049974
+          outSlope: 0.020049974
+          weightedMode: 0
+          inWeight: 0.16536966
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - key: normalized_technique
+      weight: 1
+      value:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 1
+          outSlope: 1
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 1
+          outSlope: 1
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    parameters: []
+  parameters:
+  - key: replace_center_precision
+    value: 1
+    contextVariableMultipliers: []
+    contextVariableMultipliersJson: []
+  - key:
+    value: 0
+    contextVariableMultipliers: []
+    contextVariableMultipliersJson: []
+  jsonOutput: v2_bot_easy

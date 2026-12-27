@@ -1,0 +1,299 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1891890460, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: Bag Epic
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enabled: 1
+  defaultAmount: 1
+  randomAmount: 0
+  min: 1
+  max: 1
+  identifier: bag_epic
+  rewardName: Epic Bag
+  description: Contains random items
+  unit:
+  values: []
+  <Rarity>k__BackingField: 3
+  icon: {fileID: 21300000, guid: 7cca441a4c634a44fa3c36c28d04134b, type: 2}
+  reward2DIcon: {fileID: 1709254077376921, guid: 20537e6f4886dc1439d5248ed4983c4b, type: 2}
+  rewardPrefab: {fileID: 1709254077376921, guid: efbc2867859669747856b8921d0e7b2e, type: 2}
+  collectSound: {fileID: 0}
+  isAvailable: 1
+  obtainedAmount: 0
+  revealPrefab: {fileID: 114884547391421755, guid: efbc2867859669747856b8921d0e7b2e, type: 2}
+  rollBasedProbability: 1
+  rewards:
+  - reward: {fileID: 11400000, guid: 19835d592d5a72446bb1813d3a748b9c, type: 2}
+    probability: 1
+    overrideAmount: 1
+    amount: 48
+    overrideValues: 0
+    values: []
+  - reward: {fileID: 11400000, guid: 71d1a5f74f2492d41819d47f0faa560e, type: 2}
+    probability: 1
+    overrideAmount: 1
+    amount: 16
+    overrideValues: 0
+    values:
+    - amount: 20
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 40
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 80
+      defaultCurrency: 0
+      currencyName: 10
+  - reward: {fileID: 11400000, guid: f4210a6de055a7446b9147de033b6fc6, type: 2}
+    probability: 1
+    overrideAmount: 1
+    amount: 6
+    overrideValues: 0
+    values: []
+  - reward: {fileID: 11400000, guid: c115c8427271fb7488dab02838557569, type: 2}
+    probability: 0.06
+    overrideAmount: 1
+    amount: 2
+    overrideValues: 0
+    values: []
+  - reward: {fileID: 11400000, guid: 19835d592d5a72446bb1813d3a748b9c, type: 2}
+    probability: 0.12
+    overrideAmount: 1
+    amount: 72
+    overrideValues: 0
+    values: []
+  - reward: {fileID: 11400000, guid: 71d1a5f74f2492d41819d47f0faa560e, type: 2}
+    probability: 0.06
+    overrideAmount: 1
+    amount: 32
+    overrideValues: 0
+    values: []
+  - reward: {fileID: 11400000, guid: f4210a6de055a7446b9147de033b6fc6, type: 2}
+    probability: 0.04
+    overrideAmount: 1
+    amount: 12
+    overrideValues: 0
+    values: []
+  - reward: {fileID: 11400000, guid: 496eb409ccc165444afa6c8ea07e2da2, type: 2}
+    probability: 0.01
+    overrideAmount: 1
+    amount: 2
+    overrideValues: 0
+    values: []
+  - reward: {fileID: 11400000, guid: 1937a6dd43f940548a06f6843af16fbf, type: 2}
+    probability: 1
+    overrideAmount: 0
+    amount: 1
+    overrideValues: 0
+    values: []
+  useValuesFromRemoteConfig: 1
+  bagType: 0
+  preReward:
+  - reward: {fileID: 11400000, guid: 38f67ef5e278f1a48a939b65d3f2c443, type: 2}
+    probability: 0.18
+    overrideAmount: 1
+    amount: 32
+    overrideValues: 0
+    values:
+    - amount: 20
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 40
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 80
+      defaultCurrency: 0
+      currencyName: 10
+  - reward: {fileID: 11400000, guid: aedd1f9805e270048bacc777713d82e8, type: 2}
+    probability: 0.083
+    overrideAmount: 1
+    amount: 10
+    overrideValues: 0
+    values:
+    - amount: 20
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 40
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 80
+      defaultCurrency: 0
+      currencyName: 10
+  - reward: {fileID: 11400000, guid: 0075ffe6afb383544ba2e52c52e6fc1e, type: 2}
+    probability: 0.002
+    overrideAmount: 1
+    amount: 2
+    overrideValues: 0
+    values:
+    - amount: 20
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 40
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 80
+      defaultCurrency: 0
+      currencyName: 10
+  - reward: {fileID: 11400000, guid: f4210a6de055a7446b9147de033b6fc6, type: 2}
+    probability: 0.738
+    overrideAmount: 1
+    amount: 8
+    overrideValues: 0
+    values:
+    - amount: 20
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 40
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 80
+      defaultCurrency: 0
+      currencyName: 10
+  bonusRewardRollBasedProbability: 0
+  bonusReward:
+  - reward: {fileID: 11400000, guid: 9ea30b8a24ff1a246a0f8e68b352a764, type: 2}
+    probability: 0.1
+    overrideAmount: 0
+    amount: 1
+    overrideValues: 0
+    values: []
+    rvProbability: 1
+    hideDiamonds: 1
+  - reward: {fileID: 11400000, guid: 6ed41736a75e8a0488274dfbf8c5401b, type: 2}
+    probability: 0.1
+    overrideAmount: 0
+    amount: 1
+    overrideValues: 1
+    values:
+    - amount: 40
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 60
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 120
+      defaultCurrency: 0
+      currencyName: 10
+    rvProbability: 0.5
+    hideDiamonds: 0
+  - reward: {fileID: 11400000, guid: f4210a6de055a7446b9147de033b6fc6, type: 2}
+    probability: 0.1
+    overrideAmount: 1
+    amount: 18
+    overrideValues: 1
+    values:
+    - amount: 108
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 216
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 324
+      defaultCurrency: 0
+      currencyName: 10
+    rvProbability: 0.5
+    hideDiamonds: 0
+  - reward: {fileID: 11400000, guid: c115c8427271fb7488dab02838557569, type: 2}
+    probability: 0.1
+    overrideAmount: 1
+    amount: 6
+    overrideValues: 1
+    values:
+    - amount: 490
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 640
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 970
+      defaultCurrency: 0
+      currencyName: 10
+    rvProbability: 0
+    hideDiamonds: 0
+  - reward: {fileID: 11400000, guid: 38f67ef5e278f1a48a939b65d3f2c443, type: 2}
+    probability: 0.15
+    overrideAmount: 1
+    amount: 96
+    overrideValues: 1
+    values:
+    - amount: 135
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 216
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 324
+      defaultCurrency: 0
+      currencyName: 10
+    rvProbability: 0.5
+    hideDiamonds: 0
+  - reward: {fileID: 11400000, guid: aedd1f9805e270048bacc777713d82e8, type: 2}
+    probability: 0.15
+    overrideAmount: 1
+    amount: 36
+    overrideValues: 1
+    values:
+    - amount: 570
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 860
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 1290
+      defaultCurrency: 0
+      currencyName: 10
+    rvProbability: 0
+    hideDiamonds: 0
+  - reward: {fileID: 11400000, guid: 0075ffe6afb383544ba2e52c52e6fc1e, type: 2}
+    probability: 0.15
+    overrideAmount: 1
+    amount: 10
+    overrideValues: 1
+    values:
+    - amount: 2280
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 3400
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 4870
+      defaultCurrency: 0
+      currencyName: 10
+    rvProbability: 0
+    hideDiamonds: 0
+  - reward: {fileID: 11400000, guid: bf117607fc221c74196f173dc7917552, type: 2}
+    probability: 0
+    overrideAmount: 0
+    amount: 1
+    overrideValues: 1
+    values:
+    - amount: 900
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 1100
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 1400
+      defaultCurrency: 0
+      currencyName: 10
+    rvProbability: 1
+    hideDiamonds: 0
+  useAreaMultiplier: 1

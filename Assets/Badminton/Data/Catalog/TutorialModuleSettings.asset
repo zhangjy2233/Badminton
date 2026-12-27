@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1994507790, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: TutorialModuleSettings
+  m_EditorClassIdentifier:
+  showTutorialDefault: 0
+  disableTutorialInEditor: 1
+  tutoBotData: {fileID: 11400000, guid: f7bcc634b00e15042bf69c86d1453ef5, type: 2}

@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 978497632, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: Reward Shoes Oceanic
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enabled: 1
+  defaultAmount: 1
+  randomAmount: 0
+  min: 1
+  max: 1
+  identifier: reward_shoes_oceanic
+  rewardName: shoes_oceanic_title
+  description: oceanic_shoes_info
+  unit:
+  values: []
+  <Rarity>k__BackingField: 3
+  icon: {fileID: 21300000, guid: 4c957d2ac2ade0e43b4add60d47195b6, type: 2}
+  reward2DIcon: {fileID: 1709254077376921, guid: 6056900343563db44af78fb5e224cd0a, type: 2}
+  rewardPrefab: {fileID: 1709254077376921, guid: 5bd97cbc335ae2040b481131d0a0804c, type: 2}
+  collectSound: {fileID: 0}
+  isAvailable: 1
+  obtainedAmount: 0
+  useConsumableData: 1
+  useConsumableDescription: 1
+  hasBonusRewards: 0
+  product: {fileID: 11400000, guid: 9e848050730ec1d439b81967a5ced64d, type: 2}
+  useGadgetData: 1
+  gadgetSo: {fileID: 11400000, guid: 91f08c00de16f8548b44cbfbecc7e944, type: 2}

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 783934149, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: DrinkJuicyPower
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enable: 1
+  consumable: 1
+  image: {fileID: 21300000, guid: f53011b2cf7bf64428e753df03fc57d7, type: 2}
+  imageAlt: {fileID: 0}
+  id: drink_juicy
+  productName: drink_juicy_title
+  productType: Drinks
+  info: juicy_power_drink_info
+  icon2D: {fileID: 1709254077376921, guid: fed5faaf23c30bc4391d6012a9cef75b, type: 2}
+  renderPrefab: {fileID: 1709254077376921, guid: 722380030751a8e408d150e93a6a5767, type: 2}
+  effectTitle: gadget_effect_bonus
+  gadgetEffectDescription: juicy_power_drink_info_effect
+  gadgetCategory: 1
+  rarity: 0
+  gadgetTags:
+  - {fileID: 11400000, guid: 92211534794456c43b66e7f5579268ed, type: 2}
+  defaultOwned: 0
+  availabilityIndex: 1
+  lockInStoreIfNotOwned: 0
+  lockReason:

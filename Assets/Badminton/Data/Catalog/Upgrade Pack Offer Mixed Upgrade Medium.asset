@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -161211390, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: Upgrade Pack Offer Mixed Upgrade Medium
+  m_EditorClassIdentifier:
+  overrideOfferPopUpPrefab: {fileID: 114924050743934937, guid: e651e6c2e68867542996de01249885e6, type: 2}
+  overrideOfferShopPrefab: {fileID: 114571718729274231, guid: 874bd30c781c6d84e8d77de86f1b7e70, type: 2}
+  popUpLocalPosition: {x: 0, y: -75, z: 0}
+  overrideOfferSideButton:
+  - {fileID: 114470112387431263, guid: 4611c33dbb47df34dad7f7abba808989, type: 2}
+  enabled: {fileID: 0}
+  reduceAmount: 0
+  product: {fileID: 11400000, guid: 1e22450186b833c47bdc7949686a2bdb, type: 2}
+  DefaultTitle: offer_mixed_upgrade_pack_offer_medium_title
+  DefaultDescription: offer_mixed_upgrade_pack_offer_medium_description
+  DefaultBottomPartDescription: offer_mixed_upgrade_pack_offer_medium_description

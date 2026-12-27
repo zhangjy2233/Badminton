@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -161211390, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: Daily Rewards Offer
+  m_EditorClassIdentifier:
+  overrideOfferPopUpPrefab: {fileID: 114801075752484240, guid: 812fa790ebcc1f04f82ac9456fb1c1f6, type: 2}
+  overrideOfferShopPrefab: {fileID: 114801075752484240, guid: 812fa790ebcc1f04f82ac9456fb1c1f6, type: 2}
+  popUpLocalPosition: {x: 0, y: -75, z: 0}
+  overrideOfferSideButton:
+  - {fileID: 114313026266067498, guid: 4f713b7ddeb496f48a462460012490b8, type: 2}
+  enabled: {fileID: 0}
+  reduceAmount: 0
+  product: {fileID: 11400000, guid: fee68e2b8ef44264dbd8a613ab34c07c, type: 2}
+  DefaultTitle: daily_reward_title
+  DefaultDescription:
+  DefaultBottomPartDescription:

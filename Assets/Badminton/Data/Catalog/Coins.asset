@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1571105905, guid: 271ffc8acf60d6c23b8f0e9ddb1b6f39, type: 3}
+  m_Name: Coins
+  m_EditorClassIdentifier:
+  currencyName: 0
+  uniqueKey: coin
+  description: Coins
+  defaultOwnedAmount: 0
+  defaultEditorOwnedAmount: 0
+  currentLevelCollectedAmount: 1359000
+  currencyIconGameObject: {fileID: 1709254077376921, guid: 763dc634fed97624f9ff5d797a65bc67, type: 2}
+  currencyIcon: {fileID: 21300000, guid: cf843eab51a5eed4598e0b242de6d996, type: 2}
+  gainSound: {fileID: 8300000, guid: e7d19959e4dc32b418c5f7338a4a9bfd, type: 3}
+  playGainSoundOnce: 1
+  collectSound: {fileID: 8300000, guid: 90d3da02868b9324c8336179ff5f3207, type: 3}

@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 978497632, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: Reward Shoes Messenger
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enabled: 1
+  defaultAmount: 1
+  randomAmount: 0
+  min: 1
+  max: 1
+  identifier: reward_shoes_messenger
+  rewardName: shoes_messenger_title
+  description: messenger_shoes_info
+  unit:
+  values: []
+  <Rarity>k__BackingField: 2
+  icon: {fileID: 21300000, guid: d96607a22f7050a45ae4dca202de7bba, type: 2}
+  reward2DIcon: {fileID: 1709254077376921, guid: 1209f7510bca1fc4d8cb59e8f9361646, type: 2}
+  rewardPrefab: {fileID: 1709254077376921, guid: 69502dc3e1c2a194da8b590c5e0446d1, type: 2}
+  collectSound: {fileID: 0}
+  isAvailable: 1
+  obtainedAmount: 0
+  useConsumableData: 1
+  useConsumableDescription: 1
+  hasBonusRewards: 0
+  product: {fileID: 11400000, guid: e584a0380966db445a9a4195028a67b3, type: 2}
+  useGadgetData: 1
+  gadgetSo: {fileID: 11400000, guid: c597cdb2048b29f4193ea800219837a2, type: 2}

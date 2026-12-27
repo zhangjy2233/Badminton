@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1989908105, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: ShoesMessengerTriggerDecorator
+  m_EditorClassIdentifier:
+  subTriggerSo: {fileID: 11400000, guid: de7ee74f6a410d54c9a0bb9e19af5ee4, type: 2}
+  amountOfPoints:
+    expression: 0
+    defaultValue: 0
+    preCalculatedSize: 0
+    preCalculatedValues: []
+    floatingPointPrecision: 0
+    valuesFromGadgetUpgradeId: amount_of_points
+  canBeTriggeredOnlyOnInactive: 0

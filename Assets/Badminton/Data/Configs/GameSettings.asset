@@ -1,0 +1,326 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -67603668, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: GameSettings
+  m_EditorClassIdentifier:
+  systemModules:
+  - {fileID: 11400000, guid: 7ef4dd0897a94264aa6eefad6a62afcf, type: 2}
+  - {fileID: 11400000, guid: dca7a877258ab5e459941a4c716dff29, type: 2}
+  - {fileID: 11400000, guid: 47091092574d35340b8b299383cd4d51, type: 2}
+  - {fileID: 11400000, guid: f45990b25d4b4ac42b04ea9200ac701f, type: 2}
+  - {fileID: 11400000, guid: 8d3066a4c8718c749a194cc97ecf863e, type: 2}
+  - {fileID: 11400000, guid: 8f6dc60ce4061904b800b6f2780a4bcc, type: 2}
+  - {fileID: 11400000, guid: fcbefb1483423224cb0f33970aaac759, type: 2}
+  - {fileID: 11400000, guid: 5a2e1f88a4370dc4da8461a8e387669f, type: 2}
+  - {fileID: 11400000, guid: 86dede82a360dc94185e1b1a19f443f5, type: 2}
+  - {fileID: 11400000, guid: cc7399b0d4ec908429bb45a6924f11d4, type: 2}
+  homeSceneName:
+    m_AssetGUID: 6b35fe0a4edab495c8d06271d55f885f
+    m_SubObjectName:
+    m_SubObjectType:
+  tutorialSceneName:
+    m_AssetGUID: 99c9720ab356a0642a771bea13969a05
+    m_SubObjectName:
+    m_SubObjectType:
+  gameScene:
+    m_AssetGUID: 99c9720ab356a0642a771bea13969a05
+    m_SubObjectName:
+    m_SubObjectType:
+  adminDefaultSettings:
+    swipeDurationDetection: 0.2
+    swipeSensitivity: 0.75
+    maxDownSwipeSpeed: 500
+    swipeDownSensitivityReduction: 0.15
+    minSwipeTotalSpeedDuration: 0.05
+    maxSwipeTotalSpeedDuration: 0.4
+    minSwipeDist: 0.01
+    maxSwipeDist: 2
+    minSwipeSpeed: 0.5
+    maxSwipeSpeed: 1000
+    minSwipe: 0.01
+    maxSwipe: 10
+    shuttleCockSpeed: 1.15
+    smashSpeedAmount: 0.4
+    perfectSpeedAmount: 0.2
+    goodSpeedAmount: 0
+    failSpeedAmount: 0.1
+    fetchAllQuests: 0
+    simulateSeasonEndsIn: 0
+    enablePrecision: 0
+    enableGadgetUtils: 0
+    enableQuestsAndAchievementUtils: 0
+    gameplayDebugger: 0
+    utilityDebugger: 0
+    disableAdditiveScenes: 0
+    playerStats:
+      Endurance: 0
+      EnduranceConsumption: 1
+      EnduranceMinRegen: 5
+      EnduranceMaxRegen: 30
+      AgilitySpeed: 0
+      AgilityThrowDuration: 0
+      LobSpeed: 0
+      PrecisionEfficiency: 0
+      SabotageCancellationChance: 0
+      SabotageMultiplier: 0
+      LobDistanceFarRatio: 0.7
+      LobDistanceNearRatio: 1
+      SmashSpeed: 0
+      DropShotSpeed: 0
+      DropShotNearEfficiency: 0.8
+      DropShotFarEfficiency: 0.8
+      DiagsEfficiency: 0.2
+      ThrowEfficiencyRatio: 0.7
+      ServeShortEfficiencyRatio: 0
+      PerfectRangeMin: 0
+      PerfectRangeMax: 0
+      GoodRangeMin: 0
+      GoodRangeMax: 0
+    enemyStats:
+      Endurance: 0
+      EnduranceConsumption: 1
+      EnduranceMinRegen: 5
+      EnduranceMaxRegen: 30
+      AgilitySpeed: 0
+      AgilityThrowDuration: 0
+      LobSpeed: 0
+      PrecisionEfficiency: 0
+      SabotageCancellationChance: 0
+      SabotageMultiplier: 0
+      LobDistanceFarRatio: 0.7
+      LobDistanceNearRatio: 1
+      SmashSpeed: 0
+      DropShotSpeed: 0
+      DropShotNearEfficiency: 0.8
+      DropShotFarEfficiency: 0.8
+      DiagsEfficiency: 0.2
+      ThrowEfficiencyRatio: 0.7
+      ServeShortEfficiencyRatio: 0
+      PerfectRangeMin: 0
+      PerfectRangeMax: 0
+      GoodRangeMin: 0
+      GoodRangeMax: 0
+  utilityInputsFallback: {fileID: 11400000, guid: 9525948f98253f14fa0a186ccd11108c, type: 2}
+  utilityStrategySo: {fileID: 11400000, guid: 55cf1c4fe8d6a16469e74ed7843e44a8, type: 2}
+  serveMaxDuration: 10
+  PlayerPropertiesDatas:
+  - key: default
+    value: {fileID: 11400000, guid: 9eaae165f6938144fbecef164805b9be, type: 2}
+  - key: varation_1
+    value: {fileID: 11400000, guid: 26c0e678fa3f6014ead4dcb5252eece6, type: 2}
+  customizableMixedConfig:
+    defaultCharacter: {fileID: 11400000, guid: 76e5818b6af38f44785fc209e98a6293, type: 2}
+    defaultTopCloth: {fileID: 11400000, guid: 3c1f6e5d55deae94a98966586799d24d, type: 2}
+    defaultBottomCloth: {fileID: 11400000, guid: 7ae0dd9a8aa78b24d91db524cdd8fe6f, type: 2}
+    defaultHeadEquipment: {fileID: 11400000, guid: becb4909932264f42b814f9470bc93e1, type: 2}
+    defaultBackEquipment: {fileID: 11400000, guid: 88a7bc9ea2b187041993922f4e9a9fec, type: 2}
+    defaultRacketEquipment: {fileID: 11400000, guid: 2ceef610973a1b84e88df2af45567d58, type: 2}
+    weightPerRarity:
+    - key: 0
+      value: 100
+    - key: 1
+      value: 50
+    - key: 2
+      value: 35
+    - key: 3
+      value: 25
+    - key: 4
+      value: 10
+    - key: -1
+      value: 1
+    - key: 5
+      value: 0
+    globalProductWeightOverrides:
+    - product: {fileID: 11400000, guid: 73e021376ba070b43bf6e40267792f7c, type: 2}
+      weightMultiplier: 0
+    - product: {fileID: 11400000, guid: fd8e77bee1d53af4cb8072e8d2f0da85, type: 2}
+      weightMultiplier: 0
+    - product: {fileID: 11400000, guid: 4c86e682b8886f042a0d1d75b6a7ad61, type: 2}
+      weightMultiplier: 0
+    - product: {fileID: 11400000, guid: d0a80a67e1d091b44acf04cc6e12a020, type: 2}
+      weightMultiplier: 0
+    - product: {fileID: 11400000, guid: 86d8bdee95a5b914eb866a0c4845ee3f, type: 2}
+      weightMultiplier: 0
+    - product: {fileID: 11400000, guid: 52c75639f5155314385dfe0e8e785c0f, type: 2}
+      weightMultiplier: 0
+    - product: {fileID: 11400000, guid: 4456d104012a1fc4a8bdb716be8a78f0, type: 2}
+      weightMultiplier: 0
+    - product: {fileID: 11400000, guid: 18c8bac83028d134bb2e5a1f5e57b312, type: 2}
+      weightMultiplier: 0
+    perLeagueCustomizable:
+    - independentProbabilities: 1
+      multiplyByLeagueProgress: 1
+      characterSpecific: 1
+      characterProbability: 0.02
+      characters:
+      - customizationProduct: {fileID: 11400000, guid: 6c1d3c69831280e4794f54670614bd57, type: 2}
+        chance: 0.3
+      topClothSpecific: 0
+      topClothProbability: 0.1
+      topCloth: []
+      bottomClothSpecific: 0
+      bottomClothProbability: 0.1
+      bottomCloth: []
+      headEquipmentSpecific: 0
+      headEquipmentProbability: 0.1
+      head: []
+      backEquipmentSpecific: 0
+      backEquipmentProbability: 0.1
+      back: []
+      racketEquipmentSpecific: 0
+      racketEquipmentProbability: 0.1
+      rackets: []
+      productWeightOverrides:
+      - product: {fileID: 11400000, guid: 14da1a3aab1aa5246a0cd35140b09bea, type: 2}
+        weightMultiplier: 0
+    - independentProbabilities: 1
+      multiplyByLeagueProgress: 0
+      characterSpecific: 0
+      characterProbability: 0.35
+      characters: []
+      topClothSpecific: 0
+      topClothProbability: 0.15
+      topCloth: []
+      bottomClothSpecific: 0
+      bottomClothProbability: 0.15
+      bottomCloth: []
+      headEquipmentSpecific: 0
+      headEquipmentProbability: 0.15
+      head: []
+      backEquipmentSpecific: 0
+      backEquipmentProbability: 0.15
+      back: []
+      racketEquipmentSpecific: 0
+      racketEquipmentProbability: 0.15
+      rackets: []
+      productWeightOverrides:
+      - product: {fileID: 11400000, guid: 14da1a3aab1aa5246a0cd35140b09bea, type: 2}
+        weightMultiplier: 0
+    - independentProbabilities: 1
+      multiplyByLeagueProgress: 0
+      characterSpecific: 0
+      characterProbability: 0.35
+      characters: []
+      topClothSpecific: 0
+      topClothProbability: 0.4
+      topCloth: []
+      bottomClothSpecific: 0
+      bottomClothProbability: 0.4
+      bottomCloth: []
+      headEquipmentSpecific: 0
+      headEquipmentProbability: 0.4
+      head: []
+      backEquipmentSpecific: 0
+      backEquipmentProbability: 0.2
+      back: []
+      racketEquipmentSpecific: 0
+      racketEquipmentProbability: 0.4
+      rackets: []
+      productWeightOverrides:
+      - product: {fileID: 11400000, guid: 14da1a3aab1aa5246a0cd35140b09bea, type: 2}
+        weightMultiplier: 0
+    - independentProbabilities: 1
+      multiplyByLeagueProgress: 0
+      characterSpecific: 0
+      characterProbability: 0.8
+      characters: []
+      topClothSpecific: 0
+      topClothProbability: 0.8
+      topCloth: []
+      bottomClothSpecific: 0
+      bottomClothProbability: 0.8
+      bottomCloth: []
+      headEquipmentSpecific: 0
+      headEquipmentProbability: 0.8
+      head: []
+      backEquipmentSpecific: 0
+      backEquipmentProbability: 0.8
+      back: []
+      racketEquipmentSpecific: 0
+      racketEquipmentProbability: 0.8
+      rackets: []
+      productWeightOverrides:
+      - product: {fileID: 11400000, guid: 14da1a3aab1aa5246a0cd35140b09bea, type: 2}
+        weightMultiplier: 0
+    - independentProbabilities: 1
+      multiplyByLeagueProgress: 0
+      characterSpecific: 0
+      characterProbability: 0.95
+      characters: []
+      topClothSpecific: 0
+      topClothProbability: 0.95
+      topCloth: []
+      bottomClothSpecific: 0
+      bottomClothProbability: 0.95
+      bottomCloth: []
+      headEquipmentSpecific: 0
+      headEquipmentProbability: 0.95
+      head: []
+      backEquipmentSpecific: 0
+      backEquipmentProbability: 0.95
+      back: []
+      racketEquipmentSpecific: 0
+      racketEquipmentProbability: 0.95
+      rackets: []
+      productWeightOverrides:
+      - product: {fileID: 11400000, guid: 14da1a3aab1aa5246a0cd35140b09bea, type: 2}
+        weightMultiplier: 0.2
+  serviceZoneDimensions: {x: 2.87, y: 0.05, z: 4.72}
+  serviceZoneCenter: {x: 1.41, y: 0, z: 4.34}
+  terrainDimensions: {x: 5.67, y: 0.05, z: 6.66}
+  terrainCenter: {x: 0, y: 0, z: 3.37}
+  tapToMoveServeZoneReducer: 0.9
+  tapToMoveTerrainWidthMultiplier: 1
+  terrainSwipeTargetDimensions: {x: 5.5, y: 0.05, z: 6.32}
+  terrainSwipeTargetCenter: {x: 0, y: 0, z: 3.47}
+  lobProgression:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: -0.002532959
+      inSlope: 0.75318897
+      outSlope: 0.75318897
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.9999924
+      value: 0.7506503
+      inSlope: 0.75318897
+      outSlope: 0.75318897
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  shuttleFloorHitWidth: 0.1
+  shuttleFloorHitWidthTolerance: 0.01
+  scoreDifferenceTrophyMultiplier:
+    Min: 1
+    Max: 2
+  inverseServiceOrder: 0
+  presentationDelay: 0.2
+  overrideEntryState: Presentation
+  showTapToContinueDelay: 1.5
+  scoreDuration: 2
+  lookInOutDuration: 0.5
+  alternateIcons:
+  - {fileID: 11400000, guid: 6a7d925b33ba54544abf7ed4971b6562, type: 2}
+  - {fileID: 11400000, guid: 28111dc2326a5004c82fb2eec106c716, type: 2}
+  - {fileID: 11400000, guid: 17011e446c0d7944b9a487a757a7f7b6, type: 2}
+  - {fileID: 11400000, guid: 69026e3994118d34aa8b61b249f93b75, type: 2}
+  - {fileID: 11400000, guid: 5e1c386b1ffa83c4dad696b647653822, type: 2}
+  - {fileID: 11400000, guid: f1d354ac415e1fe4db57dcecde740813, type: 2}
+  - {fileID: 11400000, guid: 7bbc8d25780f992468d840c9a26880a0, type: 2}
+  - {fileID: 11400000, guid: bbf3e83b40ab82e419309dcc5aeee876, type: 2}

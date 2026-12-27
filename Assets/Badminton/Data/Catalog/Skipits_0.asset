@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1571105905, guid: 271ffc8acf60d6c23b8f0e9ddb1b6f39, type: 3}
+  m_Name: Skipits
+  m_EditorClassIdentifier:
+  currencyName: 12
+  uniqueKey: skipits
+  description: Skip'its
+  defaultOwnedAmount: 0
+  defaultEditorOwnedAmount: 0
+  currentLevelCollectedAmount: 14
+  currencyIconGameObject: {fileID: 1709254077376921, guid: 1862b3384cc9b87469a28621758b7c93, type: 2}
+  currencyIcon: {fileID: 21300000, guid: ff8b0fadd08603a48a59ebea938931b8, type: 2}
+  gainSound: {fileID: 8300000, guid: 8753bfaa45f754246ba7cd32b5e63590, type: 3}
+  playGainSoundOnce: 1
+  collectSound: {fileID: 8300000, guid: 1fb3df5b0f2e411409b99d740544c90a, type: 3}

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -919570403, guid: 271ffc8acf60d6c23b8f0e9ddb1b6f39, type: 3}
+  m_Name: Cosmetic Packs Section V3
+  m_EditorClassIdentifier:
+  useSoForDisable: 0
+  disabled: 0
+  enableSo: {fileID: 0}
+  showType: 0
+  id: cosmetic_packs
+  sectionName: shop_cosmetic_packs
+  spaceBefore: 0
+  spaceAfter: 0
+  detailsPrefab: {fileID: 0}
+  sectionType: {fileID: 11400000, guid: a333169a99112a34c8e47b38540a5c19, type: 2}
+  packs:
+  - {fileID: 11400000, guid: 9ccb5ac88e1c3d549b442263237c76a2, type: 2}
+  - {fileID: 11400000, guid: 7a94df4b1430fa74981bcf936fff7c0a, type: 2}
+  - {fileID: 11400000, guid: 4e493af925756a54da1339aed6a46b5c, type: 2}
+  - {fileID: 11400000, guid: 9897b9c485b49034cadf4cb98eaa661e, type: 2}
+  - {fileID: 11400000, guid: 4025c410d1263a645813c6e3c91d7b1b, type: 2}
+  - {fileID: 11400000, guid: 113c8be0da181ef4584d4a5ae0b36056, type: 2}

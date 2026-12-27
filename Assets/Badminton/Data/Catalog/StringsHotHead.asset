@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 638848212, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: StringsHotHead
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enable: 1
+  consumable: 1
+  image: {fileID: 21300000, guid: b1b081376b29c0d49962b91a5513e705, type: 2}
+  imageAlt: {fileID: 0}
+  id: strings_hothead
+  productName: strings_hothead_title
+  productType: Strings
+  info: hothead_strings_info
+  icon2D: {fileID: 1709254077376921, guid: b7705c123879a2f49989afad6baab03a, type: 2}
+  renderPrefab: {fileID: 1709254077376921, guid: 600ddd97873676c4ea14143ab7fcb253, type: 2}
+  effectTitle: gadget_effect_bonus
+  gadgetEffectDescription: hothead_strings_info_effect
+  gadgetCategory: 2
+  rarity: 2
+  gadgetTags:
+  - {fileID: 11400000, guid: 287167ff9382d4648806c239d88ba0ec, type: 2}
+  - {fileID: 11400000, guid: 3a29071d1e7b1304b9ef9bf64b1be677, type: 2}
+  defaultOwned: 0
+  availabilityIndex: 1
+  lockInStoreIfNotOwned: 0
+  lockReason:

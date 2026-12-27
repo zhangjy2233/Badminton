@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1193474575, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: ShoesKing
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enable: 1
+  consumable: 1
+  image: {fileID: 21300000, guid: 45fd58467a47ea745ab689be6c1d1999, type: 2}
+  imageAlt: {fileID: 0}
+  id: shoes_king
+  productName: shoes_king_title
+  productType: Shoes
+  info: king_shoes_info
+  icon2D: {fileID: 1709254077376921, guid: 33d41f5bdb9e17748b20abfff42e9e63, type: 2}
+  renderPrefab: {fileID: 1709254077376921, guid: bab081e2fc731a841a175bb60c426717, type: 2}
+  effectTitle: gadget_effect_bonus
+  gadgetEffectDescription: king_shoes_info_effect
+  gadgetCategory: 0
+  rarity: 3
+  gadgetTags: []
+  defaultOwned: 0
+  availabilityIndex: 0
+  lockInStoreIfNotOwned: 0
+  lockReason:

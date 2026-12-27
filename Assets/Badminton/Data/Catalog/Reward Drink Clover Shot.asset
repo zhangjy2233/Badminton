@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 978497632, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: Reward Drink Clover Shot
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enabled: 1
+  defaultAmount: 1
+  randomAmount: 0
+  min: 1
+  max: 1
+  identifier: reward_drink_clover
+  rewardName: drink_clover_title
+  description: clover_shot_drink_info
+  unit:
+  values: []
+  <Rarity>k__BackingField: 2
+  icon: {fileID: 21300000, guid: e7c334feb59677141a9580522c1e3fe9, type: 2}
+  reward2DIcon: {fileID: 1709254077376921, guid: b843b39f78a19c94cbbf1f1d0472c211, type: 2}
+  rewardPrefab: {fileID: 1709254077376921, guid: 2b2b9f08b7603ed4cb7e97c0e6f0fb19, type: 2}
+  collectSound: {fileID: 0}
+  isAvailable: 1
+  obtainedAmount: 64
+  useConsumableData: 1
+  useConsumableDescription: 1
+  hasBonusRewards: 0
+  product: {fileID: 11400000, guid: a3094dd6e8295084083a6da13b2b4817, type: 2}
+  useGadgetData: 1
+  gadgetSo: {fileID: 11400000, guid: 0f5203cfb5629dc42b4ad57f7162cb1e, type: 2}

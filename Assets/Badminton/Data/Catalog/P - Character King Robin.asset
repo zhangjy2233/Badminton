@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 669452940, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: P - Character King Robin
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enable: 1
+  consumable: 0
+  image: {fileID: 21300000, guid: 2f8d0c4088da52542a3081cdf1d446ab, type: 2}
+  imageAlt: {fileID: 21300000, guid: ff83aa7cc99b33349a1196ce27e89d17, type: 2}
+  id: character_king_robin
+  productName: King Robin
+  productType:
+  info: character_description_king_robin
+  icon2D: {fileID: 0}
+  renderPrefab: {fileID: 1709254077376921, guid: 5a02743154b356548a855ac2e7015834, type: 2}
+  storeCategory: 0
+  defaultOwned: 0
+  hideInStoreIfNotOwned: 0
+  lockInStoreIfNotOwned: 0
+  lockReason:
+  compatibleNewNotif: 0
+  ThemeTags:
+  ColorTags:
+  rarity: 4
+  order: 0
+  characterPrefabRef:
+    m_AssetGUID: b42f3bfcb7ab74945b767ee1066240da
+    m_SubObjectName:
+    m_SubObjectType:
+  linkedAccessories:
+  - {fileID: 11400000, guid: 2fc14fe43666de240a3ecdcc7e113824, type: 2}
+  - {fileID: 11400000, guid: 00d29ea7074ec0e43a1fa6aae44b1232, type: 2}
+  - {fileID: 11400000, guid: 96bb88c130de2404aab695de0b81d68f, type: 2}
+  genre: 0
+  variants:
+  - {fileID: 11400000, guid: f99e56a458dc5444891e4a134a9320fd, type: 2}
+  baseCharacter: {fileID: 0}
+  lockedCategories: 0100000002000000
+  lockedAccessories:
+  - {fileID: 11400000, guid: 0614edea047792841b6b5096c8df7c4b, type: 2}
+  - {fileID: 11400000, guid: 73e021376ba070b43bf6e40267792f7c, type: 2}
+  - {fileID: 11400000, guid: dfe6a6c0362a11348ae337bff1a6e985, type: 2}
+  - {fileID: 11400000, guid: 9c80c3d905be8ff4fbcc2cd12b8bbb1a, type: 2}

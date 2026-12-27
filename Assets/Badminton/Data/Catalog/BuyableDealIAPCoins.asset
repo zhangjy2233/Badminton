@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1249011201, guid: 271ffc8acf60d6c23b8f0e9ddb1b6f39, type: 3}
+  m_Name: BuyableDealIAPCoins
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  product: {fileID: 11400000, guid: b1ec398a78f328d4e82b6e27a32f54cb, type: 2}
+  overrideProductPrefab: {fileID: 1709254077376921, guid: 036afdbce0ce8104f9169df779184e64, type: 2}
+  iapProduct: {fileID: 11400000, guid: 0b36983b77ed8764982d85a61a4924e4, type: 2}
+  fallbackErrorPrice:
+    amount: 9
+    defaultCurrency: 0
+    currencyName: 11

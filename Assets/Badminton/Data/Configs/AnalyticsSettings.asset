@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -783257605, guid: 50c046274a500480ebfcecf60141c3ac, type: 3}
+  m_Name: AnalyticsSettings
+  m_EditorClassIdentifier:
+  systemModules: []
+  userAgeLimit: 16
+  gameAnalyticsPrefab: {fileID: 1709254077376921, guid: e19f60b346b084142a1495fd186bb2f5, type: 2}
+  plugins:
+  - _classRef: Analytics.Plugins.MatchEndedAnalytics, Smash.Scripts
+  - _classRef: Runtime.Feature.Analytics.Plugins.ProgressionAnalytics, Smash.Scripts
+  - _classRef: BlueMonkeyStudio.Systems.Analytics.Runtime.Plugins.CurrencyAnalyticsUnoptimized, BlueMonkeyStudio.Analytics
+  - _classRef: BlueMonkeyStudio.Systems.Analytics.Runtime.Plugins.AdsAnalytics, BlueMonkeyStudio.Analytics
+  - _classRef: Runtime.Feature.Analytics.Plugins.StoreShopAnalytics, Smash.Scripts
+  - _classRef: Runtime.Feature.Analytics.Plugins.ScreenAnalytics, Smash.Scripts
+  - _classRef: Runtime.Feature.Analytics.Plugins.EventAnalytics, Smash.Scripts
+  - _classRef: Runtime.Feature.Analytics.Plugins.RatingAnalytics, Smash.Scripts

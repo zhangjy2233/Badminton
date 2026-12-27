@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -600996128, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: EventModuleSettings
+  m_EditorClassIdentifier:
+  eventCardPrefabs:
+  - key: 0
+    value: {fileID: 1709254077376921, guid: 757e2641de508dc4fb288ec58456b9a8, type: 2}
+  - key: 1
+    value: {fileID: 1709254077376921, guid: e2bd5e22c24edf64ba04323ff2d5597a, type: 2}
+  - key: 2
+    value: {fileID: 1709254077376921, guid: 37512ba64898ee54c86dedcc8895e1e1, type: 2}
+  - key: 3
+    value: {fileID: 1709254077376921, guid: 0073f995126404f44a5a6f89f12607b7, type: 2}
+  - key: 4
+    value: {fileID: 1709254077376921, guid: 43de9835e69b5974f8a9ebc3e2f8d3bf, type: 2}
+  comingSoonEventCardPrefabs:
+  - key: 4
+    value: {fileID: 1709254077376921, guid: db94d11a1abe2fe40862b3b7c4eb912b, type: 2}
+  eventSprites:
+  - key: 0
+    value: {fileID: 1709254077376921, guid: 90f64497e0e3a514d98d839e66db0af7, type: 2}
+  - key: 1
+    value: {fileID: 1709254077376921, guid: f8267386834b6ba44ab05aa589b3da41, type: 2}
+  - key: 2
+    value: {fileID: 1709254077376921, guid: e67c374722bb7fe4285252b897d2d7d5, type: 2}
+  scenePerEvent:
+  - key: 0
+    value:
+      m_AssetGUID: 5dd540d535cf37847928f2e30fba9d11
+      m_SubObjectName:
+      m_SubObjectType:
+  - key: 1
+    value:
+      m_AssetGUID: b6d082d907de5964ea4f9a0cc085df07
+      m_SubObjectName:
+      m_SubObjectType:
+  goldenShuttleSkinIconsAtlas:
+    m_AssetGUID: 6c86c0b7f64894b99b1babb7c93b8ef4
+    m_SubObjectName:
+    m_SubObjectType:

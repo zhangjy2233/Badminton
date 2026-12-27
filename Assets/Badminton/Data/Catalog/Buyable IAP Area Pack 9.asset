@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1249011201, guid: 271ffc8acf60d6c23b8f0e9ddb1b6f39, type: 3}
+  m_Name: Buyable IAP Area Pack 9
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  product: {fileID: 11400000, guid: 1602715a5cb52f140aefe4ca58c0bf37, type: 2}
+  overrideProductPrefab: {fileID: 1709254077376921, guid: 6928a86596bef684a9cf77c6e9076569, type: 2}
+  iapProduct: {fileID: 11400000, guid: 2bd510e73d1048848aa5dba3e1f2abb3, type: 2}
+  fallbackErrorPrice:
+    amount: 9
+    defaultCurrency: 0
+    currencyName: 11

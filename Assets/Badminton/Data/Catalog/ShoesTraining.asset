@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1193474575, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: ShoesTraining
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enable: 1
+  consumable: 1
+  image: {fileID: 21300000, guid: d9075bf89cdc4d4499fe8f5ef849911e, type: 2}
+  imageAlt: {fileID: 0}
+  id: shoes_training
+  productName: shoes_training_title
+  productType: Shoes
+  info: training_strings_info
+  icon2D: {fileID: 1709254077376921, guid: c2885c7c6c4d2b849a2907b40184e0a3, type: 2}
+  renderPrefab: {fileID: 1709254077376921, guid: b934fedbe30992c43967446dbd1c402b, type: 2}
+  effectTitle: gadget_effect_bonus
+  gadgetEffectDescription: training_strings_info_effect
+  gadgetCategory: 0
+  rarity: 0
+  gadgetTags:
+  - {fileID: 11400000, guid: f5e4cf8526045eb48a2b33d6e7b2a8bf, type: 2}
+  defaultOwned: 0
+  availabilityIndex: 0
+  lockInStoreIfNotOwned: 0
+  lockReason:

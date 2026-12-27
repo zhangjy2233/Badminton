@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -161211390, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: Area Pack 3 Offer
+  m_EditorClassIdentifier:
+  overrideOfferPopUpPrefab: {fileID: 114094320201520353, guid: a0f4548e8474e65468ed2651a22cf8bb, type: 2}
+  overrideOfferShopPrefab: {fileID: 114693062532245359, guid: 5dd29e64d44f3814091a647fd6f51d5c, type: 2}
+  popUpLocalPosition: {x: 0, y: -75, z: 0}
+  overrideOfferSideButton:
+  - {fileID: 114470112387431263, guid: 6e5f485f0842ff64481a1ccc918cab9e, type: 2}
+  enabled: {fileID: 0}
+  reduceAmount: 0
+  product: {fileID: 11400000, guid: 005eb2945373e2a4cb795877b0c7965e, type: 2}
+  DefaultTitle: area_pack_tokyo
+  DefaultDescription: offer_area_pack_3_offer_area_unlocked_2_description
+  DefaultBottomPartDescription:

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -496056133, guid: 271ffc8acf60d6c23b8f0e9ddb1b6f39, type: 3}
+  m_Name: Skip It Area Pack 6
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enable: 1
+  consumable: 1
+  product: {fileID: 11400000, guid: 90f70e613649d4b4e931515aed113ed6, type: 2}
+  quantityId: skipits_area_pack_6
+  overrideName: 0
+  productName:
+  overrideImage: 1
+  image: {fileID: 21300000, guid: ff8b0fadd08603a48a59ebea938931b8, type: 2}
+  renderingPrefab: {fileID: 0}
+  UIPrefab: {fileID: 1709254077376921, guid: 824b0f809e572a245890d766f75c2e34, type: 2}
+  <Quantity>k__BackingField: 5

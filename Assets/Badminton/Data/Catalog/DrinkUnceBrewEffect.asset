@@ -1,0 +1,168 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -943634811, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: DrinkUnceBrewEffect
+  m_EditorClassIdentifier:
+  target: 0
+  trigger: {fileID: 11400000, guid: 9ced87b55e0a661428ff6cbc9b63246b, type: 2}
+  isCumulative: 0
+  isSabotage: 0
+  randomValues:
+  - isPositive: 1
+    weight:
+      expression: 0
+      defaultValue: 70
+      preCalculatedSize: 0
+      preCalculatedValues: []
+      floatingPointPrecision: 0
+      valuesFromGadgetUpgradeId: bonus_chances
+    stats:
+    - Stat: 0
+      Value:
+        expression: 0
+        defaultValue: 0
+        preCalculatedSize: 0
+        preCalculatedValues:
+        - 0
+        - 0
+        - 0.5
+        - 0.5
+        - 0.5
+        - 0.5
+        - 0.5
+        - 0.5
+        - 0.5
+        - 0.5
+        - 0.5
+        - 0.5
+        - 0.5
+        floatingPointPrecision: 1
+        valuesFromGadgetUpgradeId: bonus
+  - isPositive: 1
+    weight:
+      expression: 0
+      defaultValue: 70
+      preCalculatedSize: 0
+      preCalculatedValues: []
+      floatingPointPrecision: 1
+      valuesFromGadgetUpgradeId: bonus_chances
+    stats:
+    - Stat: 1
+      Value:
+        expression:
+        defaultValue: 0
+        preCalculatedSize: 0
+        preCalculatedValues: []
+        floatingPointPrecision: 1
+        valuesFromGadgetUpgradeId: bonus
+  - isPositive: 1
+    weight:
+      expression: 0
+      defaultValue: 70
+      preCalculatedSize: 0
+      preCalculatedValues: []
+      floatingPointPrecision: 1
+      valuesFromGadgetUpgradeId: bonus_chances
+    stats:
+    - Stat: 2
+      Value:
+        expression:
+        defaultValue: 0
+        preCalculatedSize: 0
+        preCalculatedValues: []
+        floatingPointPrecision: 1
+        valuesFromGadgetUpgradeId: bonus
+  - isPositive: 1
+    weight:
+      expression: 0
+      defaultValue: 70
+      preCalculatedSize: 0
+      preCalculatedValues: []
+      floatingPointPrecision: 1
+      valuesFromGadgetUpgradeId: bonus_chances
+    stats:
+    - Stat: 3
+      Value:
+        expression:
+        defaultValue: 0
+        preCalculatedSize: 0
+        preCalculatedValues: []
+        floatingPointPrecision: 1
+        valuesFromGadgetUpgradeId: bonus
+  - isPositive: 0
+    weight:
+      expression: 0
+      defaultValue: 30
+      preCalculatedSize: 0
+      preCalculatedValues: []
+      floatingPointPrecision: 1
+      valuesFromGadgetUpgradeId: malus_chances
+    stats:
+    - Stat: 0
+      Value:
+        expression:
+        defaultValue: 0
+        preCalculatedSize: 0
+        preCalculatedValues: []
+        floatingPointPrecision: 1
+        valuesFromGadgetUpgradeId: malus
+  - isPositive: 0
+    weight:
+      expression:
+      defaultValue: 30
+      preCalculatedSize: 0
+      preCalculatedValues: []
+      floatingPointPrecision: 1
+      valuesFromGadgetUpgradeId: malus_chances
+    stats:
+    - Stat: 1
+      Value:
+        expression:
+        defaultValue: 0
+        preCalculatedSize: 0
+        preCalculatedValues: []
+        floatingPointPrecision: 1
+        valuesFromGadgetUpgradeId: malus
+  - isPositive: 0
+    weight:
+      expression: 0
+      defaultValue: 30
+      preCalculatedSize: 0
+      preCalculatedValues: []
+      floatingPointPrecision: 1
+      valuesFromGadgetUpgradeId: malus_chances
+    stats:
+    - Stat: 2
+      Value:
+        expression:
+        defaultValue: 0
+        preCalculatedSize: 0
+        preCalculatedValues: []
+        floatingPointPrecision: 1
+        valuesFromGadgetUpgradeId: malus
+  - isPositive: 0
+    weight:
+      expression: 0
+      defaultValue: 30
+      preCalculatedSize: 0
+      preCalculatedValues: []
+      floatingPointPrecision: 1
+      valuesFromGadgetUpgradeId: malus_chances
+    stats:
+    - Stat: 3
+      Value:
+        expression: 0
+        defaultValue: 0
+        preCalculatedSize: 0
+        preCalculatedValues: []
+        floatingPointPrecision: 1
+        valuesFromGadgetUpgradeId: malus

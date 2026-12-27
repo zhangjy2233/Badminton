@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1571105905, guid: 271ffc8acf60d6c23b8f0e9ddb1b6f39, type: 3}
+  m_Name: SkillPoints
+  m_EditorClassIdentifier:
+  currencyName: 6
+  uniqueKey: skill_point
+  description: Skill Points
+  defaultOwnedAmount: 0
+  defaultEditorOwnedAmount: 3
+  currentLevelCollectedAmount: 1131
+  currencyIconGameObject: {fileID: 1709254077376921, guid: edf993592ac533a41a5fb9fb04a9c80e, type: 2}
+  currencyIcon: {fileID: 21300000, guid: 3cf148be3e9bf1f44bf89d8cd4335f26, type: 2}
+  gainSound: {fileID: 8300000, guid: 321d2b941e2c60f4585ee9bd28a9d4ae, type: 3}
+  playGainSoundOnce: 1
+  collectSound: {fileID: 8300000, guid: 3c42faee3a398284499fe56d0ad89df9, type: 3}

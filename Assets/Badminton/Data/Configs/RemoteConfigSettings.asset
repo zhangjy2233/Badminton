@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -104228346, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: RemoteConfigSettings
+  m_EditorClassIdentifier:
+  systemModules: []
+  useDefaultDevBuild: 1
+  useLocalProviderInEditor: 1
+  currentRemoteConfigProvider: 1
+  buildResourceRemoteConfigPath: RemoteConfigs/iOS/Build/defaultValues.json
+  buildRemoteConfigPath: Assets/SystemDependencies/RemoteConfigs/iOS/Build/defaultValues.json
+  localResourcesRemoteConfigPath: RemoteConfigs/iOS/remote_config.json
+  buildResourceRemoteConfigPathAndroid: RemoteConfigs/Android/Build/defaultValues.json
+  buildRemoteConfigPathAndroid: Assets/SystemDependencies/RemoteConfigs/Android/Build/defaultValues.json
+  localResourcesRemoteConfigPathAndroid: RemoteConfigs/Android/remote_config.json
+  defaultFileName: remote_config
+  cacheVersion: 3.5.0
+  s3LocationProd: https://smash-remoteconfig.nyc3.digitaloceanspaces.com
+  s3LocationDev: https://smash-remoteconfig-dev.nyc3.digitaloceanspaces.com
+  s3LocationProdAndroid: https://smash-remoteconfig.nyc3.digitaloceanspaces.com
+  s3LocationDevAndroid: https://smash-remoteconfig-dev.nyc3.digitaloceanspaces.com
+  alwaysCacheAtRuntime: 1
+  cacheExpirationMinutesProd: 20
+  cacheExpirationMinutesDev: 2
+  timeoutConfigReady: 10
+  gameAnalyticsPathConfigKey: rc_path
+  <AllRemoteConfigs>k__BackingField:
+  - {fileID: 11400000, guid: 92bc1ba2e870f944aa70adf92398df4f, type: 2}
+  - {fileID: 11400000, guid: b40394bad83b08e49bcce5dca7374dd5, type: 2}
+  - {fileID: 11400000, guid: e4a1b57b24ee3404daea9c31f516d021, type: 2}
+  - {fileID: 11400000, guid: a58c536a8b520474dbf12ea564d5e9ba, type: 2}
+  - {fileID: 11400000, guid: 527342e07eba4ff4c97f668c9cecd3e7, type: 2}
+  - {fileID: 11400000, guid: 9254aa4663f826e479db4f9b1d109338, type: 2}
+  - {fileID: 11400000, guid: 5faa0bbaa0f2086429813b5e49cb9ac0, type: 2}
+  - {fileID: 11400000, guid: 2f73eb970fdf6cd46ab25bd62d5a3687, type: 2}
+  - {fileID: 11400000, guid: e846e3e7d28072e4087c6bcf1515a80c, type: 2}
+  - {fileID: 11400000, guid: 621f0c2f2ca5492458042412e5b27d15, type: 2}
+  - {fileID: 11400000, guid: 4a0eba39dff6c7c49bc1369e6792a135, type: 2}
+  - {fileID: 11400000, guid: 169c1e7b0a08df241b024688350a5118, type: 2}
+  - {fileID: 11400000, guid: ce1dfb0699f5096489ce90a887a79d41, type: 2}
+  - {fileID: 11400000, guid: 85e77b690556faa43b5a14af252053e2, type: 2}
+  - {fileID: 11400000, guid: f6928789fd8dda342a68115b586871ad, type: 2}
+  - {fileID: 11400000, guid: ae543ae3fc25543469cf6c0e2010b4ba, type: 2}
+  - {fileID: 11400000, guid: 0fafb2c91745f604ab6f0ddb6cd68779, type: 2}
+  - {fileID: 11400000, guid: 2335cd373a760944aa112021f888f76f, type: 2}
+  - {fileID: 11400000, guid: 1d738fdb285c8714aa4b0c139d233b7b, type: 2}
+  - {fileID: 11400000, guid: 3397c2852ee00aa4e8b8c2a5f6214936, type: 2}
+  - {fileID: 11400000, guid: 4c8af2f097b271b4296c97a97143b01c, type: 2}
+  - {fileID: 11400000, guid: f7bcc634b00e15042bf69c86d1453ef5, type: 2}
+  DefaultRemoteConfigAndroid: {fileID: 4900000, guid: 08446858568455740b806a193121f453, type: 3}
+  DefaultRemoteConfigBuildFileAndroid: {fileID: 4900000, guid: 925b402cfb1cabd4583180361f5a4b53, type: 3}
+  DefaultRemoteConfigIOS: {fileID: 4900000, guid: 5c1d66587779e7948bb33210e681fe2a, type: 3}
+  DefaultRemoteConfigBuildFileIOS: {fileID: 4900000, guid: 3f226b7edb8e2dc4493f831436fc44e8, type: 3}

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -445349023, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: ShoesFlameGadget
+  m_EditorClassIdentifier:
+  upgrade: {fileID: 11400000, guid: 9b4f466add0eaa449adad693edf37a48, type: 2}
+  overrideOwnWeight: 0
+  ownWeight:
+    expression:
+    defaultValue: 0
+    preCalculatedSize: 0
+    preCalculatedValues:
+    floatingPointPrecision: 1
+  usageWeight:
+    expression:
+    defaultValue: 0
+    preCalculatedSize: 0
+    preCalculatedValues:
+    floatingPointPrecision: 1
+  effects:
+  - {fileID: 11400000, guid: a39622c68cc0b244da824fa31e8f1f1e, type: 2}
+  inGameShowTriggerCount: 0

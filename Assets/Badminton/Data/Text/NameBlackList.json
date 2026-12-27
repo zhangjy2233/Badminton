@@ -1,0 +1,94 @@
+{
+  "forbiddenWords": [
+    {
+      "Lang": "en",
+      "Obscenity": [
+        "fuck","f*ck","f**k","f***","f****","sh*t","sh**","sh*t","s**t","bitch","bi*ch","bi**h","bi***","b*tch","b1tch","asshole","a$$hole","a**hole","a$$","a**","a*s","a55","a5s","cunt","c*nt","c**t","cu*t","k*nt","dick","d*ck","d**k","di*k","d!ck","d1ck","pussy","pu$$y","pu**y","p*ssy","p*$$y","bastard","b*stard","ba*tard","b@stard","b4stard","damn","d*mn","d*mn","hell","h*ll","h**l","slut","s*ut","sl*t","s1ut","s|ut","s!ut","whore","wh*re","wh**e","wh0re","dildo","d*ldo","dil*o","vibrator","v*brator","porn","p*rn","p**n","p0rn","pr0n","xxx","x*x","nude","n*d","n**e","n00d","blowjob","bl*wjob","cum","c*m","c**","c*um","c*m","tits","t*ts","t**s","t1ts","t!ts","boobs","b**bs","jizz","j*zz","wank","w*nk","boner","b*ner","clit","c*it","cock","c*ck","prick","p*ick","p**ck","piss","p*ss","crap","cr*p","balls","b*lls","douche","d*uche","fucker","f*cker","f**ker","motherfucker","asshat","a$$hat","asswipe","a$$wipe","muff","m*ff","twat","tw*t","t*at","jerkoff","j*rkoff","shithead","sh*tface","bitchass","bitchface","screw","sh*g","suck","s*ck","s**k","hardon","h*rdon","jackoff","j*ckoff","knob","kn*b","bollocks","b*llocks","arse","ars*hole","fanny","f*nny","bugger","b*gger","tosser","t*sser","wanker","w*nker"
+      ],
+      "HateSpeechAndDiscriminatoryLanguage": [
+        "nigger","n*gger","n**ger","ni**er","nigga","n*gga","chink","ch*nk","spic","sp*c","kike","k*ke","wop","w*p","cracker","cr*cker","honky","h*nky","gook","g**k","wetback","wetb*ck","gypsy","g*psy","eskimo","esk*mo","injun","in*un","fag","f*g","faggot","f*ggot","dyke","d*ke","tranny","tr*nny","queer","qu**r","bitch","bi*ch","b*tch","bi*ch","retard","r*tard","spazz","sp*zz","sp**z","tard","t*rd"
+      ],
+      "ViolentOrThreateningLanguage": [
+        "kill","k*ll","k**l","k1ll","murder","m*rder","m**der","mur*er","die","d*e","d**","d!e","d1e","died","d*ed","d!ed","d1ed","dead","d*ad","d!ad","d1ad","beat","b*at","b**t","b3at","rape","r*pe","r**e","r@pe","abuse","ab*se","ab**e","abuse*","bomb","b*mb","b**b","b0mb","gun","g*n","g**","shoot","sh**t","sh*ot","stabb","st*b","stab","burn","b*rn","b**n","burn*","terrorist","t*rrorist","t3rrorist","terror*","attack","at*ack","att*ck","torture","t*rture","tort*r","violent","v*olent","v**lent","v!olent","strangle","str*ngle","str@ngle","lynch","l*ch","l**ch","lynch*","suicide","s**cide","sui*ide","selfharm","s*lfharm","s**fharm","cut","c*t","c**","c*t"
+      ],
+      "DrugAndSubstanceReferences": [
+        "drug","dr*g","dr**","dru*","weed","w**d","marijuana","mari*ana","cocaine","c*caine","coke","c*ke","heroin","h*roin","meth","m*th","ecstasy","e*stasy","LSD","acid","a*id","a**d","shrooms","sh*rooms","shro*ms","alcohol","a*cohol","vodka","v*dka","whiskey","wh*skey","beer","b**r","b*er","cigarette","cig*rette","cigaret*","joint","j*int","pipe","p*pe","bong","b*ng","b**g","stoned","st*ned","high","h*gh","overdose","overd*se","addict","ad*ict","add*ct","hash","h*sh","hash*","opium","o*ium","crack","cr*ck","inject","inj*ct","snort","sn*rt","sn*rt","trip","tr*p","tr**","tr*p"
+      ],
+      "ReligiousSlursOrOffensiveTerms": [
+        "christian","chr*stian","muslim","m*slim","m**lim","jew","j*w","j**","judaism","j*daism","juda*sm","islam","is*am","isla*","isla*sm","allah","all*h","god","g*d","g**","jesus","j*sus","j**us","mohammed","m*hammed","m**ammed","bible","b*ble","bib*e","koran","k*ran","kor*n","quran","q*ran","qura*","buddha","b*ddha","buddh*","hindu","h*ndu","hind*","atheist","ath*ist","ath**st","agnostic","agn*stic","agnost*c","pagan","p*gan","pagan*","satan","s*tan","sat*n","demon","d*mon","dem*n","demons","d*mons","dem*ns","witch","w*tch","witc*","wiccan","w*ccan","wicca*"
+      ]
+    },
+    {
+      "Lang": "fr",
+      "Obscenity": [
+        "merde","putain","con","cul","bite","vagin","foutre","enculer","baiser","niquer","capote","gangbang","doigter","bamboula","noich","salope","tarlouze","raclure","fion","gode","pédé","fesse","sexe","morse","rouler","sexe"
+      ],
+      "HateSpeechAndDiscriminatoryLanguage": [
+        "nègre","bougnoule","youpin","arabe","blanc","gros","homo","lesbienne","tranny","pédéraste","sous-race","raciste","xénophobe","débile","arabe","juif"
+      ],
+      "ViolentOrThreateningLanguage": [
+        "tuer","meurtre","violence","menacer","violer","bombe","terroriste","attaquer","poignarder","brûler","suicide","torture","voler","frapper","blesser","explosion","torturer","assassinat"
+      ],
+      "DrugAndSubstanceReferences": [
+        "drogue","marijuana","cocaïne","héroïne","ecstasy","LSD","alcool","vodka","whisky","cigarette","pipe","bong","opium","dépendance","overdose"
+      ],
+      "ReligiousSlursOrOffensiveTerms": [
+        "christianisme","islam","judaïsme","bouddhisme","hindouisme","satan","démon","hérétique","athée","dieu","jésus","bible","coran","torah","religion","culte","secte","paganisme"
+      ]
+    },
+    {
+      "Lang": "es",
+      "Obscenity": [
+        "mierda","puta","coño","coger","verga","chingar","pene","teta","culo","concha","mamada","polla","follar","puto","suka","tetas","orgía","sexo","pedorro","cagada","choto","pija","morocho","cagon"
+      ],
+      "HateSpeechAndDiscriminatoryLanguage": [
+        "negro","paya","guarro","chino","moreno","indio","maricón","lesbiana","trans","bastardo","hijo de puta","racista","xenófobo","estúpido","imbécil","gordo","flaco"
+      ],
+      "ViolentOrThreateningLanguage": [
+        "matar","asesinar","violencia","amenazar","rape","bomba","terrorista","atacar","apuñalar","quemar","suicidio","tortura","robar","golpear","dañar","explosión","torturar","asesinato"
+      ],
+      "DrugAndSubstanceReferences": [
+        "droga","marihuana","cocaína","heroína","éxtasis","LSD","alcohol","vodka","whisky","cigarro","pipa","bong","hashish","opiáceos","adicción","sobredosis","pastillas","crack","inhalar"
+      ],
+      "ReligiousSlursOrOffensiveTerms": [
+        "cristianismo","islam","judaísmo","budismo","hinduismo","satanás","demonio","hereje","ateo","dios","jesucristo","biblia","corán","torá","religión","culto","secta","paganismo"
+      ]
+    },
+    {
+      "Lang": "de",
+      "Obscenity": [
+        "scheiße","ficken","arschloch","hurensohn","fotze","schwanz","titten","arsch","blowjob","wichsen","vibrator","sex","scheißer","kummer","geil","masturbation","hure","dildo","schlampe","abfucker","kacke","rippen","sperma"
+      ],
+      "HateSpeechAndDiscriminatoryLanguage": [
+        "nigger","kanake","jude","schwuchtel","tussi","hinterwäldler","dödel","geistig behindert","schwule","lesben","ausländer","rassismus","xenophobie","depp","spast","krüppel"
+      ],
+      "ViolentOrThreateningLanguage": [
+        "töten","ermorden","gewalt","drohen","vergewaltigen","bombe","terrorist","angreifen","erstechen","verbrennen","selbstmord","folter","raub","schlagen","schädigen","erwürgen","verbrechen","ertränken"
+      ],
+      "DrugAndSubstanceReferences": [
+        "drogen","haschisch","koks","heroin","ecstasy","LSD","alkohol","wodka","whisky","zigarette","pfeife","bong","opiate","abhängigkeit","überdosis","speed","crack","nüchtern"
+      ],
+      "ReligiousSlursOrOffensiveTerms": [
+        "christentum","islam","judentum","buddhismus","hinduismus","satan","dämon","kult","atheismus","gott","jesus","bibel","koran","tora","religion","heilige","katholizismus","evangelikal"
+      ]
+    },
+    {
+      "Lang": "it",
+      "Obscenity": [
+        "merda","cazzo","vaffanculo","puttana","scopare","bastardo","stronzo","tette","fica","pene","sborra","sessualità","vibratore","porno","cazzone","cagna","culo","masturbazione","fanculo","fanculista","fessa","bocchino","troia"
+      ],
+      "HateSpeechAndDiscriminatoryLanguage": [
+        "negro","stronzo","ebreo","musulmano","frocio","lesbica","trans","bastardo","disabile","razza","straniero","xenofobo","razzista","imbecille","scemo","testone"
+      ],
+      "ViolentOrThreateningLanguage": [
+        "uccidere","omicidio","violenza","minacciare","stupro","bomba","terrorista","attacco","coltello","sparare","bruciare","suicidio","tortura","rapina","percosse","danno","esplosione","aggredire","assassinio"
+      ],
+      "DrugAndSubstanceReferences": [
+        "droga","marijuana","cocaina","eroina","ecstasy","LSD","alcol","vodka","whisky","sigaretta","pipa","bong","oppio","dipendenza","overdose","pastiglie","crack","iniezione"
+      ],
+      "ReligiousSlursOrOffensiveTerms": [
+        "cristianesimo","islam","ebraismo","buddismo","induismo","satana","demone","eresia","ateo","dio","gesù","bibbia","corano","torah","religione","culto","sette","paganismo"
+      ]
+    }
+  ]
+}

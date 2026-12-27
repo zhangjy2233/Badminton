@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 956029016, guid: 271ffc8acf60d6c23b8f0e9ddb1b6f39, type: 3}
+  m_Name: CurrencySettings
+  m_EditorClassIdentifier:
+  systemModules: []
+  enabled: 1
+  currencies:
+  - {fileID: 11400000, guid: cf683b7d1ec616747aec4e5b95926e0c, type: 2}
+  - {fileID: 11400000, guid: 2caa4cea86794e04590e58f1b44cfb6f, type: 2}
+  - {fileID: 11400000, guid: ae91249c130bb5243836d0a64d36c534, type: 2}
+  - {fileID: 11400000, guid: d995c81b421acf24c902a5c12eb91546, type: 2}
+  - {fileID: 11400000, guid: 5728ab42d9bdfa649809f03eb9bdf2bb, type: 2}
+  defaultCurrency: 0
+  hasInflation: 0
+  inflation: 0
+  hasPaths: 0
+  currencyPathGenerator: {fileID: 0}

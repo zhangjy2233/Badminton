@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1888732543, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: Area World Tour
+  m_EditorClassIdentifier:
+  areaName: World Tour
+  minTrophy: 16000
+  maxTrophy: 16001
+  minLoseTrophy:
+    Min: 10
+    Max: 10
+  maxLoseTrophy:
+    Min: 25
+    Max: 25
+  minWinTrophy:
+    Min: 10
+    Max: 10
+  maxWinTrophy:
+    Min: 25
+    Max: 25
+  botsData:
+  - botData: {fileID: 11400000, guid: e846e3e7d28072e4087c6bcf1515a80c, type: 2}
+    weightProbability:
+      Min: 1
+      Max: 1
+  - botData: {fileID: 11400000, guid: 621f0c2f2ca5492458042412e5b27d15, type: 2}
+    weightProbability:
+      Min: 2
+      Max: 2
+  - botData: {fileID: 11400000, guid: 4a0eba39dff6c7c49bc1369e6792a135, type: 2}
+    weightProbability:
+      Min: 3
+      Max: 3
+  - botData: {fileID: 11400000, guid: 169c1e7b0a08df241b024688350a5118, type: 2}
+    weightProbability:
+      Min: 7
+      Max: 7
+  - botData: {fileID: 11400000, guid: ce1dfb0699f5096489ce90a887a79d41, type: 2}
+    weightProbability:
+      Min: 6
+      Max: 6
+  - botData: {fileID: 11400000, guid: 85e77b690556faa43b5a14af252053e2, type: 2}
+    weightProbability:
+      Min: 4
+      Max: 4
+  searchRangeGaussianRepartition:
+    mean: 0.25
+    standardDeviation: 0.25
+  searchingTrophiesRange:
+    Min: -100
+    Max: 300
+  priceToEnter:
+    amount: 700
+    defaultCurrency: 0
+    currencyName: 0
+  winPrice:
+    amount: 250
+    defaultCurrency: 0
+    currencyName: 0
+  priceToPlay:
+    amount: 0
+    defaultCurrency: 0
+    currencyName: 0
+  areaPrefab: {fileID: 114194081240383615, guid: bc64b0051ea729d4599511224b56829c, type: 2}
+  areaImage: {fileID: 21300000, guid: ebc5fc4a68255f741908dfb1166b9c9e, type: 2}
+  areaIcon: {fileID: 21300000, guid: bc61e90e0898ef24ebb287eee279073e, type: 2}
+  sceneName:
+    m_AssetGUID: 3807b66b241d8e54f82b0bf79aae8a87
+    m_SubObjectName:
+    m_SubObjectType:
+  sceneNames:
+  - m_AssetGUID: 3807b66b241d8e54f82b0bf79aae8a87
+    m_SubObjectName:
+    m_SubObjectType:
+  - m_AssetGUID: 4db4f700c24a5be43838e4961b5ffb2b
+    m_SubObjectName:
+    m_SubObjectType:
+  - m_AssetGUID: 757af861bfc30483daf3b36cdd84d131
+    m_SubObjectName:
+    m_SubObjectType:
+  - m_AssetGUID: 7b297b8240f6c4841bcd983a6abaacce
+    m_SubObjectName:
+    m_SubObjectType:
+  - m_AssetGUID: 8cb6e9ec23f2ebd42bb2f33eadcfe435
+    m_SubObjectName:
+    m_SubObjectType:
+  - m_AssetGUID: ae892c5fe6c52ee40adb088c322cbb74
+    m_SubObjectName:
+    m_SubObjectType:
+  - m_AssetGUID: be3a5e43fd5bae14eb05475af9615aa8
+    m_SubObjectName:
+    m_SubObjectType:
+  - m_AssetGUID: cf1013ee30da5cf4283270c7a0fd97e5
+    m_SubObjectName:
+    m_SubObjectType:
+  - m_AssetGUID: fad025bd3a12d4d51b872327b901be09
+    m_SubObjectName:
+    m_SubObjectType:
+  defaultUnlocked: 0
+  autoEnter: 1
+  percentageOfPlayers: 0.5
+  gameSpecificData: {fileID: 0}

@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 669452940, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: P - Character Kaito
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enable: 1
+  consumable: 1
+  image: {fileID: 21300000, guid: cd36a3fe752b9654e98d7c3069bcd1e1, type: 2}
+  imageAlt: {fileID: 0}
+  id: character_kaito
+  productName: Kaito
+  productType:
+  info: character_description_kaito
+  icon2D: {fileID: 0}
+  renderPrefab: {fileID: 1709254077376921, guid: 5a02743154b356548a855ac2e7015834, type: 2}
+  storeCategory: 0
+  defaultOwned: 0
+  hideInStoreIfNotOwned: 0
+  lockInStoreIfNotOwned: 0
+  lockReason:
+  compatibleNewNotif: 0
+  ThemeTags:
+  ColorTags:
+  rarity: 1
+  order: 0
+  characterPrefabRef:
+    m_AssetGUID: 11aff18b3e784c045abbd083a99cd43a
+    m_SubObjectName:
+    m_SubObjectType:
+  linkedAccessories: []
+  genre: 0
+  variants: []
+  baseCharacter: {fileID: 0}
+  lockedCategories:
+  lockedAccessories:
+  - {fileID: 11400000, guid: a4ea6024a01628e4b87ff990f66189ca, type: 2}

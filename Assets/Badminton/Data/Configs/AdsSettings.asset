@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -685881616, guid: 76b2e45e676d4dfc25d7709f0d65df83, type: 3}
+  m_Name: AdsSettings
+  m_EditorClassIdentifier:
+  systemModules:
+  - {fileID: 11400000, guid: 3f0c7126164db4e49bfd484f71ca1604, type: 2}
+  enabled: 1
+  adsConfig:
+    resetFSTimerOnRvShown: 1
+    interstitialFrequencyAfterRV: 180
+    interstitialFrequencyDefault: 90
+    interstitialFrequencyPayingUser: 270
+    interstitialsAfterAttempts: 4
+    noFsOnLose: 0
+    enableSkipIts: 1
+    resetFSTimerOnSkipItUsed: 1
+    enableRewardedInterstitial: 0
+    probabilityRewardedInterstitial: 0.5
+    showRewardedClassicAtRevenueFactor: 2
+  debugOnInit: 0
+  adsIconPrefab: {fileID: 1709254077376921, guid: 32531692df5fd2e4bbc0f54fb03f150b, type: 2}
+  showGdprPrefab: 0
+  GDPRPrefab: {fileID: 1709254077376921, guid: 1aa6b43e754b3e6438ae5cb1a9eebe63, type: 2}
+  maxSdkKey: hlIgvJqTIZSoGebzKcJ1X_FoTTNxJVmv3vc9WZTWncDaIJSWhRiMwUMTiGpVb1BHlRp678NXzI9fPhUeQDDA3L
+  enableRv: 1
+  rvAdUnitiOS: 7f4480f47f2a226d
+  rvAdUnitAndroid: ba2e098305662a3f
+  enableFs: 1
+  fsAdUnitiOS: 6f4b8fad5d72e186
+  fsAdUnitAndroid: cba0a409a9eb9445
+  loomitAppKeyiOS: V14JDRGL4JHB483
+  loomitAppKeyAndroid: V14JDRGL4JHB482
+  loomitRvPlacementiOS: V14JHB8VQAL8075T9
+  loomitRvPlacementAndroid: V14JHB8VQ5LJYW3AY
+  loomitFsPlacementiOS: V14JHB8VQ7LZ685ZR
+  loomitFsPlacementAndroid: V14JHB8VQCLJ5TC87

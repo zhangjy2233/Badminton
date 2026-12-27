@@ -1,0 +1,644 @@
+using System;
+using UnityEngine;
+
+namespace Badminton.Battle
+{
+    /// <summary>
+    /// Exact 1:1 port of Player + PlayerSpeed + PlayerEnergy + PlayerState state machine
+    /// driving the original AnimatorCharacter New.controller states and parameters (X, Y, SmashHeight).
+    /// </summary>
+    public class PlayerController : MonoBehaviour
+    {
+        public PlayerType playerType;
+        public BattleConfig config;
+        public ShuttlecockController shuttlecock;
+        public Transform serveHandTransform;
+        public Animator animator;
+        public float moveSpeedMultiplier = 1f;
+        public float baseMoveSpeedOverride = -1f;
+        public float baseReplaceSpeedOverride = -1f;
+        public PlayerStatsProfile stats = PlayerStatsProfile.DefaultZero;
+        public ComputedGadgetModifiers gadgetModifiers;
+        public float preferredInterceptHeight = 1.15f;
+        public bool autoReplaceAfterHit = true;
+
+        public PlayerStatsProfile EffectiveStats => stats.WithLevelDeltas(
+            gadgetModifiers.agilityLevelDelta,
+            gadgetModifiers.enduranceLevelDelta,
+            gadgetModifiers.powerLevelDelta,
+            gadgetModifiers.techniqueLevelDelta);
+
+        public float EffectiveMovingSpeed =>
+            ((baseMoveSpeedOverride > 0f ? baseMoveSpeedOverride : (config != null ? config.movingSpeed : 3.5f))
+             + EffectiveStats.AgilitySpeed + gadgetModifiers.extraMoveSpeed) * moveSpeedMultiplier;
+
+        public float EffectiveReplaceSpeed =>
+            (baseReplaceSpeedOverride > 0f ? baseReplaceSpeedOverride : (config != null ? config.replaceSpeed : 2.0f))
+            + EffectiveStats.AgilitySpeed * 0.5f + gadgetModifiers.extraMoveSpeed * 0.5f;
+
+        public PlayerStateKind CurrentState { get; private set; } = PlayerStateKind.Idle;
+        public float EnergyNormalized => config != null ? Mathf.Clamp01(_energy / config.baseEnergy) : 1f;
+        public bool IsExhausted => config != null && EnergyNormalized * 100f <= config.exhaustedEnergyThresholdPercent;
+        public float CurrentSpeed { get; private set; }
+
+        public event Action<ShootDetails> OnPlayerHitShuttle;
+        public event Action<FeedbackMessage, Vector3> OnPlayerFeedback;
+        public event Action<float> OnEnergyChanged;
+
+        private float _energy = 100f;
+        private Vector3 _moveTarget;
+        private bool _hasManualTarget;
+        private float _stateTimer;
+        private float _hitLockDuration;
+        private Vector3 _inertiaVelocity;
+        private Vector2 _animMoveBlend;
+        private float _jumpPeakHeight;
+        private bool _isJumpSmashing;
+        private Vector3 _hitGlideTarget;
+        private bool _hasHitGlide;
+        private Quaternion _hitFacingRot;
+        private bool _lockHitFacing;
+
+        private static readonly int HashX = Animator.StringToHash("X");
+        private static readonly int HashY = Animator.StringToHash("Y");
+        private static readonly int HashSmashHeight = Animator.StringToHash("SmashHeight");
+
+        public void Initialize(PlayerType type, BattleConfig battleConfig, ShuttlecockController shuttle)
+        {
+            playerType = type;
+            config = battleConfig;
+            shuttlecock = shuttle;
+            _energy = config != null ? config.baseEnergy : 100f;
+
+            if (animator == null)
+                animator = GetComponentInChildren<Animator>();
+            if (animator != null)
+                animator.applyRootMotion = false;
+
+            if (serveHandTransform == null)
+                serveHandTransform = FindChildRecursive(transform, "hand.l") ?? FindChildRecursive(transform, "hand.r") ?? transform;
+
+            // Hide opaque black TargetZone debug ring baked into character skin prefabs
+            Transform tz = FindChildRecursive(transform, "TargetZone");
+            if (tz != null) tz.gameObject.SetActive(false);
+
+            FaceNetImmediate();
+        }
+
+        /// <summary>
+        /// Hot-swaps this player's 3D character skin renderer prefab at runtime,
+        /// re-attaching the badminton racket to RacketSlot, re-binding Animator & serve hand,
+        /// and seamlessly resuming the current state animation.
+        /// </summary>
+        public void SwapCharacterSkin(GameObject rendererPrefab, GameObject racketPrefab)
+        {
+            if (rendererPrefab == null) return;
+
+            // Remove existing character renderer child (any child carrying an Animator or SkinnedMeshRenderer)
+            for (int i = transform.childCount - 1; i >= 0; i--)
+            {
+                Transform child = transform.GetChild(i);
+                if (child.GetComponentInChildren<Animator>() != null ||
+                    child.GetComponentInChildren<SkinnedMeshRenderer>() != null ||
+                    child.name.IndexOf("Renderer", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    child.gameObject.SetActive(false);
+                    Destroy(child.gameObject);
+                }
+            }
+
+            GameObject skinInstance = Instantiate(rendererPrefab, transform);
+            skinInstance.name = rendererPrefab.name;
+            skinInstance.transform.localPosition = Vector3.zero;
+            skinInstance.transform.localRotation = Quaternion.identity;
+            skinInstance.transform.localScale = Vector3.one;
+
+            // Attach racket to RacketSlot if not already present inside the skin
+            Transform racketSlot = FindChildRecursive(skinInstance.transform, "RacketSlot");
+            if (racketSlot != null && racketPrefab != null && racketSlot.childCount == 0)
+            {
+                GameObject racketInst = Instantiate(racketPrefab, racketSlot);
+                racketInst.name = racketPrefab.name;
+                racketInst.transform.localPosition = Vector3.zero;
+                racketInst.transform.localRotation = Quaternion.identity;
+                racketInst.transform.localScale = Vector3.one;
+            }
+
+            // Hide baked black TargetZone ring
+            Transform tz = FindChildRecursive(skinInstance.transform, "TargetZone");
+            if (tz != null) tz.gameObject.SetActive(false);
+
+            animator = skinInstance.GetComponentInChildren<Animator>();
+            if (animator != null)
+                animator.applyRootMotion = false;
+            serveHandTransform = FindChildRecursive(skinInstance.transform, "hand.l")
+                ?? FindChildRecursive(skinInstance.transform, "hand.r")
+                ?? transform;
+
+            // Resume current state animation immediately and force one pose evaluate even while paused (timeScale=0)
+            SetState(CurrentState);
+            if (animator != null)
+            {
+                animator.Update(0f);
+            }
+        }
+
+        public void ResetForPoint(Vector3 spawnPos, bool isServer)
+        {
+            transform.position = new Vector3(spawnPos.x, 0f, spawnPos.z);
+            _moveTarget = transform.position;
+            _hasManualTarget = false;
+            _inertiaVelocity = Vector3.zero;
+            _isJumpSmashing = false;
+            _jumpPeakHeight = 0f;
+            _hasHitGlide = false;
+            _lockHitFacing = false;
+            CurrentSpeed = 0f;
+            _energy = Mathf.Min(config.baseEnergy, _energy + config.baseEnergy * 0.35f);
+            OnEnergyChanged?.Invoke(EnergyNormalized);
+
+            FaceNetImmediate();
+            SetState(isServer ? PlayerStateKind.Serving : PlayerStateKind.ReceivingService);
+        }
+
+        public void ResetFullEnergy()
+        {
+            _energy = config != null ? config.baseEnergy : 100f;
+            OnEnergyChanged?.Invoke(EnergyNormalized);
+        }
+
+        public void SetState(PlayerStateKind nextState)
+        {
+            CurrentState = nextState;
+            _stateTimer = 0f;
+
+            switch (nextState)
+            {
+                case PlayerStateKind.Idle:
+                    PlayAnim("Offensive Idle", 0.12f);
+                    break;
+                case PlayerStateKind.Serving:
+                    PlayAnim("ServeIdle", 0.1f);
+                    break;
+                case PlayerStateKind.ReceivingService:
+                    PlayAnim("ReceiveServeIdle", 0.1f);
+                    break;
+                case PlayerStateKind.MovingToShuttlecock:
+                case PlayerStateKind.Replacing:
+                    PlayAnim("Moving", 0.08f);
+                    break;
+                case PlayerStateKind.PointEnded:
+                    PlayAnim("Offensive Idle", 0.15f);
+                    break;
+                case PlayerStateKind.MatchOver:
+                    break;
+            }
+        }
+
+        public void PlayMatchResultAnim(bool won)
+        {
+            SetState(PlayerStateKind.MatchOver);
+            PlayAnim(won ? "Victory" : "Defeat", 0.15f);
+        }
+
+        private const float NetSafetyMargin = 0.58f;
+
+        public void CommandTapToMove(Vector3 courtPoint)
+        {
+            if (CurrentState == PlayerStateKind.Hit || CurrentState == PlayerStateKind.MatchOver || CurrentState == PlayerStateKind.PointEnded)
+                return;
+            if (CurrentState == PlayerStateKind.Serving || CurrentState == PlayerStateKind.ReceivingService)
+                return;
+
+            Bounds myCourt = config.GetCourtBounds(playerType);
+            float margin = 0.25f;
+            courtPoint.x = Mathf.Clamp(courtPoint.x, myCourt.min.x + margin, myCourt.max.x - margin);
+            courtPoint.z = playerType == PlayerType.PlayerOne
+                ? Mathf.Clamp(courtPoint.z, myCourt.min.z + margin, -NetSafetyMargin)
+                : Mathf.Clamp(courtPoint.z, NetSafetyMargin, myCourt.max.z - margin);
+            courtPoint.y = 0f;
+
+            _moveTarget = courtPoint;
+            _hasManualTarget = true;
+            if (CurrentState != PlayerStateKind.MovingToShuttlecock)
+                SetState(PlayerStateKind.Replacing);
+        }
+
+        public void CommandCenterReplace()
+        {
+            float zSign = playerType == PlayerType.PlayerOne ? -1f : 1f;
+            _moveTarget = new Vector3(0f, 0f, zSign * config.replaceAtDistanceFromNet);
+            _hasManualTarget = false;
+            SetState(PlayerStateKind.Replacing);
+        }
+
+        public bool TryShoot(ShouldShootDetails request, int serveSideSign)
+        {
+            if (CurrentState == PlayerStateKind.Hit || CurrentState == PlayerStateKind.MatchOver || CurrentState == PlayerStateKind.PointEnded)
+                return false;
+
+            if (CurrentState == PlayerStateKind.Serving)
+                request.isServe = true;
+
+            if (!ShotZoneEvaluator.CanShoot(this, shuttlecock, request, config, out ShootDetails details))
+            {
+                if (details.feedback == FeedbackMessage.TooEarly && !request.isServe)
+                {
+                    OnPlayerFeedback?.Invoke(FeedbackMessage.TooEarly, transform.position + Vector3.up * 1.8f);
+                }
+                return false;
+            }
+
+            ExecuteHit(details, serveSideSign);
+            return true;
+        }
+
+        private void ExecuteHit(ShootDetails details, int serveSideSign)
+        {
+            CurrentState = PlayerStateKind.Hit;
+            _stateTimer = 0f;
+            _hasManualTarget = false;
+
+            // Apply 4-stat speed bonuses (including active Gadget Buffs & opponent Sabotages!)
+            // matching Player.ApplyStatsAndSpecials (RVA 0x4B85978):
+            // Original adds SmashSpeed twice on ShotType.Smash (Lv0 = -0.04, Lv25 = +0.48!)
+            PlayerStatsProfile effStats = EffectiveStats;
+            if ((details.shotType & ShotType.Smash) != 0)
+            {
+                details.speedBonus += effStats.SmashSpeed * 2f;
+            }
+            else if ((details.shotType & (ShotType.DropShot | ShotType.LongDropShot | ShotType.HighDropShot)) != 0)
+            {
+                details.speedBonus += effStats.DropShotSpeed;
+            }
+            else if (!details.isServe)
+            {
+                details.speedBonus += effStats.LobSpeed * 2f;
+            }
+
+            // Consume energy matching PlayerEnergy.GetEnergyForHit + Endurance + Celestial Strings reduction
+            float cost = config.energyCostPerHit;
+            if ((details.shotType & ShotType.Smash) != 0) cost = config.energyCostPerSmash + config.energyCostPerJump;
+            else if ((details.shotType & ShotType.ThrowShot) != 0) cost = config.energyCostPerJump;
+            if (details.feedback == FeedbackMessage.Perfect || details.feedback == FeedbackMessage.Super)
+            {
+                cost *= 0.65f * (1f - Mathf.Clamp01(gadgetModifiers.perfectShotEnergyReduction));
+            }
+            ConsumeEnergy(cost * effStats.EnergyCostMultiplier);
+
+            // Trigger exact original animation clip + physical Jump Smash arc / Side-Dive lunge / Hit Offset glide
+            _isJumpSmashing = false;
+            _jumpPeakHeight = 0f;
+            _hasHitGlide = false;
+            _lockHitFacing = false;
+
+            Vector3 shuttleFlat = shuttlecock != null ? new Vector3(shuttlecock.transform.position.x, 0f, shuttlecock.transform.position.z) : transform.position;
+            Vector3 toShuttleFlat = shuttleFlat - new Vector3(transform.position.x, 0f, transform.position.z);
+            toShuttleFlat.y = 0f;
+
+            string animName;
+            if (details.isServe)
+            {
+                animName = "ServeHit";
+                _hitLockDuration = config.hitDuration;
+            }
+            else if ((details.shotType & ShotType.Smash) != 0 || details.shotZone == ShotZone.Up)
+            {
+                animName = "Smash";
+                _hitLockDuration = 0.52f; // Full SmashHigh/SmashLow clip duration (0.50s)
+                float shuttleY = shuttlecock != null ? shuttlecock.transform.position.y : 2.4f;
+                // Exact PlayerProperties jumpMinHeight=2.0 .. jumpMaxHeight=3.0 -> SmashHeight [0.23..1.0]
+                float heightT = Mathf.Clamp01((shuttleY - 2.0f) / 1.0f);
+                float smashParam = Mathf.Lerp(0.25f, 1.0f, heightT);
+                if (animator != null)
+                {
+                    animator.SetFloat(HashSmashHeight, smashParam);
+                }
+                // Airborne parabolic jump arc so the jump-smash visibly leaves the ground!
+                _isJumpSmashing = true;
+                _jumpPeakHeight = Mathf.Lerp(0.55f, 0.98f, heightT);
+                if (details.isSuper) _jumpPeakHeight += 0.16f;
+
+                // Glide slightly toward ideal smash contact point
+                if (toShuttleFlat.sqrMagnitude > 0.04f)
+                {
+                    _hitGlideTarget = shuttleFlat - transform.forward * 0.28f;
+                    _hasHitGlide = true;
+                }
+            }
+            else if ((details.shotType & ShotType.ThrowShot) != 0 || details.shotZone == ShotZone.Front)
+            {
+                animName = "ThrowRight";
+                // Original ThrowRight Prev.anim is 0.92s; Agility & Juicy Power speed up recovery
+                _hitLockDuration = Mathf.Clamp(1.02f + effStats.AgilityThrowDuration + gadgetModifiers.extraThrowDurationDelta, 0.52f, 1.15f);
+
+                // Face the shuttlecock direction (allows dramatic sideways & diagonal diving saves!)
+                Vector3 diveDir = toShuttleFlat.sqrMagnitude > 0.01f ? toShuttleFlat.normalized : transform.forward;
+                _hitFacingRot = Quaternion.LookRotation(diveDir, Vector3.up);
+                transform.rotation = _hitFacingRot;
+                _lockHitFacing = true;
+                _inertiaVelocity = diveDir * 4.4f;
+            }
+            else if (details.shotZone == ShotZone.Left)
+            {
+                animName = "HitLeft";
+                _hitLockDuration = 0.38f;
+                if (toShuttleFlat.sqrMagnitude > 0.04f)
+                {
+                    _hitGlideTarget = shuttleFlat - transform.TransformDirection(new Vector3(config.leftHitOffset.x, 0f, config.leftHitOffset.z));
+                    _hasHitGlide = true;
+                }
+            }
+            else if (details.shotZone == ShotZone.Right)
+            {
+                animName = "HitRight";
+                _hitLockDuration = 0.38f;
+                if (toShuttleFlat.sqrMagnitude > 0.04f)
+                {
+                    _hitGlideTarget = shuttleFlat - transform.TransformDirection(new Vector3(config.rightHitOffset.x, 0f, config.rightHitOffset.z));
+                    _hasHitGlide = true;
+                }
+            }
+            else
+            {
+                animName = "HitCenter";
+                _hitLockDuration = 0.38f;
+            }
+
+            PlayAnim(animName, 0.04f);
+
+            // Launch shuttlecock and capture resolved targetPosition / startPosition
+            details = shuttlecock.Shoot(details, serveSideSign);
+            OnPlayerHitShuttle?.Invoke(details);
+
+            if (!details.isServe && details.feedback != FeedbackMessage.None)
+            {
+                OnPlayerFeedback?.Invoke(details.feedback, transform.position + Vector3.up * 2.0f);
+            }
+        }
+
+        private void FixedUpdate()
+        {
+            if (config == null) return;
+
+            _stateTimer += Time.fixedDeltaTime;
+
+            // Passive energy regeneration scaled by Effective Endurance stat
+            if (CurrentState == PlayerStateKind.Idle || CurrentState == PlayerStateKind.Serving || CurrentState == PlayerStateKind.ReceivingService)
+            {
+                PlayerStatsProfile effStats = EffectiveStats;
+                float regenRate = Mathf.Lerp(effStats.EnduranceMinRegen, effStats.EnduranceMaxRegen, 1f - EnergyNormalized) * 0.45f;
+                RegainEnergy(regenRate * Time.fixedDeltaTime);
+            }
+
+            switch (CurrentState)
+            {
+                case PlayerStateKind.Hit:
+                    if (_hasHitGlide && _stateTimer < 0.16f)
+                    {
+                        Vector3 p = transform.position;
+                        Vector3 nextXZ = Vector3.MoveTowards(new Vector3(p.x, 0f, p.z), _hitGlideTarget, config.goToOffsetSpeed * Time.fixedDeltaTime);
+                        transform.position = new Vector3(nextXZ.x, p.y, nextXZ.z);
+                        ClampToOwnCourt(preserveY: _isJumpSmashing);
+                    }
+                    if (_inertiaVelocity.sqrMagnitude > 0.01f)
+                    {
+                        transform.position += _inertiaVelocity * Time.fixedDeltaTime;
+                        _inertiaVelocity = Vector3.Lerp(_inertiaVelocity, Vector3.zero, Time.fixedDeltaTime * 4.5f);
+                        ClampToOwnCourt(preserveY: _isJumpSmashing);
+                    }
+                    if (_isJumpSmashing)
+                    {
+                        float jumpT = Mathf.Clamp01(_stateTimer / Mathf.Max(_hitLockDuration, 0.25f));
+                        float yArc = Mathf.Sin(jumpT * Mathf.PI) * _jumpPeakHeight;
+                        Vector3 p = transform.position;
+                        transform.position = new Vector3(p.x, yArc, p.z);
+                    }
+                    if (_lockHitFacing)
+                    {
+                        transform.rotation = _hitFacingRot;
+                    }
+                    if (_stateTimer >= _hitLockDuration)
+                    {
+                        _isJumpSmashing = false;
+                        _jumpPeakHeight = 0f;
+                        _hasHitGlide = false;
+                        _lockHitFacing = false;
+                        Vector3 landed = transform.position;
+                        transform.position = new Vector3(landed.x, 0f, landed.z);
+                        if (autoReplaceAfterHit) CommandCenterReplace();
+                        else SetState(PlayerStateKind.Idle);
+                    }
+                    break;
+
+                case PlayerStateKind.MovingToShuttlecock:
+                    UpdateMoveToShuttlecock();
+                    break;
+
+                case PlayerStateKind.Replacing:
+                    UpdateReplacing();
+                    break;
+
+                case PlayerStateKind.Idle:
+                    // Auto-chase shuttlecock if it is flying toward our court
+                    if (ShouldChaseShuttle())
+                    {
+                        SetState(PlayerStateKind.MovingToShuttlecock);
+                    }
+                    else
+                    {
+                        DecayAnimBlend();
+                        FaceNetSmooth();
+                    }
+                    break;
+
+                case PlayerStateKind.ReceivingService:
+                    if (ShouldChaseShuttle())
+                    {
+                        SetState(PlayerStateKind.MovingToShuttlecock);
+                    }
+                    else
+                    {
+                        DecayAnimBlend();
+                        FaceNetSmooth();
+                    }
+                    break;
+
+                case PlayerStateKind.Serving:
+                case PlayerStateKind.PointEnded:
+                case PlayerStateKind.MatchOver:
+                    DecayAnimBlend();
+                    break;
+            }
+        }
+
+        private bool ShouldChaseShuttle()
+        {
+            if (shuttlecock == null || !shuttlecock.IsInFlight || shuttlecock.HasHitFloor)
+                return false;
+            return shuttlecock.LastShooter != playerType;
+        }
+
+        private void UpdateMoveToShuttlecock()
+        {
+            if (!ShouldChaseShuttle())
+            {
+                CommandCenterReplace();
+                return;
+            }
+
+            Vector3 intercept = shuttlecock.GetInterceptPointOnFloor(playerType, preferredInterceptHeight);
+            // Position slightly to the side of the shuttle (matching RightHitOffset / LeftHitOffset)
+            // so forehand/backhand returns naturally trigger crisp HitRight & HitLeft side-swings!
+            float zSign = playerType == PlayerType.PlayerOne ? -1f : 1f;
+            float sideDelta = intercept.x - transform.position.x;
+            float lateralOffset = 0f;
+            if (Mathf.Abs(sideDelta) > 0.35f)
+            {
+                // Keep player ~0.60m toward center from the ball so the racket reaches out on the forehand/backhand side
+                lateralOffset = sideDelta > 0f ? -0.60f : 0.60f;
+            }
+            Vector3 desiredPos = new Vector3(intercept.x + lateralOffset, 0f, intercept.z + zSign * 0.42f);
+            MoveTowards(desiredPos, EffectiveMovingSpeed, config.energyCostMovingPerSec * EffectiveStats.EnergyCostMultiplier, faceMovementWhenFar: true);
+        }
+
+        private void UpdateReplacing()
+        {
+            if (ShouldChaseShuttle() && !_hasManualTarget)
+            {
+                SetState(PlayerStateKind.MovingToShuttlecock);
+                return;
+            }
+
+            PlayerStatsProfile effStats = EffectiveStats;
+            float spd = _hasManualTarget
+                ? (config.replaceSpeedTap + effStats.AgilitySpeed * 0.5f + gadgetModifiers.extraMoveSpeed * 0.5f)
+                : EffectiveReplaceSpeed;
+            float manualRed = _hasManualTarget ? (1f - Mathf.Clamp01(gadgetModifiers.manualReplaceEnergyReduction)) : 1f;
+            bool arrived = MoveTowards(_moveTarget, spd, config.energyCostReplacePerSec * effStats.EnergyCostMultiplier * manualRed);
+            if (arrived)
+            {
+                _hasManualTarget = false;
+                SetState(PlayerStateKind.Idle);
+            }
+        }
+
+        private bool MoveTowards(Vector3 target, float baseSpeed, float energyCostPerSec, bool faceMovementWhenFar = false)
+        {
+            target.y = 0f;
+            Vector3 toTarget = target - transform.position;
+            toTarget.y = 0f;
+            float dist = toTarget.magnitude;
+
+            if (dist <= config.stopDistance)
+            {
+                CurrentSpeed = 0f;
+                DecayAnimBlend();
+                FaceNetSmooth();
+                return true;
+            }
+
+            float speedMod = IsExhausted ? (1f - config.exhaustedEnergySlowPercent / 100f) : 1f;
+            float speed = baseSpeed * Mathf.Clamp(speedMod, 0.35f, 1.25f);
+            float step = Mathf.Min(dist, speed * Time.fixedDeltaTime);
+            Vector3 dir = toTarget / dist;
+
+            transform.position += dir * step;
+            ClampToOwnCourt();
+            CurrentSpeed = speed;
+
+            ConsumeEnergy(energyCostPerSec * Time.fixedDeltaTime);
+
+            // Original MovingToShuttlecock: turn body toward sprint direction when chasing a far/wide ball
+            // so HitFrontBoundaries triggers sideways/diagonal ThrowRight dives naturally!
+            if (faceMovementWhenFar && dist > 0.95f)
+            {
+                Quaternion moveRot = Quaternion.LookRotation(dir, Vector3.up);
+                transform.rotation = Quaternion.Slerp(transform.rotation, moveRot, Time.fixedDeltaTime * config.rotateSpeed * 1.4f);
+            }
+            else
+            {
+                FaceNetSmooth();
+            }
+
+            // Update 2D directional running blend parameters (X = strafe, Y = forward/back)
+            Vector3 localDir = transform.InverseTransformDirection(dir);
+            _animMoveBlend = Vector2.Lerp(_animMoveBlend, new Vector2(localDir.x, localDir.z), Time.fixedDeltaTime * 12f);
+            if (animator != null)
+            {
+                animator.SetFloat(HashX, _animMoveBlend.x);
+                animator.SetFloat(HashY, _animMoveBlend.y);
+            }
+
+            return false;
+        }
+
+        private void ClampToOwnCourt(bool preserveY = false)
+        {
+            Bounds court = config.GetCourtBounds(playerType);
+            Vector3 p = transform.position;
+            p.x = Mathf.Clamp(p.x, court.min.x - 0.5f, court.max.x + 0.5f);
+            // Strictly prevent either player from crossing or clipping into the net at z = 0
+            p.z = playerType == PlayerType.PlayerOne
+                ? Mathf.Clamp(p.z, court.min.z - 0.5f, -NetSafetyMargin)
+                : Mathf.Clamp(p.z, NetSafetyMargin, court.max.z + 0.5f);
+            if (!preserveY) p.y = 0f;
+            transform.position = p;
+        }
+
+        private void FaceNetImmediate()
+        {
+            float yaw = playerType == PlayerType.PlayerOne ? 0f : 180f;
+            transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+        }
+
+        private void FaceNetSmooth()
+        {
+            Quaternion targetRot = Quaternion.Euler(0f, playerType == PlayerType.PlayerOne ? 0f : 180f, 0f);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, Time.fixedDeltaTime * config.rotateSpeed);
+        }
+
+        private void DecayAnimBlend()
+        {
+            _animMoveBlend = Vector2.Lerp(_animMoveBlend, Vector2.zero, Time.fixedDeltaTime * 10f);
+            if (animator != null)
+            {
+                animator.SetFloat(HashX, _animMoveBlend.x);
+                animator.SetFloat(HashY, _animMoveBlend.y);
+            }
+        }
+
+        private void PlayAnim(string stateName, float crossFade)
+        {
+            if (animator == null || string.IsNullOrEmpty(stateName)) return;
+            int hash = Animator.StringToHash(stateName);
+            if (animator.HasState(0, hash))
+                animator.CrossFadeInFixedTime(hash, crossFade, 0);
+        }
+
+        private void ConsumeEnergy(float amount)
+        {
+            if (config == null || amount <= 0f) return;
+            _energy = Mathf.Clamp(_energy - amount, 0f, config.baseEnergy);
+            OnEnergyChanged?.Invoke(EnergyNormalized);
+        }
+
+        private void RegainEnergy(float amount)
+        {
+            if (config == null || amount <= 0f) return;
+            _energy = Mathf.Clamp(_energy + amount, 0f, config.baseEnergy);
+            OnEnergyChanged?.Invoke(EnergyNormalized);
+        }
+
+        private static Transform FindChildRecursive(Transform root, string targetName)
+        {
+            if (root.name == targetName) return root;
+            for (int i = 0; i < root.childCount; i++)
+            {
+                Transform found = FindChildRecursive(root.GetChild(i), targetName);
+                if (found != null) return found;
+            }
+            return null;
+        }
+    }
+}

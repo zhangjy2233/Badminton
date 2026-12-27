@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1888732543, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: Area 6 Kuala Lumpur
+  m_EditorClassIdentifier:
+  areaName: Kuala Lumpur
+  minTrophy: 3000
+  maxTrophy: 5000
+  minLoseTrophy:
+    Min: 10
+    Max: 10
+  maxLoseTrophy:
+    Min: 25
+    Max: 25
+  minWinTrophy:
+    Min: 10
+    Max: 10
+  maxWinTrophy:
+    Min: 25
+    Max: 25
+  botsData:
+  - botData: {fileID: 11400000, guid: e846e3e7d28072e4087c6bcf1515a80c, type: 2}
+    weightProbability:
+      Min: 2
+      Max: 2
+  - botData: {fileID: 11400000, guid: 621f0c2f2ca5492458042412e5b27d15, type: 2}
+    weightProbability:
+      Min: 3
+      Max: 3
+  - botData: {fileID: 11400000, guid: 4a0eba39dff6c7c49bc1369e6792a135, type: 2}
+    weightProbability:
+      Min: 3
+      Max: 3
+  - botData: {fileID: 11400000, guid: 169c1e7b0a08df241b024688350a5118, type: 2}
+    weightProbability:
+      Min: 3
+      Max: 4
+  searchRangeGaussianRepartition:
+    mean: 0.25
+    standardDeviation: 0.25
+  searchingTrophiesRange:
+    Min: -100
+    Max: 300
+  priceToEnter:
+    amount: 600
+    defaultCurrency: 0
+    currencyName: 0
+  winPrice:
+    amount: 140
+    defaultCurrency: 0
+    currencyName: 0
+  priceToPlay:
+    amount: 0
+    defaultCurrency: 0
+    currencyName: 0
+  areaPrefab: {fileID: 114121005239445321, guid: 0fa7657ae53ea494a98a5e34ae3129f7, type: 2}
+  areaImage: {fileID: 21300000, guid: c4b76396f833502448240df5ad8b5833, type: 2}
+  areaIcon: {fileID: 21300000, guid: 3a9fdf1a5564a1c479f751c50f6ae0c7, type: 2}
+  sceneName:
+    m_AssetGUID: 7b297b8240f6c4841bcd983a6abaacce
+    m_SubObjectName:
+    m_SubObjectType:
+  sceneNames: []
+  defaultUnlocked: 0
+  autoEnter: 0
+  percentageOfPlayers: 10
+  gameSpecificData: {fileID: 0}

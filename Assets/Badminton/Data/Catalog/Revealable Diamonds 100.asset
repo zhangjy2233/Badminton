@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -952844674, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: Revealable Diamonds 100
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enabled: 1
+  defaultAmount: 100
+  randomAmount: 0
+  min: 1
+  max: 1
+  identifier: revealable_diamond_100
+  rewardName: Diamonds
+  description: Diamonds
+  unit:
+  values: []
+  <Rarity>k__BackingField: 3
+  icon: {fileID: 21300000, guid: d8318958c4c896846a7f0e70776885bb, type: 2}
+  reward2DIcon: {fileID: 1709254077376921, guid: c6b34830f876e60478db4120e3536900, type: 2}
+  rewardPrefab: {fileID: 1709254077376921, guid: 82f04e02d25f39342a38d8c5d4a73cec, type: 2}
+  collectSound: {fileID: 0}
+  isAvailable: 1
+  obtainedAmount: 100
+  revealPrefab: {fileID: 0}
+  reward: {fileID: 11400000, guid: 93d71730699ab2b478c8001bae769af5, type: 2}

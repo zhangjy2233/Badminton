@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1891890460, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: Lunchbox L
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enabled: 1
+  defaultAmount: 1
+  randomAmount: 0
+  min: 1
+  max: 1
+  identifier: lunchbox_l
+  rewardName: Lunchbox L
+  description: Contains random items
+  unit:
+  values: []
+  <Rarity>k__BackingField: 3
+  icon: {fileID: 21300000, guid: c36c6ba643132ea4cbdb99092f59431d, type: 2}
+  reward2DIcon: {fileID: 1709254077376921, guid: 9c5c77a5b347c3343baecb505af5bc35, type: 2}
+  rewardPrefab: {fileID: 1709254077376921, guid: 9c5c77a5b347c3343baecb505af5bc35, type: 2}
+  collectSound: {fileID: 0}
+  isAvailable: 1
+  obtainedAmount: 0
+  revealPrefab: {fileID: 114884547391421755, guid: 9c5c77a5b347c3343baecb505af5bc35, type: 2}
+  rollBasedProbability: 1
+  rewards:
+  - reward: {fileID: 11400000, guid: 067ddfe004fb40b4a8e6e8c4f36dcb85, type: 2}
+    probability: 1
+    overrideAmount: 0
+    amount: 1
+    overrideValues: 0
+    values:
+    - amount: 20
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 40
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 80
+      defaultCurrency: 0
+      currencyName: 10
+  - reward: {fileID: 11400000, guid: d1b3252741bcf934f85435eb4c5a8adc, type: 2}
+    probability: 1
+    overrideAmount: 0
+    amount: 1
+    overrideValues: 0
+    values:
+    - amount: 20
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 40
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 80
+      defaultCurrency: 0
+      currencyName: 10
+  - reward: {fileID: 11400000, guid: 2f1fd09fa6c89ac47aedf7c49a6c46d7, type: 2}
+    probability: 1
+    overrideAmount: 0
+    amount: 1
+    overrideValues: 0
+    values:
+    - amount: 20
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 40
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 80
+      defaultCurrency: 0
+      currencyName: 10
+  - reward: {fileID: 11400000, guid: c91c998eea7c3f240939ecbe73ba3ea1, type: 2}
+    probability: 1
+    overrideAmount: 0
+    amount: 1
+    overrideValues: 0
+    values:
+    - amount: 20
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 40
+      defaultCurrency: 0
+      currencyName: 10
+    - amount: 80
+      defaultCurrency: 0
+      currencyName: 10
+  useValuesFromRemoteConfig: 1
+  bagType: 0
+  preReward: []
+  bonusRewardRollBasedProbability: 0
+  bonusReward:
+  - reward: {fileID: 11400000, guid: 52d92374b4086454f84c3f8451e9a783, type: 2}
+    probability: 1
+    overrideAmount: 0
+    amount: 1
+    overrideValues: 1
+    values:
+    - amount: 160
+      defaultCurrency: 0
+      currencyName: 10
+    rvProbability: 0
+    hideDiamonds: 0
+  useAreaMultiplier: 1

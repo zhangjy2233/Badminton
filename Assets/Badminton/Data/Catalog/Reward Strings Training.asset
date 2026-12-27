@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 978497632, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: Reward Strings Training
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enabled: 1
+  defaultAmount: 1
+  randomAmount: 0
+  min: 1
+  max: 1
+  identifier: reward_strings_training
+  rewardName: strings_training_title
+  description: training_strings_info
+  unit:
+  values: []
+  <Rarity>k__BackingField: 0
+  icon: {fileID: 21300000, guid: b40a3dbacb6e0b7499a1405a370f5dfd, type: 2}
+  reward2DIcon: {fileID: 1709254077376921, guid: 2bf1892311f668247860ebf78af0295a, type: 2}
+  rewardPrefab: {fileID: 1709254077376921, guid: 900b9026019d26e44b1bb97bbfd84a94, type: 2}
+  collectSound: {fileID: 0}
+  isAvailable: 1
+  obtainedAmount: 0
+  useConsumableData: 1
+  useConsumableDescription: 1
+  hasBonusRewards: 0
+  product: {fileID: 11400000, guid: 5fcbbb5ce59c64b46bd92390c59bdc69, type: 2}
+  useGadgetData: 1
+  gadgetSo: {fileID: 11400000, guid: 63958712cbde83e439d0392871368a3d, type: 2}

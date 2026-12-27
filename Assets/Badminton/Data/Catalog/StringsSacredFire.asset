@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 638848212, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: StringsSacredFire
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enable: 1
+  consumable: 1
+  image: {fileID: 21300000, guid: 283296e3044c910479f7e57c03a90ca7, type: 2}
+  imageAlt: {fileID: 0}
+  id: strings_sacred
+  productName: strings_sacred_title
+  productType: Strings
+  info: sacred_fire_strings_info
+  icon2D: {fileID: 1709254077376921, guid: 181e5c0b1374d8d4ba55085a1d1afc84, type: 2}
+  renderPrefab: {fileID: 1709254077376921, guid: c898c283588c5034597934164e22326c, type: 2}
+  effectTitle: gadget_effect_bonus
+  gadgetEffectDescription: sacred_fire_strings_info_effect
+  gadgetCategory: 2
+  rarity: 4
+  gadgetTags:
+  - {fileID: 11400000, guid: 3a29071d1e7b1304b9ef9bf64b1be677, type: 2}
+  - {fileID: 11400000, guid: 905c3fa31852b8d46a7e740d6166fd22, type: 2}
+  - {fileID: 11400000, guid: 777abbfa0711fc741a8bf9fe7de5d939, type: 2}
+  defaultOwned: 0
+  availabilityIndex: 0
+  lockInStoreIfNotOwned: 0
+  lockReason:

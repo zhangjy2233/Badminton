@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 250344640, guid: 57c9a3e5193e26c4b968cc86e528416d, type: 3}
+  m_Name: Home scene profile
+  m_EditorClassIdentifier:
+  components:
+  - {fileID: 11400000, guid: df212d6904e043746acb8b31aa8d4386, type: 2}
+  - {fileID: 11400000, guid: 985abf302f86ec041add90a2df127ab5, type: 2}
+  - {fileID: 11400000, guid: 09f689fec375cd549ac5c9f5941eb4cf, type: 2}
+  - {fileID: 11400000, guid: 930d23b08b09c2742a58b61475af17d3, type: 2}
+  - {fileID: 11400000, guid: 4a5afae7c578a664c952f37d0ae18488, type: 2}
+  - {fileID: 11400000, guid: 488b18a6841972046997d3b579f72958, type: 2}

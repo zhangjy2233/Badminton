@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -161211390, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: Wings Mega Pack Offer
+  m_EditorClassIdentifier:
+  overrideOfferPopUpPrefab: {fileID: 114397768327470545, guid: ce6431d3f792fcd47bc2d70e3cdc8213, type: 2}
+  overrideOfferShopPrefab: {fileID: 0}
+  popUpLocalPosition: {x: 0, y: 85, z: 0}
+  overrideOfferSideButton:
+  - {fileID: 114470112387431263, guid: 2c9341dc19b00ad41b556b10ebd93256, type: 2}
+  enabled: {fileID: 0}
+  reduceAmount: 0
+  product: {fileID: 11400000, guid: 066c00f7193003d4481d2a056d14c359, type: 2}
+  DefaultTitle: offer_wings_mega_pack_title
+  DefaultDescription: offer_wings_mega_pack_description
+  DefaultBottomPartDescription: offer_wings_mega_pack_bottom_description

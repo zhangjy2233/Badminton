@@ -1,0 +1,163 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1485278596, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: LeagueModuleSettings
+  m_EditorClassIdentifier:
+  configPerLeagues:
+  - leagueLevel: 1
+    boostPerLeague: 0
+    leagueName: Rookie
+    leagueIconPrefab: {fileID: 1709254077376921, guid: 014bab35da8e68f448e945993079f114, type: 2}
+    leaguePreview: {fileID: 1709254077376921, guid: bb6d05592db8c284085aec1b7fb491dd, type: 2}
+  - leagueLevel: 2
+    boostPerLeague: 10
+    leagueName: Confirmed
+    leagueIconPrefab: {fileID: 1709254077376921, guid: 66c81d5a7fa2a8645bece82f050837fa, type: 2}
+    leaguePreview: {fileID: 1709254077376921, guid: 9b4a49d78d16a7748ac2813f553e4025, type: 2}
+  - leagueLevel: 3
+    boostPerLeague: 20
+    leagueName: Expert I
+    leagueIconPrefab: {fileID: 1709254077376921, guid: 9cacd9dc5a28c9945900d623909a57b5, type: 2}
+    leaguePreview: {fileID: 1709254077376921, guid: e7a0656ad887f3447b945d4dc8d830a1, type: 2}
+  - leagueLevel: 4
+    boostPerLeague: 20
+    leagueName: Expert II
+    leagueIconPrefab: {fileID: 1709254077376921, guid: bc9cd0e7b8781b74e83bd13b358f3297, type: 2}
+    leaguePreview: {fileID: 1709254077376921, guid: 0ea2b54d138a14148963e21a4b1f043f, type: 2}
+  - leagueLevel: 5
+    boostPerLeague: 30
+    leagueName: Elite I
+    leagueIconPrefab: {fileID: 1709254077376921, guid: 93adfacb5616d5b458a61de9da482261, type: 2}
+    leaguePreview: {fileID: 1709254077376921, guid: c1eec976a3af147428e2785cc852611f, type: 2}
+  - leagueLevel: 6
+    boostPerLeague: 30
+    leagueName: Elite II
+    leagueIconPrefab: {fileID: 1709254077376921, guid: bb0cea6b60082d246b5aa9b1b0f7d170, type: 2}
+    leaguePreview: {fileID: 1709254077376921, guid: ccac24c967b0c1d4486482654a995be2, type: 2}
+  - leagueLevel: 7
+    boostPerLeague: 30
+    leagueName: Elite III
+    leagueIconPrefab: {fileID: 1709254077376921, guid: e5b2fc4b9c598e54d8315684b66d65ae, type: 2}
+    leaguePreview: {fileID: 1709254077376921, guid: 9a2ac1506aa7eb740bf443553e94533d, type: 2}
+  - leagueLevel: 8
+    boostPerLeague: 40
+    leagueName: Legend
+    leagueIconPrefab: {fileID: 1709254077376921, guid: 5d5371ce98a600a4ca1a38c69e0ba892, type: 2}
+    leaguePreview: {fileID: 1709254077376921, guid: 96c6e89c5b3a5a14fb8b8b8d646c3a4b, type: 2}
+  rewardPerLeagues:
+  - rewardPerRankRanges:
+    - maxRank: 1
+      reward: {fileID: 11400000, guid: b02c0049eddc8274da7d448469320f09, type: 2}
+    - maxRank: 2
+      reward: {fileID: 11400000, guid: 16c2990af97dbfb4b9b2031f0b3326de, type: 2}
+    - maxRank: 3
+      reward: {fileID: 11400000, guid: 563dcadc73cc2bc44ac8aa624a2937ca, type: 2}
+    - maxRank: 7
+      reward: {fileID: 11400000, guid: 625ada947e6fcbc438b668a083532719, type: 2}
+    - maxRank: 10
+      reward: {fileID: 11400000, guid: c8862bdbfb2117e47828fb81e078196f, type: 2}
+    - maxRank: 15
+      reward: {fileID: 11400000, guid: ecf11ab682286d64a9b77e31544c4238, type: 2}
+  - rewardPerRankRanges:
+    - maxRank: 1
+      reward: {fileID: 11400000, guid: dfd24bcd13acb0e45b5d33815e245f32, type: 2}
+    - maxRank: 2
+      reward: {fileID: 11400000, guid: 69c338fa91fd6af4998b8cfdc61a46ce, type: 2}
+    - maxRank: 3
+      reward: {fileID: 11400000, guid: 84037dffd0909b04dacf0be05071b165, type: 2}
+    - maxRank: 7
+      reward: {fileID: 11400000, guid: 625ada947e6fcbc438b668a083532719, type: 2}
+    - maxRank: 10
+      reward: {fileID: 11400000, guid: c8862bdbfb2117e47828fb81e078196f, type: 2}
+    - maxRank: 15
+      reward: {fileID: 11400000, guid: ecf11ab682286d64a9b77e31544c4238, type: 2}
+  - rewardPerRankRanges:
+    - maxRank: 1
+      reward: {fileID: 11400000, guid: 93b8dda1b090dc04c8c0e8905dde2dff, type: 2}
+    - maxRank: 2
+      reward: {fileID: 11400000, guid: 91693a99caedcca44951635e9077fdd4, type: 2}
+    - maxRank: 3
+      reward: {fileID: 11400000, guid: 060e638afbe70ef4a8646171887d2718, type: 2}
+    - maxRank: 7
+      reward: {fileID: 11400000, guid: 625ada947e6fcbc438b668a083532719, type: 2}
+    - maxRank: 10
+      reward: {fileID: 11400000, guid: c8862bdbfb2117e47828fb81e078196f, type: 2}
+    - maxRank: 15
+      reward: {fileID: 11400000, guid: ecf11ab682286d64a9b77e31544c4238, type: 2}
+  - rewardPerRankRanges:
+    - maxRank: 1
+      reward: {fileID: 11400000, guid: 93b8dda1b090dc04c8c0e8905dde2dff, type: 2}
+    - maxRank: 2
+      reward: {fileID: 11400000, guid: 91693a99caedcca44951635e9077fdd4, type: 2}
+    - maxRank: 3
+      reward: {fileID: 11400000, guid: 060e638afbe70ef4a8646171887d2718, type: 2}
+    - maxRank: 7
+      reward: {fileID: 11400000, guid: 625ada947e6fcbc438b668a083532719, type: 2}
+    - maxRank: 10
+      reward: {fileID: 11400000, guid: c8862bdbfb2117e47828fb81e078196f, type: 2}
+    - maxRank: 15
+      reward: {fileID: 11400000, guid: ecf11ab682286d64a9b77e31544c4238, type: 2}
+  - rewardPerRankRanges:
+    - maxRank: 1
+      reward: {fileID: 11400000, guid: f75992066e1dfde4c9fdc7d5c52c67f0, type: 2}
+    - maxRank: 2
+      reward: {fileID: 11400000, guid: fd23adbbb0085ce4eb0fad62eb632a98, type: 2}
+    - maxRank: 3
+      reward: {fileID: 11400000, guid: 37aa4fa8cd025b64db1b9501154921b8, type: 2}
+    - maxRank: 7
+      reward: {fileID: 11400000, guid: d2f8f25b96f377e4ca66fae6679fbe3a, type: 2}
+    - maxRank: 10
+      reward: {fileID: 11400000, guid: c8862bdbfb2117e47828fb81e078196f, type: 2}
+    - maxRank: 15
+      reward: {fileID: 11400000, guid: ecf11ab682286d64a9b77e31544c4238, type: 2}
+  - rewardPerRankRanges:
+    - maxRank: 1
+      reward: {fileID: 11400000, guid: f75992066e1dfde4c9fdc7d5c52c67f0, type: 2}
+    - maxRank: 2
+      reward: {fileID: 11400000, guid: fd23adbbb0085ce4eb0fad62eb632a98, type: 2}
+    - maxRank: 3
+      reward: {fileID: 11400000, guid: 37aa4fa8cd025b64db1b9501154921b8, type: 2}
+    - maxRank: 7
+      reward: {fileID: 11400000, guid: d2f8f25b96f377e4ca66fae6679fbe3a, type: 2}
+    - maxRank: 10
+      reward: {fileID: 11400000, guid: c8862bdbfb2117e47828fb81e078196f, type: 2}
+    - maxRank: 15
+      reward: {fileID: 11400000, guid: ecf11ab682286d64a9b77e31544c4238, type: 2}
+  - rewardPerRankRanges:
+    - maxRank: 1
+      reward: {fileID: 11400000, guid: f75992066e1dfde4c9fdc7d5c52c67f0, type: 2}
+    - maxRank: 2
+      reward: {fileID: 11400000, guid: fd23adbbb0085ce4eb0fad62eb632a98, type: 2}
+    - maxRank: 3
+      reward: {fileID: 11400000, guid: 37aa4fa8cd025b64db1b9501154921b8, type: 2}
+    - maxRank: 7
+      reward: {fileID: 11400000, guid: d2f8f25b96f377e4ca66fae6679fbe3a, type: 2}
+    - maxRank: 10
+      reward: {fileID: 11400000, guid: c8862bdbfb2117e47828fb81e078196f, type: 2}
+    - maxRank: 15
+      reward: {fileID: 11400000, guid: ecf11ab682286d64a9b77e31544c4238, type: 2}
+  - rewardPerRankRanges:
+    - maxRank: 1
+      reward: {fileID: 11400000, guid: e9985a40a01631947b1261a99be8a725, type: 2}
+    - maxRank: 2
+      reward: {fileID: 11400000, guid: 2bbcc5da107b03248bf1b9a59b0e92f3, type: 2}
+    - maxRank: 3
+      reward: {fileID: 11400000, guid: e348a11e049f6a342bfdbae6e48dadc2, type: 2}
+    - maxRank: 7
+      reward: {fileID: 11400000, guid: 9ea30b8a24ff1a246a0f8e68b352a764, type: 2}
+    - maxRank: 10
+      reward: {fileID: 11400000, guid: 625ada947e6fcbc438b668a083532719, type: 2}
+    - maxRank: 15
+      reward: {fileID: 11400000, guid: c8862bdbfb2117e47828fb81e078196f, type: 2}
+  getCurrentLeagueApiPath: league/current-league
+  getLastLeagueApiPath: league/last-league
+  leagueSubmitScoreApiPath: league/update-score

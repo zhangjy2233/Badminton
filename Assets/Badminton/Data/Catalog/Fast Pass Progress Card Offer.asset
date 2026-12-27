@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -161211390, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: Fast Pass Progress Card Offer
+  m_EditorClassIdentifier:
+  overrideOfferPopUpPrefab: {fileID: 114722951815217645, guid: ee639c3386f98b34b91ed1c9bdce55c9, type: 2}
+  overrideOfferShopPrefab: {fileID: 114806657225351454, guid: ae462760aac27504b9ad521614f26973, type: 2}
+  popUpLocalPosition: {x: 0, y: -75, z: 0}
+  overrideOfferSideButton:
+  - {fileID: 114470112387431263, guid: 7752d21fe5d3dba458dfbae95a651541, type: 2}
+  enabled: {fileID: 0}
+  reduceAmount: 0
+  product: {fileID: 11400000, guid: 72ccc93b3b179f7459d10f44579a9e8d, type: 2}
+  DefaultTitle: offer_fast_pass_progress_card_offer_title
+  DefaultDescription: offer_fast_pass_progress_card_offer_description
+  DefaultBottomPartDescription: offer_fast_pass_progress_card_offer_description

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 638848212, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: StringsAbyss
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enable: 1
+  consumable: 1
+  image: {fileID: 0}
+  imageAlt: {fileID: 0}
+  id: strings_abyss
+  productName: strings_abyss_title
+  productType: Strings
+  info: abyss_strings_info
+  icon2D: {fileID: 1709254077376921, guid: 8aa574748774f8a4aacbab74f2fb4d60, type: 2}
+  renderPrefab: {fileID: 1709254077376921, guid: 6dadfe7288eb8b7438ee5169c6107bbb, type: 2}
+  effectTitle: gadget_effect_bonus
+  gadgetEffectDescription: abyss_strings_info_effect
+  gadgetCategory: 2
+  rarity: 3
+  gadgetTags:
+  - {fileID: 11400000, guid: 3a29071d1e7b1304b9ef9bf64b1be677, type: 2}
+  - {fileID: 11400000, guid: 92211534794456c43b66e7f5579268ed, type: 2}
+  defaultOwned: 0
+  availabilityIndex: 1
+  lockInStoreIfNotOwned: 0
+  lockReason:

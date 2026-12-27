@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -445349023, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: ShoesTahTanGadget
+  m_EditorClassIdentifier:
+  upgrade: {fileID: 11400000, guid: 7e6e9e0fb5b716241bd0d03e227a18cf, type: 2}
+  overrideOwnWeight: 0
+  ownWeight:
+    expression:
+    defaultValue: 0
+    preCalculatedSize: 0
+    preCalculatedValues:
+    floatingPointPrecision: 1
+  usageWeight:
+    expression:
+    defaultValue: 0
+    preCalculatedSize: 0
+    preCalculatedValues:
+    floatingPointPrecision: 1
+  effects:
+  - {fileID: 11400000, guid: 4da54a2be69ce6b4abcc141f27c61251, type: 2}
+  - {fileID: 11400000, guid: 0eb47f8694643e447963844b8b6b33b0, type: 2}
+  inGameShowTriggerCount: 1

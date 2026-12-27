@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1366273972, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: PrefabModuleResolverSettings
+  m_EditorClassIdentifier:
+  prefabs:
+  - prefabId: coins_pile
+    prefab: {fileID: 1709254077376921, guid: 342918361a24d0140a5d6ced523f5964, type: 2}
+  - prefabId: coins_sacoche
+    prefab: {fileID: 1709254077376921, guid: 4045a3360bf1d32449c3d960aa664a56, type: 2}
+  - prefabId: coins_bag
+    prefab: {fileID: 1709254077376921, guid: f83d24a69754b9f4eb53a9c50ca79140, type: 2}
+  - prefabId: coins_safe
+    prefab: {fileID: 1709254077376921, guid: 03d5438275ce94b46a368f5d6920ae72, type: 2}
+  - prefabId: diamonds_pile
+    prefab: {fileID: 1709254077376921, guid: bc776abf3164a9e429f0bc0b1b103a16, type: 2}
+  - prefabId: rudy_prefab
+    prefab: {fileID: 1709254077376921, guid: b01f8b283dbd1204fb9212c6bea5a637, type: 2}
+  - prefabId: maboroshi_prefab
+    prefab: {fileID: 1709254077376921, guid: 317354a7efbdea64db318beac5a08237, type: 2}
+  - prefabId: diamonds
+    prefab: {fileID: 1709254077376921, guid: 632065dc51c033e4a9716e5b57be03f7, type: 2}
+  - prefabId: coins
+    prefab: {fileID: 1709254077376921, guid: 9547c31b7207bd14b81fd09092dfbd5d, type: 2}
+  - prefabId: skillbox_m
+    prefab: {fileID: 1709254077376921, guid: ee361e9e70dd14b40aa0d008614256b1, type: 2}
+  - prefabId: lunchbox_m
+    prefab: {fileID: 1709254077376921, guid: db60d4e3d09917d4b8dba2a2002612c5, type: 2}
+  - prefabId: bag_common
+    prefab: {fileID: 1709254077376921, guid: 26c4968b6f38db443b736990d052ad63, type: 2}
+  - prefabId: bag_rare
+    prefab: {fileID: 1709254077376921, guid: 01614a8bcbd34a6468562ef05a4d95a0, type: 2}
+  - prefabId: bag_epic
+    prefab: {fileID: 1709254077376921, guid: c8ab872fb5a1fc84bbe3e42aaa6dd91f, type: 2}
+  - prefabId: bag_legendary
+    prefab: {fileID: 1709254077376921, guid: 552ecadb559bc8e44926db82932ba264, type: 2}
+  - prefabId: skill_point
+    prefab: {fileID: 1709254077376921, guid: d1f635612bf79e3438255b7531fb879a, type: 2}
+  - prefabId: skin_box
+    prefab: {fileID: 1709254077376921, guid: a16e354a244291a418482626b31155ab, type: 2}
+  - prefabId: maboroshi_best_reward
+    prefab: {fileID: 1709254077376921, guid: 74d7b465dad8ab44f91dbffbd74eac14, type: 2}
+  - prefabId: rudy_best_reward
+    prefab: {fileID: 1709254077376921, guid: 9df0e43883e74ae4dbc55fac63289be7, type: 2}
+  - prefabId: skin_box_best_reward
+    prefab: {fileID: 1709254077376921, guid: 3358a5c1093137d4e834380c1475d070, type: 2}

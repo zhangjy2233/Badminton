@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1891890460, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: Skill Box XL
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enabled: 1
+  defaultAmount: 1
+  randomAmount: 0
+  min: 1
+  max: 1
+  identifier: lunchbox_skills_xl
+  rewardName: Skill Box XL
+  description: Contains random items
+  unit:
+  values: []
+  <Rarity>k__BackingField: 2
+  icon: {fileID: 21300000, guid: f1be765ef6f64c24e86b5c8eabc4b05d, type: 2}
+  reward2DIcon: {fileID: 1709254077376921, guid: 4596732aa910319418bcf2f028de3f05, type: 2}
+  rewardPrefab: {fileID: 1709254077376921, guid: 4596732aa910319418bcf2f028de3f05, type: 2}
+  collectSound: {fileID: 0}
+  isAvailable: 1
+  obtainedAmount: 0
+  revealPrefab: {fileID: 114884547391421755, guid: cc383aca2137560459388852dee00ccf, type: 2}
+  rollBasedProbability: 1
+  rewards:
+  - reward: {fileID: 11400000, guid: c91c998eea7c3f240939ecbe73ba3ea1, type: 2}
+    probability: 1
+    overrideAmount: 0
+    amount: 1
+    overrideValues: 0
+    values: []
+  - reward: {fileID: 11400000, guid: aea0304a6a203ca46b58504d33968d74, type: 2}
+    probability: 0.15
+    overrideAmount: 0
+    amount: 1
+    overrideValues: 0
+    values: []
+  useValuesFromRemoteConfig: 1
+  bagType: 0
+  preReward: []
+  bonusRewardRollBasedProbability: 0
+  bonusReward:
+  - reward: {fileID: 11400000, guid: d78fee728ce466a4d8db193570f48230, type: 2}
+    probability: 1
+    overrideAmount: 0
+    amount: 1
+    overrideValues: 0
+    values: []
+    rvProbability: 1
+    hideDiamonds: 1
+  useAreaMultiplier: 1

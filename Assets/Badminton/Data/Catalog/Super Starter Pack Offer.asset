@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -161211390, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: Super Starter Pack Offer
+  m_EditorClassIdentifier:
+  overrideOfferPopUpPrefab: {fileID: 114630643969539439, guid: 24f9e45efec5c634bb935b3c59655f93, type: 2}
+  overrideOfferShopPrefab: {fileID: 114149520701623706, guid: 4ce680f389333d247a7d9f7d76857d25, type: 2}
+  popUpLocalPosition: {x: 0, y: -75, z: 0}
+  overrideOfferSideButton:
+  - {fileID: 114470112387431263, guid: 13a669cd80f316049b3dbd67d71d2a0b, type: 2}
+  enabled: {fileID: 0}
+  reduceAmount: 0
+  product: {fileID: 11400000, guid: 8e0abb88eb98db04b95d52f5b3538e75, type: 2}
+  DefaultTitle: offer_super_starter_pack_offer_title
+  DefaultDescription: offer_super_starter_pack_offer_description
+  DefaultBottomPartDescription: offer_super_starter_pack_offer_description

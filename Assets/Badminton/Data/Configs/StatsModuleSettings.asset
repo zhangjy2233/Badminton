@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 890856125, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: StatsModuleSettings
+  m_EditorClassIdentifier:
+  botRangeSkillPointsDifferencePerArea:
+  - Min: 0
+    Max: 0
+  - Min: 0
+    Max: 0
+  - Min: 0
+    Max: 0
+  - Min: 0
+    Max: 0
+  - Min: 0
+    Max: 0
+  - Min: 0
+    Max: 0
+  - Min: 0
+    Max: 0
+  - Min: 0
+    Max: 0
+  - Min: 0
+    Max: 0
+  smashStatUpgrades:
+  - name: 0
+    statUpgrade: {fileID: 11400000, guid: b526ada0a1c4a9e4cb9b931eb4f9930c, type: 2}
+    statElements:
+      playerStat: {fileID: 114002669891404536, guid: e5662031aa7dc82438d6cd5552d39894, type: 2}
+      opponentStat: {fileID: 114002669891404536, guid: dd02a6d49b4b2a04a9233a8f0a19f86c, type: 2}
+      storeStat: {fileID: 114808113985169905, guid: b101681b8307ab64d8391e4df39191b4, type: 2}
+      title: {fileID: 114587765826080250, guid: 0d16a876ee35ee74c9773e1b16b45a8a, type: 2}
+  - name: 1
+    statUpgrade: {fileID: 11400000, guid: 494cfdbe7e08ff44094a47b5c58cd08c, type: 2}
+    statElements:
+      playerStat: {fileID: 114002669891404536, guid: 7cd763350f7753845856c3f2d9bb196a, type: 2}
+      opponentStat: {fileID: 114002669891404536, guid: 04a83138d5d89e2428da67933ab61bcb, type: 2}
+      storeStat: {fileID: 114808113985169905, guid: 050c5598175518445b2e7a26dd054ff5, type: 2}
+      title: {fileID: 114587765826080250, guid: 0d16a876ee35ee74c9773e1b16b45a8a, type: 2}
+  - name: 2
+    statUpgrade: {fileID: 11400000, guid: 20c839080dddc8d4b832fc99f044f06e, type: 2}
+    statElements:
+      playerStat: {fileID: 114002669891404536, guid: c93334128ec6fe248b107b949756c7ac, type: 2}
+      opponentStat: {fileID: 114002669891404536, guid: fca990c87a2891b42b291c6530b3fd6c, type: 2}
+      storeStat: {fileID: 114808113985169905, guid: 39c0ad54e435a134ca903ed9abcf4c72, type: 2}
+      title: {fileID: 114587765826080250, guid: 0d16a876ee35ee74c9773e1b16b45a8a, type: 2}
+  - name: 3
+    statUpgrade: {fileID: 11400000, guid: 8c976b5db53aa034a8da8819c9470896, type: 2}
+    statElements:
+      playerStat: {fileID: 114002669891404536, guid: df06a9322491f8047aef56a5d9fa3aca, type: 2}
+      opponentStat: {fileID: 114002669891404536, guid: c7971dd30a3b4bf45a7c3332e670870f, type: 2}
+      storeStat: {fileID: 114808113985169905, guid: 5f9469b66877a904d9a107aa42dc79cc, type: 2}
+      title: {fileID: 114587765826080250, guid: 0d16a876ee35ee74c9773e1b16b45a8a, type: 2}
+  realMaxStatLevel: 25
+  lockedFeatureId: stats
+  matchMakingWaitingTime: 3
+  resetStatsPrice:
+    amount: 100
+    defaultCurrency: 0
+    currencyName: 10

@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 669452940, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: P - Character Splinter Variant 1
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enable: 1
+  consumable: 0
+  image: {fileID: 21300000, guid: 2a8ff32210647554dae5269aa10e59bc, type: 2}
+  imageAlt: {fileID: 21300000, guid: 2a8ff32210647554dae5269aa10e59bc, type: 2}
+  id: character_splinter_variant_1
+  productName: Splinter Red
+  productType:
+  info: character_description_splinter_variant_1
+  icon2D: {fileID: 0}
+  renderPrefab: {fileID: 1709254077376921, guid: 5a02743154b356548a855ac2e7015834, type: 2}
+  storeCategory: 6
+  defaultOwned: 0
+  hideInStoreIfNotOwned: 0
+  lockInStoreIfNotOwned: 1
+  lockReason: lock_reason_splinter_variant_1
+  compatibleNewNotif: 0
+  ThemeTags:
+  ColorTags:
+  rarity: 4
+  order: 0
+  characterPrefabRef:
+    m_AssetGUID: 6f31553345b5f9a41807b5cbcbdf68d6
+    m_SubObjectName:
+    m_SubObjectType:
+  linkedAccessories: []
+  genre: 0
+  variants: []
+  baseCharacter: {fileID: 11400000, guid: 3c7d5de249d8f3843857d29e95dc974c, type: 2}
+  lockedCategories: 010000000200000003000000
+  lockedAccessories:
+  - {fileID: 11400000, guid: 59eca3d80cec7594a8a0ee3bcfb4478d, type: 2}
+  - {fileID: 11400000, guid: d99db300b2812504eb2f8fc48c84a659, type: 2}
+  - {fileID: 11400000, guid: 9acbed31805ebfd439f0ca98289087b0, type: 2}
+  - {fileID: 11400000, guid: 7260a88162d3e394fb7850844a76b459, type: 2}
+  - {fileID: 11400000, guid: f8ba13834d5ca6b428c541d529d5949a, type: 2}
+  - {fileID: 0}
+  - {fileID: 11400000, guid: b2b82a3beb0cb474bb9872b9a328853c, type: 2}
+  - {fileID: 11400000, guid: f03dddb34adea7242bbc3066b9c15a6b, type: 2}
+  - {fileID: 11400000, guid: e8230a9db5e936941a7786c1d775e7e9, type: 2}
+  - {fileID: 11400000, guid: 18c8bac83028d134bb2e5a1f5e57b312, type: 2}
+  - {fileID: 11400000, guid: 292c0260b71e799409cdb483a6e437ca, type: 2}
+  - {fileID: 11400000, guid: 2928b32be8268a14bae50de57ef7752e, type: 2}
+  - {fileID: 11400000, guid: 83670a93ca9d6284fa2fc2b50bebf356, type: 2}
+  - {fileID: 11400000, guid: 96bb88c130de2404aab695de0b81d68f, type: 2}
+  - {fileID: 11400000, guid: 86e5aac646b1db4408f95be8cbb28202, type: 2}
+  - {fileID: 11400000, guid: 73e021376ba070b43bf6e40267792f7c, type: 2}
+  - {fileID: 11400000, guid: 9362bbd87666f0546be0f86da7157e12, type: 2}
+  - {fileID: 11400000, guid: 0614edea047792841b6b5096c8df7c4b, type: 2}
+  - {fileID: 11400000, guid: ffee887553fe8654d8110e88847fcfa8, type: 2}
+  - {fileID: 11400000, guid: 1f666ca3e764c354e82d6dd1418f11ce, type: 2}
+  - {fileID: 11400000, guid: 52b786d0536e9504291c447f7eca1527, type: 2}
+  - {fileID: 11400000, guid: 7d7ee5c0769ba004d9c9ffd87bef2766, type: 2}
+  - {fileID: 11400000, guid: f1627b7850e28cc4eb46bcbafc749953, type: 2}
+  - {fileID: 11400000, guid: e5d8720a0e465374190e20f1a960c563, type: 2}
+  - {fileID: 11400000, guid: 5360c109de385d342a7f413b085a4d7c, type: 2}
+  - {fileID: 11400000, guid: dfe6a6c0362a11348ae337bff1a6e985, type: 2}
+  - {fileID: 11400000, guid: a107823517beee64bb890ca485f32d74, type: 2}
+  - {fileID: 11400000, guid: 58219fd0d93744d4fa33b209fba6bdb4, type: 2}
+  - {fileID: 11400000, guid: 9c80c3d905be8ff4fbcc2cd12b8bbb1a, type: 2}

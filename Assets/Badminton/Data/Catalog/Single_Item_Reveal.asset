@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1334048941, guid: 5271ff71156d86dbeb50fcac245d183b, type: 3}
+  m_Name: Single_Item_Reveal
+  m_EditorClassIdentifier:
+  screenRef:
+    m_AssetGUID: 8644503a4b20b45208c4a8e4dd646990
+    m_SubObjectName:
+    m_SubObjectType:
+  screenId: SINGLE_REWARD_REVEAL_SCREEN
+  changeGameplayPermissionsOnShow: 0
+  disableGameplayInputOnShow: 1

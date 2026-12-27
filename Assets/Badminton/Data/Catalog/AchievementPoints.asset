@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1571105905, guid: 271ffc8acf60d6c23b8f0e9ddb1b6f39, type: 3}
+  m_Name: AchievementPoints
+  m_EditorClassIdentifier:
+  currencyName: 13
+  uniqueKey: achievement_points
+  description: Achievement Points
+  defaultOwnedAmount: 0
+  defaultEditorOwnedAmount: 0
+  currentLevelCollectedAmount: 1230
+  currencyIconGameObject: {fileID: 1709254077376921, guid: 56a8a3fa1dd2a524e9b8add66df173b9, type: 2}
+  currencyIcon: {fileID: 21300000, guid: 589235a629a3f5745a838af019a19b78, type: 2}
+  gainSound: {fileID: 8300000, guid: 83e5baabce786a44eb868a913b915d4a, type: 3}
+  playGainSoundOnce: 1
+  collectSound: {fileID: 8300000, guid: 4722de9e2674dda48a54bd920a344fa2, type: 3}

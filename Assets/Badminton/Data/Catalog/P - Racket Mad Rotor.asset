@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1819036515, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: P - Racket Mad Rotor
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  enable: 1
+  consumable: 1
+  image: {fileID: 21300000, guid: e44650c365bb51748a4d3f30a4999c73, type: 2}
+  imageAlt: {fileID: 0}
+  id: racket_mad_rotor
+  productName: Mad Rotor
+  productType:
+  info: racket_description_mad_rotor
+  icon2D: {fileID: 0}
+  renderPrefab: {fileID: 1709254077376921, guid: 5a02743154b356548a855ac2e7015834, type: 2}
+  storeCategory: 4
+  defaultOwned: 0
+  hideInStoreIfNotOwned: 0
+  lockInStoreIfNotOwned: 0
+  lockReason: lock_reason_racket_mad_rotor
+  compatibleNewNotif: 0
+  ThemeTags:
+  ColorTags:
+  rarity: 3
+  order: 0
+  equipmentPrefab: {fileID: 0, guid: 0000000deadbeef15deadf00d0000000, type: 2}
+  equipmentPrefabRef:
+    m_AssetGUID: 6d796afd6f8f97548834da3d696d0ed3
+    m_SubObjectName:
+    m_SubObjectType:
+  hideHairs: 0

@@ -1,0 +1,467 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -904313035, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Name: GadgetModuleSettings
+  m_EditorClassIdentifier:
+  editorForcePlayerOneGadgets: []
+  editorForcePlayerTwoGadgets: []
+  usingGadgetsAtTrophies:
+    Min: 1000
+    Max: 1100
+  usingGadgetsAtTrophiesCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  maxLevel: 13
+  trophiesBeginnerPlayer: 1000
+  trophiesAdvancedPlayer: 16000
+  levelsPerRarities:
+  - fromTrophies: 0
+    common:
+      Min: 1
+      Max: 4
+    rare:
+      Min: 3
+      Max: 5
+    superRare:
+      Min: 3
+      Max: 5
+    epic:
+      Min: 5
+      Max: 6
+    legendary:
+      Min: 8
+      Max: 8
+    mythical:
+      Min: 8
+      Max: 8
+  - fromTrophies: 2000
+    common:
+      Min: 1
+      Max: 8
+    rare:
+      Min: 3
+      Max: 8
+    superRare:
+      Min: 3
+      Max: 8
+    epic:
+      Min: 5
+      Max: 8
+    legendary:
+      Min: 8
+      Max: 8
+    mythical:
+      Min: 8
+      Max: 8
+  - fromTrophies: 4000
+    common:
+      Min: 3
+      Max: 13
+    rare:
+      Min: 5
+      Max: 13
+    superRare:
+      Min: 5
+      Max: 13
+    epic:
+      Min: 6
+      Max: 13
+    legendary:
+      Min: 8
+      Max: 13
+    mythical:
+      Min: 8
+      Max: 13
+  - fromTrophies: 12000
+    common:
+      Min: 8
+      Max: 13
+    rare:
+      Min: 8
+      Max: 13
+    superRare:
+      Min: 8
+      Max: 13
+    epic:
+      Min: 8
+      Max: 13
+    legendary:
+      Min: 8
+      Max: 13
+    mythical:
+      Min: 8
+      Max: 13
+  - fromTrophies: 16000
+    common:
+      Min: 8
+      Max: 13
+    rare:
+      Min: 8
+      Max: 13
+    superRare:
+      Min: 8
+      Max: 13
+    epic:
+      Min: 8
+      Max: 13
+    legendary:
+      Min: 8
+      Max: 13
+    mythical:
+      Min: 8
+      Max: 13
+  ownedWeightPerRarities:
+  - rarity: 0
+    weight:
+      expression: 1000
+      defaultValue: 0
+      preCalculatedSize: 5
+      preCalculatedValues: e8030000e8030000e8030000e8030000e8030000
+      floatingPointPrecision: 1
+  - rarity: 1
+    weight:
+      expression: 500+250*x
+      defaultValue: 0
+      preCalculatedSize: 5
+      preCalculatedValues: f4010000ee020000e8030000e2040000dc050000
+      floatingPointPrecision: 1
+  - rarity: 2
+    weight:
+      expression: 500+250*x
+      defaultValue: 0
+      preCalculatedSize: 5
+      preCalculatedValues: f4010000ee020000e8030000e2040000dc050000
+      floatingPointPrecision: 1
+  - rarity: 3
+    weight:
+      expression: 250+500*x
+      defaultValue: 0
+      preCalculatedSize: 5
+      preCalculatedValues: fa000000ee020000e2040000d6060000ca080000
+      floatingPointPrecision: 1
+  - rarity: 4
+    weight:
+      expression: 100+exp(0.9*x)
+      defaultValue: 0
+      preCalculatedSize: 10
+      preCalculatedValues: 65000000660000006a0000007300000089000000be00000041010000850200009f050000420d0000
+      floatingPointPrecision: 1
+  - rarity: 5
+    weight:
+      expression: 100+exp(0.9*x)
+      defaultValue: 0
+      preCalculatedSize: 10
+      preCalculatedValues: 65000000660000006a0000007300000089000000be00000041010000850200009f050000420d0000
+      floatingPointPrecision: 1
+  prefabGadgetStat: {fileID: 1709254077376921, guid: e353c7e09eca14c449058e2b6fce7cb7, type: 2}
+  gadgetDetails:
+  - key: endurance
+    value:
+      type: endurance
+      icon: {fileID: 21300000, guid: 28fa0bdb81450e74398a937b046b9f54, type: 2}
+      title: gadget_endurance
+      templateCurrentValue: +{0}
+      templateNextValue: +{0}
+      cumulative: 0
+  - key: duration
+    value:
+      type: duration
+      icon: {fileID: 21300000, guid: 4dfe0dc48c8c59e40a3972057bc09580, type: 2}
+      title: gadget_duration
+      templateCurrentValue: '{0}s'
+      templateNextValue: +{0}s
+      cumulative: 0
+  - key: agility
+    value:
+      type: agility
+      icon: {fileID: 21300000, guid: e1b1a33b8ccf4ce44815ea68b727f9fc, type: 2}
+      title: gadget_agility
+      templateCurrentValue: +{0}
+      templateNextValue: +{0}
+      cumulative: 0
+  - key: power
+    value:
+      type: power
+      icon: {fileID: 21300000, guid: bcab9a01efc1c354995cd6287eef5b2b, type: 2}
+      title: gadget_power
+      templateCurrentValue: +{0}
+      templateNextValue: +{0}
+      cumulative: 0
+  - key: technique
+    value:
+      type: technique
+      icon: {fileID: 21300000, guid: 68c1f0203dc3993448d5939c210ee20d, type: 2}
+      title: gadget_technique
+      templateCurrentValue: +{0}
+      templateNextValue: +{0}
+      cumulative: 0
+  - key: coins_bonus
+    value:
+      type: coins_bonus
+      icon: {fileID: 21300000, guid: f79fb806ff6665c4a9eb1cd1394b610d, type: 2}
+      title: gadget_coins_bonus
+      templateCurrentValue: x{0}
+      templateNextValue: +{0}
+      cumulative: 0
+  - key: all_stats
+    value:
+      type: all_stats
+      icon: {fileID: 21300000, guid: d0008e51e6e1fc94b985e825d17fec73, type: 2}
+      title: gadget_all_stats
+      templateCurrentValue: +{0}
+      templateNextValue: +{0}
+      cumulative: 0
+  - key: amount_of_points
+    value:
+      type: amount_of_points
+      icon: {fileID: 21300000, guid: db04bd5983fb8694ea92dd2b6ca94d18, type: 2}
+      title: gadget_amount_of_points
+      templateCurrentValue: '{0}'
+      templateNextValue: +{0}
+      cumulative: 0
+  - key: chances
+    value:
+      type: chances
+      icon: {fileID: 21300000, guid: 17271aa817e608a468cdca7157ffbeff, type: 2}
+      title:
+      templateCurrentValue: '{0:P0}'
+      templateNextValue: +{0:P0}
+      cumulative: 0
+  - key: max_cumulative
+    value:
+      type: max_cumulative
+      icon: {fileID: 21300000, guid: 139f0b9fcc917c04585bce48e453a872, type: 2}
+      title: gadget_max_cumulative
+      templateCurrentValue: '{0}'
+      templateNextValue: +{0}
+      cumulative: 0
+  - key: threshold
+    value:
+      type: threshold
+      icon: {fileID: 21300000, guid: ae05e5d0ffb4e264fb9256721c66725f, type: 2}
+      title: gadget_threshold
+      templateCurrentValue: '{0:P0}'
+      templateNextValue: +{0:P0}
+      cumulative: 0
+  - key: agility_malus
+    value:
+      type: agility
+      icon: {fileID: 21300000, guid: e1b1a33b8ccf4ce44815ea68b727f9fc, type: 2}
+      title: gadget_agility_malus
+      templateCurrentValue: '{0}'
+      templateNextValue: '{0}'
+      cumulative: 0
+  - key: endurance_malus
+    value:
+      type: endurance
+      icon: {fileID: 21300000, guid: 28fa0bdb81450e74398a937b046b9f54, type: 2}
+      title: gadget_endurance_malus
+      templateCurrentValue: '{0}'
+      templateNextValue: '{0}'
+      cumulative: 0
+  - key: power_malus
+    value:
+      type: power
+      icon: {fileID: 21300000, guid: bcab9a01efc1c354995cd6287eef5b2b, type: 2}
+      title: gadget_power_malus
+      templateCurrentValue: '{0}'
+      templateNextValue: '{0}'
+      cumulative: 0
+  - key: technique_malus
+    value:
+      type: technique
+      icon: {fileID: 21300000, guid: 68c1f0203dc3993448d5939c210ee20d, type: 2}
+      title: gadget_technique_malus
+      templateCurrentValue: '{0}'
+      templateNextValue: '{0}'
+      cumulative: 0
+  - key: energy_reduction
+    value:
+      type: energy_reduction
+      icon: {fileID: 21300000, guid: 28fa0bdb81450e74398a937b046b9f54, type: 2}
+      title: gadget_energy_reduction
+      templateCurrentValue: '{0:P0}'
+      templateNextValue: +{0:P0}
+      cumulative: 0
+  - key: sabotage_cancel
+    value:
+      type: sabotage_cancel
+      icon: {fileID: 21300000, guid: f7ae0cb6867a306458d86dd8e47953ef, type: 2}
+      title: gadget_sabotage_cancel
+      templateCurrentValue: '{0:P0}'
+      templateNextValue: +{0:P0}
+      cumulative: 0
+  - key: sabotage_multiplier
+    value:
+      type: sabotage_multiplier
+      icon: {fileID: 21300000, guid: f7ae0cb6867a306458d86dd8e47953ef, type: 2}
+      title: gadget_sabotage_multiplier
+      templateCurrentValue: +{0:P0}
+      templateNextValue: +{0:P0}
+      cumulative: 0
+  - key: endurance_malus_opp
+    value:
+      type: endurance
+      icon: {fileID: 21300000, guid: 28fa0bdb81450e74398a937b046b9f54, type: 2}
+      title: gadget_opp_endurance_malus
+      templateCurrentValue: '{0}'
+      templateNextValue: '{0}'
+      cumulative: 0
+  - key: power_malus_opp
+    value:
+      type: power
+      icon: {fileID: 21300000, guid: bcab9a01efc1c354995cd6287eef5b2b, type: 2}
+      title: gadget_opp_power_malus
+      templateCurrentValue: '{0}'
+      templateNextValue: '{0}'
+      cumulative: 0
+  - key: technique_malus_opp
+    value:
+      type: technique
+      icon: {fileID: 21300000, guid: 68c1f0203dc3993448d5939c210ee20d, type: 2}
+      title: gadget_opp_technique_malus
+      templateCurrentValue: '{0}'
+      templateNextValue: '{0}'
+      cumulative: 0
+  - key: agility_malus_opp
+    value:
+      type: agility
+      icon: {fileID: 21300000, guid: e1b1a33b8ccf4ce44815ea68b727f9fc, type: 2}
+      title: gadget_opp_agility_malus
+      templateCurrentValue: '{0}'
+      templateNextValue: '{0}'
+      cumulative: 0
+  gadgetTagPrefabs:
+  - key: 0
+    value: {fileID: 1709254077376921, guid: 11ac2985e863bea4d9311c19add8421b, type: 2}
+  - key: 1
+    value: {fileID: 1709254077376921, guid: 3d64cad6fec6c1a42ad07400f8c7a1a8, type: 2}
+  - key: 2
+    value: {fileID: 1709254077376921, guid: abf2f0cde9aed744ca1b53f9d9b86eca, type: 2}
+  - key: 3
+    value: {fileID: 1709254077376921, guid: 5462caa975db3da4989d66a1603becc7, type: 2}
+  - key: 4
+    value: {fileID: 1709254077376921, guid: 3369204948d931647b45bffd402f677c, type: 2}
+  - key: 5
+    value: {fileID: 1709254077376921, guid: 11ac2985e863bea4d9311c19add8421b, type: 2}
+  - key: 6
+    value: {fileID: 1709254077376921, guid: 11ac2985e863bea4d9311c19add8421b, type: 2}
+  - key: 7
+    value: {fileID: 1709254077376921, guid: 11ac2985e863bea4d9311c19add8421b, type: 2}
+  - key: 8
+    value: {fileID: 1709254077376921, guid: 11ac2985e863bea4d9311c19add8421b, type: 2}
+  - key: 9
+    value: {fileID: 1709254077376921, guid: 11ac2985e863bea4d9311c19add8421b, type: 2}
+  rarityStartLevels:
+  - rarity: 0
+    startLevel: 1
+  - rarity: 1
+    startLevel: 3
+  - rarity: 2
+    startLevel: 3
+  - rarity: 3
+    startLevel: 5
+  - rarity: 4
+    startLevel: 8
+  - rarity: 5
+    startLevel: 10
+  <AllGadgets>k__BackingField:
+  - {fileID: 11400000, guid: 3d9891ac2eca6bb41b59c20cfe332f9e, type: 2}
+  - {fileID: 11400000, guid: 0f5203cfb5629dc42b4ad57f7162cb1e, type: 2}
+  - {fileID: 11400000, guid: 7fc278b2ac98add46b7cd51ac613700d, type: 2}
+  - {fileID: 11400000, guid: fb6dd6086ba36fe489f319af2b91341a, type: 2}
+  - {fileID: 11400000, guid: b255d31d152e38a48a1ff935f3a25f3d, type: 2}
+  - {fileID: 11400000, guid: 80b88636b804e094faf730298783b7f8, type: 2}
+  - {fileID: 11400000, guid: 185ed46b906ab9b48a7c62f27fa4fd07, type: 2}
+  - {fileID: 11400000, guid: 59a4acfbe087be94c9481e3fb319c71c, type: 2}
+  - {fileID: 11400000, guid: 0b921ec1d220c8a45968daab5e04fdc5, type: 2}
+  - {fileID: 11400000, guid: 2ed5f4d578f3b33469cd82d3530edeae, type: 2}
+  - {fileID: 11400000, guid: c31c49fb2994cbe48a35008933417139, type: 2}
+  - {fileID: 11400000, guid: 56b700f5500941e4ea0f3c158cf538af, type: 2}
+  - {fileID: 11400000, guid: 32de8327d6a422a49b825961c71de1c1, type: 2}
+  - {fileID: 11400000, guid: b1d78302cf71d294fb31e7a13fac7367, type: 2}
+  - {fileID: 11400000, guid: 99b58736c5bc4254baaa9f0ef3b4835d, type: 2}
+  - {fileID: 11400000, guid: 30b754baf2115664d905c3447dc33189, type: 2}
+  - {fileID: 11400000, guid: 90dfee42ad3077740a9bec9ec3c7aac6, type: 2}
+  - {fileID: 11400000, guid: c597cdb2048b29f4193ea800219837a2, type: 2}
+  - {fileID: 11400000, guid: 91f08c00de16f8548b44cbfbecc7e944, type: 2}
+  - {fileID: 11400000, guid: 1b036372534457b439c1a1ccaceabb97, type: 2}
+  - {fileID: 11400000, guid: 8cfbea24c50df4b49883365a2a3f0764, type: 2}
+  - {fileID: 11400000, guid: 998c4278352886a42bd9f7beaec580eb, type: 2}
+  - {fileID: 11400000, guid: ec8a4cf680c84c9478e5a691c1ae5294, type: 2}
+  - {fileID: 11400000, guid: 663297095dd382c45bf49390b50477d6, type: 2}
+  - {fileID: 11400000, guid: eaa01a3a0d409eb49b84f94717ba537a, type: 2}
+  - {fileID: 11400000, guid: 8375ef71222fb184499614a41b9c6022, type: 2}
+  - {fileID: 11400000, guid: e3bfd507213301d4fb62c6fd77f74de1, type: 2}
+  - {fileID: 11400000, guid: 1c7ed8c3afb112c4287aa09fc15b7d86, type: 2}
+  - {fileID: 11400000, guid: 8ff6ca08034837840907525c151f4349, type: 2}
+  - {fileID: 11400000, guid: b10d13cd443b04d488c8fcbf95a658f8, type: 2}
+  - {fileID: 11400000, guid: 62fd0503c4b40894690e894335f09b08, type: 2}
+  - {fileID: 11400000, guid: 6fc237ab7a061ad44bfa0046da06f84b, type: 2}
+  - {fileID: 11400000, guid: 63958712cbde83e439d0392871368a3d, type: 2}
+  - {fileID: 11400000, guid: c119580e93fa2424b85847d9791c5940, type: 2}
+  <Drinks>k__BackingField:
+  - {fileID: 11400000, guid: 7fc278b2ac98add46b7cd51ac613700d, type: 2}
+  - {fileID: 11400000, guid: 80b88636b804e094faf730298783b7f8, type: 2}
+  - {fileID: 11400000, guid: 0b921ec1d220c8a45968daab5e04fdc5, type: 2}
+  - {fileID: 11400000, guid: c31c49fb2994cbe48a35008933417139, type: 2}
+  - {fileID: 11400000, guid: 0f5203cfb5629dc42b4ad57f7162cb1e, type: 2}
+  - {fileID: 11400000, guid: b255d31d152e38a48a1ff935f3a25f3d, type: 2}
+  - {fileID: 11400000, guid: 59a4acfbe087be94c9481e3fb319c71c, type: 2}
+  - {fileID: 11400000, guid: 3d9891ac2eca6bb41b59c20cfe332f9e, type: 2}
+  - {fileID: 11400000, guid: fb6dd6086ba36fe489f319af2b91341a, type: 2}
+  - {fileID: 11400000, guid: 185ed46b906ab9b48a7c62f27fa4fd07, type: 2}
+  - {fileID: 11400000, guid: 2ed5f4d578f3b33469cd82d3530edeae, type: 2}
+  <Shoes>k__BackingField:
+  - {fileID: 11400000, guid: ec8a4cf680c84c9478e5a691c1ae5294, type: 2}
+  - {fileID: 11400000, guid: 8cfbea24c50df4b49883365a2a3f0764, type: 2}
+  - {fileID: 11400000, guid: 56b700f5500941e4ea0f3c158cf538af, type: 2}
+  - {fileID: 11400000, guid: c597cdb2048b29f4193ea800219837a2, type: 2}
+  - {fileID: 11400000, guid: 99b58736c5bc4254baaa9f0ef3b4835d, type: 2}
+  - {fileID: 11400000, guid: 90dfee42ad3077740a9bec9ec3c7aac6, type: 2}
+  - {fileID: 11400000, guid: 32de8327d6a422a49b825961c71de1c1, type: 2}
+  - {fileID: 11400000, guid: b1d78302cf71d294fb31e7a13fac7367, type: 2}
+  - {fileID: 11400000, guid: 91f08c00de16f8548b44cbfbecc7e944, type: 2}
+  - {fileID: 11400000, guid: 30b754baf2115664d905c3447dc33189, type: 2}
+  - {fileID: 11400000, guid: 998c4278352886a42bd9f7beaec580eb, type: 2}
+  - {fileID: 11400000, guid: 1b036372534457b439c1a1ccaceabb97, type: 2}
+  <Strings>k__BackingField:
+  - {fileID: 11400000, guid: 62fd0503c4b40894690e894335f09b08, type: 2}
+  - {fileID: 11400000, guid: 63958712cbde83e439d0392871368a3d, type: 2}
+  - {fileID: 11400000, guid: c119580e93fa2424b85847d9791c5940, type: 2}
+  - {fileID: 11400000, guid: e3bfd507213301d4fb62c6fd77f74de1, type: 2}
+  - {fileID: 11400000, guid: b10d13cd443b04d488c8fcbf95a658f8, type: 2}
+  - {fileID: 11400000, guid: 8ff6ca08034837840907525c151f4349, type: 2}
+  - {fileID: 11400000, guid: 663297095dd382c45bf49390b50477d6, type: 2}
+  - {fileID: 11400000, guid: 8375ef71222fb184499614a41b9c6022, type: 2}
+  - {fileID: 11400000, guid: 1c7ed8c3afb112c4287aa09fc15b7d86, type: 2}
+  - {fileID: 11400000, guid: 6fc237ab7a061ad44bfa0046da06f84b, type: 2}
+  - {fileID: 11400000, guid: eaa01a3a0d409eb49b84f94717ba537a, type: 2}
