@@ -406,9 +406,9 @@ namespace Badminton.Battle
                 animator.SetFloat(HashX, 0f);
                 animator.SetFloat(HashY, 0f);
             }
-            // In AnimatorCharacter New_0.controller there is no standalone "Idle" state —
-            // Idle Prev_0.anim lives at (X=0, Y=0) inside the "Moving" BlendTree!
-            PlayAnim("Moving", 0.08f);
+            // Exact 1:1 original HomeScene default state: "Offensive Idle" (Offensive idle rework_0.anim, 10.57s Home/Store idle loop!)
+            // (Moving@(0,0) plays Idle Prev_0.anim which is the 0.5s crouching in-match ready stance.)
+            PlayAnim("Offensive Idle", 0.08f);
         }
 
         private const float NetSafetyMargin = 0.58f;

@@ -529,12 +529,12 @@ namespace Badminton.Battle
             if (wasGolden && p1Scored && _scoreP1GsAmount != null)
             {
                 _scoreP1GsAmount.gameObject.SetActive(true);
-                _scoreP1GsAmount.text = "+2";
+                _scoreP1GsAmount.text = "+1";
             }
             if (wasGolden && !p1Scored && _scoreP2GsAmount != null)
             {
                 _scoreP2GsAmount.gameObject.SetActive(true);
-                _scoreP2GsAmount.text = "+2";
+                _scoreP2GsAmount.text = "+1";
             }
 
             _scoreRoot.SetActive(true);

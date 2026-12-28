@@ -56,6 +56,7 @@ namespace Badminton.Battle
 
         private int _currentRallyShots;
         private int _goldenBonusCoinsEarned;
+        private bool _goldenAppearedThisMatch;
         private MatchSummaryStats _stats;
         private Coroutine _phaseCoroutine;
         private bool _extraArenasLoaded;
@@ -351,6 +352,7 @@ namespace Badminton.Battle
 
             IsInHomeMenu = true;
             IsCurrentPointGolden = false;
+            _goldenAppearedThisMatch = false;
             CurrentPhase = MatchPhase.NotStarted;
             if (swipeInput != null) swipeInput.InputEnabled = false;
 
@@ -434,6 +436,7 @@ namespace Badminton.Battle
             _stats = default;
             _currentRallyShots = 0;
             _goldenBonusCoinsEarned = 0;
+            _goldenAppearedThisMatch = false;
             IsCurrentPointGolden = false;
             CurrentServer = PlayerType.PlayerOne;
             matchOverUI?.Hide();
@@ -716,13 +719,25 @@ namespace Badminton.Battle
 
             bool inTutorial = tutorialOverlay != null && tutorialOverlay.IsTutorialRunning;
 
-            // Golden Shuttlecock triggers immediately on rally 1 (0:0) and every other rally in GoldenShuttle stages!
-            IsCurrentPointGolden = !inTutorial && CurrentStage.hasGoldenShuttle && (Score.TotalScore % 2 == 0);
+            // Exact original GoldenShuttleMatchService / GoldenPointRoller rule adapted for Douyin:
+            // - At most ONCE per match (_goldenAppearedThisMatch), never on Rally 1.
+            // - Escalating probability from Rally 2 (45% -> 70% -> 95%) + Match Point guaranteed fallback.
+            // - Normal +1 point scoring (never +2) + scaled chapter bonus gold on win.
+            IsCurrentPointGolden = false;
+            if (!inTutorial && CurrentStage.hasGoldenShuttle && !_goldenAppearedThisMatch && _stats.totalRallies >= 1)
+            {
+                float goldenProb = Mathf.Clamp01(0.45f + (_stats.totalRallies - 1) * 0.25f);
+                if (Score.IsMatchPoint() || UnityEngine.Random.value < goldenProb)
+                {
+                    IsCurrentPointGolden = true;
+                    _goldenAppearedThisMatch = true;
+                }
+            }
             shuttlecock?.SetGoldenVisual(IsCurrentPointGolden);
             hudController?.SetGoldenRound(IsCurrentPointGolden);
             if (IsCurrentPointGolden)
             {
-                hudController?.ShowBanner("★ 黄金球回合! 拿下 +2分 & +40金币 ★", new Color(1f, 0.84f, 0.14f), 1.05f);
+                hudController?.ShowBanner($"★ 黄金羽毛球登场! 拿下额外 +{GetGoldenShuttleCoinReward()} 金币 ★", new Color(1f, 0.84f, 0.14f), 1.15f);
             }
 
             PlacePlayersForServe();
@@ -910,10 +925,13 @@ namespace Badminton.Battle
             CurrentServer = pointWinner;
             int prevP1 = Score.PlayerOneScore;
             int prevP2 = Score.PlayerTwoScore;
-            int pointValue = IsCurrentPointGolden ? 2 : 1;
-            if (IsCurrentPointGolden && pointWinner == PlayerType.PlayerOne)
+            int pointValue = 1;
+            int goldenReward = (IsCurrentPointGolden && pointWinner == PlayerType.PlayerOne)
+                ? GetGoldenShuttleCoinReward()
+                : 0;
+            if (goldenReward > 0)
             {
-                _goldenBonusCoinsEarned += 40;
+                _goldenBonusCoinsEarned += goldenReward;
             }
             Score.IncrementScore(pointWinner, pointValue);
             Gadgets.OnPointEnded(pointWinner, playerOne, playerTwo);
@@ -921,7 +939,13 @@ namespace Badminton.Battle
             playerOne?.SetState(PlayerStateKind.PointEnded);
             playerTwo?.SetState(PlayerStateKind.PointEnded);
 
-            _phaseCoroutine = StartCoroutine(PointEndedRoutine(pointWinner, isOut, prevP1, prevP2));
+            _phaseCoroutine = StartCoroutine(PointEndedRoutine(pointWinner, isOut, prevP1, prevP2, goldenReward));
+        }
+
+        private int GetGoldenShuttleCoinReward()
+        {
+            int chapter = CurrentStage.chapterNumber > 0 ? CurrentStage.chapterNumber : 1;
+            return 60 + (chapter - 1) * 15;
         }
 
         private IEnumerator TutorialResetRallyRoutine(float delaySeconds)
@@ -935,7 +959,7 @@ namespace Badminton.Battle
             }
         }
 
-        private IEnumerator PointEndedRoutine(PlayerType pointWinner, bool isOut, int prevP1, int prevP2)
+        private IEnumerator PointEndedRoutine(PlayerType pointWinner, bool isOut, int prevP1, int prevP2, int goldenCoinsThisPoint)
         {
             hudController?.ShowFeedback(isOut ? FeedbackMessage.Out : FeedbackMessage.In);
             yield return new WaitForSeconds(config.lookInOutDuration);
@@ -947,7 +971,6 @@ namespace Badminton.Battle
             }
 
             bool p1Scored = pointWinner == PlayerType.PlayerOne;
-            int goldenCoinsThisPoint = (IsCurrentPointGolden && p1Scored) ? 40 : 0;
 
             // Exact 1:1 original PointEnded.GoToNextPoint() logic (verified from PointEnded.c lines 80-110):
             // - If Match Point: ONLY show MessageScreen -> MatchPoint (NEVER show ScoreScreen!)

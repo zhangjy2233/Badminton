@@ -6,7 +6,7 @@ namespace Badminton.Battle
     public enum StageKind
     {
         QuickMatch = 0,     // 3-point fast 1v1
-        GoldenShuttle = 1,  // 3-point 1v1 with Golden Shuttlecock bonus rounds (+2 pts & bonus gold)
+        GoldenShuttle = 1,  // 3-point 1v1 with 1 Golden Shuttlecock event round (normal +1 pt & bonus gold)
         EliteChallenge = 2, // 3-point high-coin pre-boss match
         BossFight = 3       // 5-point chapter finale Boss with visible Gadgets & title
     }
@@ -37,7 +37,7 @@ namespace Badminton.Battle
     /// <summary>
     /// Data-driven infinite stage progression generator (5 stages per chapter):
     /// - Stage 1-2: 3-point fast match
-    /// - Stage 3:   Golden Shuttlecock round (original GoldenShuttle mechanic: +2 pts & bonus coins!)
+    /// - Stage 3:   Golden Shuttlecock match (1 Golden Shuttle per match from Rally 2+ / Match Point fallback; normal +1 pt & scaled bonus gold!)
     /// - Stage 4:   High-reward pre-boss warm-up
     /// - Stage 5:   5-point Chapter Boss Fight (original BossFight style: legendary skin + visible Gadgets!)
     /// Stages 1..50 follow a hand-tuned difficulty curve across bot_0..bot_12; Stage 51+ loops infinitely.
