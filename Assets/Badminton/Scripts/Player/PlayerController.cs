@@ -59,6 +59,16 @@ namespace Badminton.Battle
         private Quaternion _hitFacingRot;
         private bool _lockHitFacing;
 
+        // Visible 3D equipment mounts (survive SwapCharacterSkin)
+        private Transform _activeSkinRoot;
+        private GameObject _equippedRacketPrefab;
+        private GameObject _equippedHeadPrefab;
+        private GameObject _equippedBackPrefab;
+        private GameObject _mountedRacketInst;
+        private GameObject _mountedHeadInst;
+        private GameObject _mountedBackInst;
+        private bool _racketTrailEnabled = true;
+
         private static readonly int HashX = Animator.StringToHash("X");
         private static readonly int HashY = Animator.StringToHash("Y");
         private static readonly int HashSmashHeight = Animator.StringToHash("SmashHeight");
@@ -70,6 +80,8 @@ namespace Badminton.Battle
             shuttlecock = shuttle;
             _energy = config != null ? config.baseEnergy : 100f;
 
+            _activeSkinRoot = FindActiveSkinRoot();
+
             if (animator == null)
                 animator = GetComponentInChildren<Animator>();
             if (animator != null)
@@ -78,9 +90,9 @@ namespace Badminton.Battle
             if (serveHandTransform == null)
                 serveHandTransform = FindChildRecursive(transform, "hand.l") ?? FindChildRecursive(transform, "hand.r") ?? transform;
 
-            // Hide opaque black TargetZone debug ring baked into character skin prefabs
+            // Keep authentic soft circular TargetZone ground shadow active during battle (uses procedural TargetZoneShader)
             Transform tz = FindChildRecursive(transform, "TargetZone");
-            if (tz != null) tz.gameObject.SetActive(false);
+            if (tz != null) tz.gameObject.SetActive(true);
 
             FaceNetImmediate();
         }
@@ -107,26 +119,27 @@ namespace Badminton.Battle
                 }
             }
 
-            GameObject skinInstance = Instantiate(rendererPrefab, transform);
+            // Preserve each original *_Renderer.prefab's authored local TRS (all 34 original skins use root scale 1.25!)
+            GameObject skinInstance = Instantiate(rendererPrefab, transform, false);
             skinInstance.name = rendererPrefab.name;
             skinInstance.transform.localPosition = Vector3.zero;
             skinInstance.transform.localRotation = Quaternion.identity;
-            skinInstance.transform.localScale = Vector3.one;
 
-            // Attach racket to RacketSlot if not already present inside the skin
-            Transform racketSlot = FindChildRecursive(skinInstance.transform, "RacketSlot");
-            if (racketSlot != null && racketPrefab != null && racketSlot.childCount == 0)
+            // Track live active skin root explicitly so RemountAllGearOnActiveSkin NEVER mounts onto
+            // an old inactive skin still awaiting Unity's end-of-frame Destroy()!
+            _activeSkinRoot = skinInstance.transform;
+            _mountedRacketInst = null;
+            _mountedHeadInst = null;
+            _mountedBackInst = null;
+            if (_equippedRacketPrefab == null && racketPrefab != null)
             {
-                GameObject racketInst = Instantiate(racketPrefab, racketSlot);
-                racketInst.name = racketPrefab.name;
-                racketInst.transform.localPosition = Vector3.zero;
-                racketInst.transform.localRotation = Quaternion.identity;
-                racketInst.transform.localScale = Vector3.one;
+                _equippedRacketPrefab = racketPrefab;
             }
+            RemountAllGearOnActiveSkin();
 
-            // Hide baked black TargetZone ring
+            // Keep authentic soft circular TargetZone ground shadow active during battle
             Transform tz = FindChildRecursive(skinInstance.transform, "TargetZone");
-            if (tz != null) tz.gameObject.SetActive(false);
+            if (tz != null) tz.gameObject.SetActive(true);
 
             animator = skinInstance.GetComponentInChildren<Animator>();
             if (animator != null)
@@ -144,6 +157,128 @@ namespace Badminton.Battle
         }
 
         /// <summary>
+        /// Mounts visible 3D Racket, Head Accessory, and Back Accessory onto the character's exact
+        /// original bone slots (RacketSlot / HeadSlot / BackSlot), preserving each prefab's authored local TRS!
+        /// </summary>
+        public void ApplyEquippedGear(GameObject racketPrefab, GameObject headPrefab, GameObject backPrefab)
+        {
+            if (racketPrefab != null) _equippedRacketPrefab = racketPrefab;
+            _equippedHeadPrefab = headPrefab;
+            _equippedBackPrefab = backPrefab;
+            RemountAllGearOnActiveSkin();
+        }
+
+        public void SetRacketTrailEnabled(bool enabled)
+        {
+            _racketTrailEnabled = enabled;
+            ApplyRacketTrailState(_mountedRacketInst, enabled);
+        }
+
+        private Transform FindActiveSkinRoot()
+        {
+            if (_activeSkinRoot != null && _activeSkinRoot.gameObject.activeSelf && _activeSkinRoot.parent == transform)
+                return _activeSkinRoot;
+
+            for (int i = transform.childCount - 1; i >= 0; i--)
+            {
+                Transform ch = transform.GetChild(i);
+                if (!ch.gameObject.activeSelf) continue;
+                if (ch.GetComponentInChildren<SkinnedMeshRenderer>() != null ||
+                    ch.GetComponentInChildren<Animator>() != null ||
+                    ch.name.IndexOf("Renderer", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return ch;
+                }
+            }
+            return transform;
+        }
+
+        private void RemountAllGearOnActiveSkin()
+        {
+            Transform searchRoot = FindActiveSkinRoot();
+            if (searchRoot == null) return;
+
+            // 1. RacketSlot (under hand.r)
+            Transform racketSlot = FindChildRecursive(searchRoot, "RacketSlot");
+            if (racketSlot != null && _equippedRacketPrefab != null)
+            {
+                for (int i = racketSlot.childCount - 1; i >= 0; i--)
+                {
+                    Transform ch = racketSlot.GetChild(i);
+                    ch.gameObject.SetActive(false);
+                    Destroy(ch.gameObject);
+                }
+                _mountedRacketInst = Instantiate(_equippedRacketPrefab, racketSlot, false);
+                _mountedRacketInst.name = _equippedRacketPrefab.name;
+                ApplyRacketTrailState(_mountedRacketInst, _racketTrailEnabled);
+            }
+
+            // 2. HeadSlot (under head.x) — preserve any baked skin headgear (e.g. Maboroshi mask) by toggling visibility
+            Transform headSlot = FindChildRecursive(searchRoot, "HeadSlot");
+            if (headSlot != null)
+            {
+                if (_mountedHeadInst != null)
+                {
+                    _mountedHeadInst.SetActive(false);
+                    Destroy(_mountedHeadInst);
+                    _mountedHeadInst = null;
+                }
+                for (int i = 0; i < headSlot.childCount; i++)
+                {
+                    GameObject baked = headSlot.GetChild(i).gameObject;
+                    if (baked != _mountedHeadInst)
+                        baked.SetActive(_equippedHeadPrefab == null);
+                }
+                if (_equippedHeadPrefab != null)
+                {
+                    _mountedHeadInst = Instantiate(_equippedHeadPrefab, headSlot, false);
+                    _mountedHeadInst.name = _equippedHeadPrefab.name;
+                    EnsureSkinnedMeshesAlwaysVisible(_mountedHeadInst);
+                }
+            }
+
+            // 3. BackSlot (under spine_03.x)
+            Transform backSlot = FindChildRecursive(searchRoot, "BackSlot");
+            if (backSlot != null)
+            {
+                if (_mountedBackInst != null)
+                {
+                    _mountedBackInst.SetActive(false);
+                    Destroy(_mountedBackInst);
+                    _mountedBackInst = null;
+                }
+                if (_equippedBackPrefab != null)
+                {
+                    _mountedBackInst = Instantiate(_equippedBackPrefab, backSlot, false);
+                    _mountedBackInst.name = _equippedBackPrefab.name;
+                    EnsureSkinnedMeshesAlwaysVisible(_mountedBackInst);
+                }
+            }
+        }
+
+        private static void EnsureSkinnedMeshesAlwaysVisible(GameObject inst)
+        {
+            if (inst == null) return;
+            SkinnedMeshRenderer[] smrs = inst.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            for (int i = 0; i < smrs.Length; i++)
+            {
+                if (smrs[i] != null) smrs[i].updateWhenOffscreen = true;
+            }
+        }
+
+        private static void ApplyRacketTrailState(GameObject racketInst, bool enabled)
+        {
+            if (racketInst == null) return;
+            TrailRenderer[] trails = racketInst.GetComponentsInChildren<TrailRenderer>(true);
+            for (int i = 0; i < trails.Length; i++)
+            {
+                if (trails[i] == null) continue;
+                trails[i].emitting = enabled;
+                if (!enabled) trails[i].Clear();
+            }
+        }
+
+        /// <summary>
         /// Swaps the T-Shirt and/or Shorts material slots on customizable-clothes character meshes (BoyBody.005).
         /// Matches slots dynamically by original material name prefix ("Tshirt" / "Short") so Lucas/Eleanor/Josh/Harvey/Suki
         /// all work cleanly regardless of differing material slot order.
@@ -151,7 +286,9 @@ namespace Badminton.Battle
         public void ApplyClothingMaterials(Material topMaterial, Material shortMaterial)
         {
             if (topMaterial == null && shortMaterial == null) return;
-            SkinnedMeshRenderer[] renderers = GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            Transform root = FindActiveSkinRoot();
+            if (root == null) return;
+            SkinnedMeshRenderer[] renderers = root.GetComponentsInChildren<SkinnedMeshRenderer>(true);
             for (int r = 0; r < renderers.Length; r++)
             {
                 SkinnedMeshRenderer smr = renderers[r];
@@ -370,28 +507,47 @@ namespace Badminton.Battle
                 animName = "ServeHit";
                 _hitLockDuration = config.hitDuration;
             }
-            else if ((details.shotType & ShotType.Smash) != 0 || details.shotZone == ShotZone.Up)
+            else if ((details.shotType & ShotType.Smash) != 0)
             {
+                // True upward power Smash: blend SmashLow (0.23) -> SmashHigh (1.0) by shuttle height (exact libil2cpp HitState.ExecuteAnimateLogic)
                 animName = "Smash";
-                _hitLockDuration = 0.52f; // Full SmashHigh/SmashLow clip duration (0.50s)
+                _hitLockDuration = 0.52f;
                 float shuttleY = shuttlecock != null ? shuttlecock.transform.position.y : 2.4f;
-                // Exact PlayerProperties jumpMinHeight=2.0 .. jumpMaxHeight=3.0 -> SmashHeight [0.23..1.0]
                 float heightT = Mathf.Clamp01((shuttleY - 2.0f) / 1.0f);
-                float smashParam = Mathf.Lerp(0.25f, 1.0f, heightT);
                 if (animator != null)
                 {
-                    animator.SetFloat(HashSmashHeight, smashParam);
+                    animator.SetFloat(HashSmashHeight, heightT);
                 }
-                // Subtle airborne arc supplementing SmashHigh Prev.anim's built-in vertical foot lift
                 _isJumpSmashing = true;
-                _jumpPeakHeight = Mathf.Lerp(0.28f, 0.52f, heightT);
-                if (details.isSuper) _jumpPeakHeight += 0.10f;
+                _jumpPeakHeight = Mathf.Lerp(0.18f, 0.42f, heightT);
+                if (details.isSuper) _jumpPeakHeight += 0.08f;
 
-                // Glide slightly toward ideal smash contact point
                 if (toShuttleFlat.sqrMagnitude > 0.04f)
                 {
                     _hitGlideTarget = shuttleFlat - transform.forward * 0.28f;
                     _hasHitGlide = true;
+                }
+            }
+            else if (details.shotZone == ShotZone.Up)
+            {
+                // Overhead HighDropShot (swipe down) or gentle overhead Shot: NEVER jump-smash!
+                float shuttleY = shuttlecock != null ? shuttlecock.transform.position.y : 2.1f;
+                Vector3 localShuttle = shuttlecock != null ? transform.InverseTransformPoint(shuttlecock.transform.position) : Vector3.zero;
+                if (details.isDropSwipe && shuttleY < 2.45f)
+                {
+                    // Mid-high drop shot: clean grounded forehand/backhand/center soft drop
+                    animName = localShuttle.x > 0.22f ? "HitRight" : (localShuttle.x < -0.22f ? "HitLeft" : "HitCenter");
+                    _hitLockDuration = 0.38f;
+                }
+                else
+                {
+                    // Very high overhead drop/clear: standing SmashLow (SmashHeight = 0) with feet planted on ground (no airborne jump!)
+                    animName = "Smash";
+                    _hitLockDuration = 0.44f;
+                    if (animator != null)
+                    {
+                        animator.SetFloat(HashSmashHeight, 0f);
+                    }
                 }
             }
             else if ((details.shotType & ShotType.ThrowShot) != 0 || details.shotZone == ShotZone.Front)

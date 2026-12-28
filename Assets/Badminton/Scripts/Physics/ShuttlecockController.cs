@@ -33,6 +33,7 @@ namespace Badminton.Battle
         public bool HasHitFloor { get; private set; }
         public bool IsAttachedToHand { get; private set; }
         public bool IsTutorialPaused { get; private set; }
+        public bool SuppressTargetIndicator { get; set; }
         public bool IsGoingDown => Velocity.y < -0.05f;
         public PlayerType LastShooter { get; private set; }
         public ShootDetails CurrentShootDetails { get; private set; }
@@ -212,6 +213,8 @@ namespace Badminton.Battle
             if (hitCircleObject != null) hitCircleObject.SetActive(false);
             HideInOutIndicator();
             UpdateAttachedPosition();
+            if (shadowTransform != null) shadowTransform.gameObject.SetActive(true);
+            UpdateShadow();
         }
 
         public ShootDetails Shoot(ShootDetails details, int serveSideSign = 1)
@@ -297,10 +300,15 @@ namespace Badminton.Battle
             float avgTransitSpeed = horizDist / effectiveFlightSeconds;
             RealSpeedNormalized = Mathf.Clamp01((avgTransitSpeed - 5f) / 15f);
 
+            if (shadowTransform != null) shadowTransform.gameObject.SetActive(true);
+            UpdateShadow();
             if (targetIndicator != null)
             {
-                targetIndicator.gameObject.SetActive(true);
-                targetIndicator.position = new Vector3(targetPoint.x, 0.03f, targetPoint.z);
+                // Original TargetShuttlecock: only show landing zone when Opponent shoots to PlayerOne in normal rallies (never during Tutorial or PlayerOne's own shots!)
+                bool showTarget = !SuppressTargetIndicator && details.shooter == PlayerType.PlayerTwo;
+                targetIndicator.gameObject.SetActive(showTarget);
+                if (showTarget)
+                    targetIndicator.position = new Vector3(targetPoint.x, 0.03f, targetPoint.z);
             }
             ActivateOriginalShotTrail(details);
             if (trailRenderer != null)
@@ -508,6 +516,7 @@ namespace Badminton.Battle
                 DeactivateShotTrails();
                 if (trailRenderer != null) trailRenderer.emitting = false;
                 if (hitCircleObject != null) hitCircleObject.SetActive(false);
+                if (targetIndicator != null) targetIndicator.gameObject.SetActive(false);
 
                 bool isOut = CheckIsShuttleOut(impact);
                 ShowInOutIndicator(isOut, impact);
@@ -550,9 +559,11 @@ namespace Badminton.Battle
         {
             if (shadowTransform == null) return;
             Vector3 p = transform.position;
-            shadowTransform.position = new Vector3(p.x, 0.015f, p.z);
-            float scaleFactor = Mathf.Clamp(1f - p.y * 0.14f, 0.35f, 1f);
-            shadowTransform.localScale = Vector3.one * (0.35f * scaleFactor);
+            shadowTransform.position = new Vector3(p.x, 0.016f, p.z);
+            // Unity Plane (10m x 10m): scale 0.055 = 0.55m soft circular shadow near floor, shrinking smoothly to 0.024 (0.24m) at peak arc
+            float heightT = Mathf.Clamp01(p.y / 4.2f);
+            float shadowScale = Mathf.Lerp(0.055f, 0.024f, heightT);
+            shadowTransform.localScale = new Vector3(shadowScale, shadowScale, shadowScale);
         }
 
         public Vector3 EvaluateWorldPositionAtTime(float t, out Vector3 worldVel)

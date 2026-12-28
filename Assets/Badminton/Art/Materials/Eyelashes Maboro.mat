@@ -161,7 +161,7 @@ Material:
     - _BaseColor: {r: 0.28930804, g: 0.07183053, b: 0.05913526, a: 1}
     - _BaseColorAddSubDiff: {r: 0, g: 0, b: 0, a: 0}
     - _CameraFadeParams: {r: 0, g: Infinity, b: 0, a: 0}
-    - _Color: {r: 0.28930804, g: 0.07183053, b: 0.05913526, a: 1}
+    - _Color: {r: 0.289308, g: 0.07183052, b: 0.059135236, a: 1}
     - _ColorDim: {r: 0.4433962, g: 0.03137237, b: 0.08583141, a: 1}
     - _ColorDimCurve: {r: 0.85023, g: 0.85034, b: 0.8504499, a: 0.85056}
     - _ColorDimExtra: {r: 0.85023, g: 0.85034, b: 0.8504499, a: 0.85056}

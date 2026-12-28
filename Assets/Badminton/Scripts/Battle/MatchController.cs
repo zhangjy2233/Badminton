@@ -70,8 +70,24 @@ namespace Badminton.Battle
 
         public void EnsureSkinPrefabsLoaded()
         {
-#if UNITY_EDITOR
             int expected = CharacterSkinCatalog.LocalSkins.Length;
+
+            // Load from OriginalBattleUIRegistry first (works cleanly in BOTH Unity Editor AND WebGL / Douyin builds!)
+            OriginalBattleUIRegistry reg = OriginalBattleUIRegistry.Load();
+            if (reg != null && reg.characterSkinPrefabs != null && reg.characterSkinPrefabs.Length >= expected)
+            {
+                bool allPresent = true;
+                for (int i = 0; i < expected; i++)
+                {
+                    if (reg.characterSkinPrefabs[i] == null) { allPresent = false; break; }
+                }
+                if (allPresent)
+                {
+                    characterSkinPrefabs = reg.characterSkinPrefabs;
+                }
+            }
+
+#if UNITY_EDITOR
             bool needLoad = characterSkinPrefabs == null || characterSkinPrefabs.Length < expected;
             if (!needLoad)
             {
@@ -86,6 +102,11 @@ namespace Badminton.Battle
                 characterSkinPrefabs = new GameObject[expected];
                 for (int i = 0; i < expected; i++)
                 {
+                    if (reg != null && reg.characterSkinPrefabs != null && i < reg.characterSkinPrefabs.Length && reg.characterSkinPrefabs[i] != null)
+                    {
+                        characterSkinPrefabs[i] = reg.characterSkinPrefabs[i];
+                        continue;
+                    }
                     string path = UnityEditor.AssetDatabase.GUIDToAssetPath(CharacterSkinCatalog.LocalSkins[i].prefabGuid);
                     if (!string.IsNullOrEmpty(path))
                         characterSkinPrefabs[i] = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(path);
@@ -208,7 +229,11 @@ namespace Badminton.Battle
                     tutorialOverlay.OnTutorialCompleted += () =>
                     {
                         if (aiController != null) aiController.IsTutorialTrainerMode = false;
-                        shuttlecock?.SetTutorialPaused(false);
+                        if (shuttlecock != null)
+                        {
+                            shuttlecock.SetTutorialPaused(false);
+                            shuttlecock.SuppressTargetIndicator = false;
+                        }
                         StartStageMatch(SaveManager.Data.currentStage);
                     };
                     tutorialOverlay.OnTutorialSkippedToHome += EnterHomeMenu;
@@ -246,7 +271,7 @@ namespace Badminton.Battle
             }
         }
 
-        private void ApplySavedPlayerProfile()
+        public void ApplySavedPlayerProfile()
         {
             PlayerSaveData d = SaveManager.Data;
             if (playerOne != null)
@@ -258,6 +283,7 @@ namespace Badminton.Battle
                 SetPlayerSkin(PlayerType.PlayerOne, d.equippedSkinIndex);
             }
             ApplySavedPlayerClothing();
+            ApplySavedPlayerGear();
             Gadgets.SetLoadout(PlayerType.PlayerOne, d.ToGadgetLoadout());
             Gadgets.ReevaluateAll(playerOne, playerTwo);
             hudController?.RefreshGadgetMiniRacks();
@@ -284,6 +310,8 @@ namespace Badminton.Battle
                 SetPlayerSkin(PlayerType.PlayerTwo, CurrentStage.opponentSkinIndex);
 
             // Showcase our hero front-and-center facing the camera
+            playerOne?.SetRacketTrailEnabled(false);
+            playerTwo?.SetRacketTrailEnabled(false);
             playerOne?.SetHomeShowcasePose(new Vector3(0f, 0f, -3.55f), 180f);
             playerTwo?.SetHomeShowcasePose(new Vector3(0f, 0f, 4.2f), 180f);
             shuttlecock?.SetGoldenVisual(false);
@@ -314,6 +342,9 @@ namespace Badminton.Battle
             SetBotStatLevel(CurrentStage.botStatLevel);
             SetPlayerSkin(PlayerType.PlayerTwo, CurrentStage.opponentSkinIndex);
             Gadgets.SetLoadout(PlayerType.PlayerTwo, CurrentStage.botGadgets);
+            ApplyOpponentGearFromLoadout(CurrentStage.botGadgets);
+            playerOne?.SetRacketTrailEnabled(true);
+            playerTwo?.SetRacketTrailEnabled(true);
 
             homeUI?.Hide();
             StartNewMatchInternal(CurrentStage.pointsToWin, true);
@@ -376,7 +407,11 @@ namespace Badminton.Battle
             tutorialOverlay?.BeginForMatch(CurrentStage.stageNumber);
             bool inTutorial = tutorialOverlay != null && tutorialOverlay.IsTutorialRunning;
             if (aiController != null) aiController.IsTutorialTrainerMode = inTutorial;
-            shuttlecock?.SetTutorialPaused(false);
+            if (shuttlecock != null)
+            {
+                shuttlecock.SetTutorialPaused(false);
+                shuttlecock.SuppressTargetIndicator = inTutorial;
+            }
             if (inTutorial) CurrentServer = PlayerType.PlayerTwo; // Original WaitingForServeTutorial: Trainer serves!
             hudController?.SetTopScoreboardVisible(!inTutorial);
             cameraController?.SetGameplayView();
@@ -459,6 +494,7 @@ namespace Badminton.Battle
                 if (side == PlayerType.PlayerOne)
                 {
                     ApplySavedPlayerClothing();
+                    ApplySavedPlayerGear();
                 }
                 // Re-attach shuttlecock if this player is currently holding it to serve
                 if (CurrentPhase == MatchPhase.WaitingForServe && CurrentServer == side && shuttlecock != null)
@@ -476,6 +512,49 @@ namespace Badminton.Battle
             Material topMat = reg.FindTopMaterial(SaveManager.Data.equippedTopId);
             Material botMat = reg.FindBottomMaterial(SaveManager.Data.equippedBottomId);
             playerOne.ApplyClothingMaterials(topMat, botMat);
+        }
+
+        public void ApplySavedPlayerGear()
+        {
+            if (playerOne == null) return;
+            OriginalBattleUIRegistry reg = OriginalBattleUIRegistry.Load();
+            if (reg == null) return;
+            PlayerSaveData d = SaveManager.Data;
+
+            GameObject racketPrefab = defaultRacketPrefab;
+            if (reg.TryFindRacket(d.equippedRacketId, out GearEquipmentEntry rEntry))
+            {
+                if (rEntry.prefab != null) racketPrefab = rEntry.prefab;
+                if (string.IsNullOrEmpty(d.equippedStringsId) && !string.IsNullOrEmpty(rEntry.linkedGadgetId))
+                    d.equippedStringsId = rEntry.linkedGadgetId;
+            }
+            GameObject headPrefab = reg.TryFindHead(d.equippedHeadId, out GearEquipmentEntry hEntry) ? hEntry.prefab : null;
+            GameObject backPrefab = reg.TryFindBack(d.equippedBackId, out GearEquipmentEntry bEntry) ? bEntry.prefab : null;
+
+            playerOne.ApplyEquippedGear(racketPrefab, headPrefab, backPrefab);
+        }
+
+        private void ApplyOpponentGearFromLoadout(GadgetLoadout botLoadout)
+        {
+            if (playerTwo == null) return;
+            OriginalBattleUIRegistry reg = OriginalBattleUIRegistry.Load();
+            if (reg == null) return;
+
+            GameObject racketPrefab = defaultRacketPrefab;
+            if (!string.IsNullOrEmpty(botLoadout.stringsId) &&
+                reg.TryFindGearByGadgetId(botLoadout.stringsId, GadgetCategory.Strings, out GearEquipmentEntry rEntry) &&
+                rEntry.prefab != null)
+            {
+                racketPrefab = rEntry.prefab;
+            }
+            GameObject headPrefab = (!string.IsNullOrEmpty(botLoadout.drinkId) &&
+                reg.TryFindGearByGadgetId(botLoadout.drinkId, GadgetCategory.Drinks, out GearEquipmentEntry hEntry))
+                ? hEntry.prefab : null;
+            GameObject backPrefab = (!string.IsNullOrEmpty(botLoadout.shoesId) &&
+                reg.TryFindGearByGadgetId(botLoadout.shoesId, GadgetCategory.Shoes, out GearEquipmentEntry bEntry))
+                ? bEntry.prefab : null;
+
+            playerTwo.ApplyEquippedGear(racketPrefab, headPrefab, backPrefab);
         }
 
         public int GetPlayerSkinIndex(PlayerType side)

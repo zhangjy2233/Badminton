@@ -26,10 +26,10 @@ namespace Badminton.Battle
         public Vector3 homeEuler = new Vector3(11.5f, 0f, 0f);
         public float homeFov = 42f;
 
-        [Header("Wardrobe 3D Preview Camera (Upper-Left Full-Body Frame above DownPanel)")]
-        public Vector3 wardrobePosition = new Vector3(0.50f, 0.72f, -8.75f);
-        public Vector3 wardrobeEuler = new Vector3(5.0f, 0f, 0f);
-        public float wardrobeFov = 40f;
+        // Exact 1:1 HomeScene.unity "Cameras/Virtual Camera Store" transform & FOV (non-serialized so Inspector never overrides!)
+        private static readonly Vector3 WardrobeCamPosition = new Vector3(-0.5f, 2.0f, -11.46f);
+        private static readonly Vector3 WardrobeCamEuler = new Vector3(18.0f, 10.0f, 0.0f);
+        private const float WardrobeCamFov = 45.0f;
 
         private Transform _playerOne;
         private Transform _shuttle;
@@ -74,6 +74,9 @@ namespace Badminton.Battle
             _isWardrobeView = true;
             _isHomeView = false;
             _isEndView = false;
+            transform.position = WardrobeCamPosition;
+            transform.rotation = Quaternion.Euler(WardrobeCamEuler);
+            if (_cam != null) _cam.fieldOfView = WardrobeCamFov;
         }
 
         public void SetEndCameraView()
@@ -95,9 +98,9 @@ namespace Badminton.Battle
 
             if (_isWardrobeView)
             {
-                transform.position = Vector3.Lerp(transform.position, wardrobePosition, Time.deltaTime * 6f);
-                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(wardrobeEuler), Time.deltaTime * 6f);
-                if (_cam != null) _cam.fieldOfView = Mathf.Lerp(_cam.fieldOfView, wardrobeFov, Time.deltaTime * 6f);
+                transform.position = Vector3.Lerp(transform.position, WardrobeCamPosition, Time.deltaTime * 6f);
+                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(WardrobeCamEuler), Time.deltaTime * 6f);
+                if (_cam != null) _cam.fieldOfView = Mathf.Lerp(_cam.fieldOfView, WardrobeCamFov, Time.deltaTime * 6f);
                 return;
             }
 

@@ -16,6 +16,27 @@ namespace Badminton.Battle
         public Sprite icon;
     }
 
+    public enum GearSlotType
+    {
+        Racket = 0,
+        Head = 1,
+        Back = 2
+    }
+
+    [Serializable]
+    public struct GearEquipmentEntry
+    {
+        public string id;
+        public string chineseName;
+        public GearSlotType slotType;
+        public ItemRarity rarity;
+        public int coinCost;
+        public bool freeDefault;
+        public string linkedGadgetId; // Maps 1:1 to GadgetCatalog (Racket->Strings, Back->Shoes, Head->Drinks)
+        public GameObject prefab;
+        public Sprite icon;
+    }
+
     /// <summary>
     /// Holds direct Unity prefab references to the 7 authentic original Battle & Tutorial UI prefabs
     /// (stored cleanly under Assets/Badminton/Prefabs/UI/Battle/ and Prefabs/Gameplay/).
@@ -41,11 +62,26 @@ namespace Badminton.Battle
         public GameObject cadreStorePrefab;
         public GameObject storeItemUIPrefab;
         public GameObject storeBackgroundPrefab;
-        public Sprite[] characterSkinIcons;  // Circular head portraits (*_ico) for Characters tab
-        public Sprite[] variantSwatchIcons;  // Color-swatch balls (* base / * Alt) for Variants/Outfits tab
+        public GameObject[] characterSkinPrefabs; // All 34 character 3D renderer prefabs (11 local + 23 remote)
+        public Sprite[] characterSkinIcons;       // Circular head portraits (*_ico) for all 34 skins
+        public Sprite[] variantSwatchIcons;       // Color-swatch balls (* base / * Alt) for all 34 skins
         public Sprite skinEntryIcon;
-        public ClothingCosmeticEntry[] topClothes;    // 35 local original T-Shirts
+        public Sprite noneSlotIcon;
+        public Sprite[] rarityOutlineSprites;     // 6 exact original Outline *.asset thick rings (Common..Mythical)
+        public ClothingCosmeticEntry[] topClothes;    // 36 local original T-Shirts
         public ClothingCosmeticEntry[] bottomClothes; // 12 local original Shorts
+
+        [Header("Visible 3D Equipment = 34 Official Buffs (Step 3)")]
+        public GearEquipmentEntry[] rackets;         // 11 3D Rackets -> 11 Strings Buffs
+        public GearEquipmentEntry[] headAccessories; // 11 3D Head    -> 11 Drinks Buffs
+        public GearEquipmentEntry[] backAccessories; // 12 3D Back    -> 12 Shoes Buffs
+
+        public Sprite GetRarityOutlineSprite(ItemRarity rarity)
+        {
+            if (rarityOutlineSprites == null || rarityOutlineSprites.Length == 0) return null;
+            int idx = Mathf.Clamp((int)rarity, 0, rarityOutlineSprites.Length - 1);
+            return rarityOutlineSprites[idx];
+        }
 
         public Material FindTopMaterial(string topId)
         {
@@ -61,6 +97,62 @@ namespace Badminton.Battle
             for (int i = 0; i < bottomClothes.Length; i++)
                 if (bottomClothes[i].id == bottomId) return bottomClothes[i].material;
             return null;
+        }
+
+        public bool TryFindRacket(string id, out GearEquipmentEntry entry)
+        {
+            if (rackets != null && !string.IsNullOrEmpty(id))
+            {
+                for (int i = 0; i < rackets.Length; i++)
+                    if (rackets[i].id == id) { entry = rackets[i]; return true; }
+            }
+            if (rackets != null && rackets.Length > 0)
+            {
+                entry = rackets[0];
+                return true;
+            }
+            entry = default;
+            return false;
+        }
+
+        public bool TryFindHead(string id, out GearEquipmentEntry entry)
+        {
+            if (headAccessories != null && !string.IsNullOrEmpty(id))
+            {
+                for (int i = 0; i < headAccessories.Length; i++)
+                    if (headAccessories[i].id == id) { entry = headAccessories[i]; return true; }
+            }
+            entry = default;
+            return false;
+        }
+
+        public bool TryFindBack(string id, out GearEquipmentEntry entry)
+        {
+            if (backAccessories != null && !string.IsNullOrEmpty(id))
+            {
+                for (int i = 0; i < backAccessories.Length; i++)
+                    if (backAccessories[i].id == id) { entry = backAccessories[i]; return true; }
+            }
+            entry = default;
+            return false;
+        }
+
+        public bool TryFindGearByGadgetId(string gadgetId, GadgetCategory category, out GearEquipmentEntry entry)
+        {
+            GearEquipmentEntry[] arr = category == GadgetCategory.Strings ? rackets
+                : (category == GadgetCategory.Drinks ? headAccessories : backAccessories);
+            if (arr != null && !string.IsNullOrEmpty(gadgetId))
+            {
+                for (int i = 0; i < arr.Length; i++)
+                    if (arr[i].linkedGadgetId == gadgetId) { entry = arr[i]; return true; }
+            }
+            entry = default;
+            return false;
+        }
+
+        public Sprite FindGearIconForGadget(string gadgetId, GadgetCategory category)
+        {
+            return TryFindGearByGadgetId(gadgetId, category, out GearEquipmentEntry e) ? e.icon : null;
         }
 
         [Header("Chinese Dynamic TTF Font (NotoSansSC-Black)")]

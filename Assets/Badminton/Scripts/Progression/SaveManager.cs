@@ -37,16 +37,19 @@ namespace Badminton.Battle
         public List<string> unlockedTopIds = new List<string> { "top_official_blue" };
         public List<string> unlockedBottomIds = new List<string> { "short_blue" };
 
-        // Gadget loadout (34 official Gadgets)
+        // Gadget loadout (34 official Gadgets — auto-synced from equipped 3D Gear!)
         public string equippedShoesId = "";
-        public string equippedStringsId = "";
+        public string equippedStringsId = "strings_rookie";
         public string equippedDrinkId = "";
         public int gadgetLevel = 5;
 
-        // Reserved slots for P2 3D Rackets / Back / Head bundles
-        public string equippedRacketId = "default";
+        // Visible 3D Gear slots (Racket -> Strings, Back -> Shoes, Head -> Drinks)
+        public string equippedRacketId = "racket_classic";
         public string equippedBackId = "";
         public string equippedHeadId = "";
+        public List<string> unlockedRacketIds = new List<string> { "racket_classic" };
+        public List<string> unlockedBackIds = new List<string>();
+        public List<string> unlockedHeadIds = new List<string>();
 
         // Settings & FTUE flags
         public bool soundMuted = false;
@@ -119,6 +122,25 @@ namespace Badminton.Battle
             if (id == "short_blue") return true;
             return unlockedBottomIds != null && unlockedBottomIds.Contains(id);
         }
+
+        public bool IsRacketUnlocked(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return false;
+            if (id == "racket_classic") return true;
+            return unlockedRacketIds != null && unlockedRacketIds.Contains(id);
+        }
+
+        public bool IsHeadUnlocked(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return true; // Empty = Unequipped
+            return unlockedHeadIds != null && unlockedHeadIds.Contains(id);
+        }
+
+        public bool IsBackUnlocked(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return true; // Empty = Unequipped
+            return unlockedBackIds != null && unlockedBackIds.Contains(id);
+        }
     }
 
     public struct MatchRewardResult
@@ -178,6 +200,14 @@ namespace Badminton.Battle
             if (_cached.currentStage < 1) _cached.currentStage = 1;
             if (_cached.unlockedSkinIndices == null || _cached.unlockedSkinIndices.Count == 0)
                 _cached.unlockedSkinIndices = new List<int> { 0, 1, 2, 3 };
+            if (string.IsNullOrEmpty(_cached.equippedRacketId) || _cached.equippedRacketId == "default")
+                _cached.equippedRacketId = "racket_classic";
+            if (_cached.unlockedRacketIds == null) _cached.unlockedRacketIds = new List<string>();
+            if (!_cached.unlockedRacketIds.Contains("racket_classic")) _cached.unlockedRacketIds.Add("racket_classic");
+            if (_cached.unlockedHeadIds == null) _cached.unlockedHeadIds = new List<string>();
+            if (_cached.unlockedBackIds == null) _cached.unlockedBackIds = new List<string>();
+            if (string.IsNullOrEmpty(_cached.equippedStringsId) && _cached.equippedRacketId == "racket_classic")
+                _cached.equippedStringsId = "strings_rookie";
         }
 
         public static void Save()
@@ -229,8 +259,10 @@ namespace Badminton.Battle
             {
                 case ItemRarity.Common: return 0;
                 case ItemRarity.Rare: return 400;
+                case ItemRarity.SuperRare: return 800;
                 case ItemRarity.Epic: return 1200;
                 case ItemRarity.Legendary: return 2500;
+                case ItemRarity.Mythical: return 4000;
                 default: return 0;
             }
         }
@@ -283,6 +315,66 @@ namespace Badminton.Battle
             return true;
         }
 
+        public static bool TryBuyOrEquipRacket(string racketId, int cost, string linkedGadgetId)
+        {
+            if (string.IsNullOrEmpty(racketId)) return false;
+            if (!Data.IsRacketUnlocked(racketId))
+            {
+                if (Data.coins < cost) return false;
+                Data.coins -= cost;
+                if (Data.unlockedRacketIds == null) Data.unlockedRacketIds = new List<string>();
+                if (!Data.unlockedRacketIds.Contains(racketId)) Data.unlockedRacketIds.Add(racketId);
+            }
+            Data.equippedRacketId = racketId;
+            Data.equippedStringsId = linkedGadgetId ?? "";
+            Save();
+            return true;
+        }
+
+        public static bool TryBuyOrEquipHead(string headId, int cost, string linkedGadgetId)
+        {
+            if (string.IsNullOrEmpty(headId))
+            {
+                Data.equippedHeadId = "";
+                Data.equippedDrinkId = "";
+                Save();
+                return true;
+            }
+            if (!Data.IsHeadUnlocked(headId))
+            {
+                if (Data.coins < cost) return false;
+                Data.coins -= cost;
+                if (Data.unlockedHeadIds == null) Data.unlockedHeadIds = new List<string>();
+                if (!Data.unlockedHeadIds.Contains(headId)) Data.unlockedHeadIds.Add(headId);
+            }
+            Data.equippedHeadId = headId;
+            Data.equippedDrinkId = linkedGadgetId ?? "";
+            Save();
+            return true;
+        }
+
+        public static bool TryBuyOrEquipBack(string backId, int cost, string linkedGadgetId)
+        {
+            if (string.IsNullOrEmpty(backId))
+            {
+                Data.equippedBackId = "";
+                Data.equippedShoesId = "";
+                Save();
+                return true;
+            }
+            if (!Data.IsBackUnlocked(backId))
+            {
+                if (Data.coins < cost) return false;
+                Data.coins -= cost;
+                if (Data.unlockedBackIds == null) Data.unlockedBackIds = new List<string>();
+                if (!Data.unlockedBackIds.Contains(backId)) Data.unlockedBackIds.Add(backId);
+            }
+            Data.equippedBackId = backId;
+            Data.equippedShoesId = linkedGadgetId ?? "";
+            Save();
+            return true;
+        }
+
         public static void AddCoins(int amount)
         {
             if (amount == 0) return;
@@ -290,8 +382,26 @@ namespace Badminton.Battle
             Save();
         }
 
+        public static int GetUnlockedClothingCount()
+        {
+            int count = 0;
+            if (Data.unlockedTopIds != null) count += Data.unlockedTopIds.Count;
+            if (Data.unlockedBottomIds != null) count += Data.unlockedBottomIds.Count;
+            return Mathf.Max(2, count); // Includes the 2 free default items
+        }
+
+        /// <summary>
+        /// Douyin Mini-Game Collection Bonus: every purchased/collected outfit beyond the 2 free defaults
+        /// grants +1% permanent match settlement coins (up to +46% when all 48 outfits are collected!).
+        /// </summary>
+        public static float GetClothingCollectionBonusPercent()
+        {
+            return Mathf.Max(0, GetUnlockedClothingCount() - 2);
+        }
+
         public static MatchRewardResult RecordMatchResult(bool won, StageConfig stage, int goldenBonusCoins, float coinBonusPercent)
         {
+            float totalCoinBonusPercent = Mathf.Max(0f, coinBonusPercent) + GetClothingCollectionBonusPercent();
             PlayerSaveData d = Data;
             d.totalMatchesPlayed++;
 
@@ -314,8 +424,8 @@ namespace Badminton.Battle
                 res.goldenShuttleCoins = goldenBonusCoins;
 
                 int rawTotal = res.baseCoins + res.streakBonusCoins + res.goldenShuttleCoins;
-                if (coinBonusPercent > 0.01f)
-                    rawTotal = Mathf.RoundToInt(rawTotal * (1f + coinBonusPercent / 100f));
+                if (totalCoinBonusPercent > 0.01f)
+                    rawTotal = Mathf.RoundToInt(rawTotal * (1f + totalCoinBonusPercent / 100f));
 
                 res.totalCoinsEarned = rawTotal;
                 res.newWinStreak = d.winStreak;

@@ -320,12 +320,12 @@ namespace Badminton.Battle
 
         private static void ApplyGadgetRack(PlayerHudPanel hud, GadgetLoadout loadout)
         {
-            SetGadgetSlotIcon(hud.slotStringsIcon, loadout.stringsId);
-            SetGadgetSlotIcon(hud.slotShoesIcon, loadout.shoesId);
-            SetGadgetSlotIcon(hud.slotDrinksIcon, loadout.drinkId);
+            SetGadgetSlotIcon(hud.slotStringsIcon, loadout.stringsId, GadgetCategory.Strings);
+            SetGadgetSlotIcon(hud.slotShoesIcon, loadout.shoesId, GadgetCategory.Shoes);
+            SetGadgetSlotIcon(hud.slotDrinksIcon, loadout.drinkId, GadgetCategory.Drinks);
         }
 
-        private static void SetGadgetSlotIcon(Image img, string gadgetId)
+        private static void SetGadgetSlotIcon(Image img, string gadgetId, GadgetCategory category)
         {
             if (img == null) return;
             if (string.IsNullOrEmpty(gadgetId))
@@ -333,7 +333,11 @@ namespace Badminton.Battle
                 img.enabled = false;
                 return;
             }
-            Sprite sp = LoadGadgetSprite(gadgetId);
+            // Prefer the crisp 3D Equipment circular icon (Step 3 "所见即所强"), falling back to legacy GadgetIcons!
+            OriginalBattleUIRegistry reg = OriginalBattleUIRegistry.Load();
+            Sprite sp = reg != null ? reg.FindGearIconForGadget(gadgetId, category) : null;
+            if (sp == null) sp = LoadGadgetSprite(gadgetId);
+
             if (sp != null)
             {
                 img.sprite = sp;
