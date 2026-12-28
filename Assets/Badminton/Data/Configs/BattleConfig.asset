@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92fd318b9cba9429f9dbb772733a6c88, type: 3}
   m_Name: BattleConfig
   m_EditorClassIdentifier: 
-  terrainDimensions: {x: 5.67, y: 0.05, z: 6.66}
-  terrainCenter: {x: 0, y: 0, z: 3.37}
-  serviceZoneDimensions: {x: 2.87, y: 0.05, z: 4.72}
-  serviceZoneCenter: {x: 1.41, y: 0, z: 4.34}
-  terrainSwipeTargetDimensions: {x: 5.5, y: 0.05, z: 6.32}
-  terrainSwipeTargetCenter: {x: 0, y: 0, z: 3.47}
+  terrainDimensions: {x: 5.28, y: 0.05, z: 6.6}
+  terrainCenter: {x: 0, y: 0, z: 3.33}
+  serviceZoneDimensions: {x: 2.64, y: 0.05, z: 4.65}
+  serviceZoneCenter: {x: 1.32, y: 0, z: 4.3}
+  terrainSwipeTargetDimensions: {x: 5.12, y: 0.05, z: 6.26}
+  terrainSwipeTargetCenter: {x: 0, y: 0, z: 3.43}
   shuttleFloorHitWidth: 0.1
   shuttleFloorHitWidthTolerance: 0.01
   matchPointsToWin: 5

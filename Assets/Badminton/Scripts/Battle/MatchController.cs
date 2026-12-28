@@ -361,11 +361,14 @@ namespace Badminton.Battle
             if (CurrentStage.opponentSkinIndex != PlayerTwoSkinIndex)
                 SetPlayerSkin(PlayerType.PlayerTwo, CurrentStage.opponentSkinIndex);
 
-            // Showcase our hero front-and-center facing the camera
+            // Showcase our hero at exact 1:1 HomeScene.unity PlayerRoot (0.135, 0, -4.357), yaw -169.513°; hide opponent!
             playerOne?.SetRacketTrailEnabled(false);
             playerTwo?.SetRacketTrailEnabled(false);
-            playerOne?.SetHomeShowcasePose(new Vector3(0f, 0f, -3.55f), 180f);
-            playerTwo?.SetHomeShowcasePose(new Vector3(0f, 0f, 4.2f), 180f);
+            playerOne?.SetHomeShowcasePose(new Vector3(0.135f, 0f, -4.357f), -169.513f);
+            if (playerTwo != null)
+            {
+                playerTwo.gameObject.SetActive(false);
+            }
             shuttlecock?.SetGoldenVisual(false);
             shuttlecock?.HideInOutIndicator();
             hudController?.SetGoldenRound(false);
@@ -394,6 +397,8 @@ namespace Badminton.Battle
 
             SetBotTier(CurrentStage.botTier);
             SetBotStatLevel(CurrentStage.botStatLevel);
+            if (playerTwo != null && !playerTwo.gameObject.activeSelf)
+                playerTwo.gameObject.SetActive(true);
             SetPlayerSkin(PlayerType.PlayerTwo, CurrentStage.opponentSkinIndex);
             Gadgets.SetLoadout(PlayerType.PlayerTwo, CurrentStage.botGadgets);
             ApplyOpponentGearFromLoadout(CurrentStage.botGadgets);
@@ -435,6 +440,8 @@ namespace Badminton.Battle
             hudController?.Show();
 
             Score.Reset(pointsToWin);
+            if (playerTwo != null && !playerTwo.gameObject.activeSelf)
+                playerTwo.gameObject.SetActive(true);
             playerOne?.ResetFullEnergy();
             playerTwo?.ResetFullEnergy();
             Gadgets.OnMatchStart(playerOne, playerTwo);

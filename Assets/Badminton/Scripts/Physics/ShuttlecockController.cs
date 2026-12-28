@@ -639,17 +639,19 @@ namespace Badminton.Battle
 
         public bool CheckIsShuttleOut(Vector3 impact)
         {
-            float tol = config.shuttleFloorHitWidth + config.shuttleFloorHitWidthTolerance;
+            // Exact original libil2cpp.so CalculateShuttleOut formula (0x4B0FE34):
+            // expand = shuttleFloorHitWidth / (2 - shuttleFloorHitWidthTolerance) ≈ 0.05025m (+2.5cm per side)
+            float expandXZ = config.shuttleFloorHitWidth / Mathf.Max(0.1f, 2f - config.shuttleFloorHitWidthTolerance);
             Bounds court = config.GetCourtBounds(_expectedLandingSide);
 
             if (_currentIsServe)
             {
                 Bounds svc = config.GetServiceZoneBounds(_expectedLandingSide, _currentServeSideSign);
-                svc.Expand(new Vector3(tol * 2f, 2f, tol * 2f));
+                svc.Expand(new Vector3(expandXZ, 2f, expandXZ));
                 return !svc.Contains(new Vector3(impact.x, svc.center.y, impact.z));
             }
 
-            court.Expand(new Vector3(tol * 2f, 2f, tol * 2f));
+            court.Expand(new Vector3(expandXZ, 2f, expandXZ));
             return !court.Contains(new Vector3(impact.x, court.center.y, impact.z));
         }
 

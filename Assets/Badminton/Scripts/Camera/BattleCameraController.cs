@@ -22,10 +22,10 @@ namespace Badminton.Battle
         public Vector3 endEuler = new Vector3(15.36f, 0f, 0f);
         public float endFov = 42f;
 
-        [Header("Home Menu Showcase Camera")]
-        public Vector3 homePosition = new Vector3(0f, 1.95f, -7.25f);
-        public Vector3 homeEuler = new Vector3(11.5f, 0f, 0f);
-        public float homeFov = 42f;
+        // Exact 1:1 HomeScene.unity "Cameras/VCam parent/Virtual Camera Default" transform & FOV (non-serialized so Inspector never overrides!)
+        private static readonly Vector3 HomeCamPosition = new Vector3(-0.43f, 1.98f, -7.72f);
+        private static readonly Quaternion HomeCamRotation = new Quaternion(0.1301238f, 0.07778788f, -0.010240966f, 0.9883886f);
+        private const float HomeCamFov = 65.0f;
 
         // Exact 1:1 HomeScene.unity "Cameras/Virtual Camera Store" transform & FOV (non-serialized so Inspector never overrides!)
         private static readonly Vector3 WardrobeCamPosition = new Vector3(-0.5f, 2.0f, -11.46f);
@@ -130,6 +130,9 @@ namespace Badminton.Battle
             _isHomeView = true;
             _isWardrobeView = false;
             _isEndView = false;
+            transform.position = HomeCamPosition;
+            transform.rotation = HomeCamRotation;
+            if (_cam != null) _cam.fieldOfView = HomeCamFov;
             ApplyOriginalLighting(false);
         }
 
@@ -172,9 +175,9 @@ namespace Badminton.Battle
 
             if (_isHomeView)
             {
-                transform.position = Vector3.Lerp(transform.position, homePosition, Time.deltaTime * 4f);
-                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(homeEuler), Time.deltaTime * 4f);
-                if (_cam != null) _cam.fieldOfView = Mathf.Lerp(_cam.fieldOfView, homeFov, Time.deltaTime * 4f);
+                transform.position = Vector3.Lerp(transform.position, HomeCamPosition, Time.deltaTime * 6f);
+                transform.rotation = Quaternion.Slerp(transform.rotation, HomeCamRotation, Time.deltaTime * 6f);
+                if (_cam != null) _cam.fieldOfView = Mathf.Lerp(_cam.fieldOfView, HomeCamFov, Time.deltaTime * 6f);
                 return;
             }
 

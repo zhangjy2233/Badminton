@@ -397,13 +397,18 @@ namespace Badminton.Battle
             _inertiaVelocity = Vector3.zero;
             transform.position = new Vector3(pos.x, 0f, pos.z);
             transform.rotation = Quaternion.Euler(0f, yawDeg, 0f);
+            if (_activeSkinRoot != null)
+                _activeSkinRoot.localPosition = Vector3.zero;
             CurrentState = PlayerStateKind.MatchOver; // Freeze auto-chase while idling on Home screen
-            PlayAnim("Offensive Idle", 0.12f);
             if (animator != null)
             {
+                animator.applyRootMotion = false;
                 animator.SetFloat(HashX, 0f);
                 animator.SetFloat(HashY, 0f);
             }
+            // In AnimatorCharacter New_0.controller there is no standalone "Idle" state —
+            // Idle Prev_0.anim lives at (X=0, Y=0) inside the "Moving" BlendTree!
+            PlayAnim("Moving", 0.08f);
         }
 
         private const float NetSafetyMargin = 0.58f;

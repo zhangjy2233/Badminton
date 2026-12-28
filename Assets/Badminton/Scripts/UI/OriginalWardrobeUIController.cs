@@ -298,12 +298,11 @@ namespace Badminton.Battle
                 {
                     _match.playerOne.transform.localScale = Vector3.one;
                     _match.playerOne.SetRacketTrailEnabled(false);
-                    _match.playerOne.SetHomeShowcasePose(new Vector3(0f, 0f, -3.55f), 180f);
+                    _match.playerOne.SetHomeShowcasePose(new Vector3(0.135f, 0f, -4.357f), -169.513f);
                 }
                 if (_match.playerTwo != null)
                 {
-                    _match.playerTwo.gameObject.SetActive(true);
-                    _match.playerTwo.SetHomeShowcasePose(new Vector3(0f, 0f, 4.2f), 180f);
+                    _match.playerTwo.gameObject.SetActive(false);
                 }
                 if (_match.shuttlecock != null)
                 {

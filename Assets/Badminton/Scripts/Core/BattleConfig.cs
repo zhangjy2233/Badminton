@@ -10,13 +10,13 @@ namespace Badminton.Battle
     [CreateAssetMenu(fileName = "BattleConfig", menuName = "Badminton/Battle Config")]
     public class BattleConfig : ScriptableObject
     {
-        [Header("Court Dimensions (Exact GameSettings.asset)")]
-        public Vector3 terrainDimensions = new Vector3(5.67f, 0.05f, 6.66f);
-        public Vector3 terrainCenter = new Vector3(0f, 0f, 3.37f);
-        public Vector3 serviceZoneDimensions = new Vector3(2.87f, 0.05f, 4.72f);
-        public Vector3 serviceZoneCenter = new Vector3(1.41f, 0f, 4.34f);
-        public Vector3 terrainSwipeTargetDimensions = new Vector3(5.5f, 0.05f, 6.32f);
-        public Vector3 terrainSwipeTargetCenter = new Vector3(0f, 0f, 3.47f);
+        [Header("Court Dimensions (Aligned 1:1 to Visual White Court Lines)")]
+        public Vector3 terrainDimensions = new Vector3(5.28f, 0.05f, 6.60f);
+        public Vector3 terrainCenter = new Vector3(0f, 0f, 3.33f);
+        public Vector3 serviceZoneDimensions = new Vector3(2.64f, 0.05f, 4.65f);
+        public Vector3 serviceZoneCenter = new Vector3(1.32f, 0f, 4.30f);
+        public Vector3 terrainSwipeTargetDimensions = new Vector3(5.12f, 0.05f, 6.26f);
+        public Vector3 terrainSwipeTargetCenter = new Vector3(0f, 0f, 3.43f);
         public float shuttleFloorHitWidth = 0.1f;
         public float shuttleFloorHitWidthTolerance = 0.01f;
 
