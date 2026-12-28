@@ -58,6 +58,7 @@ namespace Badminton.Battle
         private int _goldenBonusCoinsEarned;
         private MatchSummaryStats _stats;
         private Coroutine _phaseCoroutine;
+        private bool _extraArenasLoaded;
 
         private void Awake()
         {
@@ -66,6 +67,57 @@ namespace Badminton.Battle
 
             Score = new ScoreController(config.matchPointsToWin);
             EnsureSkinPrefabsLoaded();
+            EnsureExtraArenasLoaded();
+        }
+
+        public void EnsureExtraArenasLoaded()
+        {
+            if (_extraArenasLoaded) return;
+            _extraArenasLoaded = true;
+
+            OriginalBattleUIRegistry reg = OriginalBattleUIRegistry.Load();
+            if (reg == null || reg.extraArenaPrefabs == null || reg.extraArenaPrefabs.Length == 0) return;
+
+            Transform arenaParent = (arenas != null && arenas.Length > 0 && arenas[0] != null)
+                ? arenas[0].transform.parent
+                : null;
+
+            var arenaList = new System.Collections.Generic.List<GameObject>();
+            var nameList = new System.Collections.Generic.List<string>();
+            if (arenas != null) arenaList.AddRange(arenas);
+            if (arenaNames != null) nameList.AddRange(arenaNames);
+            while (nameList.Count < arenaList.Count)
+                nameList.Add($"Arena {nameList.Count + 1}");
+
+            for (int i = 0; i < reg.extraArenaPrefabs.Length; i++)
+            {
+                GameObject prefab = reg.extraArenaPrefabs[i];
+                if (prefab == null) continue;
+                string aName = (reg.extraArenaNames != null && i < reg.extraArenaNames.Length && !string.IsNullOrEmpty(reg.extraArenaNames[i]))
+                    ? reg.extraArenaNames[i]
+                    : prefab.name.Replace("Deco_Back ", "");
+
+                try
+                {
+                    GameObject inst = Instantiate(prefab, arenaParent, false);
+                    if (inst == null) continue;
+                    inst.name = prefab.name;
+                    inst.transform.localPosition = Vector3.zero;
+                    inst.transform.localRotation = Quaternion.identity;
+                    inst.transform.localScale = Vector3.one;
+                    inst.SetActive(false);
+
+                    arenaList.Add(inst);
+                    nameList.Add(aName);
+                }
+                catch (System.Exception ex)
+                {
+                    Debug.LogWarning($"[MatchController] Skipped extra arena '{aName}': {ex.Message}");
+                }
+            }
+
+            arenas = arenaList.ToArray();
+            arenaNames = nameList.ToArray();
         }
 
         public void EnsureSkinPrefabsLoaded()

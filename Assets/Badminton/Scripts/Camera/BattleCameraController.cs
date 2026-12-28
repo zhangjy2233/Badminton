@@ -97,8 +97,7 @@ namespace Badminton.Battle
                     _mainDirectionalLight.enabled = true;
                     _mainDirectionalLight.color = Color.white;
                     _mainDirectionalLight.intensity = 0.3f;
-                    _mainDirectionalLight.shadows = LightShadows.Soft;
-                    _mainDirectionalLight.shadowStrength = 1f;
+                    _mainDirectionalLight.shadows = LightShadows.None;
                     _mainDirectionalLight.transform.rotation = BattleLightRotation;
                 }
 

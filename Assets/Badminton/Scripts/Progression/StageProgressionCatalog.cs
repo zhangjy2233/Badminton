@@ -47,8 +47,8 @@ namespace Badminton.Battle
         private static readonly string[] ChapterNames =
         {
             "纽约街头赛", "悉尼海湾杯", "东京樱花祭",
-            "纽约大师赛", "悉尼巡回赛", "东京巅峰赛",
-            "世界挑战赛", "世界冠军赛", "传奇大师杯", "终极巡回赛"
+            "巴黎优雅杯", "曼谷热浪赛", "吉隆坡双塔杯",
+            "台北夜市赛", "伦敦温网杯", "首尔星光赛", "世界生存赛"
         };
 
         private static readonly string[] NormalOpponentNames =
@@ -85,7 +85,6 @@ namespace Badminton.Battle
 
             int chapter = (stageNumber - 1) / 5 + 1;
             int slot = (stageNumber - 1) % 5 + 1; // 1..5
-            int arenaIdx = (chapter - 1) % arenaCount;
 
             StageKind kind;
             switch (slot)
@@ -97,6 +96,22 @@ namespace Badminton.Battle
             }
 
             bool isBoss = kind == StageKind.BossFight;
+            int arenaIdx;
+            if (isBoss && arenaCount >= 10)
+            {
+                // Official Boss Arena (index 9: Deco_Back Boss)
+                arenaIdx = 9;
+            }
+            else if (arenaCount >= 11)
+            {
+                // 9 world-tour cities (0..8) + Chapter 10 uses Survival Arena (10)
+                int citySlot = (chapter - 1) % 10;
+                arenaIdx = citySlot == 9 ? 10 : citySlot;
+            }
+            else
+            {
+                arenaIdx = (chapter - 1) % arenaCount;
+            }
             int pointsToWin = isBoss ? 5 : 3;
 
             // Smooth hand-tuned progression from Stage 1 (bot_0 Lv.0) -> Stage 50+ (bot_12 Lv.25)

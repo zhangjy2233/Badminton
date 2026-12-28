@@ -290,23 +290,38 @@ namespace Badminton.Battle
 
         private void BuildBattleTab(Transform parent, Font font)
         {
-            // Section 1: Arena Selector
+            matchController?.EnsureExtraArenasLoaded();
+
+            // Section 1: Arena Selector (exact original 3-per-row button style, extended for all 11 arenas)
             GameObject secArena = CreateSection(parent, "SectionArena", "1. 球场切换", font);
-            GameObject arenaRow = CreateHorizontalRow(secArena.transform, "ArenaRow", 74f, 14f);
             string[] arenaNames = (matchController != null && matchController.arenaNames != null && matchController.arenaNames.Length > 0)
                 ? matchController.arenaNames
                 : new[] { "New York", "Sydney", "Tokyo" };
             _arenaBtnImages = new Image[arenaNames.Length];
-            for (int i = 0; i < arenaNames.Length; i++)
+            const int arenaCols = 3;
+            int arenaRows = Mathf.CeilToInt((float)arenaNames.Length / arenaCols);
+            for (int r = 0; r < arenaRows; r++)
             {
-                int idx = i;
-                Button b = CreateStyledButton(arenaRow.transform, "Arena_" + idx, arenaNames[idx], font, 30, ColBtnIdle, out Image img);
-                _arenaBtnImages[i] = img;
-                b.onClick.AddListener(() =>
+                GameObject arenaRow = CreateHorizontalRow(secArena.transform, "ArenaRow_" + r, 74f, 14f);
+                for (int c = 0; c < arenaCols; c++)
                 {
-                    matchController?.SetArena(idx);
-                    RefreshUI();
-                });
+                    int idx = r * arenaCols + c;
+                    if (idx < arenaNames.Length)
+                    {
+                        Button b = CreateStyledButton(arenaRow.transform, "Arena_" + idx, arenaNames[idx], font, 28, ColBtnIdle, out Image img);
+                        _arenaBtnImages[idx] = img;
+                        b.onClick.AddListener(() =>
+                        {
+                            matchController?.SetArena(idx);
+                            RefreshUI();
+                        });
+                    }
+                    else
+                    {
+                        GameObject spacer = new GameObject("Spacer", typeof(RectTransform));
+                        spacer.transform.SetParent(arenaRow.transform, false);
+                    }
+                }
             }
 
             // Section 2: All 13 AI Strategy Tiers
