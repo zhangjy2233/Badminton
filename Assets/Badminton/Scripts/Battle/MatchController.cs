@@ -319,7 +319,9 @@ namespace Badminton.Battle
             hudController?.SetGoldenRound(false);
             if (shuttlecock != null)
             {
-                shuttlecock.AttachToPlayerHand(playerOne != null ? playerOne.serveHandTransform : null, PlayerType.PlayerOne);
+                shuttlecock.gameObject.SetActive(false);
+                if (shuttlecock.shadowTransform != null)
+                    shuttlecock.shadowTransform.gameObject.SetActive(false);
             }
             UpdateServiceZoneVisual(false);
 
@@ -384,6 +386,12 @@ namespace Badminton.Battle
             playerOne?.ResetFullEnergy();
             playerTwo?.ResetFullEnergy();
             Gadgets.OnMatchStart(playerOne, playerTwo);
+            if (shuttlecock != null)
+            {
+                shuttlecock.gameObject.SetActive(true);
+                if (shuttlecock.shadowTransform != null)
+                    shuttlecock.shadowTransform.gameObject.SetActive(true);
+            }
             shuttlecock?.SetGoldenVisual(false);
             shuttlecock?.HideInOutIndicator();
             hudController?.SetGoldenRound(false);

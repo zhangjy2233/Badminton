@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Badminton.Battle
 {
@@ -31,9 +32,19 @@ namespace Badminton.Battle
         private static readonly Vector3 WardrobeCamEuler = new Vector3(18.0f, 10.0f, 0.0f);
         private const float WardrobeCamFov = 45.0f;
 
+        // Exact 1:1 HomeScene.unity RenderSettings (LightCount = 0 + HDR Trilight ambient)
+        private static readonly Color HomeAmbientSky = new Color(1.2200599f, 1.4842767f, 1.3881228f, 1f);
+        private static readonly Color HomeAmbientEquator = new Color(1.5476298f, 1.5476298f, 1.5476298f, 1f);
+        private static readonly Color HomeAmbientGround = new Color(0.33243573f, 1.2189307f, 1.6621788f, 1f);
+        private static readonly Color OriginalSubtractiveShadow = new Color(0.53333336f, 0.6392157f, 0.90588236f, 1f);
+
+        // Exact 1:1 New york scene.unity Battle Directional Light (intensity 0.3, pure white, top-down)
+        private static readonly Quaternion BattleLightRotation = new Quaternion(0.7458407f, -0.43910122f, -0.04690025f, 0.49871048f);
+
         private Transform _playerOne;
         private Transform _shuttle;
         private Camera _cam;
+        private Light _mainDirectionalLight;
         private bool _isEndView;
         private bool _isHomeView;
         private bool _isWardrobeView;
@@ -43,6 +54,58 @@ namespace Badminton.Battle
         {
             _cam = GetComponent<Camera>();
             if (_cam == null) _cam = Camera.main;
+            CacheMainDirectionalLight();
+        }
+
+        private void CacheMainDirectionalLight()
+        {
+            if (_mainDirectionalLight != null) return;
+            Light[] lights = FindObjectsOfType<Light>(true);
+            for (int i = 0; i < lights.Length; i++)
+            {
+                if (lights[i] != null && lights[i].type == LightType.Directional)
+                {
+                    _mainDirectionalLight = lights[i];
+                    break;
+                }
+            }
+        }
+
+        private void ApplyOriginalLighting(bool wardrobeStoreLighting)
+        {
+            CacheMainDirectionalLight();
+            RenderSettings.skybox = null;
+            RenderSettings.subtractiveShadowColor = OriginalSubtractiveShadow;
+
+            if (wardrobeStoreLighting)
+            {
+                // 1:1 HomeScene.unity: ZERO directional light + HDR Trilight ambient (soft cyan bottom bounce, crisp even face lighting)
+                if (_mainDirectionalLight != null)
+                    _mainDirectionalLight.enabled = false;
+
+                RenderSettings.ambientMode = AmbientMode.Trilight;
+                RenderSettings.ambientSkyColor = HomeAmbientSky;
+                RenderSettings.ambientEquatorColor = HomeAmbientEquator;
+                RenderSettings.ambientGroundColor = HomeAmbientGround;
+                RenderSettings.ambientIntensity = 2f;
+            }
+            else
+            {
+                // 1:1 New york scene.unity: Flat pure-white ambient + gentle 0.3 white top-down fill light
+                if (_mainDirectionalLight != null)
+                {
+                    _mainDirectionalLight.enabled = true;
+                    _mainDirectionalLight.color = Color.white;
+                    _mainDirectionalLight.intensity = 0.3f;
+                    _mainDirectionalLight.shadows = LightShadows.Soft;
+                    _mainDirectionalLight.shadowStrength = 1f;
+                    _mainDirectionalLight.transform.rotation = BattleLightRotation;
+                }
+
+                RenderSettings.ambientMode = AmbientMode.Flat;
+                RenderSettings.ambientLight = Color.white;
+                RenderSettings.ambientIntensity = 1.8f;
+            }
         }
 
         public void Initialize(Transform playerOneTransform, Transform shuttleTransform)
@@ -60,6 +123,7 @@ namespace Badminton.Battle
             transform.position = gameplayBasePosition;
             transform.rotation = Quaternion.Euler(gameplayBaseEuler);
             if (_cam != null) _cam.fieldOfView = gameplayFov;
+            ApplyOriginalLighting(false);
         }
 
         public void SetHomeShowcaseView()
@@ -67,6 +131,7 @@ namespace Badminton.Battle
             _isHomeView = true;
             _isWardrobeView = false;
             _isEndView = false;
+            ApplyOriginalLighting(false);
         }
 
         public void SetWardrobeShowcaseView()
@@ -77,6 +142,7 @@ namespace Badminton.Battle
             transform.position = WardrobeCamPosition;
             transform.rotation = Quaternion.Euler(WardrobeCamEuler);
             if (_cam != null) _cam.fieldOfView = WardrobeCamFov;
+            ApplyOriginalLighting(true);
         }
 
         public void SetEndCameraView()
@@ -84,6 +150,7 @@ namespace Badminton.Battle
             _isHomeView = false;
             _isWardrobeView = false;
             _isEndView = true;
+            ApplyOriginalLighting(false);
         }
 
         public void PunchSmash(float strength = 0.25f)

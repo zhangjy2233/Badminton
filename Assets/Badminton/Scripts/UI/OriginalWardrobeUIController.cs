@@ -307,8 +307,9 @@ namespace Badminton.Battle
                 }
                 if (_match.shuttlecock != null)
                 {
-                    _match.shuttlecock.gameObject.SetActive(true);
-                    _match.shuttlecock.AttachToPlayerHand(_match.playerOne != null ? _match.playerOne.serveHandTransform : null, PlayerType.PlayerOne);
+                    _match.shuttlecock.gameObject.SetActive(false);
+                    if (_match.shuttlecock.shadowTransform != null)
+                        _match.shuttlecock.shadowTransform.gameObject.SetActive(false);
                 }
                 _match.cameraController?.SetHomeShowcaseView();
             }
