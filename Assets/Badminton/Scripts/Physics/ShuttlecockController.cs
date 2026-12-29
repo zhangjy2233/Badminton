@@ -86,6 +86,15 @@ namespace Badminton.Battle
                 _flawTrailObj = FindDescendant(transform, "Trail Flaw");
                 _fireTrailObj = FindDescendant(transform, "FireTrail");
             }
+            EnsureInOutIndicatorReady();
+            // When original Shuttlecock.prefab TrailOrigin hierarchy is present, disable any legacy fallback TrailRenderer
+            // so we never double-render a second ribbon on top of Trail / FireTrail / Trail Flaw!
+            if (_trailOriginObj != null && trailRenderer != null)
+            {
+                trailRenderer.Clear();
+                trailRenderer.emitting = false;
+                trailRenderer.enabled = false;
+            }
             SetGoldenVisual(false);
             DeactivateShotTrails();
             HideInOutIndicator();
@@ -139,6 +148,9 @@ namespace Badminton.Battle
             if (_trailOriginObj != null)
                 _trailOriginObj.SetActive(!isGolden);
 
+            if (isGolden)
+                DeactivateShotTrails();
+
             if (trailRenderer != null && isGolden)
             {
                 trailRenderer.Clear();
@@ -158,20 +170,78 @@ namespace Badminton.Battle
             bool isSuperSmash = details.isSuper || details.feedback == FeedbackMessage.Super;
             bool isFlaw = details.feedback == FeedbackMessage.TooEarly || details.feedback == FeedbackMessage.TooLate;
 
+            GameObject activeTrail = null;
             if (isSuperSmash && _fireTrailObj != null)
-                _fireTrailObj.SetActive(true);
+                activeTrail = _fireTrailObj;
             else if (isFlaw && _flawTrailObj != null)
-                _flawTrailObj.SetActive(true);
+                activeTrail = _flawTrailObj;
             else if (_normalTrailObj != null)
-                _normalTrailObj.SetActive(true);
+                activeTrail = _normalTrailObj;
+
+            if (activeTrail != null)
+            {
+                activeTrail.SetActive(true);
+                RestartTrailObject(activeTrail);
+            }
+        }
+
+        private void StopShotTrailEmission()
+        {
+            StopTrailObjectEmission(_normalTrailObj);
+            StopTrailObjectEmission(_dropTrailObj);
+            StopTrailObjectEmission(_flawTrailObj);
+            StopTrailObjectEmission(_fireTrailObj);
         }
 
         private void DeactivateShotTrails()
         {
-            if (_normalTrailObj != null) _normalTrailObj.SetActive(false);
-            if (_dropTrailObj != null) _dropTrailObj.SetActive(false);
-            if (_flawTrailObj != null) _flawTrailObj.SetActive(false);
-            if (_fireTrailObj != null) _fireTrailObj.SetActive(false);
+            ClearAndDisableTrailObject(_normalTrailObj);
+            ClearAndDisableTrailObject(_dropTrailObj);
+            ClearAndDisableTrailObject(_flawTrailObj);
+            ClearAndDisableTrailObject(_fireTrailObj);
+        }
+
+        private static void RestartTrailObject(GameObject obj)
+        {
+            if (obj == null) return;
+            TrailRenderer[] trs = obj.GetComponentsInChildren<TrailRenderer>(true);
+            for (int i = 0; i < trs.Length; i++)
+            {
+                trs[i].Clear();
+                trs[i].emitting = true;
+            }
+            ParticleSystem[] pss = obj.GetComponentsInChildren<ParticleSystem>(true);
+            for (int i = 0; i < pss.Length; i++)
+            {
+                pss[i].Clear(true);
+                pss[i].Play(true);
+            }
+        }
+
+        private static void StopTrailObjectEmission(GameObject obj)
+        {
+            if (obj == null || !obj.activeSelf) return;
+            TrailRenderer[] trs = obj.GetComponentsInChildren<TrailRenderer>(true);
+            for (int i = 0; i < trs.Length; i++)
+                trs[i].emitting = false;
+            ParticleSystem[] pss = obj.GetComponentsInChildren<ParticleSystem>(true);
+            for (int i = 0; i < pss.Length; i++)
+                pss[i].Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        }
+
+        private static void ClearAndDisableTrailObject(GameObject obj)
+        {
+            if (obj == null) return;
+            TrailRenderer[] trs = obj.GetComponentsInChildren<TrailRenderer>(true);
+            for (int i = 0; i < trs.Length; i++)
+            {
+                trs[i].emitting = false;
+                trs[i].Clear();
+            }
+            ParticleSystem[] pss = obj.GetComponentsInChildren<ParticleSystem>(true);
+            for (int i = 0; i < pss.Length; i++)
+                pss[i].Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            obj.SetActive(false);
         }
 
         private static GameObject FindDescendant(Transform root, string targetName)
@@ -311,7 +381,7 @@ namespace Badminton.Battle
                     targetIndicator.position = new Vector3(targetPoint.x, 0.03f, targetPoint.z);
             }
             ActivateOriginalShotTrail(details);
-            if (trailRenderer != null)
+            if (trailRenderer != null && _trailOriginObj == null)
             {
                 trailRenderer.Clear();
                 trailRenderer.emitting = !_isGoldenActive;
@@ -513,7 +583,7 @@ namespace Badminton.Battle
                 HasHitFloor = true;
                 IsInFlight = false;
                 Velocity = Vector3.zero;
-                DeactivateShotTrails();
+                StopShotTrailEmission();
                 if (trailRenderer != null) trailRenderer.emitting = false;
                 if (hitCircleObject != null) hitCircleObject.SetActive(false);
                 if (targetIndicator != null) targetIndicator.gameObject.SetActive(false);
@@ -655,12 +725,121 @@ namespace Badminton.Battle
             return !court.Contains(new Vector3(impact.x, court.center.y, impact.z));
         }
 
+        private Canvas[] _inOutCanvases;
+
+        private void EnsureInOutIndicatorReady()
+        {
+            // Check if the scene-assigned InOutIndicator exists AND actually has restored TMP_Text + Image components.
+            // If BattleScene wasn't reloaded or held an older stripped/missing instance, cleanly instantiate from OriginalBattleUIRegistry!
+            bool sceneInstanceValid = inOutIndicatorTransform != null
+                && inIndicatorRoot != null
+                && outIndicatorRoot != null
+                && inIndicatorRoot.GetComponentInChildren<TMPro.TMP_Text>(true) != null
+                && outIndicatorRoot.GetComponentInChildren<TMPro.TMP_Text>(true) != null;
+
+            if (!sceneInstanceValid)
+            {
+                OriginalBattleUIRegistry reg = OriginalBattleUIRegistry.Load();
+                GameObject prefab = reg != null ? reg.inOutIndicatorPrefab : null;
+#if UNITY_EDITOR
+                if (prefab == null)
+                    prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Badminton/Prefabs/Gameplay/InOutIndicator.prefab");
+#endif
+                if (prefab != null)
+                {
+                    if (inOutIndicatorTransform != null)
+                        inOutIndicatorTransform.gameObject.SetActive(false);
+
+                    GameObject inst = Instantiate(prefab);
+                    inst.name = "Orig_InOutIndicator";
+                    inOutIndicatorTransform = inst.transform;
+                    inIndicatorRoot = FindDescendant(inst.transform, "In");
+                    outIndicatorRoot = FindDescendant(inst.transform, "Out");
+                }
+            }
+
+            if (inOutIndicatorTransform != null)
+            {
+                // Disable any null-source LookAtConstraints so we billboard canvases cleanly toward Camera.main
+                var constraints = inOutIndicatorTransform.GetComponentsInChildren<UnityEngine.Animations.LookAtConstraint>(true);
+                for (int i = 0; i < constraints.Length; i++)
+                {
+                    constraints[i].constraintActive = false;
+                    constraints[i].enabled = false;
+                }
+                _inOutCanvases = inOutIndicatorTransform.GetComponentsInChildren<Canvas>(true);
+                BattleHUDController.EnsureTMPChineseFallbackOnTree(inOutIndicatorTransform.gameObject);
+            }
+        }
+
+        private void LateUpdate()
+        {
+            // Keep active World-Space IN/OUT badge facing the camera cleanly every frame
+            if (_inOutCanvases != null && Camera.main != null &&
+                ((inIndicatorRoot != null && inIndicatorRoot.activeSelf) || (outIndicatorRoot != null && outIndicatorRoot.activeSelf)))
+            {
+                Quaternion camRot = Camera.main.transform.rotation;
+                for (int i = 0; i < _inOutCanvases.Length; i++)
+                {
+                    if (_inOutCanvases[i] != null && _inOutCanvases[i].gameObject.activeInHierarchy)
+                        _inOutCanvases[i].transform.rotation = camRot;
+                }
+            }
+        }
+
         private void ShowInOutIndicator(bool isOut, Vector3 pos)
         {
+            EnsureInOutIndicatorReady();
             if (inOutIndicatorTransform != null)
+            {
+                inOutIndicatorTransform.gameObject.SetActive(true);
                 inOutIndicatorTransform.position = new Vector3(pos.x, 0.03f, pos.z);
+                BattleHUDController.EnsureTMPChineseFallbackOnTree(inOutIndicatorTransform.gameObject);
+            }
             if (inIndicatorRoot != null) inIndicatorRoot.SetActive(!isOut);
             if (outIndicatorRoot != null) outIndicatorRoot.SetActive(isOut);
+
+            GameObject activeRoot = isOut ? outIndicatorRoot : inIndicatorRoot;
+            if (activeRoot != null)
+            {
+                Quaternion camRot = Camera.main != null ? Camera.main.transform.rotation : Quaternion.identity;
+                Canvas[] canvases = activeRoot.GetComponentsInChildren<Canvas>(true);
+                for (int i = 0; i < canvases.Length; i++)
+                {
+                    if (canvases[i].worldCamera == null)
+                        canvases[i].worldCamera = Camera.main;
+                    canvases[i].transform.rotation = camRot;
+                }
+                TMPro.TMP_Text[] tmps = activeRoot.GetComponentsInChildren<TMPro.TMP_Text>(true);
+                for (int i = 0; i < tmps.Length; i++)
+                {
+                    tmps[i].text = isOut ? "出界" : "界内";
+                    tmps[i].color = isOut ? new Color(0.95f, 0.22f, 0.20f, 1f) : new Color(0.10f, 0.78f, 0.34f, 1f);
+                }
+                // Replay Arrow / Vertical light animators & touch/sparkle particle bursts
+                Animator[] anims = activeRoot.GetComponentsInChildren<Animator>(true);
+                for (int i = 0; i < anims.Length; i++)
+                {
+                    anims[i].Rebind();
+                    anims[i].Update(0f);
+                }
+                ParticleSystem[] pss = activeRoot.GetComponentsInChildren<ParticleSystem>(true);
+                for (int i = 0; i < pss.Length; i++)
+                {
+                    pss[i].Clear(true);
+                    pss[i].Play(true);
+                }
+            }
+
+            if (inOutIndicatorTransform != null)
+            {
+                Animator rootAnim = inOutIndicatorTransform.GetComponent<Animator>();
+                if (rootAnim != null)
+                {
+                    rootAnim.Rebind();
+                    rootAnim.Play("Indicator_activate", 0, 0f);
+                }
+            }
         }
 
         public void HideInOutIndicator()

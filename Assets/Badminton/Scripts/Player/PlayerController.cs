@@ -454,7 +454,7 @@ namespace Badminton.Battle
             {
                 if (details.feedback == FeedbackMessage.TooEarly && !request.isServe)
                 {
-                    OnPlayerFeedback?.Invoke(FeedbackMessage.TooEarly, transform.position + Vector3.up * 1.8f);
+                    OnPlayerFeedback?.Invoke(FeedbackMessage.TooEarly, transform.position);
                 }
                 return false;
             }
@@ -509,11 +509,13 @@ namespace Badminton.Battle
             string animName;
             if (details.isServe)
             {
+                FaceNetImmediate();
                 animName = "ServeHit";
                 _hitLockDuration = config.hitDuration;
             }
             else if ((details.shotType & ShotType.Smash) != 0)
             {
+                FaceNetImmediate();
                 // True upward power Smash: blend SmashLow (0.23) -> SmashHigh (1.0) by shuttle height (exact libil2cpp HitState.ExecuteAnimateLogic)
                 animName = "Smash";
                 _hitLockDuration = 0.52f;
@@ -535,6 +537,7 @@ namespace Badminton.Battle
             }
             else if (details.shotZone == ShotZone.Up)
             {
+                FaceNetImmediate();
                 // Overhead HighDropShot (swipe down) or gentle overhead Shot: NEVER jump-smash!
                 float shuttleY = shuttlecock != null ? shuttlecock.transform.position.y : 2.1f;
                 Vector3 localShuttle = shuttlecock != null ? transform.InverseTransformPoint(shuttlecock.transform.position) : Vector3.zero;
@@ -561,8 +564,14 @@ namespace Badminton.Battle
                 // Original ThrowRight Prev.anim is 0.92s; Agility & Juicy Power speed up recovery
                 _hitLockDuration = Mathf.Clamp(1.02f + effStats.AgilityThrowDuration + gadgetModifiers.extraThrowDurationDelta, 0.52f, 1.15f);
 
-                // Face the shuttlecock direction (allows dramatic sideways & diagonal diving saves!)
-                Vector3 diveDir = toShuttleFlat.sqrMagnitude > 0.01f ? toShuttleFlat.normalized : transform.forward;
+                // Face the shuttlecock direction for forward/diagonal/sideways diving saves,
+                // while clamping net-axis Z >= 0.15 so the player NEVER turns back-to-net / face-to-camera.
+                float netSign = playerType == PlayerType.PlayerOne ? 1f : -1f;
+                Vector3 diveDir = toShuttleFlat.sqrMagnitude > 0.01f ? toShuttleFlat.normalized : new Vector3(0f, 0f, netSign);
+                if (diveDir.z * netSign < 0.15f)
+                {
+                    diveDir = new Vector3(diveDir.x, 0f, netSign * 0.15f).normalized;
+                }
                 _hitFacingRot = Quaternion.LookRotation(diveDir, Vector3.up);
                 transform.rotation = _hitFacingRot;
                 _lockHitFacing = true;
@@ -570,6 +579,7 @@ namespace Badminton.Battle
             }
             else if (details.shotZone == ShotZone.Left)
             {
+                FaceNetImmediate();
                 animName = "HitLeft";
                 _hitLockDuration = 0.38f;
                 if (toShuttleFlat.sqrMagnitude > 0.04f)
@@ -580,6 +590,7 @@ namespace Badminton.Battle
             }
             else if (details.shotZone == ShotZone.Right)
             {
+                FaceNetImmediate();
                 animName = "HitRight";
                 _hitLockDuration = 0.38f;
                 if (toShuttleFlat.sqrMagnitude > 0.04f)
@@ -590,6 +601,7 @@ namespace Badminton.Battle
             }
             else
             {
+                FaceNetImmediate();
                 animName = "HitCenter";
                 _hitLockDuration = 0.38f;
             }
@@ -602,7 +614,7 @@ namespace Badminton.Battle
 
             if (!details.isServe && details.feedback != FeedbackMessage.None)
             {
-                OnPlayerFeedback?.Invoke(details.feedback, transform.position + Vector3.up * 2.0f);
+                OnPlayerFeedback?.Invoke(details.feedback, transform.position);
             }
         }
 
@@ -739,7 +751,7 @@ namespace Badminton.Battle
                 lateralOffset = sideDelta > 0f ? -0.60f : 0.60f;
             }
             Vector3 desiredPos = new Vector3(intercept.x + lateralOffset, 0f, intercept.z + zSign * 0.42f);
-            MoveTowards(desiredPos, EffectiveMovingSpeed, config.energyCostMovingPerSec * EffectiveStats.EnergyCostMultiplier, faceMovementWhenFar: true);
+            MoveTowards(desiredPos, EffectiveMovingSpeed, config.energyCostMovingPerSec * EffectiveStats.EnergyCostMultiplier);
         }
 
         private void UpdateReplacing()
@@ -789,17 +801,10 @@ namespace Badminton.Battle
 
             ConsumeEnergy(energyCostPerSec * Time.fixedDeltaTime);
 
-            // Original MovingToShuttlecock: turn body toward sprint direction when chasing a far/wide ball
-            // so HitFrontBoundaries triggers sideways/diagonal ThrowRight dives naturally!
-            if (faceMovementWhenFar && dist > 0.95f)
-            {
-                Quaternion moveRot = Quaternion.LookRotation(dir, Vector3.up);
-                transform.rotation = Quaternion.Slerp(transform.rotation, moveRot, Time.fixedDeltaTime * config.rotateSpeed * 1.4f);
-            }
-            else
-            {
-                FaceNetSmooth();
-            }
+            // 1:1 original MovementState.RotateTowardsNet(false): always face the net during movement
+            // so the 2D running blend tree (X/Y) plays authentic backpedal & lateral strafe footwork
+            // and the player never turns back-to-net / face-to-camera when retreating for deep shots.
+            FaceNetSmooth();
 
             // Update 2D directional running blend parameters (X = strafe, Y = forward/back)
             Vector3 localDir = transform.InverseTransformDirection(dir);

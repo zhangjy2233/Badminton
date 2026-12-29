@@ -4,18 +4,37 @@ using UnityEngine.Rendering;
 namespace Badminton.Battle
 {
     /// <summary>
-    /// 1:1 camera controller matching MainScene.unity CM v6 (0, 5.266, -11.764, pitch 20°)
-    /// and End Camera (0, 1.824, -4.821, pitch 15.36°) with dynamic follow & smash punch.
+    /// 1:1 camera controller matching MainScene.unity CM v6 (TargetGroupCM4-Follow + FramingTransposer
+    /// + RotateWhenTargetHeight + ChangeFovWithOrientation) and End Camera (0, 1.824, -4.821, pitch 15.36°).
     /// </summary>
     public class BattleCameraController : MonoBehaviour
     {
-        [Header("Gameplay Camera (Exact CM v6 Transform)")]
+        [Header("Gameplay Camera (Exact CM v6 Transform & FramingTransposer)")]
         public Vector3 gameplayBasePosition = new Vector3(0f, 5.266f, -11.764f);
         public Vector3 gameplayBaseEuler = new Vector3(20f, 0f, 0f);
-        public float gameplayFov = 46f;
-        public float followXWeight = 0.22f;
-        public float followZWeight = 0.08f;
-        public float smoothSpeed = 4.5f;
+        public float gameplayFov = 60f;
+        public float gameplayLandscapeFov = 40f;
+        public float screenY = 0.75f;
+        public float baseCameraDistance = 10f;
+        public float minDistance = 6.5f;
+        public float maxDistance = 9.5f;
+        public float groupFramingSize = 1f;
+        public float positionDamping = 0.75f;
+
+        [Header("TargetGroupCM4-Follow Weights & Radii (1:1 Original)")]
+        public float playerOneWeight = 2f;
+        public float playerOneRadius = 1f;
+        public float shuttleProjectionWeight = 2f;
+        public float shuttleProjectionRadius = 2f;
+        public float opponentProjectionWeight = 1f;
+        public float opponentProjectionRadius = 1f;
+
+        [Header("RotateWhenTargetHeight (1:1 Original High-Lob Tilt)")]
+        public float rotateMinHeight = 5f;
+        public float rotateMaxHeight = 8f;
+        public float initialPitch = 20f;
+        public float highLobTargetPitch = 8f;
+        public float rotationDamping = 0.75f;
 
         [Header("End Match Camera (Exact End Camera Transform)")]
         public Vector3 endPosition = new Vector3(0f, 1.824f, -4.821f);
@@ -42,6 +61,7 @@ namespace Badminton.Battle
         private static readonly Quaternion BattleLightRotation = new Quaternion(0.7458407f, -0.43910122f, -0.04690025f, 0.49871048f);
 
         private Transform _playerOne;
+        private Transform _playerTwo;
         private Transform _shuttle;
         private Camera _cam;
         private Light _mainDirectionalLight;
@@ -49,6 +69,13 @@ namespace Badminton.Battle
         private bool _isHomeView;
         private bool _isWardrobeView;
         private float _smashPunch;
+
+        // Exact CM v6 runtime damping state (FramingTransposer + RotateWhenTargetHeight)
+        private Vector3 _smoothedCameraPos;
+        private float _smoothedDistance;
+        private float _currentPitch;
+        private float _pitchVelocity;
+        private bool _gameplayCameraInitialized;
 
         private void Awake()
         {
@@ -107,10 +134,11 @@ namespace Badminton.Battle
             }
         }
 
-        public void Initialize(Transform playerOneTransform, Transform shuttleTransform)
+        public void Initialize(Transform playerOneTransform, Transform shuttleTransform, Transform playerTwoTransform = null)
         {
             _playerOne = playerOneTransform;
             _shuttle = shuttleTransform;
+            _playerTwo = playerTwoTransform;
             SetGameplayView();
         }
 
@@ -119,9 +147,19 @@ namespace Badminton.Battle
             _isEndView = false;
             _isHomeView = false;
             _isWardrobeView = false;
-            transform.position = gameplayBasePosition;
-            transform.rotation = Quaternion.Euler(gameplayBaseEuler);
-            if (_cam != null) _cam.fieldOfView = gameplayFov;
+            _currentPitch = initialPitch;
+            _pitchVelocity = 0f;
+
+            float baseFov = GetOrientationBaseFov();
+            ComputeTargetGroupFraming(baseFov, out Vector3 groupCenter, out float targetDist);
+            _smoothedDistance = targetDist;
+            Quaternion rot = Quaternion.Euler(_currentPitch, 0f, 0f);
+            _smoothedCameraPos = ComputeFramingCameraPosition(groupCenter, rot, _smoothedDistance, baseFov);
+            _gameplayCameraInitialized = true;
+
+            transform.position = _smoothedCameraPos;
+            transform.rotation = rot;
+            if (_cam != null) _cam.fieldOfView = baseFov;
             ApplyOriginalLighting(false);
         }
 
@@ -189,31 +227,121 @@ namespace Badminton.Battle
                 return;
             }
 
-            float targetX = 0f;
-            float targetZOff = 0f;
-            if (_playerOne != null)
+            // 1:1 Original CM v6: ChangeFovWithOrientation + RotateWhenTargetHeight + TargetGroupCM4-Follow + FramingTransposer
+            float dt = Time.deltaTime;
+            float baseFov = GetOrientationBaseFov();
+
+            // 1) RotateWhenTargetHeight (Comp &7123): tilt camera upward when shuttle flies high (5m..8m)
+            float targetPitch = initialPitch;
+            if (_shuttle != null && rotateMaxHeight > rotateMinHeight)
             {
-                targetX += _playerOne.position.x * followXWeight;
-                targetZOff += (_playerOne.position.z + 3.5f) * followZWeight;
+                float heightT = Mathf.Clamp01((_shuttle.position.y - rotateMinHeight) / (rotateMaxHeight - rotateMinHeight));
+                targetPitch = Mathf.Lerp(initialPitch, highLobTargetPitch, heightT);
             }
-            if (_shuttle != null)
+            _currentPitch = Mathf.SmoothDamp(_currentPitch, targetPitch, ref _pitchVelocity, Mathf.Max(0.05f, rotationDamping), Mathf.Infinity, dt);
+            Quaternion desiredRot = Quaternion.Euler(_currentPitch, 0f, 0f);
+
+            // 2) TargetGroupCM4-Follow (GroupAverage) + FramingTransposer (Horizontal DollyOnly, Zero DeadZone)
+            ComputeTargetGroupFraming(baseFov, out Vector3 groupCenter, out float desiredDistance);
+
+            // Cinemachine Damper.Damp equivalent: k = ln(10) / damping
+            float dampRate = 2.302585f / Mathf.Max(0.05f, positionDamping);
+            float dampAlpha = 1f - Mathf.Exp(-dampRate * dt);
+
+            if (!_gameplayCameraInitialized)
             {
-                targetX += _shuttle.position.x * 0.08f;
+                _smoothedDistance = desiredDistance;
+                _smoothedCameraPos = ComputeFramingCameraPosition(groupCenter, desiredRot, _smoothedDistance, baseFov);
+                _gameplayCameraInitialized = true;
+            }
+            else
+            {
+                _smoothedDistance = Mathf.Lerp(_smoothedDistance, desiredDistance, dampAlpha);
+                Vector3 rawDesiredPos = ComputeFramingCameraPosition(groupCenter, desiredRot, _smoothedDistance, baseFov);
+                _smoothedCameraPos = Vector3.Lerp(_smoothedCameraPos, rawDesiredPos, dampAlpha);
             }
 
-            Vector3 desiredPos = gameplayBasePosition + new Vector3(Mathf.Clamp(targetX, -1.2f, 1.2f), 0f, Mathf.Clamp(targetZOff, -0.6f, 0.6f));
+            Vector3 finalPos = _smoothedCameraPos;
             if (_smashPunch > 0.001f)
             {
-                desiredPos += new Vector3(Random.Range(-1f, 1f), Random.Range(-1f, 1f), 0f) * (_smashPunch * 0.12f);
+                finalPos += new Vector3(Random.Range(-1f, 1f), Random.Range(-1f, 1f), 0f) * (_smashPunch * 0.12f);
             }
 
-            transform.position = Vector3.Lerp(transform.position, desiredPos, Time.deltaTime * smoothSpeed);
-            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(gameplayBaseEuler), Time.deltaTime * smoothSpeed);
+            transform.position = finalPos;
+            transform.rotation = desiredRot;
             if (_cam != null)
             {
-                float targetFov = gameplayFov - _smashPunch * 4.5f;
-                _cam.fieldOfView = Mathf.Lerp(_cam.fieldOfView, targetFov, Time.deltaTime * 8f);
+                float targetFov = baseFov - _smashPunch * 4.5f;
+                _cam.fieldOfView = Mathf.Lerp(_cam.fieldOfView, targetFov, dt * 8f);
             }
+        }
+
+        private float GetOrientationBaseFov()
+        {
+            // 1:1 original ChangeFovWithOrientation (Comp &5426): Portrait = 60°, Landscape = 40°
+            float aspect = _cam != null ? _cam.aspect : (Screen.height > 0 ? (float)Screen.width / Screen.height : 0.5625f);
+            // Enforce original 60° portrait FOV even if serialized BattleScene.unity still holds old 46°
+            float portraitFov = gameplayFov >= 52f ? gameplayFov : 60f;
+            float landscapeFov = gameplayLandscapeFov >= 30f ? gameplayLandscapeFov : 40f;
+            return aspect >= 1.0f ? landscapeFov : portraitFov;
+        }
+
+        private void ComputeTargetGroupFraming(float baseFov, out Vector3 groupCenter, out float desiredDistance)
+        {
+            // Default fallback if players aren't initialized yet (matches MainScene.unity TargetGroupCM4-Follow)
+            Vector3 p1 = _playerOne != null ? _playerOne.position : new Vector3(0f, 0f, -3.58f);
+            // Keep Y anchored near floor so Jump-Smash vertical arc does not jolt the whole horizon
+            float anchorY = Mathf.Clamp(p1.y * 0.25f, 0f, 0.15f);
+            float anchorZ = p1.z;
+
+            // 1) PlayerOne (weight 2, radius 1)
+            float totalWeight = playerOneWeight;
+            float weightedX = p1.x * playerOneWeight;
+            float minX = p1.x - playerOneRadius;
+            float maxX = p1.x + playerOneRadius;
+
+            // 2) ShuttleProjection (X follows Shuttle, Y/Z locked to PlayerOne; weight 2, radius 2)
+            if (_shuttle != null)
+            {
+                float sx = Mathf.Clamp(_shuttle.position.x, -4.2f, 4.2f);
+                totalWeight += shuttleProjectionWeight;
+                weightedX += sx * shuttleProjectionWeight;
+                minX = Mathf.Min(minX, sx - shuttleProjectionRadius);
+                maxX = Mathf.Max(maxX, sx + shuttleProjectionRadius);
+            }
+
+            // 3) OpponnentProjection (X follows PlayerTwo, Y/Z locked to PlayerOne; weight 1, radius 1)
+            if (_playerTwo != null)
+            {
+                float ox = Mathf.Clamp(_playerTwo.position.x, -3.5f, 3.5f);
+                totalWeight += opponentProjectionWeight;
+                weightedX += ox * opponentProjectionWeight;
+                minX = Mathf.Min(minX, ox - opponentProjectionRadius);
+                maxX = Mathf.Max(maxX, ox + opponentProjectionRadius);
+            }
+
+            groupCenter = new Vector3(weightedX / Mathf.Max(0.01f, totalWeight), anchorY, anchorZ);
+
+            // 1:1 CinemachineFramingTransposer Horizontal Framing (AdjustmentMode = DollyOnly, MinDist=6..MaxDist=9)
+            float groupWidth = Mathf.Max(2.5f, maxX - minX);
+            float aspect = _cam != null ? _cam.aspect : 0.5625f;
+            float halfTanV = Mathf.Tan(baseFov * 0.5f * Mathf.Deg2Rad);
+            float halfTanH = Mathf.Max(0.18f, halfTanV * aspect);
+            float fitDistance = (groupWidth * 0.5f) / (halfTanH * Mathf.Max(0.5f, groupFramingSize));
+
+            desiredDistance = Mathf.Clamp(fitDistance, minDistance, maxDistance);
+        }
+
+        private Vector3 ComputeFramingCameraPosition(Vector3 targetPos, Quaternion camRot, float distance, float fov)
+        {
+            Vector3 forward = camRot * Vector3.forward;
+            Vector3 up = camRot * Vector3.up;
+
+            // Place targetPos at normalized vertical screen coordinate `screenY` (0.75 = lower quarter of screen, 1:1 original)
+            float halfFrustumHeight = distance * Mathf.Tan(fov * 0.5f * Mathf.Deg2Rad);
+            float verticalOffset = (screenY - 0.5f) * 2f * halfFrustumHeight;
+
+            return targetPos - forward * distance + up * verticalOffset;
         }
     }
 }
