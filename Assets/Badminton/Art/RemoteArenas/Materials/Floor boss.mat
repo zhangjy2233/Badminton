@@ -24,7 +24,8 @@ Material:
   m_Shader: {fileID: 4800000, guid: 8d2bb70cbf9db8d4da26e15b26e74248, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
+  m_ValidKeywords:
+  - _SPECULAR_COLOR
   m_InvalidKeywords:
   - _DETAIL_SCALED
   - _SPECULARHIGHLIGHTS_OFF
@@ -206,6 +207,6 @@ Material:
     - _FlatSpecularColor: {r: 1, g: 0.9019383, b: 0.6745283, a: 1}
     - _LightmapDirection: {r: 0, g: 1, b: 0, a: 0}
     - _OutlineColor: {r: 1, g: 1, b: 1, a: 1}
-    - _SpecColor: {r: 1, g: 1, b: 1, a: 0.131}
+    - _SpecColor: {r: 1, g: 1, b: 1, a: 0}
     - _UnityShadowColor: {r: 0.85023, g: 0.85034, b: 0.8504499, a: 0.85056}
   m_BuildTextureStacks: []

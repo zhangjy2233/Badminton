@@ -52,6 +52,8 @@ namespace Badminton.Battle
         public GameObject serveCanvasPrefab;
         public GameObject messageScreenPrefab;
         public GameObject feedbackMessagePrefab;
+        public GameObject matchOverScreenPrefab;
+        public GameObject inOutIndicatorPrefab;
 
         [Header("Tutorial UI & Gesture Animation Prefabs (Original)")]
         public GameObject swipeTutoScreenPrefab;

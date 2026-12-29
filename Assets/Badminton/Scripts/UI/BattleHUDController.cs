@@ -323,12 +323,6 @@ namespace Badminton.Battle
             if (_p1Hud.tempYellowSlider != null) _p1Hud.tempYellowSlider.value = _p1YellowEnergy;
             PlayerHudPanel p2 = ActiveP2Hud;
             if (p2.tempYellowSlider != null) p2.tempYellowSlider.value = _p2YellowEnergy;
-
-            // Keep world FeedbackMessage facing Main Camera
-            if (_feedbackWorldInst != null && _feedbackWorldInst.activeSelf && Camera.main != null)
-            {
-                _feedbackWorldInst.transform.rotation = Camera.main.transform.rotation;
-            }
         }
 
         private static float UpdateTrailingEnergy(float currentYellow, float target, float dt)
@@ -796,9 +790,11 @@ namespace Badminton.Battle
             if (_feedbackWorldCanvas != null && _feedbackWorldCanvas.worldCamera == null)
                 _feedbackWorldCanvas.worldCamera = Camera.main;
 
-            _feedbackWorldInst.transform.position = worldPos + Vector3.up * 1.85f;
-            if (Camera.main != null)
-                _feedbackWorldInst.transform.rotation = Camera.main.transform.rotation;
+            // Exact 1:1 original MainScene FeedbackMessage (GO &22) & FeedbackMessages.Handler (0x4A0EB40):
+            // position = player.transform.position + offset (1, 1, 0), root rotation = identity
+            // (child Canvas preserves its authentic +20° X-tilt Quaternion(0.17364827, 0, 0, 0.9848077)).
+            _feedbackWorldInst.transform.position = worldPos + new Vector3(1.0f, 1.0f, 0f);
+            _feedbackWorldInst.transform.rotation = Quaternion.identity;
 
             if (_fbPerfect != null) _fbPerfect.gameObject.SetActive(false);
             if (_fbGood != null) _fbGood.gameObject.SetActive(false);

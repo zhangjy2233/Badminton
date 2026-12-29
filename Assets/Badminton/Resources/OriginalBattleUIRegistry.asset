@@ -17,6 +17,8 @@ MonoBehaviour:
   serveCanvasPrefab: {fileID: 1900000003, guid: 0fd93a0c53bbb436d9f1fc34b43683de, type: 3}
   messageScreenPrefab: {fileID: 1068, guid: 175804e3870914a84857305092f4d774, type: 3}
   feedbackMessagePrefab: {fileID: 22, guid: 4f44059aff2424bbb88af448eef572f3, type: 3}
+  matchOverScreenPrefab: {fileID: 1709254077376921, guid: 30277f9da75220a49b6d20ccf9060e9d, type: 3}
+  inOutIndicatorPrefab: {fileID: 503655333665823477, guid: 3323e7c11893e4bb282ca28b11942b71, type: 3}
   swipeTutoScreenPrefab: {fileID: 1202, guid: f3b2f467961f34d46b807e45c2618189, type: 3}
   tutorialTargetPrefab: {fileID: 721, guid: 5759f914973589ac51a0f16358ae4442, type: 3}
   tutorialUIPrefab: {fileID: 1240, guid: 7f9a9d012864044ba87d825dfc0956d4, type: 3}

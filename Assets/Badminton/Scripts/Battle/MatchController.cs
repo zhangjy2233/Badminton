@@ -219,7 +219,7 @@ namespace Badminton.Battle
             {
                 playerTwo.Initialize(PlayerType.PlayerTwo, config, shuttlecock);
                 playerTwo.OnPlayerHitShuttle += HandleAnyPlayerHit;
-                playerTwo.OnPlayerFeedback += HandlePlayerFeedback;
+                playerTwo.OnPlayerFeedback += HandleOpponentFeedback;
                 playerTwo.OnEnergyChanged += e => hudController?.SetPlayerTwoEnergy(e);
             }
 
@@ -237,7 +237,10 @@ namespace Badminton.Battle
 
             if (cameraController != null)
             {
-                cameraController.Initialize(playerOne != null ? playerOne.transform : null, shuttlecock != null ? shuttlecock.transform : null);
+                cameraController.Initialize(
+                    playerOne != null ? playerOne.transform : null,
+                    shuttlecock != null ? shuttlecock.transform : null,
+                    playerTwo != null ? playerTwo.transform : null);
             }
 
             if (matchOverUI != null)
@@ -321,7 +324,7 @@ namespace Badminton.Battle
             if (playerTwo != null)
             {
                 playerTwo.OnPlayerHitShuttle -= HandleAnyPlayerHit;
-                playerTwo.OnPlayerFeedback -= HandlePlayerFeedback;
+                playerTwo.OnPlayerFeedback -= HandleOpponentFeedback;
             }
         }
 
@@ -659,6 +662,7 @@ namespace Badminton.Battle
             if (swipeInput != null) swipeInput.InputEnabled = false;
 
             PlacePlayersForServe();
+            cameraController?.SetGameplayView();
             if (tutorialOverlay != null && tutorialOverlay.IsTutorialRunning)
             {
                 // Original PresentationTutorial: stay in Presentation while current step modal is shown;
@@ -705,6 +709,7 @@ namespace Badminton.Battle
             shuttlecock?.HideInOutIndicator();
             CurrentServer = PlayerType.PlayerTwo;
             PlacePlayersForServe();
+            cameraController?.SetGameplayView();
         }
 
         public void NotifyTutorialFirstSwipeTriggered()
@@ -889,6 +894,12 @@ namespace Badminton.Battle
             {
                 cameraController?.PunchSmash(details.isSuper ? 0.35f : 0.2f);
             }
+        }
+
+        // Opponent misses are audible, but only the local player receives a timing prompt.
+        private void HandleOpponentFeedback(FeedbackMessage feedback, Vector3 worldPos)
+        {
+            if (feedback == FeedbackMessage.TooEarly) audioManager?.PlayMiss();
         }
 
         private void HandlePlayerFeedback(FeedbackMessage feedback, Vector3 worldPos)

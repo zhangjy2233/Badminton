@@ -17,6 +17,7 @@ public static class BadmintonWindowsBuild
         BattleParityChecks.Run();
         var registry = Resources.Load<OriginalBattleUIRegistry>("OriginalBattleUIRegistry");
         if (!registry || !registry.gameCanvasPrefab || !registry.tutorialUIPrefab ||
+            !registry.matchOverScreenPrefab || !registry.inOutIndicatorPrefab ||
             !registry.swipeTutoScreenPrefab || !registry.serveCanvasPrefab || !registry.tutorialTargetPrefab)
             throw new InvalidOperationException("Battle or tutorial prefab references are missing.");
         string root = Directory.GetParent(Application.dataPath).FullName;
@@ -52,4 +53,3 @@ public static class BadmintonWindowsBuild
         }
     }
 }
-
