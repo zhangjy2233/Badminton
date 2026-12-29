@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: -445349023, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Script: {fileID: 11500000, guid: e120ab332f3548bfa12282c0b5fced2a, type: 3}
   m_Name: DrinkHotheadSodaGadget
   m_EditorClassIdentifier:
   upgrade: {fileID: 11400000, guid: 8a965645152898e49a245691d2e99d0d, type: 2}
@@ -30,3 +30,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9c1d1f4dabcef0d439257c0a8422be57, type: 2}
   - {fileID: 11400000, guid: 8eba1616d266dfe4889031ebc99b2e46, type: 2}
   inGameShowTriggerCount: 0
+  sourceType: GadgetSo
+  payload: "{\"m_GameObject\":null,\"m_Enabled\":1,\"m_Script\":\"GadgetSo\",\"m_Name\":\"DrinkHotheadSodaGadget\",\"upgrade\":\"DrinkHotheadUpgrade\",\"overrideOwnWeight\":0,\"ownWeight\":{\"expression\":\"\",\"defaultValue\":0,\"preCalculatedSize\":0,\"preCalculatedValues\":[],\"floatingPointPrecision\":1},\"usageWeight\":{\"expression\":\"\",\"defaultValue\":0,\"preCalculatedSize\":0,\"preCalculatedValues\":[],\"floatingPointPrecision\":1},\"effects\":[\"DrinkHotheadSodaEffectBonus\",\"DrinkHotheadSodaEffectMalus\"],\"inGameShowTriggerCount\":0}"

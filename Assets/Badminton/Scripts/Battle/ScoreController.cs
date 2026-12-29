@@ -23,6 +23,7 @@ namespace Badminton.Battle
         public void Reset(int matchPointsToWin)
         {
             MatchPointsToWin = Mathf.Max(1, matchPointsToWin);
+            Winner = default;
             PlayerOneScore = 0;
             PlayerTwoScore = 0;
             OnScoreChanged?.Invoke(0, 0);
@@ -37,6 +38,7 @@ namespace Badminton.Battle
 
         public void IncrementScore(PlayerType scorer, int points = 1)
         {
+            if (IsMatchOver()) return;
             int add = Mathf.Max(1, points);
             if (scorer == PlayerType.PlayerOne) PlayerOneScore = Mathf.Min(MatchPointsToWin, PlayerOneScore + add);
             else PlayerTwoScore = Mathf.Min(MatchPointsToWin, PlayerTwoScore + add);

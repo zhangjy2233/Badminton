@@ -19,13 +19,14 @@ namespace Badminton.Battle
 
         private Text _rematchBtnText;
         private Button _homeButton;
+        private bool coinsShown,skillsShown;
 
         private void Awake()
         {
             if (rematchButton != null)
             {
                 rematchButton.onClick.RemoveAllListeners();
-                rematchButton.onClick.AddListener(() => OnRematchClicked?.Invoke());
+                rematchButton.OnGameClick(() => OnRematchClicked?.Invoke());
                 _rematchBtnText = rematchButton.GetComponentInChildren<Text>();
             }
             EnsureHomeButton();
@@ -40,7 +41,7 @@ namespace Badminton.Battle
             clone.name = "BackHomeUpgradeBtn";
             _homeButton = clone.GetComponent<Button>();
             _homeButton.onClick.RemoveAllListeners();
-            _homeButton.onClick.AddListener(() => OnHomeClicked?.Invoke());
+            _homeButton.OnGameClick(() => OnHomeClicked?.Invoke());
 
             Image img = clone.GetComponent<Image>();
             if (img != null) img.color = new Color(0.20f, 0.34f, 0.56f, 1f);
@@ -48,19 +49,62 @@ namespace Badminton.Battle
             Text txt = clone.GetComponentInChildren<Text>();
             if (txt != null)
             {
-                txt.text = "返回主页 / 升级属性";
+                txt.text = "返回主页";
                 txt.color = Color.white;
             }
 
-            RectTransform rRt = rematchButton.GetComponent<RectTransform>();
-            RectTransform hRt = clone.GetComponent<RectTransform>();
-            if (rRt != null && hRt != null)
+            void Place(RectTransform rect, float y, float w, float h)
             {
-                hRt.anchorMin = rRt.anchorMin;
-                hRt.anchorMax = rRt.anchorMax;
-                hRt.pivot = rRt.pivot;
-                hRt.sizeDelta = rRt.sizeDelta;
-                hRt.anchoredPosition = rRt.anchoredPosition + new Vector2(0f, -(rRt.sizeDelta.y + 18f));
+                if (!rect) return;
+                rect.anchorMin=rect.anchorMax=rect.pivot=Vector2.one*.5f;
+                rect.anchoredPosition=new Vector2(0,y);
+                rect.sizeDelta=new Vector2(w,h);
+            }
+            void Caption(Text text,int fontSize)
+            {
+                if(!text)return;
+                text.fontStyle=FontStyle.Normal;
+                text.fontSize=fontSize;
+                text.resizeTextForBestFit=true;
+                text.resizeTextMinSize=22;
+                text.resizeTextMaxSize=fontSize;
+                text.alignment=TextAnchor.MiddleCenter;
+                text.raycastTarget=false;
+                foreach(var effect in text.GetComponents<Shadow>())effect.enabled=false;
+            }
+            var art=GadgetAssets.Load();
+            if(panelRect)
+            {
+                Place(panelRect,0,884,872);
+                var panel=panelRect.GetComponent<Image>();
+                if(panel)
+                {
+                    panel.sprite=art.Art("RB_128px");
+                    panel.type=Image.Type.Sliced;
+                    panel.color=new Color(.049f,.137f,.284f,.989f);
+                }
+            }
+            if(titleText)Place(titleText.rectTransform,335,820,105);
+            if(finalScoreText)Place(finalScoreText.rectTransform,222,800,110);
+            if(statsSummaryText)
+            {
+                Place(statsSummaryText.rectTransform,10,810,278);
+                statsSummaryText.lineSpacing=1.14f;
+            }
+            Caption(titleText,59);
+            Caption(finalScoreText,83);
+            Caption(statsSummaryText,33);
+            Caption(_rematchBtnText,38);
+            Caption(txt,36);
+            Place(rematchButton.GetComponent<RectTransform>(),-208,660,112);
+            Place(clone.GetComponent<RectTransform>(),-340,660,104);
+            foreach(var button in new[]{rematchButton,_homeButton})
+            {
+                var face=button.GetComponent<Image>();
+                if(!face)continue;
+                face.sprite=art.Art("RB_128px");
+                face.type=Image.Type.Sliced;
+                face.pixelsPerUnitMultiplier=2.6f;
             }
         }
 
@@ -74,6 +118,9 @@ namespace Badminton.Battle
             gameObject.SetActive(true);
             EnsureHomeButton();
             bool won = stats.winner == PlayerType.PlayerOne;
+            coinsShown=reward.totalCoinsEarned>0;
+            skillsShown=reward.skillPoints>0;
+            if(coinsShown || skillsShown) StartCoroutine(RevealRewards(reward));
 
             if (titleText != null)
             {
@@ -103,22 +150,30 @@ namespace Badminton.Battle
                     string parts = $"基础 +{reward.baseCoins}";
                     if (reward.streakBonusCoins > 0) parts += $"  连胜 +{reward.streakBonusCoins}";
                     if (reward.goldenShuttleCoins > 0) parts += $"  黄金球 +{reward.goldenShuttleCoins}";
-                    rewardLine = $"\n获得金币: +{reward.totalCoinsEarned}（{parts}）\n当前总金币: {SaveManager.Data.coins}";
+                    if (reward.coinBonus>0) parts+=$"  加成 +{reward.coinBonus}";
+                    if (reward.bag!=null) parts+=$"  球包 +{reward.bag.coins}";
+                    rewardLine = $"\n获得金币 +{reward.totalCoinsEarned}（{parts}）\n金币余额 {SaveManager.Data.coins}";
+                    if(reward.skillPoints>0)rewardLine+="     技能点 +"+reward.skillPoints;
                 }
 
                 if (reward.unlockedSkinIndex >= 0 && reward.unlockedSkinIndex < CharacterSkinCatalog.LocalSkins.Length)
                 {
                     var sk = CharacterSkinCatalog.LocalSkins[reward.unlockedSkinIndex];
-                    rewardLine += $"\n★ 恭喜解锁新角色：{sk.chineseName}！";
+                    rewardLine += $"\n解锁新角色 {sk.chineseName}！";
                 }
                 else if (!won)
                 {
-                    rewardLine += "\n提示: 返回主页升级敏捷/力量可轻松反杀!";
+                    rewardLine += "\n回到主页可升级敏捷和力量";
                 }
 
-                statsSummaryText.verticalOverflow = VerticalWrapMode.Overflow;
+                if (reward.bag!=null && reward.bag.cards.Count>0)
+                    rewardLine += "\n本场获得 "+reward.bag.cards.Count+" 种道具卡，已加入收藏";
+                statsSummaryText.resizeTextForBestFit = true;
+                statsSummaryText.resizeTextMinSize = 22;
+                statsSummaryText.resizeTextMaxSize = statsSummaryText.fontSize;
+                statsSummaryText.verticalOverflow = VerticalWrapMode.Truncate;
                 statsSummaryText.text =
-                    $"回合: {stats.totalRallies}   最长多拍: {stats.longestRally}   扣杀: {stats.playerSmashes}   完美: {stats.playerPerfects}" +
+                    $"回合 {stats.totalRallies}    最长连打 {stats.longestRally} 拍    扣杀 {stats.playerSmashes}    完美 {stats.playerPerfects}" +
                     rewardLine;
             }
 
@@ -149,8 +204,31 @@ namespace Badminton.Battle
             }
         }
 
+        System.Collections.IEnumerator RevealRewards(MatchRewardResult reward)
+        {
+            yield return new WaitForSecondsRealtime(0.2f);
+            var audio=BattleAudioManager.Current;
+            if(audio && coinsShown) audio.PlayCurrency(RewardCurrency.Coins,false);
+            if(skillsShown)
+            {
+                yield return new WaitForSecondsRealtime(.22f);
+                if(audio) audio.PlayCurrency(RewardCurrency.SkillPoints,false);
+            }
+            if(reward.bag==null) yield break;
+            yield return new WaitForSecondsRealtime(0.6f);
+            GadgetScreen.ShowBag(transform,statsSummaryText.font,reward.bag);
+        }
+
         public void Hide()
         {
+            if(BattleAudioManager.Current)
+            {
+                if(coinsShown) BattleAudioManager.Current.PlayCurrency(RewardCurrency.Coins,true);
+                if(skillsShown) BattleAudioManager.Current.PlayCurrency(RewardCurrency.SkillPoints,true);
+            }
+            coinsShown=skillsShown=false;
+            var overlay=transform.Find("Bag_Reveal");
+            if(overlay) Destroy(overlay.gameObject);
             gameObject.SetActive(false);
         }
     }

@@ -12,18 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c826965442b2ea8f10517a60863c7b77, type: 3}
   m_Name: OriginalBattleUIRegistry
   m_EditorClassIdentifier: 
-  gameCanvasPrefab: {fileID: 1476, guid: BnMWsn//U349/7N+iM2NOpFH3hqDvjGLkOr7FoZslArRnVMnV8qOU98=, type: 3}
+  gameCanvasPrefab: {fileID: 1476, guid: 9997eb0504cd344ed837155b28899554, type: 3}
   scoreScreenPrefab: {fileID: 1130, guid: 918fcb6c63d91e448819423b90a880de, type: 3}
-  serveCanvasPrefab: {fileID: 3, guid: DyxLvCn8Uyhgwcwt9jxfzUkPH8qj2YSVAjb3MhFGWa1mCDJHCFInY/o=, type: 3}
-  messageScreenPrefab: {fileID: 1068, guid: Dn0avSqpBnj81e1ydx9uLbc0fhaECX/90Q1r4ga0EAmxtplTuDlhT2k=, type: 3}
-  feedbackMessagePrefab: {fileID: 22, guid: CywbsSqoWirVIPdC4xq08OOwPQ/3hFm9KptMG+jDGpkzIe7sveN1iCo=, type: 3}
-  swipeTutoScreenPrefab: {fileID: 1202, guid: WXlNt3ypVXzkJOEIfogBiHx/cV15k9L6GUbjG30rsTzx/bCvj2b766k=, type: 3}
+  serveCanvasPrefab: {fileID: 1900000003, guid: 0fd93a0c53bbb436d9f1fc34b43683de, type: 3}
+  messageScreenPrefab: {fileID: 1068, guid: 175804e3870914a84857305092f4d774, type: 3}
+  feedbackMessagePrefab: {fileID: 22, guid: 4f44059aff2424bbb88af448eef572f3, type: 3}
+  swipeTutoScreenPrefab: {fileID: 1202, guid: f3b2f467961f34d46b807e45c2618189, type: 3}
   tutorialTargetPrefab: {fileID: 721, guid: 5759f914973589ac51a0f16358ae4442, type: 3}
-  tutorialUIPrefab: {fileID: 1240, guid: CCwW5CP5U3p0AlyyYcel+Yz+K75B70AQ3Xp1JUzqaPqZMBNXV0AHEcM=, type: 3}
+  tutorialUIPrefab: {fileID: 1240, guid: 7f9a9d012864044ba87d825dfc0956d4, type: 3}
   chineseTtfFont: {fileID: 12800000, guid: 891d03c8df0638742910cc790ba958fa, type: 3}
   cadreStorePrefab: {fileID: 1709254077376921, guid: ca36ed2ab26306747af7a222e8a94a71, type: 3}
   storeItemUIPrefab: {fileID: 1709254077376921, guid: 5a7cd0baf99e34c4992a537efe1d49fd, type: 3}
-  storeBackgroundPrefab: {fileID: 2330, guid: XS8esXj7UC+6jVopRahPDCiyFas7beZyLbHIb+JxZmZ15WSxWbPCTac=, type: 3}
+  storeBackgroundPrefab: {fileID: 2330, guid: be14bf3d8d1b64c03af7250ecc99b9b4, type: 3}
   characterSkinPrefabs:
   - {fileID: 1709254077376921, guid: 7a18d3091ebadcd4d91368f1e5095796, type: 3}
   - {fileID: 1709254077376921, guid: d44accd8e9b869345831636c7fcbc5cc, type: 3}

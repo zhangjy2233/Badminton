@@ -28,6 +28,8 @@ namespace Badminton.Battle
         private const float HomeCamFov = 65.0f;
 
         // Exact 1:1 HomeScene.unity "Cameras/Virtual Camera Store" transform & FOV (non-serialized so Inspector never overrides!)
+        private static readonly Vector3 StatsCamPosition = new Vector3(-.8f,1.9f,-10.57f);
+        private Vector3 _storePosition;
         private static readonly Vector3 WardrobeCamPosition = new Vector3(-0.5f, 2.0f, -11.46f);
         private static readonly Vector3 WardrobeCamEuler = new Vector3(18.0f, 10.0f, 0.0f);
         private const float WardrobeCamFov = 45.0f;
@@ -136,12 +138,13 @@ namespace Badminton.Battle
             ApplyOriginalLighting(false);
         }
 
-        public void SetWardrobeShowcaseView()
+        public void SetWardrobeShowcaseView(bool forStats = false)
         {
+            _storePosition=forStats ? StatsCamPosition : WardrobeCamPosition;
             _isWardrobeView = true;
             _isHomeView = false;
             _isEndView = false;
-            transform.position = WardrobeCamPosition;
+            transform.position = _storePosition;
             transform.rotation = Quaternion.Euler(WardrobeCamEuler);
             if (_cam != null) _cam.fieldOfView = WardrobeCamFov;
             ApplyOriginalLighting(true);
@@ -167,7 +170,7 @@ namespace Badminton.Battle
 
             if (_isWardrobeView)
             {
-                transform.position = Vector3.Lerp(transform.position, WardrobeCamPosition, Time.deltaTime * 6f);
+                transform.position = Vector3.Lerp(transform.position, _storePosition, Time.deltaTime * 6f);
                 transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(WardrobeCamEuler), Time.deltaTime * 6f);
                 if (_cam != null) _cam.fieldOfView = Mathf.Lerp(_cam.fieldOfView, WardrobeCamFov, Time.deltaTime * 6f);
                 return;

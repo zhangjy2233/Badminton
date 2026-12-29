@@ -299,9 +299,15 @@ namespace Badminton.Battle
                 stripRoot.SetActive(shouldShow);
         }
 
-        private void HandleGadgetTriggered(PlayerType targetSide, string gadgetId, string message, bool isPositive)
+        private float nextSound;
+        private void HandleGadgetTriggered(PlayerType targetSide, string gadgetId, string message, bool isPositive, bool activated)
         {
             if (!gameObject.activeInHierarchy) return;
+            if(activated && Time.unscaledTime>=nextSound)
+            {
+                nextSound=Time.unscaledTime+.3f;
+                _match.audioManager?.PlayGadget(false);
+            }
             StartCoroutine(SpawnFloatingTagRoutine(targetSide, gadgetId, message, isPositive));
         }
 
@@ -315,6 +321,11 @@ namespace Badminton.Battle
             RectTransform rt = pill.GetComponent<RectTransform>();
             rt.sizeDelta = new Vector2(310f, 54f);
             Image bg = pill.GetComponent<Image>();
+            var assets=GadgetAssets.Load();
+            var tag=isPositive?assets.positiveTag:assets.negativeTag;
+            bg.sprite=assets.Original(tag,"RB_256px White");
+            bg.type=Image.Type.Sliced;
+            bg.pixelsPerUnitMultiplier=5f;
             bg.color = isPositive
                 ? new Color(0.10f, 0.58f, 0.32f, 0.94f)
                 : new Color(0.78f, 0.18f, 0.22f, 0.94f);
@@ -324,24 +335,19 @@ namespace Badminton.Battle
             cg.blocksRaycasts = false;
             cg.interactable = false;
 
-            // Left mini icon
-            Texture2D tex = LoadGadgetIcon(gadgetId);
-            if (tex != null)
+            var tex = LoadGadgetIcon(gadgetId);
+            if (tex)
             {
-                GameObject ic = new GameObject("Icon", typeof(RectTransform), typeof(RawImage), typeof(AspectRatioFitter));
-                ic.transform.SetParent(pill.transform, false);
-                RectTransform icRt = ic.GetComponent<RectTransform>();
-                icRt.anchorMin = new Vector2(0f, 0.10f);
-                icRt.anchorMax = new Vector2(0f, 0.90f);
-                icRt.pivot = new Vector2(0f, 0.5f);
-                icRt.anchoredPosition = new Vector2(10f, 0f);
-                icRt.sizeDelta = new Vector2(44f, 0f);
-                RawImage r = ic.GetComponent<RawImage>();
-                r.texture = tex;
-                r.raycastTarget = false;
-                AspectRatioFitter a = ic.GetComponent<AspectRatioFitter>();
-                a.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
-                a.aspectRatio = (float)tex.width / Mathf.Max(1, tex.height);
+                var icon = new GameObject("Icon",typeof(RectTransform),typeof(RawImage));
+                var box = (RectTransform)icon.transform;
+                box.SetParent(pill.transform,false);
+                box.anchorMin=box.anchorMax=new Vector2(0f,.5f);
+                box.anchoredPosition=new Vector2(30f,0);
+                float scale=44f/Mathf.Max(tex.width,tex.height);
+                box.sizeDelta=new Vector2(tex.width*scale,tex.height*scale);
+                var image=icon.GetComponent<RawImage>();
+                image.texture=tex;
+                image.raycastTarget=false;
             }
 
             // Right label text
@@ -358,8 +364,12 @@ namespace Badminton.Battle
             txt.fontSize = 22;
             txt.color = Color.white;
             txt.alignment = TextAnchor.MiddleLeft;
-            txt.horizontalOverflow = HorizontalWrapMode.Overflow;
-            txt.verticalOverflow = VerticalWrapMode.Overflow;
+            txt.resizeTextForBestFit=true;
+            txt.resizeTextMinSize=16;
+            txt.resizeTextMaxSize=22;
+            txt.horizontalOverflow=HorizontalWrapMode.Wrap;
+            txt.verticalOverflow=VerticalWrapMode.Truncate;
+            rt.sizeDelta = new Vector2(Mathf.Clamp(108f+message.Length*22f,318f,530f),54f);
             txt.text = (isPositive ? "▲ " : "▼ ") + message;
             txt.raycastTarget = false;
 
@@ -379,7 +389,7 @@ namespace Badminton.Battle
                 float scale = t < 0.12f
                     ? Mathf.Lerp(0.65f, 1.06f, t / 0.12f)
                     : (t < 0.22f ? Mathf.Lerp(1.06f, 1.0f, (t - 0.12f) / 0.10f) : 1f);
-                rt.localScale = Vector3.one * scale;
+                rt.localScale = Vector3.one * (scale * .8f);
 
                 // Gentle upward float
                 rt.anchoredPosition = startAnchored + new Vector2(0f, t * 72f);
@@ -404,20 +414,20 @@ namespace Badminton.Battle
 
             if (pc != null && cam != null && _canvasRect != null)
             {
-                Vector3 worldPos = pc.transform.position + Vector3.up * 2.15f;
+                Vector3 worldPos = pc.transform.position + Vector3.up * 1.75f;
                 Vector3 screenPos = cam.WorldToScreenPoint(worldPos);
                 if (screenPos.z > 0f &&
                     RectTransformUtility.ScreenPointToLocalPointInRectangle(
                         _canvasRect, screenPos, _canvas != null && _canvas.renderMode != RenderMode.ScreenSpaceOverlay ? cam : null, out Vector2 localPt))
                 {
-                    float xClamped = Mathf.Clamp(localPt.x, -_canvasRect.rect.width * 0.34f, _canvasRect.rect.width * 0.34f);
-                    float yOffset = (stackIdx % 4) * 60f;
+                    float xClamped = Mathf.Clamp(localPt.x, -_canvasRect.rect.width * 0.25f, _canvasRect.rect.width * 0.25f);
+                    float yOffset = (stackIdx % 4) * 55f;
                     return new Vector2(xClamped, localPt.y + yOffset);
                 }
             }
 
             float fallbackY = side == PlayerType.PlayerOne ? -180f : 260f;
-            return new Vector2(0f, fallbackY + (stackIdx % 4) * 60f);
+            return new Vector2(0f, fallbackY + (stackIdx % 4) * 55f);
         }
 
         private static Texture2D LoadGadgetIcon(string gadgetId)

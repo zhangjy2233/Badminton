@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1246296292, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Script: {fileID: 11500000, guid: e120ab332f3548bfa12282c0b5fced2a, type: 3}
   m_Name: DrinkCoffeeUpgrade
   m_EditorClassIdentifier:
   serializationData:
@@ -94,3 +94,5 @@ MonoBehaviour:
     floatingPointPrecision: 1
   currencyName: 0
   gadgetDetails: []
+  sourceType: DrinkGadgetUpgrade
+  payload: "{\"m_GameObject\":null,\"m_Enabled\":1,\"m_Script\":\"DrinkGadgetUpgrade\",\"m_Name\":\"DrinkCoffeeUpgrade\",\"serializationData\":{\"SerializedFormat\":0,\"SerializedBytes\":[45,1,16,0,0,0,79,0,110,0,85,0,112,0,103,0,114,0,97,0,100,0,101,0,85,0,112,0,100,0,97,0,116,0,101,0,100,0],\"ReferencedUnityObjects\":[],\"SerializedBytesString\":\"\",\"Prefab\":null,\"PrefabModificationsReferencedUnityObjects\":[],\"PrefabModifications\":[],\"SerializationNodes\":[]},\"product\":\"DrinkCoffee\",\"overrideProductPrefab\":null,\"price\":{\"amount\":0,\"defaultCurrency\":0,\"currencyName\":4},\"freeQuantity\":0,\"enable\":1,\"unlockable\":null,\"synchronizeSaveKey\":1,\"differentDescriptionOnMax\":0,\"maxDescription\":\"\",\"copyProductDescription\":1,\"upgradeDescription\":\"\",\"order\":0,\"defaultLevel\":1,\"hasMaxLevel\":1,\"saveBetweenSessions\":1,\"maxLevel\":13,\"save_key\":\"drink_coffee\",\"values\":[{\"name\":\"all_stats\",\"value\":{\"expression\":\"\",\"defaultValue\":3.0,\"preCalculatedSize\":13,\"preCalculatedValues\":[3.0,3.25,3.5,3.75,4.0,4.25,4.5,4.75,5.0,5.25,5.5,5.75,6.0],\"floatingPointPrecision\":1},\"hideInGame\":0,\"upgradeType\":1},{\"name\":\"duration\",\"value\":{\"expression\":\"\",\"defaultValue\":8.0,\"preCalculatedSize\":13,\"preCalculatedValues\":[8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0,17.0,18.0,19.0,20.0],\"floatingPointPrecision\":0},\"hideInGame\":0,\"upgradeType\":1}],\"priceValue\":{\"expression\":\"\",\"defaultValue\":0,\"preCalculatedSize\":0,\"preCalculatedValues\":[],\"floatingPointPrecision\":1},\"currencyName\":0,\"gadgetDetails\":[]}"

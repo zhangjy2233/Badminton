@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 2071633240, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Script: {fileID: 11500000, guid: e120ab332f3548bfa12282c0b5fced2a, type: 3}
   m_Name: ShoesTahTanTriggerMalusProba
   m_EditorClassIdentifier:
   subTriggerSo: {fileID: 11400000, guid: 68b8ff1a3d35de944a426445f6af83d1, type: 2}
@@ -20,3 +20,5 @@ MonoBehaviour:
     preCalculatedValues: []
     floatingPointPrecision: 2
     valuesFromGadgetUpgradeId: malus_proba
+  sourceType: ProbabilityDecoratorTriggerSo
+  payload: "{\"m_GameObject\":null,\"m_Enabled\":1,\"m_Script\":\"ProbabilityDecoratorTriggerSo\",\"m_Name\":\"ShoesTahTanTriggerMalusProba\",\"subTriggerSo\":\"CurrentPlayerThrowTrigger\",\"probabilities\":{\"expression\":\"0\",\"defaultValue\":0.0,\"preCalculatedSize\":0,\"preCalculatedValues\":[],\"floatingPointPrecision\":2,\"valuesFromGadgetUpgradeId\":\"malus_proba\"}}"

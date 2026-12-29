@@ -146,7 +146,7 @@ namespace Badminton.Battle
         public bool isServe;
         public float targetDepthRatio;   // optional override for AI/serve
         public float angleModifier;      // original PlayerStrategyDifficulty.angleModifier (+2 on bot_0/1)
-        public bool allowPerfectBonus;   // false for low-tier bots with tryForcePerfectChances = 0
+        public bool allowPerfectBonus;   // natural timing bonus, separate from intentional AI aiming
     }
 
     [Serializable]
@@ -167,6 +167,10 @@ namespace Badminton.Battle
         public float lobNearDistance;
         public float diagsEfficiency;
         public float precisionEfficiency;
+        public float dropNearEfficiency, dropFarEfficiency, throwEfficiency, shortServeEfficiency;
+        public float targetDepthRatio;
+        public bool IsFail => feedback == FeedbackMessage.TooLate || feedback == FeedbackMessage.TooEarly;
+        public bool IsDrop => shotType==ShotType.DropShot || shotType==ShotType.LongDropShot || shotType==ShotType.HighDropShot;
         public Vector3 startPosition;
         public Vector3 targetPosition;
     }

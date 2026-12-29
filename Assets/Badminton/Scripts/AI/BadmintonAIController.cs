@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Badminton.Battle
 {
     /// <summary>
-    /// Exact 1:1 behavioral implementation of DefaultPlayerAI across all 13 original bot tiers (bot_0 ~ bot_12),
+    /// Offline AI for all 13 original bot tiers (bot_0 through bot_12),
     /// driven by BotTierCatalog (verified directly from PlayerStrategyDifficulty *.asset & bot_*.asset).
     /// </summary>
     public class BadmintonAIController : MonoBehaviour
@@ -28,6 +28,8 @@ namespace Badminton.Battle
         private Vector3 _plannedTarget;
         private bool _plannedDropShot;
         private float _plannedPower;
+        private bool _returningServe, _forcePerfect, _takeHighBall;
+        private float _nearNetDelay, _earlyDistance, _plannedDepth;
         private float _postHitReplaceDelay = -1f;
         private Vector3 _postHitReplaceTarget;
 
@@ -50,9 +52,11 @@ namespace Badminton.Battle
         private void ApplyTierSettings()
         {
             if (aiPlayer == null) return;
+            aiPlayer.trainer = IsTutorialTrainerMode;
+            aiPlayer.onBoardCosts = !IsTutorialTrainerMode && CurrentProfile.useOnBoardProperties;
             if (IsTutorialTrainerMode)
             {
-                // Exact 1:1 PlayerPropertiesTrainer.asset: movingSpeed=0, replaceSpeed=0 (trainer stands still & feeds serves)
+                // Trainer stands still and feeds serves.
                 aiPlayer.moveSpeedMultiplier = 1f;
                 aiPlayer.baseMoveSpeedOverride = 0f;
                 aiPlayer.baseReplaceSpeedOverride = 0f;
@@ -81,13 +85,12 @@ namespace Badminton.Battle
                 _waitingToServe = true;
                 if (IsTutorialTrainerMode)
                 {
-                    // Original TutorialTrainerStrategy.asset: serveDelay [1.0, 1.5], slightly brisker 0.8~1.1s
-                    _serveDelayTimer = Random.Range(0.8f, 1.1f);
+                    _serveDelayTimer = Random.Range(1.0f, 1.5f);
                 }
                 else
                 {
                     BotTierProfile p = CurrentProfile;
-                    _serveDelayTimer = Random.Range(p.serveDelayMin, p.serveDelayMax);
+                    _serveDelayTimer = BotTierProfile.Sample(p.serveDelayWeight,p.serveDelayMin,p.serveDelayMax);
                 }
             }
             else
@@ -108,6 +111,9 @@ namespace Badminton.Battle
             _plannedShotForCurrentShuttle = true;
             _postHitReplaceDelay = -1f;
             _missEarlyThisShuttle = false;
+            _nearNetDelay=0;
+            _hitCooldown=0;
+            _willMissCurrentShuttle=false;
 
             BotTierProfile p = CurrentProfile;
             if (aiPlayer != null)
@@ -130,7 +136,8 @@ namespace Badminton.Battle
                     return;
                 }
                 // False positive near sideline: AI mistakenly thinks an IN sideline ball is OUT
-                if (!predictedOut && Mathf.Abs(landingPoint.x) > config.terrainDimensions.x * 0.42f && Random.value < p.falsePositiveProbability * 0.35f)
+                if (!details.isServe && !predictedOut && config.terrainDimensions.x*.5f-Mathf.Abs(landingPoint.x)<=p.falsePositivePrecision &&
+                    Random.value < p.falsePositiveProbability)
                 {
                     _willMissCurrentShuttle = true;
                     aiPlayer.SetState(PlayerStateKind.Idle);
@@ -152,12 +159,15 @@ namespace Badminton.Battle
             // Do NOT force an artificial floor on smashes so Lv.0 weak smashes vs Lv.25 power smashes feel genuinely different!
             float realSpeedNorm = shuttlecock != null ? shuttlecock.RealSpeedNormalized : Mathf.Clamp01(details.normalizedSpeed);
 
-            float lateMissProb = details.isServe ? 0f : p.missLateMaxProba * Mathf.Pow(realSpeedNorm, 1.85f);
-            if (aiPlayer.IsExhausted) lateMissProb += 0.15f;
+            bool allowMiss = !details.isServe || p.canMissService;
+            float lateMissProb = allowMiss ? p.LateMiss(realSpeedNorm) : 0f;
+            float earlyMissProb = allowMiss ? p.EarlyMiss(realSpeedNorm) : 0f;
+            _returningServe = details.isServe;
+            _earlyDistance=Random.Range(p.earlyDistanceMin,p.earlyDistanceMax);
+            _nearNetDelay=p.DelayAtNet(Mathf.Abs(landingPoint.z)/config.terrainDimensions.z);
+            _forcePerfect = Random.value < (opponentPlayer.IsExhausted ? p.forcePerfectExhausted : p.forcePerfect);
 
-            float earlyMissProb = details.isServe ? 0f : p.missEarlyMaxProba * (1f - realSpeedNorm) * 0.45f;
-
-            if (Random.value < lateMissProb)
+            if (Random.value < lateMissProb || Random.value>p.shootProbability)
             {
                 _willMissCurrentShuttle = true;
                 return;
@@ -182,122 +192,91 @@ namespace Badminton.Battle
             Bounds playerCourt = config.GetSwipeTargetBounds(opponentPlayer.playerType);
             Vector3 oppPos = opponentPlayer.transform.position;
 
-            // Direction selection: bot_0..3 target center; bot_4..12 unlock intelligentDirection aiming away from player
-            bool useSmartDir = p.intelligentDirection && Random.value < p.intelligentDirectionProbability;
+            bool smartDir=p.intelligentDirection && Random.value<p.intelligentDirectionProbability;
+            bool smartAngle=p.intelligentShootAngle && Random.value<p.intelligentShootAngleProbability;
+            bool nearCenter=Mathf.Abs(oppPos.x)<p.intelligentSendFarOnEnemyDistanceFromCenter;
             float targetX;
-            if (useSmartDir)
+            if (p.targetCenter && Random.value<p.targetCenterChances)
+                targetX=playerCourt.center.x;
+            else if(smartDir)
             {
-                float farEdge = oppPos.x >= 0f ? playerCourt.min.x + 0.38f : playerCourt.max.x - 0.38f;
-                float scatter = p.intelligentStrengthPrecision * 0.14f; // 0.7m on p=5, 0m on bot_11/12!
-                targetX = farEdge + Random.Range(-scatter, scatter);
+                float edge=nearCenter ? (Random.value<.5f?-1f:1f) : -Mathf.Sign(oppPos.x);
+                if(!nearCenter && Random.value>=p.intelligentDirectionFarFromEnemyProba)edge=-edge;
+                float margin=BotTierProfile.Sample(p.intelligentDirectionShootAngleInternRepartition,p.aimMarginMin,p.aimMarginMax);
+                targetX=edge*Mathf.Max(0f,playerCourt.extents.x-margin);
+                if(!p.intelligentDirectionExcludeCenter && nearCenter && Random.value>=p.intelligentSendFarOnEnemyNearCenterProba)
+                    targetX=playerCourt.center.x;
             }
             else
             {
-                // Beginner bots (bot_0..3) hit mostly near center
-                targetX = Random.Range(-1.15f, 1.15f);
+                float width=Mathf.Tan(Mathf.Deg2Rad*p.shootAngle)*(Mathf.Abs(aiPlayer.transform.position.z)+playerCourt.center.magnitude);
+                targetX=Random.Range(-width,width);
             }
-
-            // Force inside terrain on bot_11 / bot_12 (forceTargetInsideTerrainProba = 1)
             if (Random.value < p.forceTargetInsideTerrainProba)
-            {
-                targetX = Mathf.Clamp(targetX, playerCourt.min.x + 0.32f, playerCourt.max.x - 0.32f);
-            }
-            else
-            {
-                targetX = Mathf.Clamp(targetX, playerCourt.min.x - 0.15f, playerCourt.max.x + 0.15f);
-            }
+                targetX=Mathf.Clamp(targetX,playerCourt.min.x+.1f,playerCourt.max.x-.1f);
 
-            // Depth & Shot strength: bot_6..12 unlock intelligentStrength & intelligentShootAngle
-            bool useSmartStrength = p.intelligentStrength && Random.value < p.intelligentShootAngleProbability;
-            bool oppIsDeep = Mathf.Abs(oppPos.z) > 3.5f;
-            bool oppIsNearNet = Mathf.Abs(oppPos.z) < 2.3f;
-
-            if (useSmartStrength)
+            bool smartPower=p.intelligentStrength && Random.value<p.intelligentStrengthProbability;
+            float enemyDepth=Mathf.Abs(oppPos.z);
+            float power=Random.Range(p.shootStrengthMin,p.shootStrengthMax);
+            if(smartPower)
             {
-                if (oppIsDeep)
-                {
-                    _plannedDropShot = Random.value < 0.62f;
-                }
-                else if (oppIsNearNet)
-                {
-                    _plannedDropShot = false; // Lob/clear deep behind player!
-                }
-                else
-                {
-                    _plannedDropShot = Random.value < 0.30f;
-                }
+                float error=BotTierProfile.Sample(p.intelligentStrengthPrecisionProbaDistribution,0,p.intelligentStrengthPrecision*.1f);
+                if(p.intelligentStrengthAdaptivePrecision)error*=Mathf.Clamp01(enemyDepth/config.terrainDimensions.z);
+                float intended=enemyDepth>config.replaceAtDistanceFromNet ? p.shootStrengthMin : p.shootStrengthMax;
+                power=Mathf.Clamp(intended+Random.Range(-error,error),p.shootStrengthMin,p.shootStrengthMax);
             }
-            else
+            _plannedPower=power;
+            _plannedDropShot=power<=config.dropShotMaxSpeed;
+            float depth=_plannedDropShot ? Mathf.Lerp(.08f,.27f,Mathf.InverseLerp(0,config.dropShotMaxSpeed,power))
+                : Mathf.Lerp(.35f,.98f,power);
+            float targetZ=Mathf.Lerp(playerCourt.max.z,playerCourt.min.z,depth);
+            _plannedDepth=smartPower && !_plannedDropShot ? depth : 0;
+            if(smartAngle && !smartDir)
             {
-                _plannedDropShot = Random.value < 0.12f;
+                float width=Mathf.Tan(Mathf.Deg2Rad*p.shootAngle)*Mathf.Abs(targetZ-aiPlayer.transform.position.z);
+                targetX=Mathf.Clamp(targetX,-width,width);
             }
-
-            float targetZ;
-            if (_plannedDropShot)
-            {
-                targetZ = Random.Range(-2.25f, -1.05f);
-                float maxDrop = Mathf.Min(0.18f, p.shootStrengthMax);
-                float minDrop = Mathf.Min(p.shootStrengthMin, maxDrop);
-                _plannedPower = Random.Range(minDrop, maxDrop);
-            }
-            else if (useSmartStrength)
-            {
-                float deepMin = p.forceTargetInsideTerrainProba > 0.5f ? -6.05f : -6.25f;
-                targetZ = Random.Range(deepMin, -4.1f);
-                float hiMin = Mathf.Lerp(p.shootStrengthMin, p.shootStrengthMax, 0.55f);
-                _plannedPower = Random.Range(hiMin, p.shootStrengthMax);
-            }
-            else
-            {
-                // Exact original shootStrength range (bot_0..3: [0.20, 0.60], bot_4..7: [0.05..0.70], bot_8..12: [0.05..1.00])
-                targetZ = Random.Range(-4.8f, -2.8f);
-                _plannedPower = Random.Range(p.shootStrengthMin, p.shootStrengthMax);
-            }
-
             _plannedTarget = new Vector3(targetX, 0f, targetZ);
 
-            // Respect original attackRangeHeight (bot_0/1 capped at 2.0m => never jump-smashes!)
-            if (p.attackHeightMax <= 2.05f)
-            {
-                _preferredHitHeight = Random.Range(1.0f, 1.45f);
-            }
-            else if (p.attackHeightMax <= 2.6f)
-            {
-                _preferredHitHeight = Random.value < p.jumpChances * 0.45f ? 2.15f : 1.30f;
-            }
-            else
-            {
-                _preferredHitHeight = Random.value < p.jumpChances && (useSmartStrength || p.tier >= BotTier.Bot_3)
-                    ? Mathf.Min(2.55f, p.attackHeightMax - 0.35f)
-                    : 1.30f;
-            }
+            var weights = shuttlecock.CurrentShootDetails.IsFail ? p.failedHitHeightWeight : p.hitHeightWeight;
+            _takeHighBall = p.canJump && p.attackHeightMax > config.jumpMinHeight && Random.value < p.jumpChances;
+            float maxHeight = _takeHighBall ? p.attackHeightMax : Mathf.Min(p.attackHeightMax,config.jumpMinHeight-0.01f);
+            float floor=Mathf.Min(maxHeight,Mathf.Max(p.attackHeightMin,config.failShuttleHeight));
+            float reduction=Mathf.Clamp01(p.shootHeightProbaReductionSpeedBased.Evaluate(shuttlecock.RealSpeedNormalized));
+            float preferred=BotTierProfile.Sample(weights,floor,maxHeight);
+            _preferredHitHeight=Mathf.Lerp(preferred,Mathf.Min(preferred,p.shootOnMinDistanceFloor),reduction);
+            if(_forcePerfect)
+                _preferredHitHeight=Mathf.Clamp((aiPlayer.EffectiveStats.MinPerfectRange+aiPlayer.EffectiveStats.MaxPerfectRange)*.5f,floor,maxHeight);
         }
 
         private void SchedulePostHitRecovery(BotTierProfile p)
         {
             if (aiPlayer == null) return;
 
-            // bot_0..6 have replaceAtCenterProbability = 0 (stay where they hit, creating beginner openings)
-            if (p.replaceAtCenterProbability <= 0f && p.strategicReplacementProbability <= 0f)
+            bool jumped=shuttlecock.CurrentShootDetails.shotType==ShotType.Smash;
+            float replaceChance = jumped ? p.replaceAtCenterAfterJumpedProbability :
+                _returningServe ? p.replaceAtCenterProbabilityAfterServeReception : p.replaceAtCenterProbability;
+            if (replaceChance <= 0f && p.strategicReplacementProbability <= 0f)
                 return;
 
             if (Random.value < p.strategicReplacementProbability && opponentPlayer != null)
             {
                 // Strategic defensive shade toward the side opposite our last shot
                 float shadeX = Mathf.Clamp(-_plannedTarget.x * 0.35f, -1.2f, 1.2f);
-                _postHitReplaceTarget = new Vector3(shadeX, 0f, 3.3f);
+                _postHitReplaceTarget = new Vector3(shadeX*p.strategicReplacementPrecision, 0f,
+                    BotTierProfile.Sample(p.replaceProbaDistribution,p.replaceMinZ,p.replaceMaxZ));
                 _postHitReplaceDelay = p.replaceAtCenterDelayAfterShoot;
             }
-            else if (Random.value < p.replaceAtCenterProbability)
+            else if (Random.value < replaceChance)
             {
-                _postHitReplaceTarget = new Vector3(Random.Range(-0.45f, 0.45f), 0f, 3.4f);
+                _postHitReplaceTarget = new Vector3(Random.Range(-p.replaceAtCenterDistanceRange, p.replaceAtCenterDistanceRange), 0f, BotTierProfile.Sample(p.replaceProbaDistribution,p.replaceMinZ,p.replaceMaxZ));
                 _postHitReplaceDelay = p.replaceAtCenterDelayAfterShoot;
             }
         }
 
         private void Update()
         {
-            if (matchController == null || aiPlayer == null || shuttlecock == null)
+            if (Time.timeScale<=0f || matchController == null || aiPlayer == null || shuttlecock == null)
                 return;
 
             if (_hitCooldown > 0f)
@@ -309,10 +288,11 @@ namespace Badminton.Battle
                 _postHitReplaceDelay -= Time.deltaTime;
                 if (_postHitReplaceDelay <= 0f)
                 {
+                    if (aiPlayer.CurrentState==PlayerStateKind.Hit) { _postHitReplaceDelay=0f; return; }
                     _postHitReplaceDelay = -1f;
                     if (matchController.CurrentPhase == MatchPhase.Playing && shuttlecock.LastShooter == aiPlayer.playerType)
                     {
-                        aiPlayer.CommandTapToMove(_postHitReplaceTarget);
+                        aiPlayer.CommandAutoReplace(_postHitReplaceTarget);
                     }
                 }
             }
@@ -339,12 +319,12 @@ namespace Badminton.Battle
                     else
                     {
                         BotTierProfile p = CurrentProfile;
-                        float xSpread = p.intelligentDirection ? 0.55f : 0.25f;
+                        float xSpread = Mathf.Tan(p.serveAngle*Mathf.Deg2Rad);
                         float xAim = Random.Range(-xSpread, xSpread);
                         matchController.RequestPlayerShoot(aiPlayer, new ShouldShootDetails
                         {
                             swipeDirection = new Vector3(xAim, 0f, -1f).normalized,
-                            normalizedSpeed = Random.Range(p.serveStrengthMin, p.serveStrengthMax),
+                            normalizedSpeed = BotTierProfile.Sample(p.serveStrengthWeight,p.serveStrengthMin,p.serveStrengthMax),
                             isServe = true,
                             angleModifier = p.angleModifier,
                             allowPerfectBonus = false
@@ -373,7 +353,10 @@ namespace Badminton.Battle
                 return;
 
             if (!_plannedShotForCurrentShuttle)
+            {
                 OnOpponentHitShuttle(shuttlecock.CurrentShootDetails);
+                if(_willMissCurrentShuttle)return;
+            }
 
             if (!ShotZoneEvaluator.IsShuttleOnPlayerSide(aiPlayer.playerType, shuttlecock.transform.position))
                 return;
@@ -384,9 +367,11 @@ namespace Badminton.Battle
             }
 
             // Early miss simulation (bot swings slightly before shuttle enters hit box)
-            if (_missEarlyThisShuttle && shuttlecock.transform.position.z < aiPlayer.transform.position.z - 1.6f)
+            if (_missEarlyThisShuttle && shuttlecock.transform.position.z>=aiPlayer.transform.position.z-_earlyDistance)
             {
                 _missEarlyThisShuttle = false;
+                aiPlayer.MissedSwing();
+                _hitCooldown=Random.Range(CurrentProfile.missDelayMin,CurrentProfile.missDelayMax);
                 _willMissCurrentShuttle = true;
                 return;
             }
@@ -396,17 +381,18 @@ namespace Badminton.Battle
 
             // Strictly enforce original PlayerStrategyDifficulty.attackRangeHeight:
             // bot_0 / bot_1 have attackRangeHeight = [0.2, 2.0], so they wait until shuttle drops below 2.0m (never smashing!)
-            float effectiveMaxHeight = profile.attackHeightMax <= 2.05f ? 1.96f : profile.attackHeightMax;
+            float effectiveMaxHeight = _takeHighBall ? profile.attackHeightMax : Mathf.Min(profile.attackHeightMax,config.jumpMinHeight-0.01f);
+            _nearNetDelay=Mathf.Max(0,_nearNetDelay-Time.deltaTime);
+            if(_nearNetDelay>0 && y>profile.shootOnMinDistanceFloor)return;
             if (y > effectiveMaxHeight || y < profile.attackHeightMin)
                 return;
 
-            // AI uses strict original HitBoundaries (no generous human fallback box)
-            ShotZone zone = ShotZoneEvaluator.FindShotZone(aiPlayer.transform, shuttlecock.transform.position, config, false, false);
+            ShotZone zone = ShotZoneEvaluator.FindShotZone(aiPlayer.transform, shuttlecock.transform.position, config, false);
             if (zone == ShotZone.None || (zone & ShotZone.Miss) != 0)
                 return;
 
             bool descending = shuttlecock.Velocity.y <= 0.25f;
-            bool readyToStrike = (zone == ShotZone.Up && y <= effectiveMaxHeight)
+            bool readyToStrike = (zone == ShotZone.Up && _takeHighBall && y <= Mathf.Max(config.jumpMinHeight, _preferredHitHeight + 0.45f))
                 || (descending && y <= _preferredHitHeight + 0.45f)
                 || (y <= 1.25f);
 
@@ -422,10 +408,11 @@ namespace Badminton.Battle
             {
                 swipeDirection = dir,
                 normalizedSpeed = _plannedPower,
-                isDropSwipe = _plannedDropShot && zone != ShotZone.Up,
+                isDropSwipe = _plannedDropShot,
+                targetDepthRatio=zone==ShotZone.Front?0f:_plannedDepth,
                 isServe = false,
                 angleModifier = profile.angleModifier,
-                allowPerfectBonus = false
+                allowPerfectBonus = true
             });
 
             if (hitSuccess)

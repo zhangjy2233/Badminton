@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: -1989908105, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Script: {fileID: 11500000, guid: e120ab332f3548bfa12282c0b5fced2a, type: 3}
   m_Name: DrinkMilkLimitedPoints
   m_EditorClassIdentifier:
   subTriggerSo: {fileID: 11400000, guid: de7ee74f6a410d54c9a0bb9e19af5ee4, type: 2}
@@ -21,3 +21,5 @@ MonoBehaviour:
     floatingPointPrecision: 1
     valuesFromGadgetUpgradeId: amount_of_points
   canBeTriggeredOnlyOnInactive: 0
+  sourceType: LimitedPointsDecoratorTriggerSo
+  payload: "{\"m_GameObject\":null,\"m_Enabled\":1,\"m_Script\":\"LimitedPointsDecoratorTriggerSo\",\"m_Name\":\"DrinkMilkLimitedPoints\",\"subTriggerSo\":\"PassiveTrigger\",\"amountOfPoints\":{\"expression\":\"\",\"defaultValue\":0.0,\"preCalculatedSize\":0,\"preCalculatedValues\":[],\"floatingPointPrecision\":1,\"valuesFromGadgetUpgradeId\":\"amount_of_points\"},\"canBeTriggeredOnlyOnInactive\":0}"

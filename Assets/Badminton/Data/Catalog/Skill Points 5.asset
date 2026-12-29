@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 355919993, guid: 60b417dc663c85b6d1493cea55eb27b8, type: 3}
+  m_Script: {fileID: 11500000, guid: e120ab332f3548bfa12282c0b5fced2a, type: 3}
   m_Name: Skill Points 5
   m_EditorClassIdentifier:
   serializationData:
@@ -46,3 +46,5 @@ MonoBehaviour:
   hasBonusRewards: 0
   product: {fileID: 11400000, guid: 914d13d190cf70f48898609622f05f98, type: 2}
   revealPrefab: {fileID: 114002669891404536, guid: 7f49ef33bc8acde4a8ec1f1a4e470191, type: 2}
+  sourceType: SingleRevealableReward
+  payload: "{\"m_GameObject\":null,\"m_Enabled\":1,\"m_Script\":\"SingleRevealableReward\",\"m_Name\":\"Skill Points 5\",\"serializationData\":{\"SerializedFormat\":0,\"SerializedBytes\":[],\"ReferencedUnityObjects\":[],\"SerializedBytesString\":\"\",\"Prefab\":null,\"PrefabModificationsReferencedUnityObjects\":[],\"PrefabModifications\":[],\"SerializationNodes\":[]},\"enabled\":1,\"defaultAmount\":5,\"randomAmount\":0,\"min\":1,\"max\":1,\"identifier\":\"rewards_skill_point_5\",\"rewardName\":\"5 Skill Points\",\"description\":\"\",\"unit\":\"\",\"values\":[{\"amount\":100,\"defaultCurrency\":0,\"currencyName\":10}],\"<Rarity>k__BackingField\":0,\"icon\":\"Skillpoint ico\",\"reward2DIcon\":\"Card Skillpoint\",\"rewardPrefab\":\"Card Skillpoint\",\"collectSound\":null,\"isAvailable\":1,\"obtainedAmount\":0,\"useConsumableData\":0,\"useConsumableDescription\":0,\"hasBonusRewards\":0,\"product\":\"Skill Point\",\"revealPrefab\":\"-7140515632140899071\"}"

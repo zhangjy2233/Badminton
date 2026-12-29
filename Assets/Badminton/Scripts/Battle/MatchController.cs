@@ -184,6 +184,7 @@ namespace Badminton.Battle
             }
             InitializeSystems();
             SaveManager.Load();
+            audioManager?.UpdateMute();
             ApplySavedPlayerProfile();
 
             // Brand-new player (0 matches & FTUE not completed) enters Stage 1 directly for zero-friction onboarding
@@ -351,6 +352,7 @@ namespace Badminton.Battle
             hudController?.SetTopScoreboardVisible(true);
 
             IsInHomeMenu = true;
+            audioManager?.PlayHome();
             IsCurrentPointGolden = false;
             _goldenAppearedThisMatch = false;
             CurrentPhase = MatchPhase.NotStarted;
@@ -392,7 +394,7 @@ namespace Badminton.Battle
         {
             IsInHomeMenu = false;
             int arenaCount = arenas != null && arenas.Length > 0 ? arenas.Length : 3;
-            CurrentStage = StageProgressionCatalog.GetStage(stageNumber, arenaCount);
+            CurrentStage = OfflineOpponent.Roll(StageProgressionCatalog.GetStage(stageNumber, arenaCount),SaveManager.Data);
 
             SetArena(CurrentStage.arenaIndex);
             ApplySavedPlayerProfile();
@@ -595,8 +597,6 @@ namespace Badminton.Battle
             if (reg.TryFindRacket(d.equippedRacketId, out GearEquipmentEntry rEntry))
             {
                 if (rEntry.prefab != null) racketPrefab = rEntry.prefab;
-                if (string.IsNullOrEmpty(d.equippedStringsId) && !string.IsNullOrEmpty(rEntry.linkedGadgetId))
-                    d.equippedStringsId = rEntry.linkedGadgetId;
             }
             GameObject headPrefab = reg.TryFindHead(d.equippedHeadId, out GearEquipmentEntry hEntry) ? hEntry.prefab : null;
             GameObject backPrefab = reg.TryFindBack(d.equippedBackId, out GearEquipmentEntry bEntry) ? bEntry.prefab : null;
@@ -665,6 +665,7 @@ namespace Badminton.Battle
                 // clicking OkButton invokes OnStepStarted -> BeginTutorialWaitingForServe().
                 yield break;
             }
+            yield return new WaitForSeconds(config.presentationDelay);
             if (announceStage && CurrentStage.isBossStage)
             {
                 string bossDesc = CurrentStage.rewardSkinIndex >= 0 && CurrentStage.rewardSkinIndex < CharacterSkinCatalog.LocalSkins.Length
@@ -672,8 +673,8 @@ namespace Badminton.Battle
                     : $"击败首领赢取 {CurrentStage.winCoins} 金币大奖！";
                 hudController?.ShowBossIntroBanner(CurrentStage.opponentName, bossDesc, 1.55f);
                 hudController?.ShowBanner(CurrentStage.opponentName, new Color(1f, 0.34f, 0.20f), 1.15f);
-                audioManager?.PlayMatchPointBanner();
-                yield return new WaitForSeconds(1.45f);
+                audioManager?.PlayIntroBanner();
+                yield return new WaitForSeconds(1.55f);
             }
             else
             {
@@ -795,8 +796,13 @@ namespace Badminton.Battle
             PlayerType targetSide = CurrentServer == PlayerType.PlayerOne ? PlayerType.PlayerTwo : PlayerType.PlayerOne;
             int targetSideSign = CurrentServer == PlayerType.PlayerOne ? -CurrentServeSideSign : CurrentServeSideSign;
             Bounds svc = config.GetServiceZoneBounds(targetSide, targetSideSign);
-            currentServiceZoneVisual.position = new Vector3(svc.center.x, 0.025f, svc.center.z);
-            currentServiceZoneVisual.localScale = new Vector3(svc.size.x, 1f, svc.size.z);
+            // The original world-space canvas is authored in centimetres and lies along Z, X.
+            currentServiceZoneVisual.position=new Vector3(0f,.02f,0f);
+            currentServiceZoneVisual.localScale=Vector3.one;
+            var root=currentServiceZoneVisual.Find("Root");
+            if (!root) return;
+            root.localPosition=new Vector3(svc.center.x,0f,svc.center.z);
+            root.gameObject.SetActive(true);
         }
 
         public bool RequestPlayerShoot(PlayerController shooter, ShouldShootDetails request)
@@ -878,7 +884,7 @@ namespace Badminton.Battle
             }
 
             // Audio + Camera Juice
-            audioManager?.PlayShotSound(details.shotType);
+            audioManager?.PlayShotSound(details,config.dropShotDistanceNet);
             if ((details.shotType & ShotType.Smash) != 0)
             {
                 cameraController?.PunchSmash(details.isSuper ? 0.35f : 0.2f);
@@ -887,6 +893,7 @@ namespace Badminton.Battle
 
         private void HandlePlayerFeedback(FeedbackMessage feedback, Vector3 worldPos)
         {
+            if(feedback==FeedbackMessage.TooEarly) audioManager?.PlayMiss();
             hudController?.ShowFeedbackAtWorldPos(feedback, worldPos);
         }
 
@@ -934,7 +941,7 @@ namespace Badminton.Battle
                 _goldenBonusCoinsEarned += goldenReward;
             }
             Score.IncrementScore(pointWinner, pointValue);
-            Gadgets.OnPointEnded(pointWinner, playerOne, playerTwo);
+            Gadgets.OnPointEnded(pointWinner, playerOne, playerTwo, isOut ? float.PositiveInfinity : Mathf.Abs(impactPos.z));
 
             playerOne?.SetState(PlayerStateKind.PointEnded);
             playerTwo?.SetState(PlayerStateKind.PointEnded);
@@ -982,7 +989,7 @@ namespace Badminton.Battle
                     hudController?.ShowGoldenShuttleCollectedBanner(goldenCoinsThisPoint);
                 hudController?.ShowBanner("赛点时刻！", new Color(1f, 0.78f, 0.12f), config.scoreDuration * 0.85f);
                 audioManager?.PlayMatchPointBanner();
-                yield return new WaitForSeconds(1.90f);
+                yield return new WaitForSeconds(config.scoreDuration);
             }
             else
             {
@@ -991,7 +998,7 @@ namespace Badminton.Battle
                 Color col = p1Scored ? new Color(0.25f, 0.95f, 0.45f) : new Color(1f, 0.38f, 0.32f);
                 hudController?.ShowBanner(msg, col, config.scoreDuration * 0.85f);
                 audioManager?.PlayScoreBanner();
-                yield return new WaitForSeconds(1.98f);
+                yield return new WaitForSeconds(config.scoreDuration);
             }
 
             CurrentPhase = MatchPhase.PrepareNextPoint;

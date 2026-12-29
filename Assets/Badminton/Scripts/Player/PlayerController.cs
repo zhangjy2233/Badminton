@@ -21,6 +21,11 @@ namespace Badminton.Battle
         public ComputedGadgetModifiers gadgetModifiers;
         public float preferredInterceptHeight = 1.15f;
         public bool autoReplaceAfterHit = true;
+        [NonSerialized] public bool onBoardCosts, trainer;
+        public void MissedSwing()
+        {
+            OnPlayerFeedback?.Invoke(FeedbackMessage.TooEarly, transform.position + Vector3.up * 1.8f);
+        }
 
         public PlayerStatsProfile EffectiveStats => stats.WithLevelDeltas(
             gadgetModifiers.agilityLevelDelta,
@@ -327,7 +332,6 @@ namespace Badminton.Battle
             _hasHitGlide = false;
             _lockHitFacing = false;
             CurrentSpeed = 0f;
-            _energy = Mathf.Min(config.baseEnergy, _energy + config.baseEnergy * 0.35f);
             OnEnergyChanged?.Invoke(EnergyNormalized);
 
             FaceNetImmediate();
@@ -371,6 +375,9 @@ namespace Badminton.Battle
                     PlayAnim("ReceiveServeIdle", 0.1f);
                     break;
                 case PlayerStateKind.MovingToShuttlecock:
+                    _hasManualTarget=false;
+                    PlayAnim("Moving",.08f);
+                    break;
                 case PlayerStateKind.Replacing:
                     PlayAnim("Moving", 0.08f);
                     break;
@@ -413,31 +420,49 @@ namespace Badminton.Battle
 
         private const float NetSafetyMargin = 0.58f;
 
-        public void CommandTapToMove(Vector3 courtPoint)
+        public bool MovingToTap => _hasManualTarget;
+        private bool ServicePosition => CurrentState==PlayerStateKind.Serving || CurrentState==PlayerStateKind.ReceivingService;
+        public Vector3 ClampTapTarget(Vector3 point)
         {
-            if (CurrentState == PlayerStateKind.Hit || CurrentState == PlayerStateKind.MatchOver || CurrentState == PlayerStateKind.PointEnded)
-                return;
-            if (CurrentState == PlayerStateKind.Serving || CurrentState == PlayerStateKind.ReceivingService)
-                return;
+            var bounds=ServicePosition
+                ? config.GetServiceZoneBounds(playerType,transform.position.x<0f?-1:1)
+                : config.GetCourtBounds(playerType);
+            if (ServicePosition) bounds.size*=config.tapToMoveServeZoneReducer;
+            else bounds.size=new Vector3(bounds.size.x*config.tapToMoveTerrainWidthMultiplier,bounds.size.y,bounds.size.z);
+            float margin=ServicePosition?0f:config.stopDistance;
+            point.x=Mathf.Clamp(point.x,bounds.min.x+margin,bounds.max.x-margin);
+            point.z=Mathf.Clamp(point.z,bounds.min.z+margin,bounds.max.z-margin);
+            point.z=playerType==PlayerType.PlayerOne?Mathf.Min(-NetSafetyMargin,point.z):Mathf.Max(NetSafetyMargin,point.z);
+            point.y=0f;
+            return point;
+        }
 
-            Bounds myCourt = config.GetCourtBounds(playerType);
-            float margin = 0.25f;
-            courtPoint.x = Mathf.Clamp(courtPoint.x, myCourt.min.x + margin, myCourt.max.x - margin);
-            courtPoint.z = playerType == PlayerType.PlayerOne
-                ? Mathf.Clamp(courtPoint.z, myCourt.min.z + margin, -NetSafetyMargin)
-                : Mathf.Clamp(courtPoint.z, NetSafetyMargin, myCourt.max.z - margin);
-            courtPoint.y = 0f;
-
+        public void CommandTapToMove(Vector3 courtPoint,bool continuous=false)
+        {
+            if (!config.tapToMove || CurrentState==PlayerStateKind.Hit || CurrentState==PlayerStateKind.MatchOver || CurrentState==PlayerStateKind.PointEnded)
+                return;
+            courtPoint=ClampTapTarget(courtPoint);
+            if ((courtPoint-transform.position).sqrMagnitude <= config.stopDistance*config.stopDistance) return;
+            if (_hasManualTarget && (_moveTarget-courtPoint).sqrMagnitude < 0.0001f) return;
             _moveTarget = courtPoint;
             _hasManualTarget = true;
-            if (CurrentState != PlayerStateKind.MovingToShuttlecock)
-                SetState(PlayerStateKind.Replacing);
+            if(!continuous)
+                ConsumeEnergy(config.energyCostManualReplace * EffectiveStats.EnergyCostMultiplier *
+                    (1f - Mathf.Clamp01(gadgetModifiers.manualReplaceEnergyReduction)));
+            if(ServicePosition) PlayAnim("Moving",.08f);
+            else SetState(PlayerStateKind.Replacing);
         }
 
         public void CommandCenterReplace()
         {
             float zSign = playerType == PlayerType.PlayerOne ? -1f : 1f;
-            _moveTarget = new Vector3(0f, 0f, zSign * config.replaceAtDistanceFromNet);
+            CommandAutoReplace(new Vector3(0f, 0f, zSign * config.replaceAtDistanceFromNet));
+        }
+
+        public void CommandAutoReplace(Vector3 next)
+        {
+            if (CurrentState==PlayerStateKind.MatchOver || CurrentState==PlayerStateKind.PointEnded) return;
+            _moveTarget=ClampTapTarget(next);
             _hasManualTarget = false;
             SetState(PlayerStateKind.Replacing);
         }
@@ -454,13 +479,23 @@ namespace Badminton.Battle
             {
                 if (details.feedback == FeedbackMessage.TooEarly && !request.isServe)
                 {
-                    OnPlayerFeedback?.Invoke(FeedbackMessage.TooEarly, transform.position + Vector3.up * 1.8f);
+                    MissedSwing();
                 }
                 return false;
             }
 
             ExecuteHit(details, serveSideSign);
             return true;
+        }
+
+        public float HitEnergyCost(ShootDetails details)
+        {
+            float cost = onBoardCosts ? 1f : config.energyCostPerHit;
+            if (details.shotType == ShotType.Smash) cost = (onBoardCosts ? 2f : config.energyCostPerSmash) + config.energyCostPerJump;
+            else if (details.shotType == ShotType.ThrowShot) cost = config.energyCostPerJump;
+            if (details.feedback == FeedbackMessage.Perfect)
+                cost *= 1f - Mathf.Clamp01(gadgetModifiers.perfectShotEnergyReduction);
+            return cost * EffectiveStats.EnergyCostMultiplier;
         }
 
         private void ExecuteHit(ShootDetails details, int serveSideSign)
@@ -486,15 +521,7 @@ namespace Badminton.Battle
                 details.speedBonus += effStats.LobSpeed * 2f;
             }
 
-            // Consume energy matching PlayerEnergy.GetEnergyForHit + Endurance + Celestial Strings reduction
-            float cost = config.energyCostPerHit;
-            if ((details.shotType & ShotType.Smash) != 0) cost = config.energyCostPerSmash + config.energyCostPerJump;
-            else if ((details.shotType & ShotType.ThrowShot) != 0) cost = config.energyCostPerJump;
-            if (details.feedback == FeedbackMessage.Perfect || details.feedback == FeedbackMessage.Super)
-            {
-                cost *= 0.65f * (1f - Mathf.Clamp01(gadgetModifiers.perfectShotEnergyReduction));
-            }
-            ConsumeEnergy(cost * effStats.EnergyCostMultiplier);
+            ConsumeEnergy(HitEnergyCost(details));
 
             // Trigger exact original animation clip + physical Jump Smash arc / Side-Dive lunge / Hit Offset glide
             _isJumpSmashing = false;
@@ -516,9 +543,9 @@ namespace Badminton.Battle
             {
                 // True upward power Smash: blend SmashLow (0.23) -> SmashHigh (1.0) by shuttle height (exact libil2cpp HitState.ExecuteAnimateLogic)
                 animName = "Smash";
-                _hitLockDuration = 0.52f;
+                _hitLockDuration = config.smashDuration;
                 float shuttleY = shuttlecock != null ? shuttlecock.transform.position.y : 2.4f;
-                float heightT = Mathf.Clamp01((shuttleY - 2.0f) / 1.0f);
+                float heightT = Mathf.InverseLerp(config.jumpMinHeight, config.jumpMaxHeight, shuttleY);
                 if (animator != null)
                 {
                     animator.SetFloat(HashSmashHeight, heightT);
@@ -542,13 +569,13 @@ namespace Badminton.Battle
                 {
                     // Mid-high drop shot: clean grounded forehand/backhand/center soft drop
                     animName = localShuttle.x > 0.22f ? "HitRight" : (localShuttle.x < -0.22f ? "HitLeft" : "HitCenter");
-                    _hitLockDuration = 0.38f;
+                    _hitLockDuration = config.hitDuration;
                 }
                 else
                 {
                     // Very high overhead drop/clear: standing SmashLow (SmashHeight = 0) with feet planted on ground (no airborne jump!)
                     animName = "Smash";
-                    _hitLockDuration = 0.44f;
+                    _hitLockDuration = config.hitDuration;
                     if (animator != null)
                     {
                         animator.SetFloat(HashSmashHeight, 0f);
@@ -559,7 +586,7 @@ namespace Badminton.Battle
             {
                 animName = "ThrowRight";
                 // Original ThrowRight Prev.anim is 0.92s; Agility & Juicy Power speed up recovery
-                _hitLockDuration = Mathf.Clamp(1.02f + effStats.AgilityThrowDuration + gadgetModifiers.extraThrowDurationDelta, 0.52f, 1.15f);
+                _hitLockDuration = Mathf.Max(config.hitDuration, config.throwDuration + effStats.AgilityThrowDuration + gadgetModifiers.extraThrowDurationDelta);
 
                 // Face the shuttlecock direction (allows dramatic sideways & diagonal diving saves!)
                 Vector3 diveDir = toShuttleFlat.sqrMagnitude > 0.01f ? toShuttleFlat.normalized : transform.forward;
@@ -571,7 +598,7 @@ namespace Badminton.Battle
             else if (details.shotZone == ShotZone.Left)
             {
                 animName = "HitLeft";
-                _hitLockDuration = 0.38f;
+                _hitLockDuration = config.hitDuration;
                 if (toShuttleFlat.sqrMagnitude > 0.04f)
                 {
                     _hitGlideTarget = shuttleFlat - transform.TransformDirection(new Vector3(config.leftHitOffset.x, 0f, config.leftHitOffset.z));
@@ -581,7 +608,7 @@ namespace Badminton.Battle
             else if (details.shotZone == ShotZone.Right)
             {
                 animName = "HitRight";
-                _hitLockDuration = 0.38f;
+                _hitLockDuration = config.hitDuration;
                 if (toShuttleFlat.sqrMagnitude > 0.04f)
                 {
                     _hitGlideTarget = shuttleFlat - transform.TransformDirection(new Vector3(config.rightHitOffset.x, 0f, config.rightHitOffset.z));
@@ -591,7 +618,7 @@ namespace Badminton.Battle
             else
             {
                 animName = "HitCenter";
-                _hitLockDuration = 0.38f;
+                _hitLockDuration = config.hitDuration;
             }
 
             PlayAnim(animName, 0.04f);
@@ -613,10 +640,11 @@ namespace Badminton.Battle
             _stateTimer += Time.fixedDeltaTime;
 
             // Passive energy regeneration scaled by Effective Endurance stat
-            if (CurrentState == PlayerStateKind.Idle || CurrentState == PlayerStateKind.Serving || CurrentState == PlayerStateKind.ReceivingService)
+            if (CurrentState == PlayerStateKind.Idle || CurrentState == PlayerStateKind.Serving || CurrentState == PlayerStateKind.ReceivingService || CurrentState == PlayerStateKind.PointEnded)
             {
                 PlayerStatsProfile effStats = EffectiveStats;
-                float regenRate = Mathf.Lerp(effStats.EnduranceMinRegen, effStats.EnduranceMaxRegen, 1f - EnergyNormalized) * 0.45f;
+                float regenRate = Mathf.Lerp(effStats.EnduranceMinRegen, effStats.EnduranceMaxRegen,
+                    onBoardCosts ? 1f-EnergyNormalized : config.energyRegenCurve.Evaluate(1f-EnergyNormalized));
                 RegainEnergy(regenRate * Time.fixedDeltaTime);
             }
 
@@ -640,7 +668,7 @@ namespace Badminton.Battle
                         transform.position = new Vector3(nextXZ.x, p.y, nextXZ.z);
                         ClampToOwnCourt(preserveY: _isJumpSmashing);
                     }
-                    if (_inertiaVelocity.sqrMagnitude > 0.01f)
+                    if (_inertiaVelocity.sqrMagnitude > 0.01f && _stateTimer <= config.inertiaMaxDuration)
                     {
                         transform.position += _inertiaVelocity * Time.fixedDeltaTime;
                         _inertiaVelocity = Vector3.Lerp(_inertiaVelocity, Vector3.zero, Time.fixedDeltaTime * 4.5f);
@@ -693,6 +721,7 @@ namespace Badminton.Battle
                     break;
 
                 case PlayerStateKind.ReceivingService:
+                    if (_hasManualTarget && !ShouldChaseShuttle()) { UpdateReplacing(); break; }
                     if (ShouldChaseShuttle())
                     {
                         SetState(PlayerStateKind.MovingToShuttlecock);
@@ -705,6 +734,9 @@ namespace Badminton.Battle
                     break;
 
                 case PlayerStateKind.Serving:
+                    if (_hasManualTarget) UpdateReplacing();
+                    else DecayAnimBlend();
+                    break;
                 case PlayerStateKind.PointEnded:
                 case PlayerStateKind.MatchOver:
                     DecayAnimBlend();
@@ -714,13 +746,14 @@ namespace Badminton.Battle
 
         private bool ShouldChaseShuttle()
         {
-            if (shuttlecock == null || !shuttlecock.IsInFlight || shuttlecock.HasHitFloor)
+            if (trainer || !config.movingToShuttlecockAuto || shuttlecock == null || !shuttlecock.IsInFlight || shuttlecock.HasHitFloor)
                 return false;
             return shuttlecock.LastShooter != playerType;
         }
 
         private void UpdateMoveToShuttlecock()
         {
+            if (trainer) { SetState(PlayerStateKind.Idle); return; }
             if (!ShouldChaseShuttle())
             {
                 CommandCenterReplace();
@@ -739,7 +772,7 @@ namespace Badminton.Battle
                 lateralOffset = sideDelta > 0f ? -0.60f : 0.60f;
             }
             Vector3 desiredPos = new Vector3(intercept.x + lateralOffset, 0f, intercept.z + zSign * 0.42f);
-            MoveTowards(desiredPos, EffectiveMovingSpeed, config.energyCostMovingPerSec * EffectiveStats.EnergyCostMultiplier, faceMovementWhenFar: true);
+            MoveTowards(desiredPos, EffectiveMovingSpeed, (onBoardCosts ? 4f : config.energyCostMovingPerSec) * EffectiveStats.EnergyCostMultiplier, faceMovementWhenFar: true);
         }
 
         private void UpdateReplacing()
@@ -755,11 +788,13 @@ namespace Badminton.Battle
                 ? (config.replaceSpeedTap + effStats.AgilitySpeed * 0.5f + gadgetModifiers.extraMoveSpeed * 0.5f)
                 : EffectiveReplaceSpeed;
             float manualRed = _hasManualTarget ? (1f - Mathf.Clamp01(gadgetModifiers.manualReplaceEnergyReduction)) : 1f;
-            bool arrived = MoveTowards(_moveTarget, spd, config.energyCostReplacePerSec * effStats.EnergyCostMultiplier * manualRed);
+            float rate = _hasManualTarget ? config.energyCostReplaceManualPerSec : config.energyCostReplacePerSec;
+            bool arrived = MoveTowards(_moveTarget, spd, rate * effStats.EnergyCostMultiplier * manualRed);
             if (arrived)
             {
                 _hasManualTarget = false;
-                SetState(PlayerStateKind.Idle);
+                if(ServicePosition)PlayAnim(CurrentState==PlayerStateKind.Serving?"ServeIdle":"ReceiveServeIdle",.1f);
+                else SetState(PlayerStateKind.Idle);
             }
         }
 
@@ -779,15 +814,30 @@ namespace Badminton.Battle
             }
 
             float speedMod = IsExhausted ? (1f - config.exhaustedEnergySlowPercent / 100f) : 1f;
-            float speed = baseSpeed * Mathf.Clamp(speedMod, 0.35f, 1.25f);
+            float boost = 1f;
+            if (faceMovementWhenFar && shuttlecock != null)
+            {
+                float acc = Mathf.Clamp01(_stateTimer / Mathf.Max(config.accelerationDuration, 0.001f));
+                boost += config.accelerationAmount * config.playerAcceleration.Evaluate(acc);
+                float slowAt = Mathf.Lerp(config.minDecelerationTime, config.maxDecelerationTime, shuttlecock.RealSpeedNormalized);
+                if (dist < config.decelerateAtDistanceFromTarget && shuttlecock.ElapsedNormalized > slowAt)
+                {
+                    float approach = Mathf.InverseLerp(config.decelerateAtDistanceFromTarget, config.slowMovementAtDistance, dist);
+                    float time = Mathf.Clamp01((_stateTimer-config.accelerationDuration) / Mathf.Max(config.decelerationDuration,0.001f));
+                    boost *= config.playerDeceleration.Evaluate(approach * time);
+                }
+            }
+            float speed = baseSpeed * Mathf.Clamp01(speedMod) * boost;
             float step = Mathf.Min(dist, speed * Time.fixedDeltaTime);
             Vector3 dir = toTarget / dist;
 
             transform.position += dir * step;
             ClampToOwnCourt();
-            CurrentSpeed = speed;
-
-            ConsumeEnergy(energyCostPerSec * Time.fixedDeltaTime);
+            CurrentSpeed = step / Time.fixedDeltaTime;
+            float energyFactor = config.energyCostDependsOnSpeed
+                ? 1f + Mathf.Max(0f, CurrentSpeed-config.movingSpeed)*config.energyCostBoostMovingSpeed/100f
+                : 1f;
+            ConsumeEnergy(energyCostPerSec * energyFactor * Time.fixedDeltaTime);
 
             // Original MovingToShuttlecock: turn body toward sprint direction when chasing a far/wide ball
             // so HitFrontBoundaries triggers sideways/diagonal ThrowRight dives naturally!
@@ -865,7 +915,7 @@ namespace Badminton.Battle
 
         private void RegainEnergy(float amount)
         {
-            if (config == null || amount <= 0f) return;
+            if (config == null || amount <= 0f || _energy >= config.baseEnergy) return;
             _energy = Mathf.Clamp(_energy + amount, 0f, config.baseEnergy);
             OnEnergyChanged?.Invoke(EnergyNormalized);
         }

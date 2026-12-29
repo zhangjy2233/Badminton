@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1571105905, guid: 271ffc8acf60d6c23b8f0e9ddb1b6f39, type: 3}
+  m_Script: {fileID: 11500000, guid: e120ab332f3548bfa12282c0b5fced2a, type: 3}
   m_Name: SkillPoints
   m_EditorClassIdentifier:
   currencyName: 6
@@ -23,3 +23,5 @@ MonoBehaviour:
   gainSound: {fileID: 8300000, guid: 321d2b941e2c60f4585ee9bd28a9d4ae, type: 3}
   playGainSoundOnce: 1
   collectSound: {fileID: 8300000, guid: 3c42faee3a398284499fe56d0ad89df9, type: 3}
+  sourceType: CurrencySO
+  payload: "{\"m_GameObject\":null,\"m_Enabled\":1,\"m_Script\":\"CurrencySO\",\"m_Name\":\"SkillPoints\",\"currencyName\":6,\"uniqueKey\":\"skill_point\",\"description\":\"Skill Points\",\"defaultOwnedAmount\":0,\"defaultEditorOwnedAmount\":3,\"currentLevelCollectedAmount\":1131,\"currencyIconGameObject\":\"SkillPoint2D\",\"currencyIcon\":\"Skillpoint ico\",\"gainSound\":\"SFX_UI_SkilPoint_Appear\",\"playGainSoundOnce\":1,\"collectSound\":\"SFX_UI_SkilPoint_Collect\"}"

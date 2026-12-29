@@ -21,7 +21,7 @@ namespace Badminton.Battle
         private MatchController _match;
         private Font _font;
 
-        private Text _coinsText;
+        private Text _coinsText, _skillsText;
         private GameObject _streakPill;
         private Text _streakText;
 
@@ -109,6 +109,7 @@ namespace Badminton.Battle
         public void Show()
         {
             gameObject.SetActive(true);
+            _match.audioManager?.PlayHome();
             if (_skinModalRoot != null) _skinModalRoot.SetActive(false);
             RefreshUI();
         }
@@ -118,6 +119,32 @@ namespace Badminton.Battle
             if (_originalWardrobe != null && _originalWardrobe.IsOpen) _originalWardrobe.Close();
             if (_skinModalRoot != null) _skinModalRoot.SetActive(false);
             gameObject.SetActive(false);
+        }
+
+        private void AudioToggle(Transform parent, bool music)
+        {
+            var sound=_match.audioManager;
+            if(!sound) return;
+            var button=CreateButton(parent,music ? "ToggleMusic" : "ToggleSFX","",_font,25,Color.white,out var bg);
+            var rect=(RectTransform)button.transform;
+            rect.anchorMin=rect.anchorMax=new Vector2(0f,.5f);
+            rect.anchoredPosition=new Vector2(82,music ? -275 : -350);
+            rect.sizeDelta=new Vector2(114,62);
+            var text=button.GetComponentInChildren<Text>();
+            void RefreshToggle()
+            {
+                bool muted=music ? sound.MusicMuted : sound.SoundMuted;
+                text.text=(music ? "音乐 " : "音效 ")+(muted ? "关" : "开");
+                bg.color=muted ? new Color(.17f,.22f,.31f,.93f) : new Color(.07f,.26f,.45f,.93f);
+            }
+            button.onClick.AddListener(()=>
+            {
+                if(music) sound.SetMusicMuted(!sound.MusicMuted);
+                else sound.SetSoundMuted(!sound.SoundMuted);
+                sound.PlayClick();
+                RefreshToggle();
+            });
+            RefreshToggle();
         }
 
         private void BuildUI()
@@ -139,9 +166,18 @@ namespace Badminton.Battle
             _coinsText = CreateText(coinPill.transform, "CoinsText", "金币 120", _font, 28, new Color(1f, 0.86f, 0.24f, 1f), TextAnchor.MiddleCenter);
             StretchFull(_coinsText.GetComponent<RectTransform>());
 
-            _streakPill = CreatePill(topBar.transform, "StreakPill", new Vector2(248f, 0f), new Vector2(158f, 62f), new Color(0.86f, 0.34f, 0.12f, 0.92f));
+            var skills=CreatePill(topBar.transform,"SkillPill",new Vector2(249f,0f),new Vector2(193f,62f),new Color(.04f,.18f,.35f,.94f));
+            _skillsText=CreateText(skills.transform,"SkillsText","",_font,27,new Color(.53f,.9f,1f),TextAnchor.MiddleCenter);
+            StretchFull(_skillsText.rectTransform);
+            _skillsText.resizeTextForBestFit=true;
+            _skillsText.resizeTextMaxSize=27;
+            _skillsText.resizeTextMinSize=19;
+            _streakPill = CreatePill(topBar.transform, "StreakPill", new Vector2(22f, -440f), new Vector2(158f, 62f), new Color(0.86f, 0.34f, 0.12f, 0.92f));
             _streakText = CreateText(_streakPill.transform, "StreakText", "连胜 ×2", _font, 25, Color.white, TextAnchor.MiddleCenter);
             StretchFull(_streakText.GetComponent<RectTransform>());
+
+            AudioToggle(topBar.transform,true);
+            AudioToggle(topBar.transform,false);
 
             // Top-right Skin Wardrobe entry button (uses authentic original T-Shirt icon + Chinese label)
             GameObject skinBtnObj = new GameObject("WardrobeBtn", typeof(RectTransform), typeof(Image), typeof(Button));
@@ -184,8 +220,9 @@ namespace Badminton.Battle
 
             Button skinBtn = skinBtnObj.GetComponent<Button>();
             skinBtn.targetGraphic = skBg;
-            skinBtn.onClick.AddListener(() =>
+            skinBtn.OnGameClick(() =>
             {
+                _match.audioManager?.PlayStore();
                 if (_originalWardrobe != null)
                 {
                     gameObject.SetActive(false);
@@ -197,6 +234,17 @@ namespace Badminton.Battle
                     RefreshWardrobeUI();
                 }
             });
+
+            var gadget=Instantiate(skinBtnObj,topBar.transform);
+            gadget.name="GadgetButton";
+            ((RectTransform)gadget.transform).anchoredPosition=new Vector2(-208,0);
+            gadget.GetComponent<Image>().color=new Color(.14f,.62f,.43f,1f);
+            gadget.GetComponentInChildren<Text>().text="道具";
+            var icon=gadget.transform.Find("Icon");
+            if(icon) icon.GetComponent<Image>().sprite=BattleHUDController.LoadGadgetSprite("shoes_acrobat");
+            var gadgetBtn=gadget.GetComponent<Button>();
+            gadgetBtn.onClick.RemoveAllListeners();
+            gadgetBtn.OnGameClick(()=>GadgetScreen.Open(_match,_font));
 
             // === 2. SLIM FLOATING 5-NODE CHAPTER PROGRESS STRIP (Transparent, No Heavy Box!) ===
             GameObject stripRoot = new GameObject("FloatingStageStrip", typeof(RectTransform));
@@ -315,7 +363,7 @@ namespace Badminton.Battle
             playOl.effectColor = new Color(0f, 0f, 0f, 0.45f);
             playOl.effectDistance = new Vector2(3f, -3f);
             _playButtonText = _playButton.GetComponentInChildren<Text>();
-            _playButton.onClick.AddListener(() => OnPlayStageClicked?.Invoke());
+            _playButton.OnGameClick(() => OnPlayStageClicked?.Invoke());
 
             // 4-Stat Upgrade Cards Row
             GameObject statRow = new GameObject("StatUpgradeRow", typeof(RectTransform), typeof(HorizontalLayoutGroup));
@@ -345,7 +393,7 @@ namespace Badminton.Battle
                 Button btn = card.GetComponent<Button>();
                 btn.targetGraphic = _statCardBgs[i];
                 _statBtns[i] = btn;
-                btn.onClick.AddListener(() => HandleUpgradeStatClicked(statIdx));
+                btn.OnGameClick(() => HandleUpgradeStatClicked(statIdx));
 
                 GameObject bar = new GameObject("Accent", typeof(RectTransform), typeof(Image));
                 bar.transform.SetParent(card.transform, false);
@@ -383,7 +431,7 @@ namespace Badminton.Battle
                 _statCostBgs[i] = costPill.GetComponent<Image>();
                 _statCostBgs[i].raycastTarget = false;
 
-                _statCostTexts[i] = CreateText(costPill.transform, "CostText", "40 金币", _font, 24, Color.white, TextAnchor.MiddleCenter);
+                _statCostTexts[i] = CreateText(costPill.transform, "CostText", "1 点", _font, 24, Color.white, TextAnchor.MiddleCenter);
                 _statCostTexts[i].verticalOverflow = VerticalWrapMode.Overflow;
                 StretchFull(_statCostTexts[i].GetComponent<RectTransform>());
             }
@@ -403,7 +451,7 @@ namespace Badminton.Battle
             ugBg.color = new Color(0.96f, 0.68f, 0.10f, 0.96f);
             ugBg.raycastTarget = false;
 
-            Text ugTxt = CreateText(_upgradeGuidePill.transform, "Text", "▼ 点下方按钮用金币升级变强!", _font, 25, new Color(0.14f, 0.06f, 0.02f, 1f), TextAnchor.MiddleCenter);
+            Text ugTxt = CreateText(_upgradeGuidePill.transform, "Text", "▼ 选择属性，使用技能点升级", _font, 25, new Color(0.14f, 0.06f, 0.02f, 1f), TextAnchor.MiddleCenter);
             ugTxt.verticalOverflow = VerticalWrapMode.Overflow;
             StretchFull(ugTxt.GetComponent<RectTransform>());
             _upgradeGuidePill.SetActive(false);
@@ -421,7 +469,7 @@ namespace Badminton.Battle
 
             Button bgClose = _skinModalRoot.AddComponent<Button>();
             bgClose.transition = Selectable.Transition.None;
-            bgClose.onClick.AddListener(() => _skinModalRoot.SetActive(false));
+            bgClose.OnGameClick(() => { _skinModalRoot.SetActive(false); _match.audioManager?.PlayHome(); });
 
             GameObject card = new GameObject("WardrobeCard", typeof(RectTransform), typeof(Image));
             card.transform.SetParent(_skinModalRoot.transform, false);
@@ -455,7 +503,7 @@ namespace Badminton.Battle
             clrt.pivot = new Vector2(1f, 0.5f);
             clrt.anchoredPosition = new Vector2(-18f, 0f);
             clrt.sizeDelta = new Vector2(144f, 56f);
-            closeBtn.onClick.AddListener(() => _skinModalRoot.SetActive(false));
+            closeBtn.OnGameClick(() => { _skinModalRoot.SetActive(false); _match.audioManager?.PlayHome(); });
 
             GameObject body = new GameObject("Body", typeof(RectTransform), typeof(VerticalLayoutGroup));
             body.transform.SetParent(card.transform, false);
@@ -501,7 +549,7 @@ namespace Badminton.Battle
 
                         Button b = item.GetComponent<Button>();
                         b.targetGraphic = _wardrobeCardImgs[idx];
-                        b.onClick.AddListener(() =>
+                        b.OnGameClick(() =>
                         {
                             if (SaveManager.TryBuyOrEquipSkin(idx))
                             {
@@ -538,11 +586,7 @@ namespace Badminton.Battle
         {
             if (SaveManager.TryUpgradeStat(statIdx))
             {
-                if (!SaveManager.Data.ftueUpgradeDone)
-                {
-                    SaveManager.Data.ftueUpgradeDone = true;
-                    SaveManager.Save();
-                }
+                _match.audioManager?.Play(GameSound.StatsUpgrade);
                 OnStatsUpgraded?.Invoke();
                 RefreshUI();
             }
@@ -555,6 +599,7 @@ namespace Badminton.Battle
             StageConfig st = StageProgressionCatalog.GetStage(d.currentStage, arenaCount);
             StageConfig bossOfChapter = StageProgressionCatalog.GetStage(st.chapterNumber * 5, arenaCount);
 
+            if (_skillsText) _skillsText.text="技能点  "+d.skillPoints;
             if (_coinsText != null)
                 _coinsText.text = $"金币  {d.coins}";
 
@@ -637,11 +682,12 @@ namespace Badminton.Battle
                 int lv = d.GetStatLevel(i);
                 int cost = SaveManager.GetStatUpgradeCost(lv);
                 bool isMax = cost < 0;
-                bool canAfford = !isMax && d.coins >= cost;
+                bool canAfford = SaveManager.CanUpgradeStat(i);
+                _statBtns[i].interactable=canAfford;
                 if (canAfford) anyAffordable = true;
 
                 _statLvTexts[i].text = isMax ? "25级 满级" : $"{lv}级";
-                _statCostTexts[i].text = isMax ? "已满级" : (canAfford ? $"▲ {cost}" : $"{cost}");
+                _statCostTexts[i].text = isMax ? "已满级" : (canAfford ? $"▲ {cost} 点" : $"需 {cost} 点");
                 _statCostBgs[i].color = isMax
                     ? new Color(0.86f, 0.62f, 0.14f, 1f)
                     : (canAfford ? new Color(0.16f, 0.68f, 0.38f, 1f) : new Color(0.24f, 0.28f, 0.38f, 1f));

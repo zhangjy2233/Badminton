@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: -1869623036, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Script: {fileID: 11500000, guid: e120ab332f3548bfa12282c0b5fced2a, type: 3}
   m_Name: ShoesRookieUpgrade
   m_EditorClassIdentifier:
   serializationData:
@@ -80,3 +80,5 @@ MonoBehaviour:
       templateCurrentValue: +{0}
       templateNextValue: +{0}
       cumulative: 0
+  sourceType: ShoesGadgetUpgrade
+  payload: "{\"m_GameObject\":null,\"m_Enabled\":0,\"m_Script\":\"ShoesGadgetUpgrade\",\"m_Name\":\"ShoesRookieUpgrade\",\"serializationData\":{\"SerializedFormat\":0,\"SerializedBytes\":[45,1,16,0,0,0,79,0,110,0,85,0,112,0,103,0,114,0,97,0,100,0,101,0,85,0,112,0,100,0,97,0,116,0,101,0,100,0],\"ReferencedUnityObjects\":[],\"SerializedBytesString\":\"\",\"Prefab\":null,\"PrefabModificationsReferencedUnityObjects\":[],\"PrefabModifications\":[],\"SerializationNodes\":[]},\"product\":\"ShoesRookie\",\"overrideProductPrefab\":null,\"price\":{\"amount\":0,\"defaultCurrency\":0,\"currencyName\":4},\"freeQuantity\":0,\"enable\":1,\"unlockable\":null,\"synchronizeSaveKey\":1,\"differentDescriptionOnMax\":0,\"maxDescription\":\"\",\"copyProductDescription\":1,\"upgradeDescription\":\"\",\"order\":0,\"defaultLevel\":1,\"hasMaxLevel\":1,\"saveBetweenSessions\":1,\"maxLevel\":13,\"save_key\":\"shoes_rookie\",\"values\":[{\"name\":\"agility_speed\",\"value\":{\"expression\":\"\",\"defaultValue\":0.10000000149011612,\"preCalculatedSize\":13,\"preCalculatedValues\":[0.10000000149011612,0.10999999940395355,0.11999999731779099,0.12999999523162842,0.14000000059604645,0.15000000596046448,0.1599999964237213,0.17000000178813934,0.18000000715255737,0.1899999976158142,0.20000000298023224,0.20999999344348907,0.2199999988079071],\"floatingPointPrecision\":2},\"hideInGame\":0,\"upgradeType\":0}],\"priceValue\":{\"expression\":\"\",\"defaultValue\":0,\"preCalculatedSize\":0,\"preCalculatedValues\":[],\"floatingPointPrecision\":1},\"currencyName\":0,\"gadgetDetails\":[{\"key\":\"agility_speed\",\"value\":{\"type\":\"agility\",\"icon\":null,\"title\":\"gadget_agility_speed\",\"templateCurrentValue\":\"+{0}\",\"templateNextValue\":\"+{0}\",\"cumulative\":0}}]}"

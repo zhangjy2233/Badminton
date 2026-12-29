@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 224123703392571528}
   - component: {fileID: 222855482821919830}
+  - component: {fileID: 114900000000000009}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: Tag text
@@ -2400,6 +2401,7 @@ GameObject:
   m_Component:
   - component: {fileID: 224043919389829319}
   - component: {fileID: 222743393880019028}
+  - component: {fileID: 114900000000000005}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: Arrow green ico
@@ -9508,6 +9510,7 @@ GameObject:
   m_Component:
   - component: {fileID: 224121005239445321}
   - component: {fileID: 222806657225351454}
+  - component: {fileID: 114900000000000008}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: Text Ex
@@ -9554,6 +9557,7 @@ GameObject:
   m_Component:
   - component: {fileID: 224499726237547504}
   - component: {fileID: 222658330495870062}
+  - component: {fileID: 114900000000000007}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: Text Spe
@@ -14357,6 +14361,7 @@ GameObject:
   m_Component:
   - component: {fileID: 224017697238300914}
   - component: {fileID: 222733206282342372}
+  - component: {fileID: 114900000000000002}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: Image
@@ -14402,6 +14407,7 @@ GameObject:
   m_Component:
   - component: {fileID: 224672306508523268}
   - component: {fileID: 222808113985169905}
+  - component: {fileID: 114900000000000003}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: Outline
@@ -19280,6 +19286,7 @@ GameObject:
   m_Component:
   - component: {fileID: 224587397909062814}
   - component: {fileID: 222875609422105747}
+  - component: {fileID: 114900000000000001}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: BG
@@ -19326,6 +19333,7 @@ GameObject:
   m_Component:
   - component: {fileID: 224642988549198181}
   - component: {fileID: 222946936116752871}
+  - component: {fileID: 114900000000000000}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: Shadow
@@ -19371,6 +19379,7 @@ GameObject:
   m_Component:
   - component: {fileID: 224472185465350827}
   - component: {fileID: 222518489005915545}
+  - component: {fileID: 114900000000000004}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: Arrow slot
@@ -19418,6 +19427,7 @@ GameObject:
   m_Component:
   - component: {fileID: 224976365255789935}
   - component: {fileID: 222699617135816954}
+  - component: {fileID: 114900000000000006}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: Arrow red ico
@@ -21816,3 +21826,203 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1985305603660343}
   m_CullTransparentMesh: 1
+--- !u!114 &114900000000000000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1730242686860875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Color: {r: 0.03231, g: 0.03891, b: 0.20755, a: 0.31373}
+  m_RaycastTarget: 1
+  m_Sprite: {fileID: 21300000, guid: e701fa2df9a14a74483c9edec1fbf438, type: 2}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillAmount: 1
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &114900000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724804207875695}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Color: {r: 0.88627, g: 0.41336, b: 0.02745, a: 1.0}
+  m_RaycastTarget: 1
+  m_Sprite: {fileID: 21300000, guid: e701fa2df9a14a74483c9edec1fbf438, type: 2}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillAmount: 1
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &114900000000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1618682377417806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Color: {r: 1.0, g: 0.96941, b: 0.0, a: 1.0}
+  m_RaycastTarget: 1
+  m_Sprite: {fileID: 21300000, guid: 1b6ce42fc4ae7bb4aa9a282a55f072e2, type: 2}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillAmount: 1
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &114900000000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1703437598541787}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Color: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+  m_RaycastTarget: 1
+  m_Sprite: {fileID: 21300000, guid: 07578242118b25445b136dd7795233d7, type: 2}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillAmount: 1
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &114900000000000004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1884547391421755}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Color: {r: 1.0, g: 1.0, b: 1.0, a: 0.0}
+  m_RaycastTarget: 1
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillAmount: 1
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &114900000000000005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1044625135789424}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Color: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+  m_RaycastTarget: 1
+  m_Sprite: {fileID: 21300000, guid: 1ebad980be0004347929fe07a7088212, type: 2}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillAmount: 1
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &114900000000000006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1977153420339851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Color: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+  m_RaycastTarget: 1
+  m_Sprite: {fileID: 21300000, guid: 7e22ec208c5ddf24a88c01667d5532f7, type: 2}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillAmount: 1
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &114900000000000007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1336590748365959}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_RaycastTarget: 0
+  m_text: "Spe"
+  m_fontAsset: {fileID: 11400000, guid: 646cd70087c2ec54b944208a15f7d0f0, type: 2}
+  m_fontSize: 34.0
+  m_fontSizeBase: 34.0
+  m_fontColor: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+--- !u!114 &114900000000000008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1256069497284392}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_RaycastTarget: 0
+  m_text: "Ex"
+  m_fontAsset: {fileID: 11400000, guid: 646cd70087c2ec54b944208a15f7d0f0, type: 2}
+  m_fontSize: 36.0
+  m_fontSizeBase: 36.0
+  m_fontColor: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+--- !u!114 &114900000000000009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1002669891404536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_RaycastTarget: 0
+  m_text: "Force"
+  m_fontAsset: {fileID: 11400000, guid: 646cd70087c2ec54b944208a15f7d0f0, type: 2}
+  m_fontSize: 34.0
+  m_fontSizeBase: 34.0
+  m_fontColor: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512

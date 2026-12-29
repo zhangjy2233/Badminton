@@ -4,27 +4,27 @@ using UnityEngine;
 namespace Badminton.Battle
 {
     /// <summary>
-    /// 1:1 consolidated configuration matching original GameSettings.asset,
+    /// Court, movement and flight settings from GameSettings.asset,
     /// PlayerProperties.asset, ScoreModuleSettings.asset, and MainScene Shuttlecock component.
     /// </summary>
     [CreateAssetMenu(fileName = "BattleConfig", menuName = "Badminton/Battle Config")]
     public class BattleConfig : ScriptableObject
     {
-        [Header("Court Dimensions (Aligned 1:1 to Visual White Court Lines)")]
-        public Vector3 terrainDimensions = new Vector3(5.28f, 0.05f, 6.60f);
-        public Vector3 terrainCenter = new Vector3(0f, 0f, 3.33f);
-        public Vector3 serviceZoneDimensions = new Vector3(2.64f, 0.05f, 4.65f);
-        public Vector3 serviceZoneCenter = new Vector3(1.32f, 0f, 4.30f);
-        public Vector3 terrainSwipeTargetDimensions = new Vector3(5.12f, 0.05f, 6.26f);
-        public Vector3 terrainSwipeTargetCenter = new Vector3(0f, 0f, 3.43f);
+        [Header("Court Dimensions (GameSettings)")]
+        public Vector3 terrainDimensions = new Vector3(5.67f, 0.05f, 6.66f);
+        public Vector3 terrainCenter = new Vector3(0f, 0f, 3.37f);
+        public Vector3 serviceZoneDimensions = new Vector3(2.87f, 0.05f, 4.72f);
+        public Vector3 serviceZoneCenter = new Vector3(1.41f, 0f, 4.34f);
+        public Vector3 terrainSwipeTargetDimensions = new Vector3(5.5f, 0.05f, 6.32f);
+        public Vector3 terrainSwipeTargetCenter = new Vector3(0f, 0f, 3.47f);
         public float shuttleFloorHitWidth = 0.1f;
         public float shuttleFloorHitWidthTolerance = 0.01f;
 
         [Header("Match & Scoring Rules (Exact ScoreModuleSettings & GameSettings)")]
         public int matchPointsToWin = 5;
         public float serveMaxDuration = 10f;
-        public float presentationDelay = 0.6f;
-        public float scoreDuration = 1.6f;
+        public float presentationDelay = 0.2f;
+        public float scoreDuration = 2f;
         public float lookInOutDuration = 0.5f;
 
         [Header("Shuttlecock Aerodynamics (Exact MainScene Shuttlecock)")]
@@ -59,11 +59,7 @@ namespace Badminton.Battle
         public float diagAngleReductionMin = 10f;
         public float diagAngleReductionMax = 35f;
         public float diagsEfficiency = 0.2f;
-        public AnimationCurve diagAngleReductionCurve = new AnimationCurve(
-            new Keyframe(0f, 0f),
-            new Keyframe(0.5f, 0.001f),
-            new Keyframe(1f, 1f)
-        );
+
 
         [Header("Swipe Controls (Exact GameSettings.adminDefaultSettings)")]
         public float swipeSensitivity = 0.75f;
@@ -82,40 +78,34 @@ namespace Badminton.Battle
         public float replaceSpeedTap = 4.0f;
         public float replaceSpeed = 2.0f;
         public float replaceAtDistanceFromNet = 3.5f;
-        public float rotateSpeed = 8.0f;
+        public float rotateSpeed = 5f;
         public float stopDistance = 0.2f;
-        public float goToOffsetSpeed = 5.5f;
+        public float goToOffsetSpeed = 5f;
         public float hitDuration = 0.4f;
         public float smashDuration = 0.4f;
-        public float throwDuration = 0.85f;
+        public float throwDuration = 1.35f;
         public float failShuttleHeight = 0.6f;
         public Vector3 defaultServeOffset = new Vector3(0.6f, 0f, 3.0f);
 
         [Header("Energy System")]
         public float baseEnergy = 100f;
-        public float energyRegenPercentPerSec = 5.5f;
+        public float energyRegenPercentPerSec = 0.2f;
         public float exhaustedEnergyThresholdPercent = 10f;
-        public float exhaustedEnergySlowPercent = 45f;
-        public float energyCostPerSmash = 4f;
+        public float exhaustedEnergySlowPercent = 80f;
+        public float energyCostPerSmash = 3f;
         public float energyCostPerJump = 8f;
         public float energyCostPerHit = 2f;
         public float energyCostMovingPerSec = 3f;
-        public float energyCostReplacePerSec = 1.5f;
+        public float energyCostReplacePerSec = 2f;
 
         [Header("Hit Boundaries (Player Local Space, Facing +Z Toward Net)")]
-        public HitBoundaries[] hitFrontBoundaries = new[]
-        {
-            new HitBoundaries(new Vector3(-0.6f, 0f, 1.5f), new Vector3(0.6f, 2.0f, 3.0f))
-        };
-        public HitBoundaries[] hitFrontMissBoundaries = new[]
-        {
-            new HitBoundaries(new Vector3(-0.6f, 0f, 3.0f), new Vector3(0.6f, 2.0f, 6.0f))
-        };
+        public HitBoundaries[] hitFrontBoundaries = new[] { new HitBoundaries(new Vector3(-0.5f, 0f, 1.5f), new Vector3(0.5f, 2f, 3f)) };
+        public HitBoundaries[] hitFrontMissBoundaries = new[] { new HitBoundaries(new Vector3(-0.5f, 0f, 3f), new Vector3(0.5f, 2f, 6f)) };
         public HitBoundaries hitSmashBoundaries = new HitBoundaries(new Vector3(-1.0f, 2.0f, -1.0f), new Vector3(1.0f, 3.7f, 2.0f));
         public HitBoundaries hitSuperSmashBoundaries = new HitBoundaries(new Vector3(-1.2f, 2.0f, -1.0f), new Vector3(1.2f, 3.6f, 2.0f));
-        public HitBoundaries hitCenterBoundaries = new HitBoundaries(new Vector3(-0.25f, 0f, -1.0f), new Vector3(0.25f, 2.0f, 1.5f));
-        public HitBoundaries hitRightBoundaries = new HitBoundaries(new Vector3(0.25f, 0f, -1.0f), new Vector3(1.45f, 2.0f, 1.5f));
-        public HitBoundaries hitLeftBoundaries = new HitBoundaries(new Vector3(-1.45f, 0f, -1.0f), new Vector3(-0.25f, 2.0f, 1.5f));
+        public HitBoundaries hitCenterBoundaries = new HitBoundaries(new Vector3(-0.2f, 0f, -1f), new Vector3(0.2f, 2f, 1.5f));
+        public HitBoundaries hitRightBoundaries = new HitBoundaries(new Vector3(0.2f, 0f, -1f), new Vector3(1.4f, 2f, 1.5f));
+        public HitBoundaries hitLeftBoundaries = new HitBoundaries(new Vector3(-1.4f, 0f, -1f), new Vector3(-0.2f, 2f, 1.5f));
 
         [Header("Local Animation Hit Offsets (Exact PlayerProperties.asset)")]
         public Vector3 smashHitOffset = new Vector3(0f, 2.72f, 0.3f);
@@ -129,8 +119,71 @@ namespace Badminton.Battle
         public float lobDistanceNearRatio = 1.0f;
         public float dropShotNearEfficiency = 0.8f;
         public float dropShotFarEfficiency = 0.8f;
-        public float outTerrainAmount = 0.45f;
+        public float outTerrainAmount = 0.5f;
         public float precisionScatterRadius = 0.28f;
+
+        [Header("Original movement, energy and input settings")]
+        public float energyCostReplaceManualPerSec = 2f;
+        public float energyCostManualReplace = 2f;
+        public float energyCostBoostMovingSpeed = 10f;
+        public float accelerationDuration = 0.35f;
+        public float accelerationAmount = 0.2f;
+        public float decelerateAtDistanceFromTarget = 1.5f;
+        public float decelerationDuration = 0.4f;
+        public float inertiaMaxDuration = 1.5f;
+        public float slowMovementAtDistance = 0.25f;
+        public float jumpMinHeight = 2f;
+        public float jumpMaxHeight = 3f;
+        public float outTerrainChance = 1f;
+        public bool superOnlyOnSmash = true;
+        public bool superOnFailOnly = true;
+        public bool energyCostDependsOnSpeed = true;
+        public bool tapToMove = true;
+        public bool movingToShuttlecockAuto = true;
+        public float minSwipeTotalSpeedDuration = 0.05f;
+        public float maxSwipeTotalSpeedDuration = 0.4f;
+        public float swipeDurationDetection = 0.2f;
+        public float maxDownSwipeSpeed = 500f;
+        public float minSwipeDist = 0.01f;
+        public float maxSwipeDist = 2f;
+        public float minSwipeSpeed = 0.5f;
+        public float maxSwipeSpeed = 1000f;
+        public bool enablePrecision = false;
+        public float tapToMoveServeZoneReducer = 0.9f;
+        public float tapToMoveTerrainWidthMultiplier = 1f;
+        public float minDecelerationTime = 0.3f;
+        public float maxDecelerationTime = 0.6f;
+        public float shortNearServeAngleReduction = 40f;
+        public float shortFarServeAngleReduction = 10f;
+        public float realSpeedMin = 5f;
+        public float realSpeedMax = 20f;
+        public float shootDelayMs = 50f;
+        public Vector3 handOffset = new Vector3(0.149f, 0.2547f, -0.0146f);
+        public AnimationCurve diagAngleReductionCurve = new AnimationCurve(
+            new Keyframe(0f, 0f, 0f, 0f),
+            new Keyframe(0.5006567f, 0.0006785f, -0.0202614f, 0.0612935f),
+            new Keyframe(1f, 1f, -0f, -0f));
+        public AnimationCurve energyRegenCurve = new AnimationCurve(
+            new Keyframe(0f, 0f, 2f, 2f),
+            new Keyframe(1f, 1f, 0f, 0f));
+        public AnimationCurve outTerrainWidthProgression = new AnimationCurve(
+            new Keyframe(0f, 0f, 0f, 0f),
+            new Keyframe(0.8086571f, 0.3069275f, 1.349f, 1.349f),
+            new Keyframe(1f, 1f, 5.8867979f, 5.8867979f));
+        public AnimationCurve shortServeAngleReductionEasing = new AnimationCurve(
+            new Keyframe(0f, 1.0021973f, 0f, 0f),
+            new Keyframe(0.2255087f, 0.9997895f, -0.0061096f, -0.0061096f),
+            new Keyframe(0.6004924f, -0.000485f, -0.0148572f, -0.0148572f),
+            new Keyframe(0.9999907f, 0.0018127f, 0.046684f, 0.046684f));
+        public AnimationCurve playerAcceleration = new AnimationCurve(
+            new Keyframe(-2.29e-05f, 1f, 0.024219f, 0.024219f),
+            new Keyframe(1.0000229f, 0f, -2.6779058f, -2.6779058f));
+        public AnimationCurve playerDeceleration = new AnimationCurve(
+            new Keyframe(0.0019455f, 1f, -1.5771587f, -1.5771587f),
+            new Keyframe(1f, 0.4910927f, -1.53e-05f, -1.53e-05f));
+        public AnimationCurve lobProgression = new AnimationCurve(
+            new Keyframe(0f, -0.002533f, 0.753189f, 0.753189f),
+            new Keyframe(0.9999924f, 0.7506503f, 0.753189f, 0.753189f));
 
         /// <summary>
         /// Half-court bounds for PlayerOne (z < 0) or PlayerTwo (z > 0).

@@ -5,9 +5,9 @@ namespace Badminton.Battle
 {
     public enum StageKind
     {
-        QuickMatch = 0,     // 3-point fast 1v1
-        GoldenShuttle = 1,  // 3-point 1v1 with 1 Golden Shuttlecock event round (normal +1 pt & bonus gold)
-        EliteChallenge = 2, // 3-point high-coin pre-boss match
+        QuickMatch = 0,     // 5-point 1v1
+        GoldenShuttle = 1,  // 5-point 1v1 with 1 Golden Shuttlecock event round (normal +1 pt & bonus gold)
+        EliteChallenge = 2, // 5-point high-coin pre-boss match
         BossFight = 3       // 5-point chapter finale Boss with visible Gadgets & title
     }
 
@@ -23,7 +23,7 @@ namespace Badminton.Battle
         public string stageTitle;
         public string opponentName;
         public int arenaIndex;          // 0=New York, 1=Sydney, 2=Tokyo (auto-scales when P2 adds 7 more arenas)
-        public int pointsToWin;         // 3 for normal, 5 for Boss
+        public int pointsToWin;         // ScoreModuleSettings.matchPointAmountDefault
         public int winCoins;
 
         public BotTier botTier;
@@ -36,7 +36,7 @@ namespace Badminton.Battle
 
     /// <summary>
     /// Data-driven infinite stage progression generator (5 stages per chapter):
-    /// - Stage 1-2: 3-point fast match
+    /// - Stage 1-2: 5-point match
     /// - Stage 3:   Golden Shuttlecock match (1 Golden Shuttle per match from Rally 2+ / Match Point fallback; normal +1 pt & scaled bonus gold!)
     /// - Stage 4:   High-reward pre-boss warm-up
     /// - Stage 5:   5-point Chapter Boss Fight (original BossFight style: legendary skin + visible Gadgets!)
@@ -112,9 +112,9 @@ namespace Badminton.Battle
             {
                 arenaIdx = (chapter - 1) % arenaCount;
             }
-            int pointsToWin = isBoss ? 5 : 3;
+            int pointsToWin = 5;
 
-            // Smooth hand-tuned progression from Stage 1 (bot_0 Lv.0) -> Stage 50+ (bot_12 Lv.25)
+            // Offline matchmaking rating estimate from Stage 1 (bot_0 Lv.0) -> Stage 50+ (bot_12 Lv.25)
             BotTier botTier = ComputeBotTier(stageNumber, isBoss);
             int botStatLv = ComputeBotStatLevel(stageNumber, isBoss);
 
@@ -151,19 +151,7 @@ namespace Badminton.Battle
                 oppSkin = normalSkins[(stageNumber - 1) % normalSkins.Length];
                 oppName = NormalOpponentNames[(stageNumber - 1) % NormalOpponentNames.Length];
 
-                // From Chapter 3+ (Stage 11+), non-boss opponents occasionally carry 1 visible gadget for variety
-                if (stageNumber >= 11 && slot == 4)
-                {
-                    string[] eliteShoes = { "shoes_rookie", "shoes_flex", "shoes_oceanic", "shoes_flame" };
-                    string[] eliteStrings = { "strings_rookie", "strings_training", "strings_wise", "strings_abyss" };
-                    botGadgets = new GadgetLoadout
-                    {
-                        shoesId = eliteShoes[(chapter) % eliteShoes.Length],
-                        stringsId = stageNumber >= 20 ? eliteStrings[(chapter) % eliteStrings.Length] : "",
-                        drinkId = "",
-                        level = Mathf.Clamp(2 + chapter, 3, 11)
-                    };
-                }
+                // Normal opponents roll their equipment once when the match begins.
             }
 
             string kindSuffix = kind == StageKind.BossFight
@@ -195,11 +183,9 @@ namespace Badminton.Battle
 
         private static BotTier ComputeBotTier(int stage, bool isBoss)
         {
-            if (stage == 1) return BotTier.Bot_0;
-            if (stage == 2) return BotTier.Bot_1;
-            if (stage <= 4) return BotTier.Bot_2;
-            if (stage == 5) return BotTier.Bot_3;
-            if (stage <= 7) return BotTier.Bot_3;
+            // MatchMakingModuleSettings.forceFirstBots
+            if (stage <= 5) return (BotTier)Mathf.Clamp(stage-1,0,4);
+            if (stage <= 7) return BotTier.Bot_4;
             if (stage <= 9) return BotTier.Bot_4;
             if (stage == 10) return BotTier.Bot_5;
             if (stage <= 13) return BotTier.Bot_5;

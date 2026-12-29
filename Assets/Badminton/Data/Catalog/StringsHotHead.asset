@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 638848212, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Script: {fileID: 11500000, guid: e120ab332f3548bfa12282c0b5fced2a, type: 3}
   m_Name: StringsHotHead
   m_EditorClassIdentifier:
   serializationData:
@@ -42,3 +42,5 @@ MonoBehaviour:
   availabilityIndex: 1
   lockInStoreIfNotOwned: 0
   lockReason:
+  sourceType: StringsGadgetProduct
+  payload: "{\"m_GameObject\":null,\"m_Enabled\":1,\"m_Script\":\"StringsGadgetProduct\",\"m_Name\":\"StringsHotHead\",\"serializationData\":{\"SerializedFormat\":0,\"SerializedBytes\":[],\"ReferencedUnityObjects\":[],\"SerializedBytesString\":\"\",\"Prefab\":null,\"PrefabModificationsReferencedUnityObjects\":[],\"PrefabModifications\":[],\"SerializationNodes\":[]},\"enable\":1,\"consumable\":1,\"image\":\"Cordage Hothead ico\",\"imageAlt\":null,\"id\":\"strings_hothead\",\"productName\":\"strings_hothead_title\",\"productType\":\"Strings\",\"info\":\"hothead_strings_info\",\"icon2D\":\"Mini card Cordage_hothead\",\"renderPrefab\":\"Card_cordage_HotHead\",\"effectTitle\":\"gadget_effect_bonus\",\"gadgetEffectDescription\":\"hothead_strings_info_effect\",\"gadgetCategory\":2,\"rarity\":2,\"gadgetTags\":[\"Tradeoff\",\"PowerEx\"],\"defaultOwned\":0,\"availabilityIndex\":1,\"lockInStoreIfNotOwned\":0,\"lockReason\":\"\"}"

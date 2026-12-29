@@ -781,19 +781,8 @@ namespace Badminton.Editor
             // 6. Audio Manager wired to real extracted .ogg clips
             GameObject audioGo = new GameObject("BattleAudioManager");
             BattleAudioManager audioMgr = audioGo.AddComponent<BattleAudioManager>();
-            audioMgr.bgmClip = LoadAudio("Audio/BGM/Main Theme Loop.ogg");
-            audioMgr.hitClip = LoadAudio("Audio/SFX/hit_1.ogg");
-            audioMgr.hitAltClip = LoadAudio("Audio/SFX/Hit_3_Badminton_Sound.ogg");
-            audioMgr.smashClip = LoadAudio("Audio/SFX/smash_hit_1.ogg");
-            audioMgr.dropShotClip = LoadAudio("Audio/SFX/Dropshot_2_Badminton_Sound.ogg");
-            audioMgr.whooshClip = LoadAudio("Audio/SFX/PSE_ATHM_FX_One_Shot_Badminton_Racket_Whoosh_04.ogg");
-            audioMgr.ballDropClip = LoadAudio("Audio/SFX/PSE_ATHM_FX_One_Shot_Badminton_Ball_Drop.ogg");
-            audioMgr.introBannerClip = LoadAudio("Audio/SFX/SFX_UI_IntroBanner.ogg");
-            audioMgr.scoreBannerClip = LoadAudio("Audio/SFX/SFX_UI_ScoreBanner.ogg");
-            audioMgr.matchPointClip = LoadAudio("Audio/SFX/SFX_UI_MatchPointBanner.ogg");
-            audioMgr.victoryClip = LoadAudio("Audio/SFX/SFX_UI_Victory.ogg");
-            audioMgr.defeatClip = LoadAudio("Audio/SFX/SFX_UI_Defeat.ogg");
-            audioMgr.uiClickClip = LoadAudio("Audio/SFX/SFX_UI_Click.ogg");
+            BadmintonAudioBuild.Refresh();
+            audioMgr.bank = Resources.Load<GameAudioBank>("GameAudioBank");
 
             // 7. MatchController & SwipeInputController
             GameObject controllerGo = new GameObject("BattleMatchSystem");

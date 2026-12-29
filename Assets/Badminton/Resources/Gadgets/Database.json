@@ -1,0 +1,3503 @@
+{
+  "unlock": 3,
+  "multipliers": [
+    1,
+    1,
+    1,
+    1,
+    1.2,
+    1.2,
+    1.5,
+    1.5,
+    2,
+    2
+  ],
+  "bags": [
+    {
+      "weight": 0.58,
+      "drops": [
+        {
+          "tier": 0,
+          "chance": 0.16,
+          "amount": 24,
+          "fresh": true,
+          "primary": true
+        },
+        {
+          "tier": 2,
+          "chance": 0.04,
+          "amount": 8,
+          "fresh": true,
+          "primary": true
+        },
+        {
+          "tier": 3,
+          "chance": 0.01,
+          "amount": 2,
+          "fresh": true,
+          "primary": true
+        },
+        {
+          "tier": 4,
+          "chance": 0.0005,
+          "amount": 1,
+          "fresh": true,
+          "primary": true
+        },
+        {
+          "tier": 0,
+          "chance": 0.8595,
+          "amount": 24,
+          "fresh": false,
+          "primary": true
+        },
+        {
+          "tier": 2,
+          "chance": 0.07,
+          "amount": 8,
+          "fresh": false,
+          "primary": true
+        },
+        {
+          "tier": 0,
+          "chance": 0.25,
+          "amount": 36,
+          "fresh": false,
+          "primary": false
+        },
+        {
+          "tier": 2,
+          "chance": 0.15,
+          "amount": 4,
+          "fresh": false,
+          "primary": false
+        },
+        {
+          "tier": 2,
+          "chance": 0.03,
+          "amount": 12,
+          "fresh": false,
+          "primary": false
+        },
+        {
+          "tier": 3,
+          "chance": 0.01,
+          "amount": 4,
+          "fresh": false,
+          "primary": false
+        },
+        {
+          "tier": 4,
+          "chance": 0.001,
+          "amount": 1,
+          "fresh": false,
+          "primary": false
+        }
+      ],
+      "type": 0,
+      "coins": 150
+    },
+    {
+      "weight": 0.32,
+      "drops": [
+        {
+          "tier": 0,
+          "chance": 0.25,
+          "amount": 36,
+          "fresh": true,
+          "primary": true
+        },
+        {
+          "tier": 2,
+          "chance": 0.08,
+          "amount": 16,
+          "fresh": true,
+          "primary": true
+        },
+        {
+          "tier": 3,
+          "chance": 0.02,
+          "amount": 4,
+          "fresh": true,
+          "primary": true
+        },
+        {
+          "tier": 4,
+          "chance": 0.001,
+          "amount": 1,
+          "fresh": true,
+          "primary": true
+        },
+        {
+          "tier": 2,
+          "chance": 0.649,
+          "amount": 12,
+          "fresh": false,
+          "primary": true
+        },
+        {
+          "tier": 0,
+          "chance": 1.0,
+          "amount": 24,
+          "fresh": false,
+          "primary": false
+        },
+        {
+          "tier": 2,
+          "chance": 0.9,
+          "amount": 8,
+          "fresh": false,
+          "primary": false
+        },
+        {
+          "tier": 3,
+          "chance": 0.12,
+          "amount": 2,
+          "fresh": false,
+          "primary": false
+        },
+        {
+          "tier": 0,
+          "chance": 0.06,
+          "amount": 48,
+          "fresh": false,
+          "primary": false
+        },
+        {
+          "tier": 2,
+          "chance": 0.04,
+          "amount": 24,
+          "fresh": false,
+          "primary": false
+        },
+        {
+          "tier": 3,
+          "chance": 0.02,
+          "amount": 4,
+          "fresh": false,
+          "primary": false
+        },
+        {
+          "tier": 4,
+          "chance": 0.005,
+          "amount": 1,
+          "fresh": false,
+          "primary": false
+        }
+      ],
+      "type": 1,
+      "coins": 450
+    },
+    {
+      "weight": 0.08,
+      "drops": [
+        {
+          "tier": 2,
+          "chance": 0.18,
+          "amount": 32,
+          "fresh": true,
+          "primary": true
+        },
+        {
+          "tier": 3,
+          "chance": 0.083,
+          "amount": 10,
+          "fresh": true,
+          "primary": true
+        },
+        {
+          "tier": 4,
+          "chance": 0.002,
+          "amount": 2,
+          "fresh": true,
+          "primary": true
+        },
+        {
+          "tier": 3,
+          "chance": 0.738,
+          "amount": 8,
+          "fresh": false,
+          "primary": true
+        },
+        {
+          "tier": 0,
+          "chance": 1.0,
+          "amount": 48,
+          "fresh": false,
+          "primary": false
+        },
+        {
+          "tier": 2,
+          "chance": 1.0,
+          "amount": 16,
+          "fresh": false,
+          "primary": false
+        },
+        {
+          "tier": 3,
+          "chance": 1.0,
+          "amount": 6,
+          "fresh": false,
+          "primary": false
+        },
+        {
+          "tier": 4,
+          "chance": 0.06,
+          "amount": 2,
+          "fresh": false,
+          "primary": false
+        },
+        {
+          "tier": 0,
+          "chance": 0.12,
+          "amount": 72,
+          "fresh": false,
+          "primary": false
+        },
+        {
+          "tier": 2,
+          "chance": 0.06,
+          "amount": 32,
+          "fresh": false,
+          "primary": false
+        },
+        {
+          "tier": 3,
+          "chance": 0.04,
+          "amount": 12,
+          "fresh": false,
+          "primary": false
+        },
+        {
+          "tier": 4,
+          "chance": 0.01,
+          "amount": 2,
+          "fresh": false,
+          "primary": false
+        }
+      ],
+      "type": 2,
+      "coins": 1800
+    },
+    {
+      "weight": 0.02,
+      "drops": [
+        {
+          "tier": 2,
+          "chance": 0.24,
+          "amount": 64,
+          "fresh": true,
+          "primary": true
+        },
+        {
+          "tier": 3,
+          "chance": 0.24,
+          "amount": 16,
+          "fresh": true,
+          "primary": true
+        },
+        {
+          "tier": 4,
+          "chance": 0.1,
+          "amount": 4,
+          "fresh": true,
+          "primary": true
+        },
+        {
+          "tier": 3,
+          "chance": 0.3,
+          "amount": 16,
+          "fresh": false,
+          "primary": true
+        },
+        {
+          "tier": 4,
+          "chance": 0.12,
+          "amount": 3,
+          "fresh": false,
+          "primary": true
+        },
+        {
+          "tier": 0,
+          "chance": 1.0,
+          "amount": 144,
+          "fresh": false,
+          "primary": false
+        },
+        {
+          "tier": 2,
+          "chance": 1.0,
+          "amount": 32,
+          "fresh": false,
+          "primary": false
+        },
+        {
+          "tier": 3,
+          "chance": 1.0,
+          "amount": 18,
+          "fresh": false,
+          "primary": false
+        },
+        {
+          "tier": 4,
+          "chance": 1.0,
+          "amount": 2,
+          "fresh": false,
+          "primary": false
+        },
+        {
+          "tier": 0,
+          "chance": 0.12,
+          "amount": 216,
+          "fresh": false,
+          "primary": false
+        },
+        {
+          "tier": 2,
+          "chance": 0.12,
+          "amount": 48,
+          "fresh": false,
+          "primary": false
+        },
+        {
+          "tier": 3,
+          "chance": 0.06,
+          "amount": 24,
+          "fresh": false,
+          "primary": false
+        },
+        {
+          "tier": 4,
+          "chance": 0.03,
+          "amount": 6,
+          "fresh": false,
+          "primary": false
+        }
+      ],
+      "type": 3,
+      "coins": 6000
+    }
+  ],
+  "items": [
+    {
+      "id": "drink_bear",
+      "tier": 3,
+      "start": 5,
+      "index": 3,
+      "title": "drink_bear_title",
+      "card": "Card Bearminton",
+      "mini": "Mini card drink_Bearminton",
+      "curves": [
+        {
+          "key": "endurance",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -4.5,
+            -5.0,
+            -5.5,
+            -6.0,
+            -6.5,
+            -7.0,
+            -8.0,
+            -9.0,
+            -11.0
+          ]
+        }
+      ],
+      "source": "DrinkBearmintonGadget"
+    },
+    {
+      "id": "drink_clover",
+      "tier": 2,
+      "start": 3,
+      "index": 2,
+      "title": "drink_clover_title",
+      "card": "Card Clover shot",
+      "mini": "Mini card drink_Clover",
+      "curves": [
+        {
+          "key": "coins_bonus",
+          "values": [
+            0.0,
+            0.0,
+            4.0,
+            6.0,
+            8.0,
+            10.0,
+            12.0,
+            14.0,
+            16.0,
+            18.0,
+            20.0,
+            22.0,
+            25.0
+          ]
+        }
+      ],
+      "source": "DrinkCloverShotGadget"
+    },
+    {
+      "id": "drink_coffee",
+      "tier": 0,
+      "start": 1,
+      "index": 0,
+      "title": "drink_coffee_title",
+      "card": "Card Smash Coffee",
+      "mini": "Mini card drink_coffee",
+      "curves": [
+        {
+          "key": "duration",
+          "values": [
+            8.0,
+            9.0,
+            10.0,
+            11.0,
+            12.0,
+            13.0,
+            14.0,
+            15.0,
+            16.0,
+            17.0,
+            18.0,
+            19.0,
+            20.0
+          ]
+        },
+        {
+          "key": "all_stats",
+          "values": [
+            3.0,
+            3.25,
+            3.5,
+            3.75,
+            4.0,
+            4.25,
+            4.5,
+            4.75,
+            5.0,
+            5.25,
+            5.5,
+            5.75,
+            6.0
+          ]
+        }
+      ],
+      "source": "DrinkCoffeeGadget"
+    },
+    {
+      "id": "drink_cosmopolitan",
+      "tier": 3,
+      "start": 5,
+      "index": 5,
+      "title": "drink_cosmopolitan_title",
+      "card": "Card Smasopolitan",
+      "mini": "Mini card drink_Smashomopolitan",
+      "curves": [
+        {
+          "key": "all_stats",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0,
+            1.25,
+            1.5,
+            1.75,
+            2.0,
+            2.5
+          ]
+        },
+        {
+          "key": "sabotage_multiplier",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.225,
+            0.25,
+            0.275,
+            0.3,
+            0.325,
+            0.35,
+            0.4,
+            0.5
+          ]
+        }
+      ],
+      "source": "DrinkCosmopolitanGadget"
+    },
+    {
+      "id": "drink_soda",
+      "tier": 3,
+      "start": 5,
+      "index": 0,
+      "title": "drink_soda_title",
+      "card": "Card Hothead soda",
+      "mini": "Mini card drink_soda",
+      "curves": [
+        {
+          "key": "agility_malus",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -5.0,
+            -5.0,
+            -5.0,
+            -5.0,
+            -5.0,
+            -5.0,
+            -5.0,
+            -5.0,
+            -5.0
+          ]
+        },
+        {
+          "key": "power_malus",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -5.0,
+            -5.0,
+            -5.0,
+            -5.0,
+            -5.0,
+            -5.0,
+            -5.0,
+            -5.0,
+            -5.0
+          ]
+        },
+        {
+          "key": "agility_bonus",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            2.1,
+            2.2,
+            2.3,
+            2.4,
+            2.5,
+            2.6,
+            2.8,
+            3.0
+          ]
+        },
+        {
+          "key": "power_bonus",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            2.1,
+            2.2,
+            2.3,
+            2.4,
+            2.5,
+            2.6,
+            2.8,
+            3.0
+          ]
+        },
+        {
+          "key": "max_cumulative",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0
+          ]
+        }
+      ],
+      "source": "DrinkHotheadSodaGadget"
+    },
+    {
+      "id": "drink_juicy",
+      "tier": 0,
+      "start": 1,
+      "index": 1,
+      "title": "drink_juicy_title",
+      "card": "Card Juicy power",
+      "mini": "Mini card drink_Juicy_power",
+      "curves": [
+        {
+          "key": "jump_duration",
+          "values": [
+            -0.2,
+            -0.22,
+            -0.24,
+            -0.26,
+            -0.28,
+            -0.3,
+            -0.32,
+            -0.34,
+            -0.36,
+            -0.38,
+            -0.4,
+            -0.42,
+            -0.44
+          ]
+        }
+      ],
+      "source": "DrinkJuicyPowerGadget"
+    },
+    {
+      "id": "drink_smoothie",
+      "tier": 4,
+      "start": 8,
+      "index": 0,
+      "title": "drink_smoothie_title",
+      "card": "Card King smoothie",
+      "mini": "Mini card drink_King smoothie",
+      "curves": [
+        {
+          "key": "all_stats",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            3.0,
+            3.25,
+            3.5,
+            4.0,
+            4.5,
+            5.0
+          ]
+        },
+        {
+          "key": "sabotage_duration",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            15.0,
+            17.0,
+            19.0,
+            21.0,
+            23.0,
+            25.0
+          ]
+        },
+        {
+          "key": "sabotage_amount",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -4.0,
+            -4.0,
+            -5.0,
+            -6.0,
+            -7.0,
+            -9.0
+          ]
+        }
+      ],
+      "source": "DrinkKingSmoothieGadget"
+    },
+    {
+      "id": "drink_love",
+      "tier": 3,
+      "start": 5,
+      "index": 2,
+      "title": "drink_love_title",
+      "card": "Card Love potion n9",
+      "mini": "Mini card drink_Love potion",
+      "curves": [
+        {
+          "key": "power_malus",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -4.0,
+            -4.5,
+            -5.0,
+            -5.5,
+            -6.0,
+            -6.5,
+            -7.0,
+            -8.0,
+            -9.0
+          ]
+        }
+      ],
+      "source": "DrinkLovePotionGadget"
+    },
+    {
+      "id": "drink_milk",
+      "tier": 2,
+      "start": 3,
+      "index": 0,
+      "title": "drink_milk_title",
+      "card": "Card Milky Drive",
+      "mini": "Mini card drink_Milky Drive",
+      "curves": [
+        {
+          "key": "amount_of_points",
+          "values": [
+            0.0,
+            0.0,
+            1.0,
+            2.0,
+            2.0,
+            3.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0,
+            9.0
+          ]
+        }
+      ],
+      "source": "DrinkMilkGadget"
+    },
+    {
+      "id": "drink_poison",
+      "tier": 4,
+      "start": 8,
+      "index": 5,
+      "title": "drink_poison_title",
+      "card": "Card Kill shot",
+      "mini": "Mini card drink_Kill Shot",
+      "curves": [
+        {
+          "key": "amount_of_points",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0
+          ]
+        },
+        {
+          "key": "technique",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.0,
+            5.25,
+            5.5,
+            6.0,
+            6.5,
+            7.0
+          ],
+          "unbound": true
+        }
+      ],
+      "source": "DrinkPoisonGadget"
+    },
+    {
+      "id": "drink_uncle",
+      "tier": 2,
+      "start": 3,
+      "index": 1,
+      "title": "drink_uncle_title",
+      "card": "Card Uncle's Brew",
+      "mini": "Mini card drink_uncle",
+      "curves": [
+        {
+          "key": "bonus",
+          "values": [
+            0.0,
+            0.0,
+            5.0,
+            5.25,
+            5.5,
+            5.75,
+            6.0,
+            6.5,
+            7.0,
+            7.5,
+            8.0,
+            9.0,
+            10.0
+          ]
+        },
+        {
+          "key": "malus",
+          "values": [
+            0.0,
+            0.0,
+            -5.0,
+            -5.25,
+            -5.5,
+            -5.75,
+            -6.0,
+            -6.5,
+            -7.0,
+            -7.5,
+            -8.0,
+            -9.0,
+            -10.0
+          ]
+        },
+        {
+          "key": "bonus_chances",
+          "values": [
+            0.0,
+            0.0,
+            75.0,
+            75.0,
+            75.0,
+            75.0,
+            75.0,
+            75.0,
+            75.0,
+            75.0,
+            75.0,
+            75.0,
+            75.0
+          ]
+        },
+        {
+          "key": "malus_chances",
+          "values": [
+            0.0,
+            0.0,
+            25.0,
+            25.0,
+            25.0,
+            25.0,
+            25.0,
+            25.0,
+            25.0,
+            25.0,
+            25.0,
+            25.0,
+            25.0
+          ]
+        }
+      ],
+      "source": "DrinkUncleBrewGadget"
+    },
+    {
+      "id": "shoes_acrobat",
+      "tier": 2,
+      "start": 3,
+      "index": 0,
+      "title": "shoes_acrobat_title",
+      "card": "Card Shoes Acrobatic",
+      "mini": "Mini card Shoes_acrobatic",
+      "curves": [
+        {
+          "key": "endurance",
+          "values": [
+            0.0,
+            0.0,
+            3.0,
+            3.3,
+            3.6,
+            3.9,
+            4.2,
+            4.5,
+            4.8,
+            5.1,
+            5.4,
+            5.7,
+            6.0
+          ]
+        },
+        {
+          "key": "agility",
+          "values": [
+            0.0,
+            0.0,
+            1.0,
+            1.15,
+            1.3,
+            1.45,
+            1.6,
+            1.75,
+            1.9,
+            2.05,
+            2.2,
+            2.35,
+            2.5
+          ]
+        },
+        {
+          "key": "max_cumulative",
+          "values": [
+            0.0,
+            0.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            5.0
+          ]
+        }
+      ],
+      "source": "ShoesAcrobatGadget"
+    },
+    {
+      "id": "shoes_cosmic",
+      "tier": 3,
+      "start": 5,
+      "index": 2,
+      "title": "shoes_cosmic_title",
+      "card": "Card Shoes Cosmic",
+      "mini": "Mini card Shoes_cosmic",
+      "curves": [
+        {
+          "key": "technique",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.25,
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5,
+            4.0,
+            5.0
+          ]
+        },
+        {
+          "key": "agility",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.0,
+            5.25,
+            5.5,
+            5.75,
+            6.0,
+            6.25,
+            6.5,
+            6.75,
+            7.0
+          ]
+        },
+        {
+          "key": "endurance",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.0,
+            5.25,
+            5.5,
+            5.75,
+            6.0,
+            6.25,
+            6.5,
+            6.75,
+            7.0
+          ]
+        },
+        {
+          "key": "max_cumulative",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            4.0
+          ]
+        }
+      ],
+      "source": "ShoesCosmicGadget"
+    },
+    {
+      "id": "shoes_flame",
+      "tier": 3,
+      "start": 5,
+      "index": 3,
+      "title": "shoes_flame_title",
+      "card": "Card Shoes Flamboyant",
+      "mini": "Mini card Shoes_flamboyant",
+      "curves": [
+        {
+          "key": "agility",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            6.0,
+            6.5,
+            7.0,
+            7.5,
+            8.0,
+            8.5,
+            9.0,
+            10.0,
+            11.0
+          ]
+        },
+        {
+          "key": "endurance_malus",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -6.0,
+            -5.75,
+            -5.5,
+            -5.25,
+            -5.0,
+            -4.75,
+            -4.5,
+            -4.25,
+            -4.0
+          ]
+        }
+      ],
+      "source": "ShoesFlameGadget"
+    },
+    {
+      "id": "shoes_flex",
+      "tier": 2,
+      "start": 3,
+      "index": 2,
+      "title": "shoes_flex_title",
+      "card": "Card Shoes Black Flex",
+      "mini": "Mini card Shoes_Blackflex",
+      "curves": [
+        {
+          "key": "agility",
+          "values": [
+            0.0,
+            0.0,
+            2.0,
+            2.25,
+            2.5,
+            3.0,
+            3.5,
+            4.0,
+            4.5,
+            5.0,
+            5.5,
+            6.0,
+            7.0
+          ]
+        },
+        {
+          "key": "endurance",
+          "values": [
+            0.0,
+            0.0,
+            2.0,
+            2.25,
+            2.5,
+            3.0,
+            3.5,
+            4.0,
+            4.5,
+            5.0,
+            5.5,
+            6.0,
+            7.0
+          ]
+        }
+      ],
+      "source": "ShoesFlexGadget"
+    },
+    {
+      "id": "shoes_high_heels",
+      "tier": 3,
+      "start": 5,
+      "index": 4,
+      "title": "shoes_high_heels_title",
+      "card": "Card Shoes High Heels",
+      "mini": "Mini card Shoes_high_heels",
+      "curves": [
+        {
+          "key": "agility_malus",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -2.0,
+            -2.25,
+            -2.5,
+            -3.0,
+            -3.5,
+            -4.0,
+            -4.5,
+            -5.0,
+            -6.0
+          ]
+        },
+        {
+          "key": "technique_malus",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -2.0,
+            -2.25,
+            -2.5,
+            -3.0,
+            -3.5,
+            -4.0,
+            -4.5,
+            -5.0,
+            -6.0
+          ]
+        }
+      ],
+      "source": "ShoesHighHeelsGadget"
+    },
+    {
+      "id": "shoes_king",
+      "tier": 3,
+      "start": 5,
+      "index": 0,
+      "title": "shoes_king_title",
+      "card": "Card Shoes King Slippers",
+      "mini": "Mini card Shoes_King Slippers",
+      "curves": [
+        {
+          "key": "agility",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.5,
+            1.75,
+            2.0,
+            2.25,
+            2.5,
+            2.75,
+            3.0,
+            3.5,
+            4.0
+          ]
+        },
+        {
+          "key": "endurance",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.5,
+            1.75,
+            2.0,
+            2.25,
+            2.5,
+            2.75,
+            3.0,
+            3.5,
+            4.0
+          ]
+        },
+        {
+          "key": "power",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.5,
+            1.75,
+            2.0,
+            2.25,
+            2.5,
+            2.75,
+            3.0,
+            3.5,
+            4.0
+          ]
+        },
+        {
+          "key": "technique",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.5,
+            1.75,
+            2.0,
+            2.25,
+            2.5,
+            2.75,
+            3.0,
+            3.5,
+            4.0
+          ]
+        }
+      ],
+      "source": "ShoesKingGadget"
+    },
+    {
+      "id": "shoes_messenger",
+      "tier": 2,
+      "start": 3,
+      "index": 1,
+      "title": "shoes_messenger_title",
+      "card": "Card Shoes Messenger",
+      "mini": "Mini card Shoes_messenger",
+      "curves": [
+        {
+          "key": "amount_of_points",
+          "values": [
+            0.0,
+            0.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            5.0
+          ]
+        },
+        {
+          "key": "agility",
+          "values": [
+            0.0,
+            0.0,
+            4.0,
+            4.5,
+            5.0,
+            5.5,
+            6.0,
+            6.0,
+            6.5,
+            7.0,
+            7.5,
+            8.0,
+            8.0
+          ]
+        }
+      ],
+      "source": "ShoesMessengerGadget"
+    },
+    {
+      "id": "shoes_oceanic",
+      "tier": 3,
+      "start": 5,
+      "index": 3,
+      "title": "shoes_oceanic_title",
+      "card": "Card Shoes Oceanic",
+      "mini": "Mini card Shoes_oceanic",
+      "curves": [
+        {
+          "key": "power",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            4.0,
+            4.25,
+            4.5,
+            4.75,
+            5.0,
+            5.5,
+            6.0,
+            6.5,
+            7.0
+          ]
+        },
+        {
+          "key": "agility",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            6.0,
+            6.25,
+            6.5,
+            6.75,
+            7.0,
+            7.5,
+            8.0,
+            8.5,
+            9.0
+          ]
+        },
+        {
+          "key": "threshold",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.25,
+            0.28,
+            0.3,
+            0.33,
+            0.35,
+            0.38,
+            0.4,
+            0.43,
+            0.45
+          ]
+        }
+      ],
+      "source": "ShoesOceanicGadget"
+    },
+    {
+      "id": "shoes_rollers",
+      "tier": 4,
+      "start": 8,
+      "index": 3,
+      "title": "shoes_rollers_title",
+      "card": "Card Shoes Rollers",
+      "mini": "Mini card Shoes_rollers",
+      "curves": [
+        {
+          "key": "endurance",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            8.0,
+            8.5,
+            9.0,
+            9.5,
+            10.0,
+            12.0
+          ]
+        },
+        {
+          "key": "energy_reduction",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "source": "ShoesRollersGadget"
+    },
+    {
+      "id": "shoes_rookie",
+      "tier": 0,
+      "start": 1,
+      "index": 1,
+      "title": "shoes_rookie_title",
+      "card": "Card Shoes Rookie",
+      "mini": "Mini card Shoes_rookie",
+      "curves": [
+        {
+          "key": "agility_speed",
+          "values": [
+            0.1,
+            0.12,
+            0.14,
+            0.16,
+            0.18,
+            0.2,
+            0.22,
+            0.24,
+            0.26,
+            0.28,
+            0.3,
+            0.32,
+            0.34
+          ]
+        }
+      ],
+      "source": "ShoesRookieGadget"
+    },
+    {
+      "id": "shoes_tahtan",
+      "tier": 4,
+      "start": 8,
+      "index": 0,
+      "title": "shoes_tahtan_title",
+      "card": "Card Shoes Tah-Tan",
+      "mini": "Mini card Shoes_tahtan",
+      "curves": [
+        {
+          "key": "endurance",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.0,
+            5.5,
+            6.0,
+            7.0,
+            8.0,
+            9.0
+          ]
+        },
+        {
+          "key": "agility",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.0,
+            5.5,
+            6.0,
+            7.0,
+            8.0,
+            9.0
+          ]
+        },
+        {
+          "key": "malus_proba",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.5,
+            0.6,
+            0.6,
+            0.65,
+            0.7,
+            0.8
+          ]
+        },
+        {
+          "key": "power",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.5,
+            -1.75,
+            -2.0,
+            -2.25,
+            -2.5,
+            -2.5
+          ]
+        },
+        {
+          "key": "max_cumulative",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            3.0,
+            4.0,
+            4.0,
+            5.0,
+            5.0,
+            6.0
+          ]
+        }
+      ],
+      "source": "ShoesTahTanGadget"
+    },
+    {
+      "id": "shoes_training",
+      "tier": 0,
+      "start": 1,
+      "index": 0,
+      "title": "shoes_training_title",
+      "card": "Card Shoes Training",
+      "mini": "Mini card Shoes_training",
+      "curves": [
+        {
+          "key": "endurance",
+          "values": [
+            1.0,
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5,
+            4.0,
+            4.5,
+            5.0,
+            5.5,
+            6.0,
+            7.0,
+            8.0
+          ]
+        }
+      ],
+      "source": "ShoesTrainingGadget"
+    },
+    {
+      "id": "strings_abyss",
+      "tier": 3,
+      "start": 5,
+      "index": 1,
+      "title": "strings_abyss_title",
+      "card": "Card_cordage_Abyss",
+      "mini": "Mini card Cordage_Abyss",
+      "curves": [
+        {
+          "key": "power",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.0,
+            5.25,
+            5.5,
+            5.75,
+            6.0,
+            6.5,
+            7.0,
+            7.5,
+            8.0
+          ]
+        },
+        {
+          "key": "agility",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.5,
+            1.5,
+            1.5,
+            2.0,
+            2.0,
+            2.5
+          ]
+        },
+        {
+          "key": "max_cumulative",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0
+          ],
+          "unbound": true
+        }
+      ],
+      "source": "StringsAbyssGadget"
+    },
+    {
+      "id": "strings_blackhole",
+      "tier": 4,
+      "start": 8,
+      "index": 4,
+      "title": "strings_blackhole_title",
+      "card": "Card_cordage_Blackhole",
+      "mini": "Mini card Cordage_BlackHole",
+      "curves": [
+        {
+          "key": "power",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            6.0,
+            7.0,
+            8.0,
+            9.0,
+            10.0,
+            12.0
+          ]
+        },
+        {
+          "key": "sabotage_cancel",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.45,
+            0.6
+          ]
+        }
+      ],
+      "source": "StringsBlackholeGadget"
+    },
+    {
+      "id": "strings_celestial",
+      "tier": 3,
+      "start": 5,
+      "index": 2,
+      "title": "strings_celestial_title",
+      "card": "Card_cordage_Celestial",
+      "mini": "Mini card Cordage_Celestial",
+      "curves": [
+        {
+          "key": "power",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            3.0,
+            3.25,
+            3.5,
+            3.75,
+            4.0,
+            4.25,
+            4.5,
+            5.0,
+            6.0
+          ]
+        },
+        {
+          "key": "technique",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            6.0,
+            6.5,
+            7.0,
+            7.5,
+            8.0,
+            8.5,
+            9.0,
+            9.5,
+            10.0
+          ]
+        },
+        {
+          "key": "energy_reduction",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.4,
+            0.48,
+            0.55,
+            0.63,
+            0.7,
+            0.78,
+            0.85,
+            0.93,
+            1.0
+          ]
+        }
+      ],
+      "source": "StringsCelestialGadget"
+    },
+    {
+      "id": "strings_hothead",
+      "tier": 2,
+      "start": 3,
+      "index": 1,
+      "title": "strings_hothead_title",
+      "card": "Card_cordage_HotHead",
+      "mini": "Mini card Cordage_hothead",
+      "curves": [
+        {
+          "key": "power",
+          "values": [
+            0.0,
+            0.0,
+            5.0,
+            5.5,
+            6.0,
+            6.5,
+            7.0,
+            7.5,
+            8.0,
+            8.5,
+            9.0,
+            9.5,
+            10.0
+          ]
+        },
+        {
+          "key": "technique",
+          "values": [
+            0.0,
+            0.0,
+            -7.5,
+            -7.25,
+            -7.0,
+            -6.75,
+            -6.5,
+            -6.25,
+            -6.0,
+            -5.75,
+            -5.5,
+            -5.25,
+            -5.0
+          ]
+        }
+      ],
+      "source": "StringsHotHeadGadget"
+    },
+    {
+      "id": "strings_jester",
+      "tier": 3,
+      "start": 5,
+      "index": 3,
+      "title": "strings_jester_title",
+      "card": "Card_cordage_Jester",
+      "mini": "Mini card Cordage_Jester",
+      "curves": [
+        {
+          "key": "technique_malus",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -4.5,
+            -5.0,
+            -5.5,
+            -6.0,
+            -6.5,
+            -7.0,
+            -8.0,
+            -9.0,
+            -11.0
+          ]
+        }
+      ],
+      "source": "StringsJesterGadget"
+    },
+    {
+      "id": "strings_king",
+      "tier": 3,
+      "start": 5,
+      "index": 0,
+      "title": "strings_king_title",
+      "card": "Card_cordage_Royal",
+      "mini": "Mini card Cordage_Royal",
+      "curves": [
+        {
+          "key": "agility",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.5,
+            1.75,
+            2.0,
+            2.25,
+            2.5,
+            2.75,
+            3.0,
+            3.5,
+            4.0
+          ]
+        },
+        {
+          "key": "endurance",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.5,
+            1.75,
+            2.0,
+            2.25,
+            2.5,
+            2.75,
+            3.0,
+            3.5,
+            4.0
+          ]
+        },
+        {
+          "key": "power",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.5,
+            1.75,
+            2.0,
+            2.25,
+            2.5,
+            2.75,
+            3.0,
+            3.5,
+            4.0
+          ]
+        },
+        {
+          "key": "technique",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.5,
+            1.75,
+            2.0,
+            2.25,
+            2.5,
+            2.75,
+            3.0,
+            3.5,
+            4.0
+          ]
+        }
+      ],
+      "source": "StringsKingGadget"
+    },
+    {
+      "id": "strings_lead",
+      "tier": 2,
+      "start": 3,
+      "index": 2,
+      "title": "strings_lead_title",
+      "card": "Card_cordage_Heavy",
+      "mini": "Mini card Cordage_Heavy",
+      "curves": [
+        {
+          "key": "agility_malus",
+          "values": [
+            0.0,
+            0.0,
+            -2.0,
+            -2.25,
+            -2.5,
+            -3.0,
+            -3.5,
+            -4.0,
+            -4.5,
+            -5.0,
+            -5.5,
+            -6.0,
+            -7.0
+          ]
+        }
+      ],
+      "source": "StringsLeadGadget"
+    },
+    {
+      "id": "strings_rookie",
+      "tier": 0,
+      "start": 1,
+      "index": 0,
+      "title": "strings_rookie_title",
+      "card": "Card_cordage_Rookie",
+      "mini": "Mini card Cordage_rookie",
+      "curves": [
+        {
+          "key": "power",
+          "values": [
+            1.0,
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5,
+            4.0,
+            4.5,
+            5.0,
+            5.5,
+            6.0,
+            7.0,
+            8.0
+          ]
+        }
+      ],
+      "source": "StringsRookieGadget"
+    },
+    {
+      "id": "strings_sacred",
+      "tier": 4,
+      "start": 8,
+      "index": 0,
+      "title": "strings_sacred_title",
+      "card": "Card_cordage_Sacred fire",
+      "mini": "Mini card Cordage_Sacred flame",
+      "curves": [
+        {
+          "key": "technique",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.0,
+            5.5,
+            6.0,
+            7.0,
+            8.0,
+            10.0
+          ]
+        },
+        {
+          "key": "power",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            4.0,
+            4.5,
+            5.0,
+            6.0,
+            7.0,
+            9.0
+          ]
+        },
+        {
+          "key": "agility",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.0,
+            -1.0,
+            -1.0,
+            -2.0,
+            -2.0,
+            -3.0
+          ]
+        },
+        {
+          "key": "max_cumulative",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0
+          ]
+        }
+      ],
+      "source": "StringsSacredFireGadget"
+    },
+    {
+      "id": "strings_training",
+      "tier": 0,
+      "start": 1,
+      "index": 1,
+      "title": "strings_training_title",
+      "card": "Card_cordage_Training",
+      "mini": "Mini card Cordage_training",
+      "curves": [
+        {
+          "key": "technique",
+          "values": [
+            3.0,
+            3.25,
+            3.5,
+            3.75,
+            4.0,
+            4.5,
+            5.0,
+            5.5,
+            6.0,
+            6.5,
+            7.0,
+            7.5,
+            8.0
+          ]
+        }
+      ],
+      "source": "StringsTrainingGadget"
+    },
+    {
+      "id": "strings_wise",
+      "tier": 2,
+      "start": 3,
+      "index": 0,
+      "title": "strings_wise_title",
+      "card": "Card_cordage_Wise",
+      "mini": "Mini card Cordage_Wise",
+      "curves": [
+        {
+          "key": "technique",
+          "values": [
+            0.0,
+            0.0,
+            4.0,
+            4.25,
+            4.5,
+            4.75,
+            5.0,
+            5.5,
+            6.0,
+            6.5,
+            7.0,
+            7.5,
+            9.0
+          ]
+        },
+        {
+          "key": "power",
+          "values": [
+            0.0,
+            0.0,
+            1.0,
+            1.2,
+            1.4,
+            1.6,
+            1.8,
+            2.0,
+            2.2,
+            2.4,
+            2.6,
+            2.8,
+            3.0
+          ]
+        },
+        {
+          "key": "max_cumulative",
+          "values": [
+            0.0,
+            0.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0
+          ]
+        }
+      ],
+      "source": "StringsWiseGadget"
+    }
+  ],
+  "prices": [
+    {
+      "tier": 0,
+      "steps": [
+        {
+          "coins": 500,
+          "cards": 2
+        },
+        {
+          "coins": 1000,
+          "cards": 4
+        },
+        {
+          "coins": 2000,
+          "cards": 10
+        },
+        {
+          "coins": 4000,
+          "cards": 30
+        },
+        {
+          "coins": 8000,
+          "cards": 60
+        },
+        {
+          "coins": 12000,
+          "cards": 100
+        },
+        {
+          "coins": 24000,
+          "cards": 200
+        },
+        {
+          "coins": 36000,
+          "cards": 400
+        },
+        {
+          "coins": 48000,
+          "cards": 800
+        },
+        {
+          "coins": 60000,
+          "cards": 1000
+        },
+        {
+          "coins": 75000,
+          "cards": 2000
+        },
+        {
+          "coins": 100000,
+          "cards": 5000
+        }
+      ]
+    },
+    {
+      "tier": 1,
+      "steps": [
+        {
+          "coins": 2000,
+          "cards": 4
+        },
+        {
+          "coins": 4000,
+          "cards": 10
+        },
+        {
+          "coins": 8000,
+          "cards": 30
+        },
+        {
+          "coins": 12000,
+          "cards": 60
+        },
+        {
+          "coins": 24000,
+          "cards": 120
+        },
+        {
+          "coins": 36000,
+          "cards": 180
+        },
+        {
+          "coins": 48000,
+          "cards": 240
+        },
+        {
+          "coins": 60000,
+          "cards": 400
+        },
+        {
+          "coins": 75000,
+          "cards": 800
+        },
+        {
+          "coins": 100000,
+          "cards": 1000
+        }
+      ]
+    },
+    {
+      "tier": 2,
+      "steps": [
+        {
+          "coins": 2000,
+          "cards": 4
+        },
+        {
+          "coins": 4000,
+          "cards": 10
+        },
+        {
+          "coins": 8000,
+          "cards": 30
+        },
+        {
+          "coins": 12000,
+          "cards": 60
+        },
+        {
+          "coins": 24000,
+          "cards": 120
+        },
+        {
+          "coins": 36000,
+          "cards": 180
+        },
+        {
+          "coins": 48000,
+          "cards": 240
+        },
+        {
+          "coins": 60000,
+          "cards": 400
+        },
+        {
+          "coins": 75000,
+          "cards": 800
+        },
+        {
+          "coins": 100000,
+          "cards": 1000
+        }
+      ]
+    },
+    {
+      "tier": 3,
+      "steps": [
+        {
+          "coins": 6000,
+          "cards": 4
+        },
+        {
+          "coins": 8000,
+          "cards": 10
+        },
+        {
+          "coins": 15000,
+          "cards": 30
+        },
+        {
+          "coins": 24000,
+          "cards": 60
+        },
+        {
+          "coins": 36000,
+          "cards": 120
+        },
+        {
+          "coins": 48000,
+          "cards": 180
+        },
+        {
+          "coins": 75000,
+          "cards": 240
+        },
+        {
+          "coins": 100000,
+          "cards": 400
+        }
+      ]
+    },
+    {
+      "tier": 4,
+      "steps": [
+        {
+          "coins": 24000,
+          "cards": 1
+        },
+        {
+          "coins": 24000,
+          "cards": 4
+        },
+        {
+          "coins": 36000,
+          "cards": 8
+        },
+        {
+          "coins": 48000,
+          "cards": 16
+        },
+        {
+          "coins": 75000,
+          "cards": 30
+        },
+        {
+          "coins": 100000,
+          "cards": 50
+        }
+      ]
+    },
+    {
+      "tier": 5,
+      "steps": [
+        {
+          "coins": 24000,
+          "cards": 1
+        },
+        {
+          "coins": 24000,
+          "cards": 4
+        },
+        {
+          "coins": 36000,
+          "cards": 8
+        },
+        {
+          "coins": 48000,
+          "cards": 16
+        },
+        {
+          "coins": 75000,
+          "cards": 30
+        },
+        {
+          "coins": 100000,
+          "cards": 50
+        }
+      ]
+    }
+  ],
+  "coinMultipliers": [
+    1,
+    1,
+    1,
+    1,
+    1.5,
+    2,
+    2.5,
+    3,
+    3.5,
+    4
+  ],
+  "areas": [
+    {
+      "name": "New York",
+      "low": 0,
+      "high": 200,
+      "empty": 0.5,
+      "tier": [
+        2,
+        3,
+        4
+      ],
+      "start": [
+        10,
+        5,
+        0
+      ],
+      "end": [
+        1,
+        10,
+        5
+      ],
+      "buckets": [
+        {
+          "upper": 200,
+          "tier": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "weights": [
+            100,
+            100,
+            100,
+            50,
+            50
+          ]
+        },
+        {
+          "upper": 400,
+          "tier": [
+            2,
+            3,
+            4
+          ],
+          "weights": [
+            10,
+            100,
+            50
+          ]
+        },
+        {
+          "upper": 600,
+          "tier": [
+            2,
+            3,
+            4
+          ],
+          "weights": [
+            10,
+            50,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sydney",
+      "low": 200,
+      "high": 600,
+      "empty": 0.5,
+      "tier": [
+        4,
+        5,
+        6
+      ],
+      "start": [
+        10,
+        5,
+        0
+      ],
+      "end": [
+        5,
+        10,
+        5
+      ],
+      "buckets": [
+        {
+          "upper": 200,
+          "tier": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "weights": [
+            50,
+            50,
+            100,
+            100,
+            50,
+            50,
+            0
+          ]
+        },
+        {
+          "upper": 400,
+          "tier": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "weights": [
+            25,
+            50,
+            100,
+            50
+          ]
+        },
+        {
+          "upper": 600,
+          "tier": [
+            4,
+            5,
+            6
+          ],
+          "weights": [
+            10,
+            50,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tokyo",
+      "low": 600,
+      "high": 1200,
+      "empty": 0.5,
+      "tier": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "start": [
+        10,
+        5,
+        0,
+        0
+      ],
+      "end": [
+        5,
+        10,
+        5,
+        2
+      ],
+      "buckets": [
+        {
+          "upper": 300,
+          "tier": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "weights": [
+            25,
+            50,
+            100,
+            50,
+            25
+          ]
+        },
+        {
+          "upper": 500,
+          "tier": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "weights": [
+            50,
+            100,
+            50,
+            25
+          ]
+        },
+        {
+          "upper": 800,
+          "tier": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "weights": [
+            50,
+            50,
+            100,
+            50
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Paris",
+      "low": 1200,
+      "high": 2000,
+      "empty": 0.5,
+      "tier": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "start": [
+        2,
+        3,
+        3,
+        2
+      ],
+      "end": [
+        2,
+        3,
+        3,
+        2
+      ],
+      "buckets": [
+        {
+          "upper": 300,
+          "tier": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "weights": [
+            50,
+            50,
+            100,
+            100,
+            0,
+            0
+          ]
+        },
+        {
+          "upper": 500,
+          "tier": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "weights": [
+            50,
+            80,
+            80,
+            50
+          ]
+        },
+        {
+          "upper": 800,
+          "tier": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "weights": [
+            50,
+            50,
+            80,
+            80
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bangkok",
+      "low": 2000,
+      "high": 3000,
+      "empty": 0.25,
+      "tier": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "start": [
+        2,
+        3,
+        4,
+        3
+      ],
+      "end": [
+        2,
+        3,
+        4,
+        3
+      ],
+      "buckets": [
+        {
+          "upper": 400,
+          "tier": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "weights": [
+            50,
+            50,
+            20,
+            10
+          ]
+        },
+        {
+          "upper": 800,
+          "tier": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "weights": [
+            20,
+            50,
+            80,
+            50
+          ]
+        },
+        {
+          "upper": 1000,
+          "tier": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "weights": [
+            0,
+            50,
+            50,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Kuala Lumpur",
+      "low": 3000,
+      "high": 5000,
+      "empty": 0.1,
+      "tier": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "start": [
+        2,
+        3,
+        3,
+        3
+      ],
+      "end": [
+        2,
+        3,
+        3,
+        4
+      ],
+      "buckets": [
+        {
+          "upper": 400,
+          "tier": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "weights": [
+            100,
+            100,
+            100,
+            50
+          ]
+        },
+        {
+          "upper": 1000,
+          "tier": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "weights": [
+            20,
+            50,
+            100,
+            75
+          ]
+        },
+        {
+          "upper": 1500,
+          "tier": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "weights": [
+            5,
+            50,
+            50,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Taipei",
+      "low": 5000,
+      "high": 8000,
+      "empty": 0.05,
+      "tier": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "start": [
+        1,
+        2,
+        3,
+        4,
+        0
+      ],
+      "end": [
+        1,
+        2,
+        3,
+        6,
+        1
+      ],
+      "buckets": [
+        {
+          "upper": 400,
+          "tier": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "weights": [
+            100,
+            100,
+            50,
+            50,
+            10
+          ]
+        },
+        {
+          "upper": 1000,
+          "tier": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "weights": [
+            10,
+            20,
+            50,
+            80,
+            5
+          ]
+        },
+        {
+          "upper": 1500,
+          "tier": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "weights": [
+            5,
+            10,
+            50,
+            100,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "name": "London",
+      "low": 8000,
+      "high": 12000,
+      "empty": 0.035,
+      "tier": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "start": [
+        1,
+        2,
+        3,
+        6,
+        1
+      ],
+      "end": [
+        1,
+        2,
+        3,
+        6,
+        4
+      ],
+      "buckets": [
+        {
+          "upper": 400,
+          "tier": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "weights": [
+            50,
+            50,
+            100,
+            100,
+            50,
+            50,
+            10
+          ]
+        },
+        {
+          "upper": 1000,
+          "tier": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "weights": [
+            10,
+            20,
+            50,
+            100,
+            10
+          ]
+        },
+        {
+          "upper": 1500,
+          "tier": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "weights": [
+            5,
+            10,
+            30,
+            100,
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Seoul",
+      "low": 12000,
+      "high": 16000,
+      "empty": 0.017,
+      "tier": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "start": [
+        1,
+        2,
+        3,
+        10,
+        4
+      ],
+      "end": [
+        1,
+        2,
+        3,
+        10,
+        6
+      ],
+      "buckets": [
+        {
+          "upper": 400,
+          "tier": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "weights": [
+            25,
+            25,
+            50,
+            100,
+            50,
+            10
+          ]
+        },
+        {
+          "upper": 1000,
+          "tier": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "weights": [
+            10,
+            20,
+            50,
+            100,
+            30
+          ]
+        },
+        {
+          "upper": 1500,
+          "tier": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "weights": [
+            1,
+            5,
+            30,
+            100,
+            60
+          ]
+        }
+      ]
+    },
+    {
+      "name": "World Tour",
+      "low": 16000,
+      "high": 16001,
+      "empty": 0.007,
+      "tier": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "start": [
+        1,
+        2,
+        3,
+        7,
+        6
+      ],
+      "end": [
+        1,
+        2,
+        3,
+        7,
+        6
+      ],
+      "buckets": []
+    }
+  ],
+  "skillCosts": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    8,
+    10,
+    12,
+    15,
+    18,
+    21,
+    24,
+    28,
+    30,
+    35,
+    40,
+    45
+  ],
+  "skillBoxes": [
+    {
+      "basePoints": 3,
+      "extra": 1,
+      "chance": 0.15
+    },
+    {
+      "basePoints": 5,
+      "extra": 1,
+      "chance": 0.15
+    }
+  ],
+  "skillLimits": [
+    {
+      "trophies": 0,
+      "minimum": 0,
+      "maximum": 0
+    },
+    {
+      "trophies": 5000,
+      "minimum": 90,
+      "maximum": 180
+    },
+    {
+      "trophies": 16000,
+      "minimum": 650,
+      "maximum": 1500
+    }
+  ],
+  "firstBots": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "opponentGear": [
+    {
+      "mean": 0.6000000238418579,
+      "standardDeviation": 0.25
+    },
+    {
+      "mean": 0.6000000238418579,
+      "standardDeviation": 0.25
+    },
+    {
+      "mean": 0.6000000238418579,
+      "standardDeviation": 0.25
+    },
+    {
+      "mean": 0.6000000238418579,
+      "standardDeviation": 0.25
+    },
+    {
+      "mean": 0.6000000238418579,
+      "standardDeviation": 0.25
+    },
+    {
+      "mean": 0.6000000238418579,
+      "standardDeviation": 0.25
+    },
+    {
+      "mean": 0.6000000238418579,
+      "standardDeviation": 0.25
+    },
+    {
+      "mean": 0.6000000238418579,
+      "standardDeviation": 0.25
+    },
+    {
+      "mean": 0.6000000238418579,
+      "standardDeviation": 0.25
+    },
+    {
+      "mean": 0.6000000238418579,
+      "standardDeviation": 0.25
+    },
+    {
+      "mean": 0.6000000238418579,
+      "standardDeviation": 0.25
+    },
+    {
+      "mean": 0.6000000238418579,
+      "standardDeviation": 0.25
+    },
+    {
+      "mean": 0.6000000238418579,
+      "standardDeviation": 0.25
+    }
+  ],
+  "equipFrom": 1000,
+  "equipFull": 1100,
+  "ranges": [
+    {
+      "trophies": 0,
+      "intervals": [
+        {
+          "min": 1,
+          "max": 4
+        },
+        {
+          "min": 3,
+          "max": 5
+        },
+        {
+          "min": 3,
+          "max": 5
+        },
+        {
+          "min": 5,
+          "max": 6
+        },
+        {
+          "min": 8,
+          "max": 8
+        },
+        {
+          "min": 8,
+          "max": 8
+        }
+      ]
+    },
+    {
+      "trophies": 2000,
+      "intervals": [
+        {
+          "min": 1,
+          "max": 8
+        },
+        {
+          "min": 3,
+          "max": 8
+        },
+        {
+          "min": 3,
+          "max": 8
+        },
+        {
+          "min": 5,
+          "max": 8
+        },
+        {
+          "min": 8,
+          "max": 8
+        },
+        {
+          "min": 8,
+          "max": 8
+        }
+      ]
+    },
+    {
+      "trophies": 4000,
+      "intervals": [
+        {
+          "min": 3,
+          "max": 13
+        },
+        {
+          "min": 5,
+          "max": 13
+        },
+        {
+          "min": 5,
+          "max": 13
+        },
+        {
+          "min": 6,
+          "max": 13
+        },
+        {
+          "min": 8,
+          "max": 13
+        },
+        {
+          "min": 8,
+          "max": 13
+        }
+      ]
+    },
+    {
+      "trophies": 12000,
+      "intervals": [
+        {
+          "min": 8,
+          "max": 13
+        },
+        {
+          "min": 8,
+          "max": 13
+        },
+        {
+          "min": 8,
+          "max": 13
+        },
+        {
+          "min": 8,
+          "max": 13
+        },
+        {
+          "min": 8,
+          "max": 13
+        },
+        {
+          "min": 8,
+          "max": 13
+        }
+      ]
+    },
+    {
+      "trophies": 16000,
+      "intervals": [
+        {
+          "min": 8,
+          "max": 13
+        },
+        {
+          "min": 8,
+          "max": 13
+        },
+        {
+          "min": 8,
+          "max": 13
+        },
+        {
+          "min": 8,
+          "max": 13
+        },
+        {
+          "min": 8,
+          "max": 13
+        },
+        {
+          "min": 8,
+          "max": 13
+        }
+      ]
+    }
+  ],
+  "ownWeights": [
+    {
+      "values": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ]
+    },
+    {
+      "values": [
+        500,
+        750,
+        1000,
+        1250,
+        1500
+      ]
+    },
+    {
+      "values": [
+        500,
+        750,
+        1000,
+        1250,
+        1500
+      ]
+    },
+    {
+      "values": [
+        250,
+        750,
+        1250,
+        1750,
+        2250
+      ]
+    },
+    {
+      "values": [
+        101,
+        102,
+        106,
+        115,
+        137,
+        190,
+        321,
+        645,
+        1439,
+        3394
+      ]
+    },
+    {
+      "values": [
+        101,
+        102,
+        106,
+        115,
+        137,
+        190,
+        321,
+        645,
+        1439,
+        3394
+      ]
+    }
+  ]
+}

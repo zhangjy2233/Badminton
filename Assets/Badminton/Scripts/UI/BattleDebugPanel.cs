@@ -28,6 +28,7 @@ namespace Badminton.Battle
         private int _currentBotStatLevel = 0;
         private int _currentPlayerStatLevel = 0;
         private bool _isOpen;
+        private float _timeScaleBeforeOpen;
 
         // Tab & target states
         private int _activeTab = 0; // 0=Battle, 1=Skins, 2=Gadgets
@@ -97,10 +98,10 @@ namespace Badminton.Battle
             RefreshUI();
         }
 
-        private void OnDestroy()
+        private void OnDisable()
         {
             if (_isOpen)
-                Time.timeScale = 1f;
+                SetPanelOpen(false);
         }
 
         private void BuildLargeModalUI()
@@ -188,7 +189,7 @@ namespace Badminton.Battle
             closeRt.sizeDelta = new Vector2(160f, 60f);
             closeBtn.onClick.AddListener(() => SetPanelOpen(false));
 
-            // 3-Tab bar right under Header (offset -90 to -168 = 78px tall)
+            // Tab bar right under Header (offset -90 to -168 = 78px tall)
             GameObject tabBar = new GameObject("TabBar", typeof(RectTransform), typeof(Image));
             tabBar.transform.SetParent(card.transform, false);
             RectTransform tabBarRt = tabBar.GetComponent<RectTransform>();
@@ -207,9 +208,9 @@ namespace Badminton.Battle
             tabHlg.childForceExpandWidth = true;
             tabHlg.childForceExpandHeight = true;
 
-            string[] tabTitles = { "场地与AI", "角色皮肤 (11)", "Buff道具 (34)" };
-            _tabBtnImages = new Image[3];
-            for (int i = 0; i < 3; i++)
+            string[] tabTitles = { "场地与AI", "皮肤 (11)", "道具 (34)", "声音 (43)" };
+            _tabBtnImages = new Image[tabTitles.Length];
+            for (int i = 0; i < tabTitles.Length; i++)
             {
                 int tabIdx = i;
                 Button tb = CreateStyledButton(tabBar.transform, "Tab_" + i, tabTitles[i], font, 30, ColBtnIdle, out Image timg);
@@ -277,12 +278,14 @@ namespace Badminton.Battle
             _scrollRect.viewport = scrollRt;
             _scrollRect.content = contentRt;
 
-            // Create 3 Tab Pages inside Content
-            _tabPages = new GameObject[3];
+            // Create tab pages inside Content
+            _tabPages = new GameObject[tabTitles.Length];
             _tabPages[0] = CreateTabPage(content.transform, "Page_Battle");
             _tabPages[1] = CreateTabPage(content.transform, "Page_Skins");
             _tabPages[2] = CreateTabPage(content.transform, "Page_Gadgets");
 
+            _tabPages[3] = CreateTabPage(content.transform, "Page_Audio");
+            BuildAudioTab(_tabPages[3].transform,font);
             BuildBattleTab(_tabPages[0].transform, font);
             BuildSkinsTab(_tabPages[1].transform, font);
             BuildGadgetsTab(_tabPages[2].transform, font);
@@ -581,9 +584,97 @@ namespace Badminton.Battle
             }
         }
 
+        private Text previewLabel;
+        private void StopAudioPreview()
+        {
+            if(matchController && matchController.audioManager) matchController.audioManager.StopPreview();
+            if(previewLabel)previewLabel.text="试听会暂时静音其他声音。离开此页自动停止。";
+        }
+
+        private void BuildAudioTab(Transform parent,Font font)
+        {
+            var control=CreateSection(parent,"AudioControl","原包声音试听",font,out previewLabel);
+            var controls=CreateHorizontalRow(control.transform,"Controls",68,12);
+            CreateStyledButton(controls.transform,"StopAudioPreview","停止试听",font,26,ColBtnActiveP1Stat,out _)
+                .onClick.AddListener(StopAudioPreview);
+            void Section(string title,(GameSound cue,string label)[] items)
+            {
+                var section=CreateSection(parent,"AudioGroup",title,font);
+                GameObject row=null;
+                for(int i=0;i<items.Length;i++)
+                {
+                    if(i%3==0)row=CreateHorizontalRow(section.transform,"Clips",75f,12f);
+                    var item=items[i];
+                    var b=CreateStyledButton(row.transform,"Preview"+item.cue,item.label,font,26,ColBtnIdle,out _);
+                    b.onClick.AddListener(()=>
+                    {
+                        var audio=matchController.audioManager;
+                        if(!audio)return;
+                        bool ok=audio.Preview(item.cue);
+                        previewLabel.text=ok ? item.label+"   "+audio.bank[item.cue].length.ToString("0.00")+" 秒" :
+                            "请先在主页开启对应的音乐或音效";
+                    });
+                }
+            }
+            Section("击球与落地",new[]{
+                (GameSound.Hit1,"击球 1"),
+                (GameSound.Hit3,"击球 3"),
+                (GameSound.Smash,"扣杀"),
+                (GameSound.NearDrop2,"近吊 2"),
+                (GameSound.NearDrop3,"近吊 3"),
+                (GameSound.FarDrop,"远吊"),
+                (GameSound.Miss04,"挥空 04"),
+                (GameSound.Miss07,"挥空 07"),
+                (GameSound.BallDrop,"落地"),
+            });
+            Section("赛况与操作",new[]{
+                (GameSound.IntroBanner,"开场"),
+                (GameSound.ScoreBanner,"得分"),
+                (GameSound.MatchPointBanner,"赛点"),
+                (GameSound.Victory,"胜利"),
+                (GameSound.Defeat,"失败"),
+                (GameSound.GadgetActivation,"道具触发"),
+                (GameSound.GadgetUpgrade,"道具升级"),
+                (GameSound.StatsUpgrade,"属性升级"),
+                (GameSound.Click,"按钮"),
+            });
+            Section("背景音乐与环境声",new[]{
+                (GameSound.MainThemeLoop,"主页主题"),
+                (GameSound.AlternateThemeLoop,"属性与商店"),
+                (GameSound.Court,"球场环境"),
+                (GameSound.SmashGameAmbiance,"备用环境"),
+            });
+            Section("球包与卡片",new[]{
+                (GameSound.Bag_Appear,"球包出现"),
+                (GameSound.Bag_Disappear,"球包汇总"),
+                (GameSound.Bag_BonusLoop,"额外奖励"),
+                (GameSound.Bag_ItemLvl1,"普通卡"),
+                (GameSound.Bag_ItemLvl2,"球包槽"),
+                (GameSound.Bag_ItemLvl3,"稀有卡"),
+                (GameSound.Bag_ItemLvl4,"史诗卡"),
+                (GameSound.Bag_ItemLvl5,"传奇卡"),
+            });
+            Section("奖励与收取",new[]{
+                (GameSound.Coins_Appear,"金币出现"),
+                (GameSound.Coins_Collect,"金币收取"),
+                (GameSound.SkilPoint_Appear,"技能点出现"),
+                (GameSound.SkilPoint_Collect,"技能点收取"),
+                (GameSound.Gems_Appear,"钻石出现"),
+                (GameSound.Gems_Collect,"钻石收取"),
+                (GameSound.Ticket_Appear,"跳过券出现"),
+                (GameSound.Ticket_Collect,"跳过券收取"),
+                (GameSound.AchievementPoint_Appear,"成就点出现"),
+                (GameSound.AchievementPoint_Collect,"成就点收取"),
+                (GameSound.Trophies_Appear,"奖杯星出现"),
+                (GameSound.Trophies_Collect,"奖杯星收取"),
+                (GameSound.Badge_Collect,"徽章"),
+            });
+        }
+
         private void SetActiveTab(int tabIndex)
         {
-            _activeTab = Mathf.Clamp(tabIndex, 0, 2);
+            if(tabIndex!=3)StopAudioPreview();
+            _activeTab = Mathf.Clamp(tabIndex,0,_tabPages.Length-1);
             if (_tabPages != null)
             {
                 for (int i = 0; i < _tabPages.Length; i++)
@@ -617,15 +708,17 @@ namespace Badminton.Battle
 
         private void SetPanelOpen(bool open)
         {
-            _isOpen = open;
+            // The tutorial pauses only the shuttle. Never pause the serve clock
+            // just because Start() runs after the first tutorial dialog opens.
+            if(!open)StopAudioPreview();
+            if (open != _isOpen)
+            {
+                if (open) _timeScaleBeforeOpen = Time.timeScale;
+                Time.timeScale = open ? 0f : _timeScaleBeforeOpen;
+                _isOpen = open;
+            }
             if (_modalRoot != null)
                 _modalRoot.SetActive(open);
-
-            if (open)
-                matchController?.tutorialOverlay?.AbortSlowMoOnly();
-
-            bool tutModal = matchController != null && matchController.tutorialOverlay != null && matchController.tutorialOverlay.IsModalOpen;
-            Time.timeScale = (open || tutModal) ? 0f : 1f;
 
             if (_toggleText != null)
                 _toggleText.text = open ? "收起" : "GM 调试";
@@ -799,9 +892,9 @@ namespace Badminton.Battle
 
                 _gadgetSummaryText.text =
                     $"【{targetLabel} 当前装备 · 道具等级 Lv.{loadout.level}】\n" +
-                    $"球鞋: {GadgetCatalog.FormatDescription(shoes, loadout.level)}\n" +
-                    $"拍线: {GadgetCatalog.FormatDescription(strings, loadout.level)}\n" +
-                    $"饮料: {GadgetCatalog.FormatDescription(drink, loadout.level)}\n" +
+                    $"球鞋: {GadgetCatalog.FormatDescription(shoes, loadout.LevelFor(shoes?.id))}\n" +
+                    $"拍线: {GadgetCatalog.FormatDescription(strings, loadout.LevelFor(strings?.id))}\n" +
+                    $"饮料: {GadgetCatalog.FormatDescription(drink, loadout.LevelFor(drink?.id))}\n" +
                     $"实时属性变化: 敏捷 {FormatSigned(mods.agilityLevelDelta)} | 耐力 {FormatSigned(mods.enduranceLevelDelta)} | 力量 {FormatSigned(mods.powerLevelDelta)} | 技术 {FormatSigned(mods.techniqueLevelDelta)}   ({mods.activeStatusSummary})";
             }
         }

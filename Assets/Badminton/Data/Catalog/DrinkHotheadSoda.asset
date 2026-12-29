@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 783934149, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Script: {fileID: 11500000, guid: e120ab332f3548bfa12282c0b5fced2a, type: 3}
   m_Name: DrinkHotheadSoda
   m_EditorClassIdentifier:
   serializationData:
@@ -41,3 +41,5 @@ MonoBehaviour:
   availabilityIndex: 0
   lockInStoreIfNotOwned: 0
   lockReason:
+  sourceType: DrinkGadgetProduct
+  payload: "{\"m_GameObject\":null,\"m_Enabled\":1,\"m_Script\":\"DrinkGadgetProduct\",\"m_Name\":\"DrinkHotheadSoda\",\"serializationData\":{\"SerializedFormat\":0,\"SerializedBytes\":[],\"ReferencedUnityObjects\":[],\"SerializedBytesString\":\"\",\"Prefab\":null,\"PrefabModificationsReferencedUnityObjects\":[],\"PrefabModifications\":[],\"SerializationNodes\":[]},\"enable\":1,\"consumable\":1,\"image\":\"Hot can\",\"imageAlt\":null,\"id\":\"drink_soda\",\"productName\":\"drink_soda_title\",\"productType\":\"Drinks\",\"info\":\"hothead_soda_drink\",\"icon2D\":\"Mini card drink_soda\",\"renderPrefab\":\"Card Hothead soda\",\"effectTitle\":\"gadget_effect_bonus\",\"gadgetEffectDescription\":\"hothead_soda_drink_effect\",\"gadgetCategory\":1,\"rarity\":3,\"gadgetTags\":[\"AllStats\"],\"defaultOwned\":0,\"availabilityIndex\":0,\"lockInStoreIfNotOwned\":0,\"lockReason\":\"\"}"

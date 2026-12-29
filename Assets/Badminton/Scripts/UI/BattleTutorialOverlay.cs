@@ -306,11 +306,6 @@ namespace Badminton.Battle
             HideAllVisuals();
         }
 
-        public void AbortSlowMoOnly()
-        {
-            // Original tutorial never alters Time.timeScale; uses Shuttlecock.SetTutorialPaused instead.
-        }
-
         // ==================== SmashTutorialController Mid-Air Freeze (0x4af6d6c) ====================
 
         private void Update()
@@ -338,7 +333,7 @@ namespace Badminton.Battle
                 if (sp.y > FirstAtHeight) return;
 
                 // Ensure shuttle is already inside PlayerOne's reachable swing/smash zone so upward swipe ALWAYS connects!
-                ShotZone zone = ShotZoneEvaluator.FindShotZone(p1.transform, sp, _match.config, false, true);
+                ShotZone zone = ShotZoneEvaluator.FindShotZone(p1.transform, sp, _match.config, false);
                 if (zone == ShotZone.None || (zone & ShotZone.Miss) != 0) return;
 
                 _firstSwipePaused = true;
@@ -627,7 +622,7 @@ namespace Badminton.Battle
                         if (_backHomeBtn != null)
                         {
                             _backHomeBtn.onClick.RemoveAllListeners();
-                            _backHomeBtn.onClick.AddListener(SkipTutorialToHome);
+                            _backHomeBtn.OnGameClick(SkipTutorialToHome);
                         }
                     }
                 }
@@ -782,7 +777,7 @@ namespace Badminton.Battle
                     if (maskImg != null && (okImg == null || !okImg.enabled))
                         mp.okButton.targetGraphic = maskImg;
                     mp.okButton.onClick.RemoveAllListeners();
-                    mp.okButton.onClick.AddListener(OnModalOkClicked);
+                    mp.okButton.OnGameClick(OnModalOkClicked);
                 }
 
                 Transform okTxtTf = okTf.Find("Mask Container/Text (TMP)");

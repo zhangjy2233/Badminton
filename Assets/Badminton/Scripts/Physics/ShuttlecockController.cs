@@ -43,7 +43,7 @@ namespace Badminton.Battle
         public float ElapsedNormalized => _totalFlightTime > 0.0001f ? Mathf.Clamp01(_flightElapsed / _totalFlightTime) : 0f;
 
         private Transform _attachedHand;
-        private Vector3 _attachLocalOffset = new Vector3(0f, 0.05f, 0.12f);
+        private float _launchDelay;
 
         private List<BallisticStep> _steps = new List<BallisticStep>();
         private Vector3 _startWorldPos;
@@ -196,6 +196,7 @@ namespace Badminton.Battle
         {
             IsTutorialPaused = false;
             _attachedHand = handTransform;
+            _launchDelay = 0f;
             IsAttachedToHand = true;
             IsInFlight = false;
             HasHitFloor = false;
@@ -237,48 +238,36 @@ namespace Badminton.Battle
             details.startPosition = startPos;
 
             Vector3 targetPoint = ComputeTargetPoint(details, serveSideSign);
-            details.targetPosition = targetPoint;
-            PredictedTargetPoint = targetPoint;
-            CurrentShootDetails = details;
 
             Vector3 flatDelta = new Vector3(targetPoint.x - startPos.x, 0f, targetPoint.z - startPos.z);
-            float horizDist = Mathf.Max(flatDelta.magnitude, 0.5f);
+            float horizDist = Mathf.Max(flatDelta.magnitude, 0.001f);
             _horizontalDir = flatDelta / horizDist;
 
             float launchAngle = ComputeShootAngle(startPos, targetPoint, details);
 
             // Ensure trajectory clears net height (1.6m) cleanly for non-fail shots
-            float v0 = BallisticShuttle.EstimateV0(
-                0f,
-                horizDist,
-                config.v0Ref,
-                config.v0Delta,
-                launchAngle,
-                config.gravity,
-                config.drag,
-                new Vector2(0f, startPos.y),
-                config.ballisticPrecision);
-
-            BallisticShuttle.EvaluateBallisticCoords(
-                0f,
-                v0,
-                launchAngle,
-                config.gravity,
-                config.drag,
-                new Vector2(0f, startPos.y),
-                out _steps,
-                config.ballisticPrecision);
-
-            // Verify net clearance; if shuttle dips below net at z=0, raise angle slightly and re-solve
-            if (details.shotType != ShotType.Miss && !ClearsNet(startPos, _horizontalDir, config.netHeight))
+            var origin = new Vector2(0f, startPos.y);
+            // Raising a shallow shot may also change the required speed. Solve both together
+            // until the actual samples clear the net and reach the selected landing point.
+            for (int attempt=0; attempt<12; attempt++)
             {
-                float bumpedAngle = Mathf.Min(launchAngle + 14f, 72f);
-                v0 = BallisticShuttle.EstimateV0(0f, horizDist, config.v0Ref, config.v0Delta, bumpedAngle, config.gravity, config.drag, new Vector2(0f, startPos.y), config.ballisticPrecision);
-                BallisticShuttle.EvaluateBallisticCoords(0f, v0, bumpedAngle, config.gravity, config.drag, new Vector2(0f, startPos.y), out _steps, config.ballisticPrecision);
+                float v0 = BallisticShuttle.EstimateV0(0f, horizDist, config.v0Ref, config.v0Delta,
+                    launchAngle, config.gravity, config.drag, origin, config.ballisticPrecision);
+                var impact = BallisticShuttle.EvaluateBallisticCoords(0f, v0, launchAngle,
+                    config.gravity, config.drag, origin, out _steps, config.ballisticPrecision);
+                if (details.shotType == ShotType.Miss || (Mathf.Abs(impact.coord.x-horizDist)<0.01f &&
+                    ClearsNet(startPos,_horizontalDir,config.netHeight))) break;
+                launchAngle = Mathf.Min(launchAngle + 9f, 84f);
             }
-
+            var last = _steps[_steps.Count-1];
+            targetPoint = startPos + _horizontalDir * last.coord.x;
+            targetPoint.y = 0f;
+            details.targetPosition = PredictedTargetPoint = targetPoint;
+            CurrentShootDetails = details;
+            _launchDelay = config.shootDelayMs * 0.001f;
+            Velocity = Vector3.zero;
             _flightElapsed = 0f;
-            _totalFlightTime = _steps.Count > 0 ? Mathf.Max(_steps[_steps.Count - 1].tReal, 0.2f) : 1.0f;
+            _totalFlightTime = _steps.Count > 0 ? Mathf.Max(_steps[_steps.Count - 1].tReal, 0.001f) : 1.0f;
 
             // Speed multiplier matching original Shuttlecock.Shoot + Player.ApplyStatsAndSpecials
             float spd = config.shuttleCockSpeed;
@@ -298,7 +287,7 @@ namespace Badminton.Battle
             // (horizDist / effectiveFlightTime). Using raw drag-compensated v0 (~22-35 m/s) saturated at 1.0 even for Lv.0!
             float effectiveFlightSeconds = Mathf.Max(_totalFlightTime / Mathf.Max(_flightSpeedMultiplier, 0.25f), 0.15f);
             float avgTransitSpeed = horizDist / effectiveFlightSeconds;
-            RealSpeedNormalized = Mathf.Clamp01((avgTransitSpeed - 5f) / 15f);
+            RealSpeedNormalized = Mathf.InverseLerp(config.realSpeedMin, config.realSpeedMax, avgTransitSpeed);
 
             if (shadowTransform != null) shadowTransform.gameObject.SetActive(true);
             UpdateShadow();
@@ -336,14 +325,14 @@ namespace Badminton.Battle
                     BallisticStep b = _steps[i];
                     float frac = Mathf.InverseLerp(a.coord.x, b.coord.x, distToNet);
                     float yAtNet = Mathf.Lerp(a.coord.y, b.coord.y, frac);
-                    return yAtNet >= netH - 0.12f;
+                    return yAtNet >= netH;
                 }
             }
-            return true;
+            return false;
         }
 
         /// <summary>
-        /// Exact 1:1 port of CourtTargetCalculator.TargetPoint & ApplyPrecision.
+        /// Landing-point controls based on CourtTargetCalculator.TargetPoint & ApplyPrecision.
         /// </summary>
         private Vector3 ComputeTargetPoint(ShootDetails details, int serveSideSign)
         {
@@ -360,7 +349,8 @@ namespace Badminton.Battle
                 }
                 Bounds svc = config.GetServiceZoneBounds(oppSide, serveSideSign);
                 float xBias = Mathf.Clamp(details.swipeDirection.x * 1.2f, -0.75f, 0.75f);
-                float depthT = Mathf.Clamp01(0.25f + details.normalizedSpeed * 0.65f);
+                float shortDepth = Mathf.Lerp(0.25f,0f,details.shortServeEfficiency);
+                float depthT = Mathf.Lerp(shortDepth,1f,details.normalizedSpeed);
                 float tx = Mathf.Lerp(svc.min.x + 0.35f, svc.max.x - 0.35f, (xBias + 1f) * 0.5f);
                 float tz = zSign > 0f
                     ? Mathf.Lerp(svc.min.z + 0.35f, svc.max.z - 0.35f, depthT)
@@ -390,7 +380,10 @@ namespace Badminton.Battle
             float depthRatio;
             if ((details.shotType & (ShotType.DropShot | ShotType.LongDropShot | ShotType.HighDropShot)) != 0 || details.isDropSwipe)
             {
-                depthRatio = Mathf.Lerp(0.08f, 0.34f, details.normalizedSpeed);
+                float efficiency = Mathf.Lerp(details.dropNearEfficiency, details.dropFarEfficiency,
+                    Mathf.Clamp01(Mathf.Abs(_startWorldPos.z)/config.terrainDimensions.z));
+                float power = Mathf.InverseLerp(0f,config.dropShotMaxSpeed,details.normalizedSpeed);
+                depthRatio = Mathf.Lerp(0.32f,Mathf.Lerp(0.05f,0.23f,power),efficiency);
             }
             else if ((details.shotType & ShotType.Smash) != 0)
             {
@@ -398,7 +391,7 @@ namespace Badminton.Battle
             }
             else if ((details.shotType & ShotType.ThrowShot) != 0)
             {
-                depthRatio = Mathf.Lerp(0.35f, 0.68f, details.normalizedSpeed);
+                depthRatio = Mathf.Lerp(0.35f, details.throwEfficiency, details.normalizedSpeed);
             }
             else
             {
@@ -407,9 +400,11 @@ namespace Badminton.Battle
                 float nearCap = details.lobNearDistance > 0.01f ? details.lobNearDistance : config.lobDistanceNearRatio;
                 float farCap = details.lobFarDistance > 0.01f ? details.lobFarDistance : config.lobDistanceFarRatio;
                 float maxLobDepth = Mathf.Lerp(nearCap, farCap, senderDepthT);
-                depthRatio = Mathf.Lerp(0.32f, maxLobDepth, Mathf.Clamp01(details.normalizedSpeed));
+                float progress = config.lobProgression.Evaluate(details.normalizedSpeed);
+                depthRatio = Mathf.Min(maxLobDepth, 1f-config.lobProgression.Evaluate(1f)+progress);
             }
 
+            if(details.targetDepthRatio>0) depthRatio=Mathf.Clamp01(details.targetDepthRatio);
             float desiredZ = Mathf.Lerp(minZ, maxZ, depthRatio);
 
             // Project horizontal ray from shuttle start along swipeDir to desiredZ
@@ -418,21 +413,20 @@ namespace Badminton.Battle
             float projectedX = _startWorldPos.x + swipeDir.x * Mathf.Max(rayT, 1f);
 
             // Allow slight sideline risk (outTerrainAmount) on extreme angles or poor timing
-            float maxX = targetBox.extents.x + (details.feedback == FeedbackMessage.TooEarly || details.feedback == FeedbackMessage.TooLate ? config.outTerrainAmount : 0.08f);
+            float overflow = 0f;
+            if (details.IsFail && (config.outTerrainChance>=1f || UnityEngine.Random.value<config.outTerrainChance))
+                overflow = config.outTerrainAmount * config.outTerrainWidthProgression.Evaluate(Mathf.Abs(swipeDir.x));
+            float maxX = targetBox.extents.x + overflow;
             float clampedX = Mathf.Clamp(projectedX, -maxX, maxX);
-            float clampedZ = zSign > 0f
-                ? Mathf.Clamp(desiredZ, targetBox.min.z + 0.15f, targetBox.max.z + (details.feedback == FeedbackMessage.TooLate ? 0.35f : -0.1f))
-                : Mathf.Clamp(desiredZ, targetBox.min.z - (details.feedback == FeedbackMessage.TooLate ? 0.35f : -0.1f), targetBox.max.z - 0.15f);
-
-            // Precision scatter scaled by Technique precision_efficiency (1.0 at Lv0 -> 0.57 at Lv25)
-            float precEff = details.precisionEfficiency > 0.01f ? details.precisionEfficiency : 1.0f;
-            float scatter = config.precisionScatterRadius * precEff;
-            if (details.feedback == FeedbackMessage.Perfect || details.feedback == FeedbackMessage.Super) scatter *= 0.25f;
-            else if (details.feedback == FeedbackMessage.Good) scatter *= 0.55f;
-
-            clampedX += UnityEngine.Random.Range(-scatter, scatter);
-            clampedZ += UnityEngine.Random.Range(-scatter * 0.6f, scatter * 0.6f);
-
+            float clampedZ = Mathf.Clamp(desiredZ,targetBox.min.z,targetBox.max.z);
+            if(config.enablePrecision)
+            {
+                float scatter = config.precisionScatterRadius * details.precisionEfficiency;
+                if (details.feedback == FeedbackMessage.Perfect || details.feedback == FeedbackMessage.Super) scatter *= 0.25f;
+                else if (details.feedback == FeedbackMessage.Good) scatter *= 0.55f;
+                clampedX += UnityEngine.Random.Range(-scatter, scatter);
+                clampedZ += UnityEngine.Random.Range(-scatter * 0.6f, scatter * 0.6f);
+            }
             return new Vector3(clampedX, 0f, clampedZ);
         }
 
@@ -468,7 +462,8 @@ namespace Badminton.Battle
             }
             if (details.isServe)
             {
-                angle = Mathf.Clamp(angle, 28f, 52f);
+                float reduction = Mathf.Lerp(config.shortNearServeAngleReduction,config.shortFarServeAngleReduction,tSender);
+                angle -= reduction * details.shortServeEfficiency * config.shortServeAngleReductionEasing.Evaluate(details.normalizedSpeed);
             }
 
             if (config.optimizeDiags)
@@ -504,7 +499,15 @@ namespace Badminton.Battle
             if (IsTutorialPaused)
                 return;
 
-            _flightElapsed += Time.deltaTime * _flightSpeedMultiplier;
+            float dt = Time.deltaTime;
+            if (_launchDelay > 0f)
+            {
+                float consumed = Mathf.Min(dt,_launchDelay);
+                _launchDelay -= consumed;
+                dt -= consumed;
+                if (dt <= 0f) return;
+            }
+            _flightElapsed += dt * _flightSpeedMultiplier;
 
             if (_flightElapsed >= _totalFlightTime)
             {
@@ -550,8 +553,8 @@ namespace Badminton.Battle
         {
             if (_attachedHand != null)
             {
-                transform.position = _attachedHand.TransformPoint(_attachLocalOffset);
-                transform.rotation = Quaternion.Euler(-90f, 0f, 0f);
+                transform.position = _attachedHand.TransformPoint(config.handOffset);
+                transform.rotation = _attachedHand.rotation * new Quaternion(-0.6050258f,0.209625f,-0.2329619f,0.7319357f);
             }
         }
 
@@ -661,6 +664,17 @@ namespace Badminton.Battle
                 inOutIndicatorTransform.position = new Vector3(pos.x, 0.03f, pos.z);
             if (inIndicatorRoot != null) inIndicatorRoot.SetActive(!isOut);
             if (outIndicatorRoot != null) outIndicatorRoot.SetActive(isOut);
+            var indicator=isOut?outIndicatorRoot:inIndicatorRoot;
+            if(!indicator)return;
+            var back=indicator.transform.Find("Canvas/Back") as RectTransform;
+            if(back)back.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,_currentIsServe?95:75);
+            var text=indicator.GetComponentInChildren<TMPro.TMP_Text>(true);
+            if(text)
+            {
+                text.fontSizeMax=_currentIsServe?16:25;
+                text.text=(_currentIsServe?"SERVICE\n":"")+(isOut?"OUT":"IN");
+                text.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,_currentIsServe?90:70);
+            }
         }
 
         public void HideInOutIndicator()

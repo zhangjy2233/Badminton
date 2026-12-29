@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: -1193474575, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Script: {fileID: 11500000, guid: e120ab332f3548bfa12282c0b5fced2a, type: 3}
   m_Name: ShoesFlex
   m_EditorClassIdentifier:
   serializationData:
@@ -40,3 +40,5 @@ MonoBehaviour:
   availabilityIndex: 2
   lockInStoreIfNotOwned: 0
   lockReason:
+  sourceType: ShoesGadgetProduct
+  payload: "{\"m_GameObject\":null,\"m_Enabled\":1,\"m_Script\":\"ShoesGadgetProduct\",\"m_Name\":\"ShoesFlex\",\"serializationData\":{\"SerializedFormat\":0,\"SerializedBytes\":[],\"ReferencedUnityObjects\":[],\"SerializedBytesString\":\"\",\"Prefab\":null,\"PrefabModificationsReferencedUnityObjects\":[],\"PrefabModifications\":[],\"SerializationNodes\":[]},\"enable\":1,\"consumable\":1,\"image\":\"Shoes Flex\",\"imageAlt\":null,\"id\":\"shoes_flex\",\"productName\":\"shoes_flex_title\",\"productType\":\"Shoes\",\"info\":\"flex_shoes_info\",\"icon2D\":\"Mini card Shoes_Blackflex\",\"renderPrefab\":\"Card Shoes Black Flex\",\"effectTitle\":\"gadget_effect_bonus\",\"gadgetEffectDescription\":\"flex_shoes_info_effect\",\"gadgetCategory\":0,\"rarity\":2,\"gadgetTags\":[],\"defaultOwned\":0,\"availabilityIndex\":2,\"lockInStoreIfNotOwned\":0,\"lockReason\":\"\"}"

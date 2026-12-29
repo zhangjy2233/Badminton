@@ -666,22 +666,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bgmSource: {fileID: 0}
   sfxSource: {fileID: 0}
-  bgmClip: {fileID: 8300000, guid: e163b41e92a88df41a98f583525372a6, type: 3}
-  hitClip: {fileID: 8300000, guid: b9591d186e3e8c34596e70b3bcbbaabf, type: 3}
-  hitAltClip: {fileID: 8300000, guid: 9e011c4f0cabdf647bed4be4b126211e, type: 3}
-  smashClip: {fileID: 8300000, guid: 83c105f61642ecb4d935f2464ceb92e6, type: 3}
-  dropShotClip: {fileID: 8300000, guid: a10412999b56b9c4c8126cd5cad2221d, type: 3}
-  whooshClip: {fileID: 8300000, guid: 9d761e5b972c5a24a86304c8bba7ee37, type: 3}
-  ballDropClip: {fileID: 8300000, guid: c7fd4996859384143874ae9119bdfcdd, type: 3}
-  introBannerClip: {fileID: 8300000, guid: 7d5d6dad807c2fe47bc1966ffde694a2, type: 3}
-  scoreBannerClip: {fileID: 8300000, guid: eb2d9027f09adf141a7ca7f30d193c78, type: 3}
-  matchPointClip: {fileID: 8300000, guid: 25c9a9be22dd94b4ba5704cec5cfae62, type: 3}
-  victoryClip: {fileID: 8300000, guid: be0e3b9a62c0ab143b15b0c01a94ea29, type: 3}
-  defeatClip: {fileID: 8300000, guid: 7c6af122339611246bc3415cf84132fa, type: 3}
-  uiClickClip: {fileID: 8300000, guid: 9509a11fb379e664094afa363b3a64f8, type: 3}
-  bgmVolume: 0.25
-  sfxVolume: 0.85
-  isMuted: 0
+  bank: {fileID: 0}
 --- !u!4 &645109362
 Transform:
   m_ObjectHideFlags: 0

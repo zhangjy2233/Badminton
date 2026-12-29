@@ -16,6 +16,7 @@ namespace Badminton.Battle
         // Currencies & streak
         public int coins = 120;
         public int gems = 0;
+        public int skillPoints;
         public int winStreak = 0;
         public int bestWinStreak = 0;
         public int totalMatchesPlayed = 0;
@@ -37,11 +38,13 @@ namespace Badminton.Battle
         public List<string> unlockedTopIds = new List<string> { "top_official_blue" };
         public List<string> unlockedBottomIds = new List<string> { "short_blue" };
 
-        // Gadget loadout (34 official Gadgets — auto-synced from equipped 3D Gear!)
+        // Version 1 used gadgetLevel for all three slots.
         public string equippedShoesId = "";
-        public string equippedStringsId = "strings_rookie";
+        public string equippedStringsId = "";
         public string equippedDrinkId = "";
         public int gadgetLevel = 5;
+        public bool gadgetAccess;
+        public List<GadgetCard> gadgetCards = new List<GadgetCard>();
 
         // Visible 3D Gear slots (Racket -> Strings, Back -> Shoes, Head -> Drinks)
         public string equippedRacketId = "racket_classic";
@@ -53,6 +56,8 @@ namespace Badminton.Battle
 
         // Settings & FTUE flags
         public bool soundMuted = false;
+        public bool musicMuted;
+        public bool audioSettingsSet;
         public bool ftueBattleDone = false;
         public bool ftueUpgradeDone = false;
 
@@ -68,7 +73,10 @@ namespace Badminton.Battle
                 shoesId = equippedShoesId ?? "",
                 stringsId = equippedStringsId ?? "",
                 drinkId = equippedDrinkId ?? "",
-                level = Mathf.Clamp(gadgetLevel <= 0 ? 5 : gadgetLevel, 1, 13)
+                level = 1,
+                shoesLevel = GadgetProgress.Find(this,equippedShoesId)?.level ?? 0,
+                stringsLevel = GadgetProgress.Find(this,equippedStringsId)?.level ?? 0,
+                drinkLevel = GadgetProgress.Find(this,equippedDrinkId)?.level ?? 0
             };
         }
 
@@ -155,6 +163,9 @@ namespace Badminton.Battle
         public int newWinStreak;
         public int unlockedSkinIndex; // -1 if none
         public bool advancedStage;
+        public string cardReward;
+        public GadgetProgress.BagResult bag;
+        public int coinBonus, skillPoints;
     }
 
     /// <summary>
@@ -179,6 +190,9 @@ namespace Badminton.Battle
 
         public static void Load()
         {
+#if BADMINTON_TUTORIAL_TEST
+            if (TutorialCheck.Enabled) { _cached = new PlayerSaveData(); return; }
+#endif
             string raw = PlayerPrefs.GetString(SaveKey, "");
             if (!string.IsNullOrEmpty(raw))
             {
@@ -192,6 +206,7 @@ namespace Badminton.Battle
                 }
             }
 
+            bool existing = _cached != null;
             if (_cached == null)
             {
                 _cached = new PlayerSaveData();
@@ -206,13 +221,21 @@ namespace Badminton.Battle
             if (!_cached.unlockedRacketIds.Contains("racket_classic")) _cached.unlockedRacketIds.Add("racket_classic");
             if (_cached.unlockedHeadIds == null) _cached.unlockedHeadIds = new List<string>();
             if (_cached.unlockedBackIds == null) _cached.unlockedBackIds = new List<string>();
-            if (string.IsNullOrEmpty(_cached.equippedStringsId) && _cached.equippedRacketId == "racket_classic")
-                _cached.equippedStringsId = "strings_rookie";
+            if (!_cached.audioSettingsSet)
+            {
+                _cached.musicMuted = _cached.soundMuted;
+                _cached.audioSettingsSet = true;
+            }
+            GadgetProgress.Initialize(_cached, existing);
+            _cached.skillPoints=Mathf.Max(0,_cached.skillPoints);
         }
 
         public static void Save()
         {
             if (_cached == null) return;
+#if BADMINTON_TUTORIAL_TEST
+            if (TutorialCheck.Enabled) { OnSaveChanged?.Invoke(); return; }
+#endif
             string json = JsonUtility.ToJson(_cached);
             PlayerPrefs.SetString(SaveKey, json);
             PlayerPrefs.Save();
@@ -222,33 +245,45 @@ namespace Badminton.Battle
         public static void ResetSave()
         {
             _cached = new PlayerSaveData();
+            _cached.audioSettingsSet=true;
+            GadgetProgress.Initialize(_cached, false);
+            if(BattleAudioManager.Current) BattleAudioManager.Current.UpdateMute();
             Save();
         }
 
-        public static int GetStatUpgradeCost(int currentLevel)
-        {
-            if (currentLevel >= PlayerStatsProfile.MaxUpgradableLevel) return -1;
-            // Smooth arcade curve: Lv0=40, Lv1=69, Lv5=265, Lv10=690, Lv15=1315, Lv20=2140, Lv24=2944
-            return 40 + currentLevel * 25 + currentLevel * currentLevel * 4;
-        }
-
+        // SmashStatUpgrade.priceValue for target levels 1..25, currencyName = 6.
+        static int[] SkillCosts => GadgetDatabase.Instance.skillCosts;
+        public static int GetStatUpgradeCost(int level) => level<0 || level>=SkillCosts.Length ? -1 : SkillCosts[level];
         public static bool CanUpgradeStat(int statIndex)
         {
-            int lv = Data.GetStatLevel(statIndex);
-            int cost = GetStatUpgradeCost(lv);
-            return cost > 0 && Data.coins >= cost;
+            int cost=GetStatUpgradeCost(Data.GetStatLevel(statIndex));
+            return statIndex>=0 && statIndex<4 && cost>0 && Data.skillPoints>=cost;
+        }
+
+        public static bool SpendSkillPoints(PlayerSaveData data,int statIndex)
+        {
+            if(data==null || statIndex<0 || statIndex>3) return false;
+            int level=data.GetStatLevel(statIndex);
+            int cost=GetStatUpgradeCost(level);
+            if(cost<=0 || data.skillPoints<cost)return false;
+            data.skillPoints-=cost;
+            data.SetStatLevel(statIndex,level+1);
+            data.ftueUpgradeDone=true;
+            return true;
         }
 
         public static bool TryUpgradeStat(int statIndex)
         {
-            int lv = Data.GetStatLevel(statIndex);
-            int cost = GetStatUpgradeCost(lv);
-            if (cost <= 0 || Data.coins < cost) return false;
-
-            Data.coins -= cost;
-            Data.SetStatLevel(statIndex, lv + 1);
+            if(!SpendSkillPoints(Data,statIndex))return false;
             Save();
             return true;
+        }
+
+        // Local stage rewards use the original small / medium skill box contents.
+        public static int SkillBox(bool boss,float roll)
+        {
+            var box=GadgetDatabase.Instance.skillBoxes[boss?1:0];
+            return box.basePoints+(roll<box.chance ? box.extra : 0);
         }
 
         public static int GetSkinUnlockCost(int skinIndex)
@@ -326,7 +361,6 @@ namespace Badminton.Battle
                 if (!Data.unlockedRacketIds.Contains(racketId)) Data.unlockedRacketIds.Add(racketId);
             }
             Data.equippedRacketId = racketId;
-            Data.equippedStringsId = linkedGadgetId ?? "";
             Save();
             return true;
         }
@@ -336,7 +370,6 @@ namespace Badminton.Battle
             if (string.IsNullOrEmpty(headId))
             {
                 Data.equippedHeadId = "";
-                Data.equippedDrinkId = "";
                 Save();
                 return true;
             }
@@ -348,7 +381,6 @@ namespace Badminton.Battle
                 if (!Data.unlockedHeadIds.Contains(headId)) Data.unlockedHeadIds.Add(headId);
             }
             Data.equippedHeadId = headId;
-            Data.equippedDrinkId = linkedGadgetId ?? "";
             Save();
             return true;
         }
@@ -358,7 +390,6 @@ namespace Badminton.Battle
             if (string.IsNullOrEmpty(backId))
             {
                 Data.equippedBackId = "";
-                Data.equippedShoesId = "";
                 Save();
                 return true;
             }
@@ -370,7 +401,6 @@ namespace Badminton.Battle
                 if (!Data.unlockedBackIds.Contains(backId)) Data.unlockedBackIds.Add(backId);
             }
             Data.equippedBackId = backId;
-            Data.equippedShoesId = linkedGadgetId ?? "";
             Save();
             return true;
         }
@@ -457,6 +487,23 @@ namespace Badminton.Battle
                 d.coins += res.totalCoinsEarned;
             }
 
+            if (!won && totalCoinBonusPercent>0)
+            {
+                int bonus=Mathf.RoundToInt(res.totalCoinsEarned * totalCoinBonusPercent / 100f);
+                res.totalCoinsEarned+=bonus;
+                d.coins+=bonus;
+            }
+            if(won || d.totalMatchesPlayed==1)
+            {
+                res.skillPoints=SkillBox(stage.isBossStage,UnityEngine.Random.value);
+                d.skillPoints+=res.skillPoints;
+            }
+            res.coinBonus=res.totalCoinsEarned-res.baseCoins-res.streakBonusCoins-res.goldenShuttleCoins;
+            if(won)
+            {
+                res.cardReward=GadgetProgress.Reward(d,out res.bag);
+                if(res.bag!=null) res.totalCoinsEarned+=res.bag.coins;
+            }
             Save();
             return res;
         }

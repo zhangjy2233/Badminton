@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 638848212, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Script: {fileID: 11500000, guid: e120ab332f3548bfa12282c0b5fced2a, type: 3}
   m_Name: StringsRookie
   m_EditorClassIdentifier:
   serializationData:
@@ -41,3 +41,5 @@ MonoBehaviour:
   availabilityIndex: 0
   lockInStoreIfNotOwned: 0
   lockReason:
+  sourceType: StringsGadgetProduct
+  payload: "{\"m_GameObject\":null,\"m_Enabled\":1,\"m_Script\":\"StringsGadgetProduct\",\"m_Name\":\"StringsRookie\",\"serializationData\":{\"SerializedFormat\":0,\"SerializedBytes\":[],\"ReferencedUnityObjects\":[],\"SerializedBytesString\":\"\",\"Prefab\":null,\"PrefabModificationsReferencedUnityObjects\":[],\"PrefabModifications\":[],\"SerializationNodes\":[]},\"enable\":1,\"consumable\":1,\"image\":\"Cordage Rookie ico\",\"imageAlt\":null,\"id\":\"strings_rookie\",\"productName\":\"strings_rookie_title\",\"productType\":\"Strings\",\"info\":\"rookie_strings_info\",\"icon2D\":\"Mini card Cordage_rookie\",\"renderPrefab\":\"Card_cordage_Rookie\",\"effectTitle\":\"gadget_effect_bonus\",\"gadgetEffectDescription\":\"rookie_strings_info_effect\",\"gadgetCategory\":2,\"rarity\":0,\"gadgetTags\":[\"Power\"],\"defaultOwned\":0,\"availabilityIndex\":0,\"lockInStoreIfNotOwned\":0,\"lockReason\":\"\"}"

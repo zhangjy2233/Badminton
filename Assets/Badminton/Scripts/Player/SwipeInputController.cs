@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 namespace Badminton.Battle
 {
     /// <summary>
-    /// Exact 1:1 port of CharacterControlsSpeedDist2D + TapToMoveControls.
+    /// Desktop adapter for CharacterControlsSpeedDist2D and TapToMoveControls.
     /// Handles touch & mouse swipe aiming (upward = drive/clear/smash, downward reflected = drop shot),
     /// tap-to-move repositioning on PlayerOne's court, swipe trail feedback, and desktop keyboard helpers.
     /// </summary>
@@ -25,6 +25,18 @@ namespace Badminton.Battle
         private Vector2 _currentScreenPos;
         private float _startTime;
         private bool _swipeTriggered;
+        private bool _movingFromKeyboard;
+        private float ReferenceHeight => Mathf.Max(1f,Mathf.Min(Screen.height,Screen.width*16f/9f));
+        private void OnDisable() => CancelPointer();
+        private void OnApplicationFocus(bool focused) { if (!focused) CancelPointer(); }
+        private void CancelPointer()
+        {
+            _movingFromKeyboard=false;
+            _pointerDown=false;
+            _swipeTriggered=false;
+            if(swipeTrailLine)swipeTrailLine.enabled=false;
+            if(tapToMoveIndicator)tapToMoveIndicator.gameObject.SetActive(false);
+        }
 
         private void Awake()
         {
@@ -35,7 +47,12 @@ namespace Badminton.Battle
         private void Update()
         {
             if (!InputEnabled || config == null || matchController == null || humanPlayer == null)
+            {
+                if (_pointerDown || _movingFromKeyboard) CancelPointer();
                 return;
+            }
+            if (tapToMoveIndicator && tapToMoveIndicator.gameObject.activeSelf && !humanPlayer.MovingToTap)
+                tapToMoveIndicator.gameObject.SetActive(false);
 
             HandlePointerInput();
             HandleKeyboardDebugFallback();
@@ -62,11 +79,17 @@ namespace Badminton.Battle
                 _currentScreenPos = Input.mousePosition;
                 UpdateSwipeVisual(true);
 
-                // Only trigger mid-swipe once the player has made a decisive long flick (never cut short at 61px!)
                 Vector2 delta = _currentScreenPos - _startScreenPos;
-                float elapsed = Mathf.Max(Time.unscaledTime - _startTime, 0.01f);
-                float fastTriggerDist = Mathf.Max(config.minSwipeDistPixels * 5.5f, Screen.height * 0.16f);
-                if (!_swipeTriggered && delta.magnitude >= fastTriggerDist && elapsed >= 0.05f)
+                float elapsed = Mathf.Max(0f,Time.unscaledTime - _startTime);
+                // A hold before a flick should not be counted towards the flick's speed.
+                if (elapsed > config.swipeDurationDetection && delta.magnitude < config.minSwipeDist*ReferenceHeight)
+                {
+                    _startTime=Time.unscaledTime;
+                    _startScreenPos=_currentScreenPos;
+                    return;
+                }
+                float fastTriggerDist = ReferenceHeight*config.swipeDurationDetection*config.swipeSensitivity;
+                if (!_swipeTriggered && delta.magnitude >= fastTriggerDist && elapsed >= config.minSwipeTotalSpeedDuration)
                 {
                     if (humanPlayer.CurrentState != PlayerStateKind.Serving && IsShuttleRightInZone())
                     {
@@ -85,11 +108,11 @@ namespace Badminton.Battle
 
                 if (!_swipeTriggered)
                 {
-                    if (delta.magnitude <= config.tapMaxPixels && elapsed <= config.tapMaxDuration)
+                    if (delta.magnitude <= config.tapMaxPixels*ReferenceHeight/960f && elapsed <= config.tapMaxDuration)
                     {
                         HandleTap(_currentScreenPos);
                     }
-                    else if (delta.magnitude >= config.minSwipeDistPixels)
+                    else if (delta.magnitude > Mathf.Max(config.tapMaxPixels*ReferenceHeight/960f,config.minSwipeDist*ReferenceHeight))
                     {
                         DispatchSwipe(delta, elapsed);
                     }
@@ -114,26 +137,24 @@ namespace Badminton.Battle
             if (matchController.shuttlecock != null && matchController.shuttlecock.IsTutorialPaused)
                 return;
 
-            // During serve, tapping also performs a quick normal serve if user prefers
-            if (matchController.CurrentPhase == MatchPhase.WaitingForServe && matchController.CurrentServer == PlayerType.PlayerOne)
-            {
-                matchController.RequestPlayerShoot(humanPlayer, new ShouldShootDetails
-                {
-                    swipeDirection = new Vector3(0f, 0f, 1f),
-                    normalizedSpeed = 0.55f,
-                    isServe = true
-                });
-                return;
-            }
-
             if (mainCamera == null) return;
             Ray ray = mainCamera.ScreenPointToRay(screenPos);
             Plane floor = new Plane(Vector3.up, Vector3.zero);
             if (floor.Raycast(ray, out float enter))
             {
                 Vector3 hitPoint = ray.GetPoint(enter);
-                if (hitPoint.z < 0f)
+                if (matchController.CurrentPhase==MatchPhase.WaitingForServe &&
+                    matchController.CurrentServer==PlayerType.PlayerOne && hitPoint.z>=0f)
                 {
+                    matchController.RequestPlayerShoot(humanPlayer,new ShouldShootDetails
+                    {
+                        swipeDirection=Vector3.forward, normalizedSpeed=.55f, isServe=true
+                    });
+                    return;
+                }
+                if (hitPoint.z < 0f && config.tapToMove)
+                {
+                    hitPoint=humanPlayer.ClampTapTarget(hitPoint);
                     humanPlayer.CommandTapToMove(hitPoint);
                     if (tapToMoveIndicator != null)
                     {
@@ -144,50 +165,38 @@ namespace Badminton.Battle
             }
         }
 
-        /// <summary>
-        /// Exact 1:1 port of CharacterControlsSpeedDist2D.CalculateSwipe:
-        /// Downward swipe reflects across horizontal axis and scales by swipeDownSensitivityReduction (0.15) -> DropShot!
-        /// </summary>
+        // Use the short edge of the 9:16 play area to keep swipe speeds independent of desktop resolution.
+        public static bool TrySwipe(BattleConfig cfg,Vector2 delta,float duration,float height,out ShouldShootDetails request)
+        {
+            request=default;
+            if(!cfg || height<=0f || delta.sqrMagnitude<.001f)return false;
+            float distance=delta.magnitude/height;
+            if(distance<cfg.minSwipeDist)return false;
+            distance=Mathf.Min(cfg.maxSwipeDist,distance);
+            float dt=Mathf.Clamp(duration,cfg.minSwipeTotalSpeedDuration,cfg.maxSwipeTotalSpeedDuration);
+            bool down=delta.y<0;
+            float speed=distance*960f/Mathf.Max(.001f,dt);
+            if(down)speed=Mathf.Min(cfg.maxDownSwipeSpeed,speed)*cfg.swipeDownSensitivityReduction;
+            float power=Mathf.InverseLerp(cfg.minSwipeSpeed,cfg.maxSwipeSpeed,speed*cfg.swipeSensitivity);
+            request.swipeDirection=new Vector3(delta.x,0,Mathf.Max(Mathf.Abs(delta.y),height*cfg.minSwipeDist)).normalized;
+            request.normalizedSpeed=down?Mathf.Min(cfg.dropShotMaxSpeed,power):power;
+            request.isDropSwipe=down;
+            request.allowPerfectBonus=true;
+            return true;
+        }
+
         private void DispatchSwipe(Vector2 screenDelta, float duration)
         {
-            bool isDropSwipe = screenDelta.y < 0f;
-
+            if(!TrySwipe(config,screenDelta,duration,ReferenceHeight,out var request))return;
             // During Step 0 SubStep 0 frozen mid-air swipe prompt: require upward swipe, then immediately unpause & strike!
             if (matchController.shuttlecock != null && matchController.shuttlecock.IsTutorialPaused)
             {
-                if (isDropSwipe) return;
+                if (request.isDropSwipe) return;
                 matchController.NotifyTutorialFirstSwipeTriggered();
             }
 
-            Vector2 effectiveDelta = screenDelta;
-
-            if (isDropSwipe)
-            {
-                // Reflect downward swipe vertically and scale down speed -> delicate net drop shot
-                effectiveDelta.y = -effectiveDelta.y;
-                effectiveDelta *= config.swipeDownSensitivityReduction;
-            }
-
-            float screenScale = Mathf.Max(Screen.height, 640f);
-            float distNorm = Mathf.Clamp01(screenDelta.magnitude / (screenScale * 0.20f));
-            float speedPxPerSec = screenDelta.magnitude / Mathf.Max(duration, 0.05f);
-            float speedNorm = Mathf.Clamp01(speedPxPerSec / (screenScale * 1.35f));
-            float normalizedSpeed = Mathf.Clamp01((distNorm * 0.50f + speedNorm * 0.50f) * (config.swipeSensitivity / 0.75f));
-
-            if (isDropSwipe)
-                normalizedSpeed = Mathf.Min(normalizedSpeed * 0.3f, config.dropShotMaxSpeed * 0.9f);
-
-            // Map 2D screen swipe (x = right, y = forward into court) to 3D world XZ direction
-            Vector3 worldDir = new Vector3(effectiveDelta.x, 0f, Mathf.Max(effectiveDelta.y, 12f)).normalized;
-
-            matchController.RequestPlayerShoot(humanPlayer, new ShouldShootDetails
-            {
-                swipeDirection = worldDir,
-                normalizedSpeed = normalizedSpeed,
-                isDropSwipe = isDropSwipe,
-                isServe = matchController.CurrentPhase == MatchPhase.WaitingForServe && matchController.CurrentServer == PlayerType.PlayerOne,
-                allowPerfectBonus = true
-            });
+            request.isServe=matchController.CurrentPhase==MatchPhase.WaitingForServe && matchController.CurrentServer==PlayerType.PlayerOne;
+            matchController.RequestPlayerShoot(humanPlayer,request);
         }
 
         private void HandleKeyboardDebugFallback()
@@ -198,8 +207,10 @@ namespace Badminton.Battle
             if (Mathf.Abs(h) > 0.1f || Mathf.Abs(v) > 0.1f)
             {
                 Vector3 nextPos = humanPlayer.transform.position + new Vector3(h, 0f, v).normalized * 1.2f;
-                humanPlayer.CommandTapToMove(nextPos);
+                humanPlayer.CommandTapToMove(nextPos,_movingFromKeyboard);
+                _movingFromKeyboard=true;
             }
+            else _movingFromKeyboard=false;
 
             if (Input.GetKeyDown(KeyCode.Space))
             {

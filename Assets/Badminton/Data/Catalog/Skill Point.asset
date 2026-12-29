@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: -213857074, guid: 271ffc8acf60d6c23b8f0e9ddb1b6f39, type: 3}
+  m_Script: {fileID: 11500000, guid: e120ab332f3548bfa12282c0b5fced2a, type: 3}
   m_Name: Skill Point
   m_EditorClassIdentifier:
   serializationData:
@@ -24,3 +24,5 @@ MonoBehaviour:
   enable: 1
   consumable: 1
   currencySo: {fileID: 11400000, guid: ae91249c130bb5243836d0a64d36c534, type: 2}
+  sourceType: CurrencyProduct
+  payload: "{\"m_GameObject\":null,\"m_Enabled\":1,\"m_Script\":\"CurrencyProduct\",\"m_Name\":\"Skill Point\",\"serializationData\":{\"SerializedFormat\":0,\"SerializedBytes\":[],\"ReferencedUnityObjects\":[],\"SerializedBytesString\":\"\",\"Prefab\":null,\"PrefabModificationsReferencedUnityObjects\":[],\"PrefabModifications\":[],\"SerializationNodes\":[]},\"enable\":1,\"consumable\":1,\"currencySo\":\"SkillPoints\"}"

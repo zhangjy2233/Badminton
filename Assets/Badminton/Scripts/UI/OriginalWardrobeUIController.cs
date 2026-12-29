@@ -141,9 +141,9 @@ namespace Badminton.Battle
             "服装",
             "上衣",
             "短裤",
-            "球拍 · 战力拍线",
-            "头饰 · 秘饮加成",
-            "背饰 · 迅捷战靴"
+            "球拍",
+            "头饰",
+            "背饰"
         };
 
         private static readonly string[] RarityChineseNames =
@@ -670,7 +670,7 @@ namespace Badminton.Battle
                     if (_btnBuy != null)
                     {
                         _btnBuy.onClick.RemoveAllListeners();
-                        _btnBuy.onClick.AddListener(OnPrimaryActionClicked);
+                        _btnBuy.OnGameClick(OnPrimaryActionClicked);
                     }
                 }
 
@@ -685,7 +685,7 @@ namespace Badminton.Battle
                     if (_btnEquip != null)
                     {
                         _btnEquip.onClick.RemoveAllListeners();
-                        _btnEquip.onClick.AddListener(OnPrimaryActionClicked);
+                        _btnEquip.OnGameClick(OnPrimaryActionClicked);
                     }
                 }
 
@@ -724,7 +724,7 @@ namespace Badminton.Battle
                 if (quitBtn != null)
                 {
                     quitBtn.onClick.RemoveAllListeners();
-                    quitBtn.onClick.AddListener(Close);
+                    quitBtn.OnGameClick(Close);
                 }
             }
 
@@ -764,7 +764,7 @@ namespace Badminton.Battle
                         if (_tabButtons[i] != null)
                         {
                             _tabButtons[i].onClick.RemoveAllListeners();
-                            _tabButtons[i].onClick.AddListener(() => SelectTab(capturedIdx));
+                            _tabButtons[i].OnGameClick(() => SelectTab(capturedIdx));
                         }
                     }
                 }
@@ -1067,7 +1067,7 @@ namespace Badminton.Battle
             if (btn != null)
             {
                 btn.onClick.RemoveAllListeners();
-                btn.onClick.AddListener(() => OnCardClicked(cv));
+                btn.OnGameClick(() => OnCardClicked(cv));
             }
 
             BattleHUDController.EnsureTMPChineseFallbackOnTree(cardObj);
@@ -1363,7 +1363,7 @@ namespace Badminton.Battle
             {
                 bool unlocked = d.IsRacketUnlocked(rkt.id);
                 bool equipped = d.equippedRacketId == rkt.id;
-                string desc = BuildGearBuffDescription("球拍拍线加成", rkt.linkedGadgetId, d.gadgetLevel);
+                string desc = "外观装备。战斗加成请在道具页单独配置。";
                 RefreshRightPanel(rkt.chineseName, desc, rkt.rarity, unlocked, equipped, rkt.coinCost, d.coins, rkt.prefab == null);
             }
             else if (_activeTabIndex == 5)
@@ -1371,13 +1371,13 @@ namespace Badminton.Battle
                 if (string.IsNullOrEmpty(_selectedHeadId))
                 {
                     bool equipped = string.IsNullOrEmpty(d.equippedHeadId);
-                    RefreshRightPanel("不佩戴头饰", "卸下当前头饰，同时清除头饰位局内秘饮加成。", ItemRarity.Common, true, equipped, 0, d.coins, false);
+                    RefreshRightPanel("不佩戴头饰", "卸下当前头饰，已装备道具保持不变。", ItemRarity.Common, true, equipped, 0, d.coins, false);
                 }
                 else if (_registry.TryFindHead(_selectedHeadId, out GearEquipmentEntry hd))
                 {
                     bool unlocked = d.IsHeadUnlocked(hd.id);
                     bool equipped = d.equippedHeadId == hd.id;
-                    string desc = BuildGearBuffDescription("头饰秘饮加成", hd.linkedGadgetId, d.gadgetLevel);
+                    string desc = "外观装备。战斗加成请在道具页单独配置。";
                     RefreshRightPanel(hd.chineseName, desc, hd.rarity, unlocked, equipped, hd.coinCost, d.coins, hd.prefab == null);
                 }
             }
@@ -1386,13 +1386,13 @@ namespace Badminton.Battle
                 if (string.IsNullOrEmpty(_selectedBackId))
                 {
                     bool equipped = string.IsNullOrEmpty(d.equippedBackId);
-                    RefreshRightPanel("不佩戴背饰", "卸下当前背饰，同时清除背饰位局内战靴加成。", ItemRarity.Common, true, equipped, 0, d.coins, false);
+                    RefreshRightPanel("不佩戴背饰", "卸下当前背饰，已装备道具保持不变。", ItemRarity.Common, true, equipped, 0, d.coins, false);
                 }
                 else if (_registry.TryFindBack(_selectedBackId, out GearEquipmentEntry bk))
                 {
                     bool unlocked = d.IsBackUnlocked(bk.id);
                     bool equipped = d.equippedBackId == bk.id;
-                    string desc = BuildGearBuffDescription("背饰战靴加成", bk.linkedGadgetId, d.gadgetLevel);
+                    string desc = "外观装备。战斗加成请在道具页单独配置。";
                     RefreshRightPanel(bk.chineseName, desc, bk.rarity, unlocked, equipped, bk.coinCost, d.coins, bk.prefab == null);
                 }
             }
@@ -1418,24 +1418,6 @@ namespace Badminton.Battle
             RefreshCardList(_racketCards, d, selFamily, eqFamily);
             RefreshCardList(_headCards, d, selFamily, eqFamily);
             RefreshCardList(_backCards, d, selFamily, eqFamily);
-        }
-
-        private static string BuildGearBuffDescription(string slotTitle, string linkedGadgetId, int gadgetLevel)
-        {
-            GadgetDefinition def = GadgetCatalog.Get(linkedGadgetId);
-            if (def == null) return "专属 3D 外观装备。";
-            int effLv = Mathf.Clamp(gadgetLevel <= 0 ? 5 : gadgetLevel, def.minLevel, 13);
-            string body = def.detailTemplateZh;
-            foreach (var kv in def.curves)
-            {
-                float v = def.Eval(kv.Key, effLv);
-                body = body.Replace("{" + kv.Key + ":F0}", v.ToString("F0"));
-                body = body.Replace("{" + kv.Key + ":F1}", v.ToString("F1"));
-                body = body.Replace("{" + kv.Key + ":F2}", v.ToString("F2"));
-                body = body.Replace("{" + kv.Key + "_pct:F0}", (v * 100f).ToString("F0"));
-                body = body.Replace("{" + kv.Key + "_pct:F1}", (v * 100f).ToString("F1"));
-            }
-            return $"【{slotTitle} · {def.shortEffectZh}】\n{body}";
         }
 
         private void RefreshRightPanel(string itemName, string desc, ItemRarity rarity, bool isUnlocked, bool isEquipped, int cost, int playerCoins, bool awaitingRemoteBundle)

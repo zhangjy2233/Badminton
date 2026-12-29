@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: -1193474575, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Script: {fileID: 11500000, guid: e120ab332f3548bfa12282c0b5fced2a, type: 3}
   m_Name: ShoesOceanic
   m_EditorClassIdentifier:
   serializationData:
@@ -42,3 +42,5 @@ MonoBehaviour:
   availabilityIndex: 3
   lockInStoreIfNotOwned: 0
   lockReason:
+  sourceType: ShoesGadgetProduct
+  payload: "{\"m_GameObject\":null,\"m_Enabled\":1,\"m_Script\":\"ShoesGadgetProduct\",\"m_Name\":\"ShoesOceanic\",\"serializationData\":{\"SerializedFormat\":0,\"SerializedBytes\":[],\"ReferencedUnityObjects\":[],\"SerializedBytesString\":\"\",\"Prefab\":null,\"PrefabModificationsReferencedUnityObjects\":[],\"PrefabModifications\":[],\"SerializationNodes\":[]},\"enable\":1,\"consumable\":1,\"image\":\"Shoes Oceanic\",\"imageAlt\":null,\"id\":\"shoes_oceanic\",\"productName\":\"shoes_oceanic_title\",\"productType\":\"Shoes\",\"info\":\"oceanic_shoes_info\",\"icon2D\":\"Mini card Shoes_oceanic\",\"renderPrefab\":\"Card Shoes Oceanic\",\"effectTitle\":\"gadget_effect_bonus\",\"gadgetEffectDescription\":\"oceanic_shoes_info_effect\",\"gadgetCategory\":0,\"rarity\":3,\"gadgetTags\":[\"PowerSp\",\"AgilityEx\"],\"defaultOwned\":0,\"availabilityIndex\":3,\"lockInStoreIfNotOwned\":0,\"lockReason\":\"\"}"

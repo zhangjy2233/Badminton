@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 319956784, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Script: {fileID: 11500000, guid: e120ab332f3548bfa12282c0b5fced2a, type: 3}
   m_Name: StringsWiseTriggerDecoratorPointWonDropShot
   m_EditorClassIdentifier:
   subTriggerSo: {fileID: 11400000, guid: 5d0400c8a32d9be448f9c3029a0687c4, type: 2}
@@ -19,3 +19,5 @@ MonoBehaviour:
     Max: 2
   axis: 1
   absolute: 1
+  sourceType: ShuttleFallRangeDecoratorTriggerSo
+  payload: "{\"m_GameObject\":null,\"m_Enabled\":1,\"m_Script\":\"ShuttleFallRangeDecoratorTriggerSo\",\"m_Name\":\"StringsWiseTriggerDecoratorPointWonDropShot\",\"subTriggerSo\":\"CurrentPlayerWonPointTrigger\",\"playerTarget\":0,\"range\":{\"Min\":0.0,\"Max\":2.0},\"axis\":1,\"absolute\":1}"

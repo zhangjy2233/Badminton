@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: -445349023, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Script: {fileID: 11500000, guid: e120ab332f3548bfa12282c0b5fced2a, type: 3}
   m_Name: StringsCelestialGadget
   m_EditorClassIdentifier:
   upgrade: {fileID: 11400000, guid: 64bdbf742ae8cb64bb47dfa5f92a21a0, type: 2}
@@ -31,3 +31,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3e20b0ccc7b4bac44bab25735efdecf2, type: 2}
   - {fileID: 11400000, guid: af96e87a29e450b4cb1e12e1c649c855, type: 2}
   inGameShowTriggerCount: 1
+  sourceType: GadgetSo
+  payload: "{\"m_GameObject\":null,\"m_Enabled\":1,\"m_Script\":\"GadgetSo\",\"m_Name\":\"StringsCelestialGadget\",\"upgrade\":\"StringsCelestialUpgrade\",\"overrideOwnWeight\":0,\"ownWeight\":{\"expression\":\"\",\"defaultValue\":0,\"preCalculatedSize\":0,\"preCalculatedValues\":[],\"floatingPointPrecision\":1},\"usageWeight\":{\"expression\":\"\",\"defaultValue\":0,\"preCalculatedSize\":0,\"preCalculatedValues\":[],\"floatingPointPrecision\":1},\"effects\":[\"StringsCelestialEffectPower\",\"StringsCelestialEffectEnergy\",\"StringsCelestialEffectTechnique\"],\"inGameShowTriggerCount\":1}"

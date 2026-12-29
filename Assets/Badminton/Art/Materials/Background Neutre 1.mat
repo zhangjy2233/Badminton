@@ -25,8 +25,9 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
+  - _SPECULAR_COLOR
+  m_InvalidKeywords:
   - _SPECULARHIGHLIGHTS_OFF
-  m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -185,7 +186,7 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 0.58127844, g: 0.53813636, b: 0.8207547, a: 1}
-    - _Color: {r: 0.58127844, g: 0.53813636, b: 0.8207547, a: 1}
+    - _Color: {r: 0.5812784, g: 0.5381363, b: 0.8207547, a: 1}
     - _ColorDim: {r: 0.09019607, g: 0.11421962, b: 0.36862746, a: 1}
     - _ColorDimCurve: {r: 0.85023, g: 0.85034, b: 0.8504499, a: 0.85056}
     - _ColorDimExtra: {r: 0.85023, g: 0.85034, b: 0.8504499, a: 0.85056}
@@ -197,6 +198,6 @@ Material:
     - _FlatSpecularColor: {r: 0.31528127, g: 0.3163122, b: 0.6132076, a: 1}
     - _LightmapDirection: {r: 0, g: 1, b: 0, a: 0}
     - _OutlineColor: {r: 1, g: 1, b: 1, a: 1}
-    - _SpecColor: {r: 0.11494135, g: 0.36015263, b: 0.5943396, a: 0.314}
+    - _SpecColor: {r: 0.11494131, g: 0.3601526, b: 0.5943396, a: 0}
     - _UnityShadowColor: {r: 0.85023, g: 0.85034, b: 0.8504499, a: 0.85056}
   m_BuildTextureStacks: []

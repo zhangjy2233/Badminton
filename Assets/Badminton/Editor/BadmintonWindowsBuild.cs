@@ -1,0 +1,55 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.Build.Reporting;
+using Badminton.Battle;
+
+public static class BadmintonWindowsBuild
+{
+    [MenuItem("Badminton/Build Windows x64")]
+    public static void Run()
+    {
+        BadmintonAudioBuild.Refresh();
+        GadgetAssetBuild.Refresh();
+        GadgetChecks.Run();
+        BattleParityChecks.Run();
+        var registry = Resources.Load<OriginalBattleUIRegistry>("OriginalBattleUIRegistry");
+        if (!registry || !registry.gameCanvasPrefab || !registry.tutorialUIPrefab ||
+            !registry.swipeTutoScreenPrefab || !registry.serveCanvasPrefab || !registry.tutorialTargetPrefab)
+            throw new InvalidOperationException("Battle or tutorial prefab references are missing.");
+        string root = Directory.GetParent(Application.dataPath).FullName;
+        string destination = root + "_Windows";
+        Directory.CreateDirectory(destination);
+        var test = Environment.GetCommandLineArgs().Contains("-verifyTutorial");
+        var mode = PlayerSettings.fullScreenMode;
+        var width = PlayerSettings.defaultScreenWidth;
+        var height = PlayerSettings.defaultScreenHeight;
+        var resize = PlayerSettings.resizableWindow;
+        try
+        {
+            PlayerSettings.fullScreenMode = FullScreenMode.Windowed;
+            PlayerSettings.defaultScreenWidth = 540;
+            PlayerSettings.defaultScreenHeight = 960;
+            PlayerSettings.resizableWindow = true;
+            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
+                scenes = new[] { "Assets/Badminton/Scenes/BattleScene.unity" },
+                locationPathName = Path.Combine(destination, "Badminton.exe"),
+                target = BuildTarget.StandaloneWindows64,
+                extraScriptingDefines = test ? new[] { "BADMINTON_TUTORIAL_TEST" } : Array.Empty<string>(),
+                options = BuildOptions.CompressWithLz4
+            });
+            Debug.Log($"[Win64] {report.summary.result} test={test} errors={report.summary.totalErrors} warnings={report.summary.totalWarnings} bytes={report.summary.totalSize}");
+            if (report.summary.result != BuildResult.Succeeded) throw new Exception("Windows export failed");
+        }
+        finally
+        {
+            PlayerSettings.fullScreenMode = mode;
+            PlayerSettings.defaultScreenWidth = width;
+            PlayerSettings.defaultScreenHeight = height;
+            PlayerSettings.resizableWindow = resize;
+        }
+    }
+}
+

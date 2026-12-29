@@ -136,12 +136,15 @@ namespace Badminton.Battle
 
         private static readonly Dictionary<string, Sprite> GadgetSpriteCache = new Dictionary<string, Sprite>();
         private static TMP_FontAsset _dynamicChineseFallback;
+        private Font badgeFont;
+        private readonly Dictionary<Image,Text> liveBadges=new Dictionary<Image,Text>();
         private static readonly Color EnergyNormal = new Color(0.24f, 0.88f, 0.44f);
         private static readonly Color EnergyLow = new Color(0.95f, 0.28f, 0.24f);
 
         public void EnsureOriginalHUD(MatchController match, Font fallbackFont, Action onBackHome)
         {
             _match = match;
+            badgeFont=fallbackFont;
             _onBackHome = onBackHome;
 
             if (IsUsingOriginalUI) return;
@@ -221,10 +224,97 @@ namespace Badminton.Battle
             if (_feedbackWorldInst != null) Destroy(_feedbackWorldInst);
         }
 
+        private float nextGadgetUpdate;
+        void UpdateRack(PlayerHudPanel panel,PlayerType side)
+        {
+            UpdateSlot(panel.slotStringsIcon,side,GadgetCategory.Strings);
+            UpdateSlot(panel.slotShoesIcon,side,GadgetCategory.Shoes);
+            UpdateSlot(panel.slotDrinksIcon,side,GadgetCategory.Drinks);
+        }
+        void UpdateSlot(Image img,PlayerType side,GadgetCategory cat)
+        {
+            if(!img) return;
+            Transform disabled=img.transform.Find("GadgetDeactivated");
+            liveBadges.TryGetValue(img,out var badge);
+            if(!img.enabled)
+            {
+                if(disabled)disabled.gameObject.SetActive(false);
+                if(badge)badge.transform.parent.gameObject.SetActive(false);
+                return;
+            }
+            var value=_match.Gadgets.GetSlotLiveBadge(side,cat,out bool blocked,out bool expired);
+            bool show=!string.IsNullOrEmpty(value) && !value.StartsWith("Lv.",StringComparison.Ordinal);
+            if(show && !badge)
+            {
+                var bg=new GameObject("EffectStatus",typeof(RectTransform),typeof(Image)).GetComponent<Image>();
+                bg.transform.SetParent(img.transform,false);
+                var r=bg.rectTransform;
+                r.anchorMin=r.anchorMax=new Vector2(.5f,0);
+                r.pivot=new Vector2(.5f,.7f);
+                r.sizeDelta=new Vector2(86,39);
+                bg.raycastTarget=false;
+                bg.sprite=GadgetAssets.Load().Art("RB_128px");
+                bg.type=Image.Type.Sliced;
+                bg.pixelsPerUnitMultiplier=5;
+                badge=new GameObject("Counter",typeof(RectTransform),typeof(Text)).GetComponent<Text>();
+                badge.transform.SetParent(r,false);
+                badge.rectTransform.anchorMin=Vector2.zero;
+                badge.rectTransform.anchorMax=Vector2.one;
+                badge.rectTransform.offsetMin=badge.rectTransform.offsetMax=Vector2.zero;
+                badge.alignment=TextAnchor.MiddleCenter;
+                badge.font=badgeFont?badgeFont:Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                badge.fontSize=29;
+                badge.resizeTextForBestFit=true;
+                badge.resizeTextMinSize=13;
+                badge.resizeTextMaxSize=29;
+                badge.raycastTarget=false;
+                liveBadges[img]=badge;
+            }
+            if(badge)
+            {
+                var parent=badge.transform.parent;
+                if(parent.gameObject.activeSelf!=show)parent.gameObject.SetActive(show);
+                if(show && badge.text!=value)
+                {
+                    badge.text=value;
+                    parent.GetComponent<Image>().color=blocked?new Color(.77f,.12f,.2f):expired?new Color(.19f,.23f,.31f):new Color(.03f,.5f,.32f);
+                    ((RectTransform)parent).sizeDelta=new Vector2(Mathf.Clamp(value.Length*27,72,106),39);
+                }
+            }
+            img.color=blocked||expired?new Color(.48f,.5f,.59f,.74f):Color.white;
+            if(blocked && !disabled)
+            {
+                var a=GadgetAssets.Load();
+                var id=_match.Gadgets.GetLoadout(side).GetSlot(cat);
+                var template=a.Card(id,true)?.transform.Find("GadgetDeactivated");
+                if(template)
+                {
+                    disabled=Instantiate(template,img.transform,false);
+                    disabled.name="GadgetDeactivated";
+                    var rt=(RectTransform)disabled;
+                    rt.anchorMin=rt.anchorMax=rt.pivot=Vector2.one*.5f;
+                    rt.anchoredPosition=Vector2.zero;
+                    rt.sizeDelta=new Vector2(140,160);
+                    rt.localScale=Vector3.one*Mathf.Clamp(img.rectTransform.rect.width/140f,.28f,1f);
+                    var animator=disabled.GetComponent<Animator>()??disabled.gameObject.AddComponent<Animator>();
+                    animator.runtimeAnimatorController=a.disabled;
+                }
+            }
+            if(disabled && disabled.gameObject.activeSelf!=blocked)disabled.gameObject.SetActive(blocked);
+            if(blocked && badge && badge.transform.parent.GetSiblingIndex()!=img.transform.childCount-1)
+                badge.transform.parent.SetAsLastSibling();
+        }
+
         private void Update()
         {
             if (!IsUsingOriginalUI) return;
 
+            if(_match && !_match.IsInHomeMenu && Time.unscaledTime>=nextGadgetUpdate)
+            {
+                nextGadgetUpdate=Time.unscaledTime+.12f;
+                UpdateRack(_p1Hud,PlayerType.PlayerOne);
+                UpdateRack(ActiveP2Hud,PlayerType.PlayerTwo);
+            }
             // Smooth original yellow trailing stamina bar (follows downward drop with classic arcade lag!)
             float dt = Time.deltaTime;
             _p1YellowEnergy = UpdateTrailingEnergy(_p1YellowEnergy, _p1EnergyTarget, dt);
@@ -333,11 +423,7 @@ namespace Badminton.Battle
                 img.enabled = false;
                 return;
             }
-            // Prefer the crisp 3D Equipment circular icon (Step 3 "所见即所强"), falling back to legacy GadgetIcons!
-            OriginalBattleUIRegistry reg = OriginalBattleUIRegistry.Load();
-            Sprite sp = reg != null ? reg.FindGearIconForGadget(gadgetId, category) : null;
-            if (sp == null) sp = LoadGadgetSprite(gadgetId);
-
+            Sprite sp = LoadGadgetSprite(gadgetId);
             if (sp != null)
             {
                 img.sprite = sp;
@@ -351,7 +437,7 @@ namespace Badminton.Battle
             }
         }
 
-        private static Sprite LoadGadgetSprite(string gadgetId)
+        public static Sprite LoadGadgetSprite(string gadgetId)
         {
             if (string.IsNullOrEmpty(gadgetId)) return null;
             if (GadgetSpriteCache.TryGetValue(gadgetId, out Sprite cached)) return cached;
@@ -919,7 +1005,7 @@ namespace Badminton.Battle
                             if (img != null) img.raycastTarget = true;
                         }
                         settingsBtn.onClick.RemoveAllListeners();
-                        settingsBtn.onClick.AddListener(() => _onBackHome?.Invoke());
+                        settingsBtn.OnGameClick(() => _onBackHome?.Invoke());
                     }
                 }
 

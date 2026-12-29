@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: -1891890460, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Script: {fileID: 11500000, guid: e120ab332f3548bfa12282c0b5fced2a, type: 3}
   m_Name: Skill Box S
   m_EditorClassIdentifier:
   serializationData:
@@ -94,3 +94,5 @@ MonoBehaviour:
     rvProbability: 1
     hideDiamonds: 1
   useAreaMultiplier: 1
+  sourceType: BagSO
+  payload: "{\"m_GameObject\":null,\"m_Enabled\":1,\"m_Script\":\"BagSO\",\"m_Name\":\"Skill Box S\",\"serializationData\":{\"SerializedFormat\":0,\"SerializedBytes\":[],\"ReferencedUnityObjects\":[],\"SerializedBytesString\":\"\",\"Prefab\":null,\"PrefabModificationsReferencedUnityObjects\":[],\"PrefabModifications\":[],\"SerializationNodes\":[]},\"enabled\":1,\"defaultAmount\":1,\"randomAmount\":0,\"min\":1,\"max\":1,\"identifier\":\"lunchbox_skills_s\",\"rewardName\":\"Skill Box S\",\"description\":\"Contains random items\",\"unit\":\"\",\"values\":[],\"<Rarity>k__BackingField\":2,\"icon\":\"Skillbox S\",\"reward2DIcon\":\"Skillbox S renderer\",\"rewardPrefab\":\"Skillbox S renderer\",\"collectSound\":null,\"isAvailable\":1,\"obtainedAmount\":0,\"revealPrefab\":\"-3783741907092476336\",\"rollBasedProbability\":1,\"rewards\":[{\"reward\":\"Skill Points 3\",\"probability\":1.0,\"overrideAmount\":0,\"amount\":1,\"overrideValues\":0,\"values\":[{\"amount\":20,\"defaultCurrency\":0,\"currencyName\":10},{\"amount\":40,\"defaultCurrency\":0,\"currencyName\":10},{\"amount\":80,\"defaultCurrency\":0,\"currencyName\":10}]},{\"reward\":\"Skill Points 1\",\"probability\":0.15000000596046448,\"overrideAmount\":0,\"amount\":1,\"overrideValues\":0,\"values\":[{\"amount\":20,\"defaultCurrency\":0,\"currencyName\":10},{\"amount\":40,\"defaultCurrency\":0,\"currencyName\":10},{\"amount\":80,\"defaultCurrency\":0,\"currencyName\":10}]}],\"useValuesFromRemoteConfig\":1,\"bagType\":0,\"preReward\":[],\"bonusRewardRollBasedProbability\":0,\"bonusReward\":[{\"reward\":\"Skill Points 2\",\"probability\":1.0,\"overrideAmount\":0,\"amount\":1,\"overrideValues\":0,\"values\":[{\"amount\":20,\"defaultCurrency\":0,\"currencyName\":10},{\"amount\":40,\"defaultCurrency\":0,\"currencyName\":10},{\"amount\":80,\"defaultCurrency\":0,\"currencyName\":10}],\"rvProbability\":1.0,\"hideDiamonds\":1}],\"useAreaMultiplier\":1}"

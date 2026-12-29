@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: -445349023, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Script: {fileID: 11500000, guid: e120ab332f3548bfa12282c0b5fced2a, type: 3}
   m_Name: DrinkCosmopolitanGadget
   m_EditorClassIdentifier:
   upgrade: {fileID: 11400000, guid: 92fac62f6f11b304d9b97b7a85db618b, type: 2}
@@ -30,3 +30,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8de7d270e3b35fb43a66359562cc9118, type: 2}
   - {fileID: 11400000, guid: 6da6b72069b94054b8418c9c161783e8, type: 2}
   inGameShowTriggerCount: 0
+  sourceType: GadgetSo
+  payload: "{\"m_GameObject\":null,\"m_Enabled\":1,\"m_Script\":\"GadgetSo\",\"m_Name\":\"DrinkCosmopolitanGadget\",\"upgrade\":\"DrinkCosmopolitanUpgrade\",\"overrideOwnWeight\":0,\"ownWeight\":{\"expression\":\"\",\"defaultValue\":0,\"preCalculatedSize\":0,\"preCalculatedValues\":[],\"floatingPointPrecision\":1},\"usageWeight\":{\"expression\":\"\",\"defaultValue\":0,\"preCalculatedSize\":0,\"preCalculatedValues\":[],\"floatingPointPrecision\":1},\"effects\":[\"DrinkCosmopolitanSabotageMultiplierEffect\",\"DrinkCosmopolitanStatsEffect\"],\"inGameShowTriggerCount\":0}"

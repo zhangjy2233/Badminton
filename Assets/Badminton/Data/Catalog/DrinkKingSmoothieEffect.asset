@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: -1433166725, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Script: {fileID: 11500000, guid: e120ab332f3548bfa12282c0b5fced2a, type: 3}
   m_Name: DrinkKingSmoothieEffect
   m_EditorClassIdentifier:
   target: 0
@@ -56,3 +56,5 @@ MonoBehaviour:
       preCalculatedValues: []
       floatingPointPrecision: 1
       valuesFromGadgetUpgradeId: all_stats
+  sourceType: GadgetEffectLevelStatBoostSo
+  payload: "{\"m_GameObject\":null,\"m_Enabled\":1,\"m_Script\":\"GadgetEffectLevelStatBoostSo\",\"m_Name\":\"DrinkKingSmoothieEffect\",\"target\":0,\"trigger\":\"PassiveTrigger\",\"isCumulative\":0,\"isSabotage\":0,\"maxCumulativeValue\":{\"expression\":\"\",\"defaultValue\":0.0,\"preCalculatedSize\":0,\"preCalculatedValues\":[],\"floatingPointPrecision\":1,\"valuesFromGadgetUpgradeId\":\"\"},\"value\":[{\"Stat\":0,\"Value\":{\"expression\":\"0\",\"defaultValue\":0.0,\"preCalculatedSize\":0,\"preCalculatedValues\":[],\"floatingPointPrecision\":1,\"valuesFromGadgetUpgradeId\":\"all_stats\"}},{\"Stat\":1,\"Value\":{\"expression\":\"0\",\"defaultValue\":0.0,\"preCalculatedSize\":0,\"preCalculatedValues\":[],\"floatingPointPrecision\":1,\"valuesFromGadgetUpgradeId\":\"all_stats\"}},{\"Stat\":2,\"Value\":{\"expression\":\"0\",\"defaultValue\":0.0,\"preCalculatedSize\":0,\"preCalculatedValues\":[],\"floatingPointPrecision\":1,\"valuesFromGadgetUpgradeId\":\"all_stats\"}},{\"Stat\":3,\"Value\":{\"expression\":\"0\",\"defaultValue\":0.0,\"preCalculatedSize\":0,\"preCalculatedValues\":[],\"floatingPointPrecision\":1,\"valuesFromGadgetUpgradeId\":\"all_stats\"}}]}"

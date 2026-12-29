@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: -445349023, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Script: {fileID: 11500000, guid: e120ab332f3548bfa12282c0b5fced2a, type: 3}
   m_Name: ShoesFlexGadget
   m_EditorClassIdentifier:
   upgrade: {fileID: 11400000, guid: f891c9c517bff224ba52e8469139d961, type: 2}
@@ -29,3 +29,5 @@ MonoBehaviour:
   effects:
   - {fileID: 11400000, guid: ae237634afd292143b1c8905836d6124, type: 2}
   inGameShowTriggerCount: 0
+  sourceType: GadgetSo
+  payload: "{\"m_GameObject\":null,\"m_Enabled\":1,\"m_Script\":\"GadgetSo\",\"m_Name\":\"ShoesFlexGadget\",\"upgrade\":\"ShoesFlexUpgrade\",\"overrideOwnWeight\":0,\"ownWeight\":{\"expression\":\"\",\"defaultValue\":0,\"preCalculatedSize\":0,\"preCalculatedValues\":[],\"floatingPointPrecision\":1},\"usageWeight\":{\"expression\":\"\",\"defaultValue\":0,\"preCalculatedSize\":0,\"preCalculatedValues\":[],\"floatingPointPrecision\":1},\"effects\":[\"ShoesFlexEffect\"],\"inGameShowTriggerCount\":0}"

@@ -39,114 +39,66 @@ namespace Badminton.Battle
             float precision = 25f)
         {
             ballisticSteps = new List<BallisticStep>(64);
-            float rad = angleDeg * Mathf.Deg2Rad;
-            float vx = Mathf.Cos(rad) * v0;
-            float vy = Mathf.Sin(rad) * v0;
-            float dt = 1f / Mathf.Max(precision, 1f);
-            float gDt = g * dt;
-            float halfGDt2 = 0.5f * g * dt * dt;
-
-            float x = defaultPosition.x;
-            float y = defaultPosition.y;
-            float tReal = 0f;
-
-            ballisticSteps.Add(new BallisticStep
+            var impact = Integrate(stopUnderY, v0, angleDeg, g, dragCoef, defaultPosition, precision, ballisticSteps);
+            float duration = Mathf.Max(impact.tReal, 0.0001f);
+            for (int i = 0; i < ballisticSteps.Count; i++)
             {
-                coord = new Vector2(x, y),
-                tReal = 0f,
-                tNormalized = 0f,
-                velocityX = vx,
-                velocityY = vy
-            });
-
-            int i = 1;
-            do
-            {
-                x = x + dt * vx;
-                vx = vx - dt * vx * dragCoef;
-
-                float dragY = dt * vy * dragCoef;
-                y = (y + dt * vy) - halfGDt2;
-                vy = (vy - dragY) - gDt;
-
-                tReal = dt * i;
-                ballisticSteps.Add(new BallisticStep
-                {
-                    coord = new Vector2(x, y),
-                    tReal = tReal,
-                    tNormalized = 0f,
-                    velocityX = vx,
-                    velocityY = vy
-                });
-                i++;
+                var step = ballisticSteps[i];
+                step.tNormalized = step.tReal / duration;
+                ballisticSteps[i] = step;
             }
-            while (y >= stopUnderY && i <= 100);
-
-            float totalT = Mathf.Max(tReal, 0.0001f);
-            for (int k = 0; k < ballisticSteps.Count; k++)
-            {
-                BallisticStep s = ballisticSteps[k];
-                s.tNormalized = s.tReal / totalT;
-                ballisticSteps[k] = s;
-            }
-
-            if (ballisticSteps.Count < 3)
-            {
-                return ballisticSteps[ballisticSteps.Count - 1];
-            }
-
-            BallisticStep last = ballisticSteps[ballisticSteps.Count - 1];
-            BallisticStep prev = ballisticSteps[ballisticSteps.Count - 2];
-            float denom = prev.coord.y - last.coord.y;
-            float frac = Mathf.Abs(denom) > 0.00001f
-                ? Mathf.Clamp01((stopUnderY - last.coord.y) / denom)
-                : 0f;
-
-            // Interpolate exact ground contact point
-            float impactX = last.coord.x + (prev.coord.x - last.coord.x) * frac;
-            return new BallisticStep
-            {
-                coord = new Vector2(impactX, stopUnderY),
-                tReal = last.tReal,
-                tNormalized = 1f,
-                velocityX = 0f,
-                velocityY = 0f
-            };
+            return impact;
         }
 
-        public static float EstimateV0(
-            float yTarget,
-            float xTarget,
-            float v0Ref,
-            float vDelta,
-            float angleDeg,
-            float g,
-            float drag,
-            Vector2 defaultPos,
-            float precision)
+        // Use the same sub-frame floor crossing for the range solver and for the visible shuttle.
+        static BallisticStep Integrate(float floor, float v0, float angle, float g, float drag,
+            Vector2 origin, float precision, List<BallisticStep> output = null)
         {
-            float vLow = Mathf.Max(1f, v0Ref - vDelta);
-            float vHigh = v0Ref + vDelta;
-
-            BallisticStep lowStep = EvaluateBallisticCoords(yTarget, vLow, angleDeg, g, drag, defaultPos, out _, precision);
-            BallisticStep highStep = EvaluateBallisticCoords(yTarget, vHigh, angleDeg, g, drag, defaultPos, out _, precision);
-
-            float dx = highStep.coord.x - lowStep.coord.x;
-            if (Mathf.Abs(dx) < 0.0001f)
-                return v0Ref;
-
-            float t = (xTarget - lowStep.coord.x) / dx;
-            float est = vLow + (vHigh - vLow) * t;
-
-            // One extra refinement pass guarantees sub-centimeter accuracy across extreme drop shots & deep clears
-            BallisticStep midStep = EvaluateBallisticCoords(yTarget, Mathf.Clamp(est, 2f, 55f), angleDeg, g, drag, defaultPos, out _, precision);
-            float err = xTarget - midStep.coord.x;
-            if (Mathf.Abs(err) > 0.05f && Mathf.Abs(dx) > 0.01f)
+            float radians = angle * Mathf.Deg2Rad;
+            float dt = 1f / Mathf.Max(precision, 1f);
+            float air = Mathf.Max(0f, 1f - dt * drag);
+            var step = new BallisticStep { coord = origin, velocityX = Mathf.Cos(radians)*v0,
+                velocityY = Mathf.Sin(radians)*v0 };
+            output?.Add(step);
+            int count = Mathf.CeilToInt(12f / dt);
+            for (int i = 1; i <= count; i++)
             {
-                float slope = (vHigh - vLow) / dx;
-                est += err * slope;
+                var previous = step;
+                step.coord.x += dt * previous.velocityX;
+                step.coord.y += dt * (previous.velocityY - 0.5f * g * dt);
+                step.velocityX *= air;
+                step.velocityY = previous.velocityY * air - g*dt;
+                step.tReal = i*dt;
+                if (step.coord.y <= floor)
+                {
+                    float fraction = Mathf.InverseLerp(previous.coord.y, step.coord.y, floor);
+                    step.coord = new Vector2(Mathf.Lerp(previous.coord.x, step.coord.x, fraction), floor);
+                    step.tReal = previous.tReal + fraction*dt;
+                    step.velocityX = Mathf.Lerp(previous.velocityX, step.velocityX, fraction);
+                    step.velocityY = Mathf.Lerp(previous.velocityY, step.velocityY, fraction);
+                    step.tNormalized = 1f;
+                    output?.Add(step);
+                    return step;
+                }
+                output?.Add(step);
             }
-            return Mathf.Clamp(est, 2.5f, 52f);
+            return step;
+        }
+
+        public static float EstimateV0(float yTarget, float xTarget, float v0Ref, float vDelta,
+            float angleDeg, float g, float drag, Vector2 defaultPos, float precision)
+        {
+            float low = 0f, high = Mathf.Max(1f, v0Ref+vDelta);
+            while (high < 120f && Integrate(yTarget, high, angleDeg, g, drag, defaultPos, precision).coord.x < xTarget)
+                high = Mathf.Min(high*2f,120f);
+            for (int i = 0; i < 17; i++)
+            {
+                float v = (low+high)*0.5f;
+                float x = Integrate(yTarget,v,angleDeg,g,drag,defaultPos,precision).coord.x;
+                if (x < xTarget) low = v;
+                else high = v;
+            }
+            return (low+high)*0.5f;
         }
     }
 }

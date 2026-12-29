@@ -3,7 +3,6 @@ using UnityEngine;
 namespace Badminton.Battle
 {
     /// <summary>
-    /// Exact 1:1 port of Feature.Player.ShotZoneUtils & Feature.Player.Strategy.HitStrategyV2.
     /// Evaluates which of the 7 local hit boxes contains the shuttlecock and maps it to ShotType & FeedbackMessage.
     /// </summary>
     public static class ShotZoneEvaluator
@@ -13,7 +12,7 @@ namespace Badminton.Battle
             return playerType == PlayerType.PlayerOne ? shuttlePos.z < 0.05f : shuttlePos.z > -0.05f;
         }
 
-        public static ShotZone FindShotZone(Transform playerTransform, Vector3 shuttleWorldPos, BattleConfig config, bool isSuper, bool allowGenerousFallback = true)
+        public static ShotZone FindShotZone(Transform playerTransform, Vector3 shuttleWorldPos, BattleConfig config, bool isSuper)
         {
             if (playerTransform == null || config == null)
                 return ShotZone.None;
@@ -42,10 +41,6 @@ namespace Badminton.Battle
                         return ShotZone.Front;
                 }
             }
-            // Also trigger diving lunge when chasing a far wide/front ball within lunge range (1.45m..3.05m ahead along facing dir)
-            if (Mathf.Abs(localPos.x) <= 0.85f && localPos.y >= 0.05f && localPos.y <= 2.0f && localPos.z >= 1.40f && localPos.z <= 3.05f)
-                return ShotZone.Front;
-
             // 4. Front miss zone (too early lunge)
             if (config.hitFrontMissBoundaries != null)
             {
@@ -54,14 +49,6 @@ namespace Badminton.Battle
                     if (config.hitFrontMissBoundaries[i].Contains(localPos))
                         return ShotZone.FrontMiss;
                 }
-            }
-
-            // 5. Tight mobile touch grace (+0.12m X on standard swing zones ONLY — never expands Smash or Front reach!)
-            if (allowGenerousFallback && Mathf.Abs(localPos.x) <= 1.57f && localPos.y >= 0.05f && localPos.y < 2.0f && localPos.z >= -1.0f && localPos.z <= 1.55f)
-            {
-                if (localPos.x > 0.25f) return ShotZone.Right;
-                if (localPos.x < -0.25f) return ShotZone.Left;
-                return ShotZone.Center;
             }
 
             return ShotZone.None;
@@ -74,6 +61,10 @@ namespace Badminton.Battle
             BattleConfig config,
             out ShootDetails result)
         {
+            result = default;
+            if (player == null || shuttle == null || config == null)
+                return false;
+            var stats = player.EffectiveStats;
             result = new ShootDetails
             {
                 swipeDirection = request.swipeDirection,
@@ -82,17 +73,19 @@ namespace Badminton.Battle
                 isServe = request.isServe,
                 isDropSwipe = request.isDropSwipe,
                 angleModifier = request.angleModifier,
-                lobFarDistance = player.EffectiveStats.LobFarDistance,
-                lobNearDistance = player.EffectiveStats.LobNearDistance,
-                diagsEfficiency = player.EffectiveStats.DiagsEfficiency,
-                precisionEfficiency = player.EffectiveStats.PrecisionEfficiency,
+                lobFarDistance = stats.LobFarDistance,
+                lobNearDistance = stats.LobNearDistance,
+                diagsEfficiency = stats.DiagsEfficiency,
+                precisionEfficiency = stats.PrecisionEfficiency,
+                dropNearEfficiency = stats.DropShotNearEfficiency,
+                dropFarEfficiency = stats.DropShotFarEfficiency,
+                throwEfficiency = stats.ThrowEfficiency,
+                shortServeEfficiency = stats.ServeShortEfficiency,
+                targetDepthRatio = request.targetDepthRatio,
                 shotType = ShotType.None,
                 shotZone = ShotZone.None,
                 feedback = FeedbackMessage.None
             };
-
-            if (player == null || shuttle == null || config == null)
-                return false;
 
             // Serve bypasses normal flight checks
             if (request.isServe)
@@ -112,9 +105,10 @@ namespace Badminton.Battle
             if (!IsShuttleOnPlayerSide(player.playerType, shuttle.transform.position))
                 return false;
 
-            bool wantsSuper = request.normalizedSpeed >= 0.90f;
-            bool allowFallback = player.playerType == PlayerType.PlayerOne;
-            ShotZone zone = FindShotZone(player.transform, shuttle.transform.position, config, wantsSuper, allowFallback);
+            bool smashSwipe = !request.isDropSwipe && request.normalizedSpeed >= config.smashMinSpeed;
+            bool canSuper = request.allowPerfectBonus && (!config.superOnlyOnSmash || smashSwipe)
+                && (!config.superOnFailOnly || shuttle.CurrentShootDetails.IsFail);
+            ShotZone zone = FindShotZone(player.transform, shuttle.transform.position, config, canSuper);
             result.shotZone = zone;
 
             if (zone == ShotZone.None || (zone & ShotZone.Miss) != 0)
@@ -164,12 +158,13 @@ namespace Badminton.Battle
             {
                 result.feedback = FeedbackMessage.TooLate;
             }
-            else if (request.allowPerfectBonus && wantsSuper && (result.shotType & ShotType.Smash) != 0 && distToIdeal <= 0.30f)
+            else if (canSuper && (!config.superOnlyOnSmash || result.shotType == ShotType.Smash))
             {
                 result.isSuper = true;
                 result.feedback = FeedbackMessage.Super;
             }
-            else if (request.allowPerfectBonus && distToIdeal <= 0.38f)
+            else if (request.allowPerfectBonus && (distToIdeal <= config.hitCenterBoundaries.Size.x ||
+                (localShuttle.y >= stats.MinPerfectRange && localShuttle.y <= stats.MaxPerfectRange)))
             {
                 result.feedback = FeedbackMessage.Perfect;
             }

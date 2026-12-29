@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: -1869623036, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Script: {fileID: 11500000, guid: e120ab332f3548bfa12282c0b5fced2a, type: 3}
   m_Name: ShoesAcrobatUpgrade
   m_EditorClassIdentifier:
   serializationData:
@@ -124,3 +124,5 @@ MonoBehaviour:
       templateCurrentValue:
       templateNextValue:
       cumulative: 1
+  sourceType: ShoesGadgetUpgrade
+  payload: "{\"m_GameObject\":null,\"m_Enabled\":0,\"m_Script\":\"ShoesGadgetUpgrade\",\"m_Name\":\"ShoesAcrobatUpgrade\",\"serializationData\":{\"SerializedFormat\":0,\"SerializedBytes\":[45,1,16,0,0,0,79,0,110,0,85,0,112,0,103,0,114,0,97,0,100,0,101,0,85,0,112,0,100,0,97,0,116,0,101,0,100,0],\"ReferencedUnityObjects\":[],\"SerializedBytesString\":\"\",\"Prefab\":null,\"PrefabModificationsReferencedUnityObjects\":[],\"PrefabModifications\":[],\"SerializationNodes\":[]},\"product\":\"ShoesAcrobat\",\"overrideProductPrefab\":null,\"price\":{\"amount\":0,\"defaultCurrency\":0,\"currencyName\":4},\"freeQuantity\":0,\"enable\":1,\"unlockable\":null,\"synchronizeSaveKey\":1,\"differentDescriptionOnMax\":0,\"maxDescription\":\"\",\"copyProductDescription\":1,\"upgradeDescription\":\"\",\"order\":0,\"defaultLevel\":1,\"hasMaxLevel\":1,\"saveBetweenSessions\":1,\"maxLevel\":13,\"save_key\":\"shoes_acrobat\",\"values\":[{\"name\":\"endurance\",\"value\":{\"expression\":\"\",\"defaultValue\":0.0,\"preCalculatedSize\":13,\"preCalculatedValues\":[0.0,0.0,3.0,3.299999952316284,3.5999999046325684,3.9000000953674316,4.199999809265137,4.5,4.800000190734863,5.099999904632568,5.400000095367432,5.699999809265137,6.0],\"floatingPointPrecision\":1},\"hideInGame\":0,\"upgradeType\":0},{\"name\":\"agility\",\"value\":{\"expression\":\"\",\"defaultValue\":0.0,\"preCalculatedSize\":13,\"preCalculatedValues\":[0.0,0.0,1.0,1.149999976158142,1.2999999523162842,1.4500000476837158,1.600000023841858,1.75,1.899999976158142,2.049999952316284,2.200000047683716,2.3499999046325684,2.5],\"floatingPointPrecision\":1},\"hideInGame\":0,\"upgradeType\":1},{\"name\":\"max_cumulative\",\"value\":{\"expression\":\"\",\"defaultValue\":0.0,\"preCalculatedSize\":13,\"preCalculatedValues\":[0.0,0.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0],\"floatingPointPrecision\":1},\"hideInGame\":0,\"upgradeType\":1}],\"priceValue\":{\"expression\":\"\",\"defaultValue\":0,\"preCalculatedSize\":0,\"preCalculatedValues\":[],\"floatingPointPrecision\":1},\"currencyName\":0,\"gadgetDetails\":[{\"key\":\"agility\",\"value\":{\"type\":\"agility\",\"icon\":null,\"title\":\"\",\"templateCurrentValue\":\"\",\"templateNextValue\":\"\",\"cumulative\":1}}]}"

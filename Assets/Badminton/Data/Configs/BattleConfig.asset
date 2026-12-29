@@ -12,18 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92fd318b9cba9429f9dbb772733a6c88, type: 3}
   m_Name: BattleConfig
   m_EditorClassIdentifier: 
-  terrainDimensions: {x: 5.28, y: 0.05, z: 6.6}
-  terrainCenter: {x: 0, y: 0, z: 3.33}
-  serviceZoneDimensions: {x: 2.64, y: 0.05, z: 4.65}
-  serviceZoneCenter: {x: 1.32, y: 0, z: 4.3}
-  terrainSwipeTargetDimensions: {x: 5.12, y: 0.05, z: 6.26}
-  terrainSwipeTargetCenter: {x: 0, y: 0, z: 3.43}
+  terrainDimensions: {x: 5.67, y: 0.05, z: 6.66}
+  terrainCenter: {x: 0, y: 0, z: 3.37}
+  serviceZoneDimensions: {x: 2.87, y: 0.05, z: 4.72}
+  serviceZoneCenter: {x: 1.41, y: 0, z: 4.34}
+  terrainSwipeTargetDimensions: {x: 5.5, y: 0.05, z: 6.32}
+  terrainSwipeTargetCenter: {x: 0, y: 0, z: 3.47}
   shuttleFloorHitWidth: 0.1
   shuttleFloorHitWidthTolerance: 0.01
   matchPointsToWin: 5
   serveMaxDuration: 10
-  presentationDelay: 0.6
-  scoreDuration: 1.6
+  presentationDelay: 0.2
+  scoreDuration: 2
   lookInOutDuration: 0.5
   netHeight: 1.6
   minHeight: 0.5
@@ -52,6 +52,105 @@ MonoBehaviour:
   diagAngleReductionMin: 10
   diagAngleReductionMax: 35
   diagsEfficiency: 0.2
+  swipeSensitivity: 0.75
+  swipeDownSensitivityReduction: 0.15
+  minSwipeDistPixels: 28
+  maxSwipeDistPixels: 420
+  tapMaxPixels: 30
+  tapMaxDuration: 0.25
+  smashMinSpeed: 0.394
+  dropShotMaxSpeed: 0.198
+  dropShotDistanceNet: 2
+  movingSpeed: 3.5
+  servingReplaceSpeed: 5
+  replaceSpeedTap: 4
+  replaceSpeed: 2
+  replaceAtDistanceFromNet: 3.5
+  rotateSpeed: 5
+  stopDistance: 0.2
+  goToOffsetSpeed: 5
+  hitDuration: 0.4
+  smashDuration: 0.4
+  throwDuration: 1.35
+  failShuttleHeight: 0.6
+  defaultServeOffset: {x: 0.6, y: 0, z: 3}
+  baseEnergy: 100
+  energyRegenPercentPerSec: 0.2
+  exhaustedEnergyThresholdPercent: 10
+  exhaustedEnergySlowPercent: 80
+  energyCostPerSmash: 3
+  energyCostPerJump: 8
+  energyCostPerHit: 2
+  energyCostMovingPerSec: 3
+  energyCostReplacePerSec: 2
+  hitFrontBoundaries:
+  - min: {x: -0.5, y: 0, z: 1.5}
+    max: {x: 0.5, y: 2, z: 3}
+  hitFrontMissBoundaries:
+  - min: {x: -0.5, y: 0, z: 3}
+    max: {x: 0.5, y: 2, z: 6}
+  hitSmashBoundaries:
+    min: {x: -1, y: 2, z: -1}
+    max: {x: 1, y: 3.7, z: 2}
+  hitSuperSmashBoundaries:
+    min: {x: -1.2, y: 2, z: -1}
+    max: {x: 1.2, y: 3.6, z: 2}
+  hitCenterBoundaries:
+    min: {x: -0.2, y: 0, z: -1}
+    max: {x: 0.2, y: 2, z: 1.5}
+  hitRightBoundaries:
+    min: {x: 0.2, y: 0, z: -1}
+    max: {x: 1.4, y: 2, z: 1.5}
+  hitLeftBoundaries:
+    min: {x: -1.4, y: 0, z: -1}
+    max: {x: -0.2, y: 2, z: 1.5}
+  smashHitOffset: {x: 0, y: 2.72, z: 0.3}
+  rightHitOffset: {x: 1.21, y: 0.9, z: 0}
+  middleHitOffset: {x: 0, y: 0.75, z: 0.57}
+  throwShotOffset: {x: 0, y: 0.63, z: 1.35}
+  leftHitOffset: {x: -0.85, y: 0.9, z: 0}
+  lobDistanceFarRatio: 0.7
+  lobDistanceNearRatio: 1
+  dropShotNearEfficiency: 0.8
+  dropShotFarEfficiency: 0.8
+  outTerrainAmount: 0.5
+  precisionScatterRadius: 0.28
+  energyCostReplaceManualPerSec: 2
+  energyCostManualReplace: 2
+  energyCostBoostMovingSpeed: 10
+  accelerationDuration: 0.35
+  accelerationAmount: 0.2
+  decelerateAtDistanceFromTarget: 1.5
+  decelerationDuration: 0.4
+  inertiaMaxDuration: 1.5
+  slowMovementAtDistance: 0.25
+  jumpMinHeight: 2
+  jumpMaxHeight: 3
+  outTerrainChance: 1
+  superOnlyOnSmash: 1
+  superOnFailOnly: 1
+  energyCostDependsOnSpeed: 1
+  tapToMove: 1
+  movingToShuttlecockAuto: 1
+  minSwipeTotalSpeedDuration: 0.05
+  maxSwipeTotalSpeedDuration: 0.4
+  swipeDurationDetection: 0.2
+  maxDownSwipeSpeed: 500
+  minSwipeDist: 0.01
+  maxSwipeDist: 2
+  minSwipeSpeed: 0.5
+  maxSwipeSpeed: 1000
+  enablePrecision: 0
+  tapToMoveServeZoneReducer: 0.9
+  tapToMoveTerrainWidthMultiplier: 1
+  minDecelerationTime: 0.3
+  maxDecelerationTime: 0.6
+  shortNearServeAngleReduction: 40
+  shortFarServeAngleReduction: 10
+  realSpeedMin: 5
+  realSpeedMax: 20
+  shootDelayMs: 50
+  handOffset: {x: 0.149, y: 0.2547, z: -0.0146}
   diagAngleReductionCurve:
     serializedVersion: 2
     m_Curve:
@@ -65,10 +164,34 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.5
-      value: 0.001
-      inSlope: 0
-      outSlope: 0
+      time: 0.5006567
+      value: 0.0006785
+      inSlope: -0.0202614
+      outSlope: 0.0612935
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.1832391
+      outWeight: 0.3103783
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: -0
+      outSlope: -0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.3428628
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  energyRegenCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 2
+      outSlope: 2
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -85,66 +208,150 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  swipeSensitivity: 0.75
-  swipeDownSensitivityReduction: 0.15
-  minSwipeDistPixels: 28
-  maxSwipeDistPixels: 420
-  tapMaxPixels: 30
-  tapMaxDuration: 0.25
-  smashMinSpeed: 0.394
-  dropShotMaxSpeed: 0.198
-  dropShotDistanceNet: 2
-  movingSpeed: 3.5
-  servingReplaceSpeed: 5
-  replaceSpeedTap: 4
-  replaceSpeed: 2
-  replaceAtDistanceFromNet: 3.5
-  rotateSpeed: 8
-  stopDistance: 0.2
-  goToOffsetSpeed: 5.5
-  hitDuration: 0.4
-  smashDuration: 0.4
-  throwDuration: 0.85
-  failShuttleHeight: 0.6
-  defaultServeOffset: {x: 0.6, y: 0, z: 3}
-  baseEnergy: 100
-  energyRegenPercentPerSec: 5.5
-  exhaustedEnergyThresholdPercent: 10
-  exhaustedEnergySlowPercent: 45
-  energyCostPerSmash: 4
-  energyCostPerJump: 8
-  energyCostPerHit: 2
-  energyCostMovingPerSec: 3
-  energyCostReplacePerSec: 1.5
-  hitFrontBoundaries:
-  - min: {x: -0.6, y: 0, z: 1.5}
-    max: {x: 0.6, y: 2, z: 3}
-  hitFrontMissBoundaries:
-  - min: {x: -0.6, y: 0, z: 3}
-    max: {x: 0.6, y: 2, z: 6}
-  hitSmashBoundaries:
-    min: {x: -1, y: 2, z: -1}
-    max: {x: 1, y: 3.7, z: 2}
-  hitSuperSmashBoundaries:
-    min: {x: -1.2, y: 2, z: -1}
-    max: {x: 1.2, y: 3.6, z: 2}
-  hitCenterBoundaries:
-    min: {x: -0.25, y: 0, z: -1}
-    max: {x: 0.25, y: 2, z: 1.5}
-  hitRightBoundaries:
-    min: {x: 0.25, y: 0, z: -1}
-    max: {x: 1.45, y: 2, z: 1.5}
-  hitLeftBoundaries:
-    min: {x: -1.45, y: 0, z: -1}
-    max: {x: -0.25, y: 2, z: 1.5}
-  smashHitOffset: {x: 0, y: 2.72, z: 0.3}
-  rightHitOffset: {x: 1.21, y: 0.9, z: 0}
-  middleHitOffset: {x: 0, y: 0.75, z: 0.57}
-  throwShotOffset: {x: 0, y: 0.63, z: 1.35}
-  leftHitOffset: {x: -0.85, y: 0.9, z: 0}
-  lobDistanceFarRatio: 0.7
-  lobDistanceNearRatio: 1
-  dropShotNearEfficiency: 0.8
-  dropShotFarEfficiency: 0.8
-  outTerrainAmount: 0.45
-  precisionScatterRadius: 0.28
+  outTerrainWidthProgression:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.8086571
+      value: 0.3069275
+      inSlope: 1.349
+      outSlope: 1.349
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.3333333
+      outWeight: 0.4556022
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 5.8867979
+      outSlope: 5.8867979
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.1088794
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  shortServeAngleReductionEasing:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1.0021973
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.2255087
+      value: 0.9997895
+      inSlope: -0.0061096
+      outSlope: -0.0061096
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.6580456
+      outWeight: 0.1833883
+    - serializedVersion: 3
+      time: 0.6004924
+      value: -0.000485
+      inSlope: -0.0148572
+      outSlope: -0.0148572
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.3333333
+      outWeight: 0.2273043
+    - serializedVersion: 3
+      time: 0.9999907
+      value: 0.0018127
+      inSlope: 0.046684
+      outSlope: 0.046684
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.1195821
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  playerAcceleration:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: -2.29e-05
+      value: 1
+      inSlope: 0.024219
+      outSlope: 0.024219
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.1050582
+    - serializedVersion: 3
+      time: 1.0000229
+      value: 0
+      inSlope: -2.6779058
+      outSlope: -2.6779058
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.0408565
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  playerDeceleration:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0.0019455
+      value: 1
+      inSlope: -1.5771587
+      outSlope: -1.5771587
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.0662768
+    - serializedVersion: 3
+      time: 1
+      value: 0.4910927
+      inSlope: -1.53e-05
+      outSlope: -1.53e-05
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.0955165
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  lobProgression:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: -0.002533
+      inSlope: 0.753189
+      outSlope: 0.753189
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.3333333
+    - serializedVersion: 3
+      time: 0.9999924
+      value: 0.7506503
+      inSlope: 0.753189
+      outSlope: 0.753189
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.3333333
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

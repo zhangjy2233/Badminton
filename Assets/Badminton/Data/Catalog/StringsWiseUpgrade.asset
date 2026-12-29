@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: -75085674, guid: cdfd3115acde751d9e95c22e85a06968, type: 3}
+  m_Script: {fileID: 11500000, guid: e120ab332f3548bfa12282c0b5fced2a, type: 3}
   m_Name: StringsWiseUpgrade
   m_EditorClassIdentifier:
   serializationData:
@@ -124,3 +124,5 @@ MonoBehaviour:
       templateCurrentValue:
       templateNextValue:
       cumulative: 1
+  sourceType: StringsGadgetUpgrade
+  payload: "{\"m_GameObject\":null,\"m_Enabled\":0,\"m_Script\":\"StringsGadgetUpgrade\",\"m_Name\":\"StringsWiseUpgrade\",\"serializationData\":{\"SerializedFormat\":0,\"SerializedBytes\":[45,1,16,0,0,0,79,0,110,0,85,0,112,0,103,0,114,0,97,0,100,0,101,0,85,0,112,0,100,0,97,0,116,0,101,0,100,0],\"ReferencedUnityObjects\":[],\"SerializedBytesString\":\"\",\"Prefab\":null,\"PrefabModificationsReferencedUnityObjects\":[],\"PrefabModifications\":[],\"SerializationNodes\":[]},\"product\":\"StringsWise\",\"overrideProductPrefab\":null,\"price\":{\"amount\":0,\"defaultCurrency\":0,\"currencyName\":4},\"freeQuantity\":0,\"enable\":1,\"unlockable\":null,\"synchronizeSaveKey\":1,\"differentDescriptionOnMax\":0,\"maxDescription\":\"\",\"copyProductDescription\":1,\"upgradeDescription\":\"\",\"order\":0,\"defaultLevel\":1,\"hasMaxLevel\":1,\"saveBetweenSessions\":1,\"maxLevel\":13,\"save_key\":\"strings_wise\",\"values\":[{\"name\":\"technique\",\"value\":{\"expression\":\"\",\"defaultValue\":0.0,\"preCalculatedSize\":13,\"preCalculatedValues\":[0.0,0.0,2.0,2.25,2.5,2.75,3.0,3.25,3.5,3.75,4.0,4.25,4.5],\"floatingPointPrecision\":1},\"hideInGame\":0,\"upgradeType\":0},{\"name\":\"power\",\"value\":{\"expression\":\"\",\"defaultValue\":0.0,\"preCalculatedSize\":13,\"preCalculatedValues\":[0.0,0.0,1.0,1.25,1.5,1.75,2.0,2.25,2.5,2.75,3.0,3.25,3.5],\"floatingPointPrecision\":1},\"hideInGame\":0,\"upgradeType\":1},{\"name\":\"max_cumulative\",\"value\":{\"expression\":\"\",\"defaultValue\":0.0,\"preCalculatedSize\":13,\"preCalculatedValues\":[0.0,0.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0],\"floatingPointPrecision\":1},\"hideInGame\":0,\"upgradeType\":1}],\"priceValue\":{\"expression\":\"\",\"defaultValue\":0,\"preCalculatedSize\":0,\"preCalculatedValues\":[],\"floatingPointPrecision\":1},\"currencyName\":0,\"gadgetDetails\":[{\"key\":\"power\",\"value\":{\"type\":\"power\",\"icon\":null,\"title\":\"\",\"templateCurrentValue\":\"\",\"templateNextValue\":\"\",\"cumulative\":1}}]}"
