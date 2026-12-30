@@ -257,7 +257,7 @@ namespace Badminton.Battle
             srRt.sizeDelta = new Vector2(0f, 152f);
 
             // Crisp outlined header text (no bulky card background)
-            _chapterHeaderText = CreateOutlinedText(stripRoot.transform, "ChapterHeader", "纽约街头赛 · 第 1 关", _font, 34, Color.white, TextAnchor.MiddleCenter);
+            _chapterHeaderText = CreateOutlinedText(stripRoot.transform, "ChapterHeader", "第 1 关 · " + StageProgressionCatalog.ArenaName(0), _font, 34, Color.white, TextAnchor.MiddleCenter);
             RectTransform chRt = _chapterHeaderText.GetComponent<RectTransform>();
             chRt.anchorMin = new Vector2(0f, 1f);
             chRt.anchorMax = new Vector2(1f, 1f);
@@ -595,7 +595,7 @@ namespace Badminton.Battle
         public void RefreshUI()
         {
             PlayerSaveData d = SaveManager.Data;
-            int arenaCount = _match != null && _match.arenas != null && _match.arenas.Length > 0 ? _match.arenas.Length : 3;
+            int arenaCount = _match != null && _match.arenas != null && _match.arenas.Length > 0 ? _match.arenas.Length : StageProgressionCatalog.ArenaCount;
             StageConfig st = StageProgressionCatalog.GetStage(d.currentStage, arenaCount);
             StageConfig bossOfChapter = StageProgressionCatalog.GetStage(st.chapterNumber * 5, arenaCount);
 
@@ -612,7 +612,7 @@ namespace Badminton.Battle
 
             if (_chapterHeaderText != null)
             {
-                // Clean short title: "第 1 关 · 纽约街头赛" (no redundant parenthetical labels)
+                // Clean short title: "第 1 关 · 校园体育馆" (no redundant parenthetical labels)
                 int parenIdx = st.stageTitle.IndexOf('（');
                 _chapterHeaderText.text = parenIdx > 0 ? st.stageTitle.Substring(0, parenIdx) : st.stageTitle;
             }

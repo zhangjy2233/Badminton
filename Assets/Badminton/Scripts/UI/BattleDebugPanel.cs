@@ -293,25 +293,21 @@ namespace Badminton.Battle
 
         private void BuildBattleTab(Transform parent, Font font)
         {
-            matchController?.EnsureExtraArenasLoaded();
-
             // Section 1: Arena Selector (exact original 3-per-row button style, extended for all 11 arenas)
             GameObject secArena = CreateSection(parent, "SectionArena", "1. 球场切换", font);
-            string[] arenaNames = (matchController != null && matchController.arenaNames != null && matchController.arenaNames.Length > 0)
-                ? matchController.arenaNames
-                : new[] { "New York", "Sydney", "Tokyo" };
-            _arenaBtnImages = new Image[arenaNames.Length];
+            int arenaCount = StageProgressionCatalog.ArenaCount;
+            _arenaBtnImages = new Image[arenaCount];
             const int arenaCols = 3;
-            int arenaRows = Mathf.CeilToInt((float)arenaNames.Length / arenaCols);
+            int arenaRows = Mathf.CeilToInt((float)arenaCount / arenaCols);
             for (int r = 0; r < arenaRows; r++)
             {
                 GameObject arenaRow = CreateHorizontalRow(secArena.transform, "ArenaRow_" + r, 74f, 14f);
                 for (int c = 0; c < arenaCols; c++)
                 {
                     int idx = r * arenaCols + c;
-                    if (idx < arenaNames.Length)
+                    if (idx < arenaCount)
                     {
-                        Button b = CreateStyledButton(arenaRow.transform, "Arena_" + idx, arenaNames[idx], font, 28, ColBtnIdle, out Image img);
+                        Button b = CreateStyledButton(arenaRow.transform, "Arena_" + idx, StageProgressionCatalog.ArenaName(idx), font, 28, ColBtnIdle, out Image img);
                         _arenaBtnImages[idx] = img;
                         b.onClick.AddListener(() =>
                         {

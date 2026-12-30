@@ -657,7 +657,7 @@ namespace Badminton.Editor
             GameObject panel = CreatePanel(root.transform, "Content", new Vector2(1, 1), new Vector2(1, 1), new Vector2(-130, -165), new Vector2(250, 210), new Color(0.08f, 0.11f, 0.19f, 0.9f));
             dbg.contentRoot = panel;
 
-            GameObject arenaBtn = CreateButton(panel.transform, "ArenaBtn", "球场: New York", font, 22, new Vector2(0, 62), new Vector2(220, 50), new Color(0.22f, 0.45f, 0.78f, 1f));
+            GameObject arenaBtn = CreateButton(panel.transform, "ArenaBtn", "球场: " + StageProgressionCatalog.ArenaName(0), font, 22, new Vector2(0, 62), new Vector2(220, 50), new Color(0.22f, 0.45f, 0.78f, 1f));
             dbg.arenaNextButton = arenaBtn.GetComponent<Button>();
             dbg.arenaLabel = arenaBtn.GetComponentInChildren<Text>();
 
@@ -708,24 +708,7 @@ namespace Badminton.Editor
             // 3. Arenas Container (Aligned at z = 0 so Filet.asset net matches logical net at z = 0)
             GameObject terrainsRoot = new GameObject("Terrains");
             terrainsRoot.transform.position = Vector3.zero;
-            string[] arenaPrefabPaths =
-            {
-                Root + "/Prefabs/Arenas/Deco_Back New York.prefab",
-                Root + "/Prefabs/Arenas/Deco_Back Sydney.prefab",
-                Root + "/Prefabs/Arenas/Deco_Back Tokyo.prefab"
-            };
-            List<GameObject> arenaInstances = new List<GameObject>();
-            for (int i = 0; i < arenaPrefabPaths.Length; i++)
-            {
-                GameObject ap = AssetDatabase.LoadAssetAtPath<GameObject>(arenaPrefabPaths[i]);
-                if (ap != null)
-                {
-                    GameObject inst = (GameObject)PrefabUtility.InstantiatePrefab(ap);
-                    inst.transform.SetParent(terrainsRoot.transform, false);
-                    inst.SetActive(i == 0);
-                    arenaInstances.Add(inst);
-                }
-            }
+            var arenaInstances = YMArenaBuilder.InstantiateArenas(terrainsRoot.transform);
 
             // 4. Characters (Original Lucas & Eleanor + AnimatorCharacter New.controller)
             RuntimeAnimatorController playerAnimCtrl = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(Root + "/Art/Animations/AnimatorCharacter New.controller");
@@ -797,7 +780,7 @@ namespace Badminton.Editor
             mc.aiController = aiCtrl;
             mc.cameraController = camCtrl;
             mc.audioManager = audioMgr;
-            mc.arenas = arenaInstances.ToArray();
+            mc.arenas = arenaInstances;
             mc.currentServiceZoneVisual = svcZoneGo.transform;
 
             swipeCtrl.config = cfg;
@@ -898,7 +881,7 @@ namespace Badminton.Editor
             }
 
             string[] uiPrefabs = AssetDatabase.FindAssets("t:Prefab", new[] { Root + "/Prefabs/UI" });
-            string[] arenaPrefabs = AssetDatabase.FindAssets("t:Prefab", new[] { Root + "/Prefabs/Arenas" });
+            string[] arenaPrefabs = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/YM_Scene" });
             string[] gpPrefabs = AssetDatabase.FindAssets("t:Prefab", new[] { Root + "/Prefabs/Gameplay" });
 
             Scene battleScene = EditorSceneManager.OpenScene(Root + "/Scenes/BattleScene.unity", OpenSceneMode.Single);

@@ -160,10 +160,6 @@ namespace Badminton.Battle
         [Header("Chinese Dynamic TTF Font (NotoSansSC-Black)")]
         public Font chineseTtfFont;
 
-        [Header("Extra Original 3D Arenas (Paris..Survival, appended after New York/Sydney/Tokyo)")]
-        public GameObject[] extraArenaPrefabs;
-        public string[] extraArenaNames;
-
         private static OriginalBattleUIRegistry _cached;
 
         public static OriginalBattleUIRegistry Load()

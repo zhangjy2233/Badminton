@@ -29,10 +29,110 @@ namespace Badminton.Battle
             if (log) Debug.Log("[Check] " + data.position + " hit=" + string.Join(" | ", hits.Take(6).Select(h=>PathOf(h.gameObject))));
             return hits.Count == 0 ? null : hits[0].gameObject;
         }
+        // In a -verifyTutorial build the save is in memory only. Use the same
+        // isolation to check actual stage transitions, home and gameplay cameras.
+        IEnumerator CheckArenas(MatchController match)
+        {
+            var save = SaveManager.Data;
+            save.ftueBattleDone = save.ftueUpgradeDone = true;
+            save.totalMatchesPlayed = 2;
+            save.musicMuted = save.soundMuted = true;
+            match.audioManager?.UpdateMute();
+            var camera = match.cameraController;
+            var cam = camera.GetComponent<Camera>();
+            bool motion = Environment.GetCommandLineArgs().Contains("-verifyArenaMotion");
+            var folder = System.IO.Directory.CreateDirectory(
+                Screen.width > Screen.height ? "Logs/ArenaCheck/Landscape" : "Logs/ArenaCheck").FullName;
+            void Capture(int number, string view)
+            {
+                // A hidden Windows player may skip presentation, so never depend
+                // on its swap chain. Render the game camera (no overlay UI) to an RT.
+                var previous = RenderTexture.active;
+                var oldTarget = cam.targetTexture;
+                var target = RenderTexture.GetTemporary(Screen.width, Screen.height, 24, RenderTextureFormat.ARGB32,
+                    RenderTextureReadWrite.Default, 4);
+                var image = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
+                try
+                {
+                    cam.targetTexture = target;
+                    cam.Render();
+                    RenderTexture.active = target;
+                    image.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
+                    if (image.GetPixelBilinear(.5f,.15f) == image.GetPixelBilinear(.5f,.85f)
+                        && image.GetPixelBilinear(.2f,.66f) == image.GetPixelBilinear(.5f,.15f))
+                    {
+                        Application.Quit(1);
+                        throw new InvalidOperationException($"Empty capture: {number} {view}");
+                    }
+                    var png = image.EncodeToPNG();
+                    System.IO.File.WriteAllBytes(System.IO.Path.Combine(folder, $"YM_{number:00}_{view}.png"), png);
+                }
+                finally
+                {
+                    cam.targetTexture = oldTarget;
+                    RenderTexture.active = previous;
+                    RenderTexture.ReleaseTemporary(target);
+                    Destroy(image);
+                }
+            }
+            bool IsActive(int i) => match.CurrentArenaIndex == i && match.arenas[i].activeInHierarchy
+                && match.arenas.Count(a => a && a.activeInHierarchy) == 1;
+            var stages = new[] { 1, 6, 11, 16, 21, 26, 31, 36, 41, 5, 46 };
+            for (int i = 0; i < stages.Length; i++)
+            {
+                save.currentStage = stages[i];
+                match.EnterHomeMenu();
+                yield return null;
+                yield return null;
+                if (!IsActive(i)) { Debug.LogError("[ArenaCheck] Home " + i); Application.Quit(1); yield break; }
+                Capture(i + 1, "Home");
+                match.StartStageMatch(stages[i]);
+                yield return null;
+                yield return null;
+                if (!IsActive(i) || !match.arenas[i].name.Equals($"YM_Scene_{i + 1:00}"))
+                {
+                    Debug.LogError("[ArenaCheck] Match " + i);
+                    Application.Quit(1);
+                    yield break;
+                }
+                Capture(i + 1, "Match");
+                Debug.Log($"[ArenaCheck] {match.CurrentStage.stageTitle} => {match.arenas[i].name} {cam.transform.position}");
+                // Exercise limits of the moving camera, without adjusting live framing.
+                camera.enabled = false;
+                if (motion)
+                {
+                    // Subpixel motion over an otherwise identical frame exposes
+                    // z-fighting at the floor join, seating and court markings.
+                    var pose = cam.transform.position;
+                    for (int frame = 0; frame < 5; ++frame)
+                    {
+                        cam.transform.position = pose + Vector3.right * (.002f * frame);
+                        Capture(i + 1, "Pan" + frame);
+                    }
+                }
+                cam.transform.SetPositionAndRotation(new Vector3(2.4f, 5.82f, -14f), Quaternion.Euler(20, 0, 0));
+                yield return null;
+                yield return null;
+                Capture(i + 1, "Wide");
+                cam.transform.SetPositionAndRotation(new Vector3(-2, 3.9f, -12f), Quaternion.Euler(8, 0, 0));
+                yield return null;
+                yield return null;
+                Capture(i + 1, "Lob");
+                camera.enabled = true;
+            }
+            Debug.Log("[ArenaCheck] PASS 11 home and match transitions");
+            Application.Quit(0);
+        }
+
         IEnumerator Start()
         {
             yield return new WaitForSecondsRealtime(1.2f);
             var m = FindObjectOfType<MatchController>();
+            if (Environment.GetCommandLineArgs().Contains("-verifyArenas"))
+            {
+                yield return CheckArenas(m);
+                yield break;
+            }
             var ui = m.tutorialOverlay;
             var ball = m.shuttlecock;
             var gm = FindObjectOfType<BattleDebugPanel>();

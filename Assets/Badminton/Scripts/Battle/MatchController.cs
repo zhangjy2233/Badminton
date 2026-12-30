@@ -24,7 +24,6 @@ namespace Badminton.Battle
 
         [Header("Arena Visuals (Switchable via Debug Panel)")]
         public GameObject[] arenas;
-        public string[] arenaNames = new[] { "New York", "Sydney", "Tokyo" };
         public Transform currentServiceZoneVisual;
 
         [Header("Character Skins (11 Local Original Skins)")]
@@ -59,7 +58,6 @@ namespace Badminton.Battle
         private bool _goldenAppearedThisMatch;
         private MatchSummaryStats _stats;
         private Coroutine _phaseCoroutine;
-        private bool _extraArenasLoaded;
 
         private void Awake()
         {
@@ -68,57 +66,6 @@ namespace Badminton.Battle
 
             Score = new ScoreController(config.matchPointsToWin);
             EnsureSkinPrefabsLoaded();
-            EnsureExtraArenasLoaded();
-        }
-
-        public void EnsureExtraArenasLoaded()
-        {
-            if (_extraArenasLoaded) return;
-            _extraArenasLoaded = true;
-
-            OriginalBattleUIRegistry reg = OriginalBattleUIRegistry.Load();
-            if (reg == null || reg.extraArenaPrefabs == null || reg.extraArenaPrefabs.Length == 0) return;
-
-            Transform arenaParent = (arenas != null && arenas.Length > 0 && arenas[0] != null)
-                ? arenas[0].transform.parent
-                : null;
-
-            var arenaList = new System.Collections.Generic.List<GameObject>();
-            var nameList = new System.Collections.Generic.List<string>();
-            if (arenas != null) arenaList.AddRange(arenas);
-            if (arenaNames != null) nameList.AddRange(arenaNames);
-            while (nameList.Count < arenaList.Count)
-                nameList.Add($"Arena {nameList.Count + 1}");
-
-            for (int i = 0; i < reg.extraArenaPrefabs.Length; i++)
-            {
-                GameObject prefab = reg.extraArenaPrefabs[i];
-                if (prefab == null) continue;
-                string aName = (reg.extraArenaNames != null && i < reg.extraArenaNames.Length && !string.IsNullOrEmpty(reg.extraArenaNames[i]))
-                    ? reg.extraArenaNames[i]
-                    : prefab.name.Replace("Deco_Back ", "");
-
-                try
-                {
-                    GameObject inst = Instantiate(prefab, arenaParent, false);
-                    if (inst == null) continue;
-                    inst.name = prefab.name;
-                    inst.transform.localPosition = Vector3.zero;
-                    inst.transform.localRotation = Quaternion.identity;
-                    inst.transform.localScale = Vector3.one;
-                    inst.SetActive(false);
-
-                    arenaList.Add(inst);
-                    nameList.Add(aName);
-                }
-                catch (System.Exception ex)
-                {
-                    Debug.LogWarning($"[MatchController] Skipped extra arena '{aName}': {ex.Message}");
-                }
-            }
-
-            arenas = arenaList.ToArray();
-            arenaNames = nameList.ToArray();
         }
 
         public void EnsureSkinPrefabsLoaded()
@@ -177,7 +124,7 @@ namespace Badminton.Battle
 
         private void Start()
         {
-            // Ensure 3D arena root sits at z=0 so visual net (Filet) aligns 1:1 with logical net (z=0)
+            // The shared net and the simulation both use z = 0.
             if (arenas != null && arenas.Length > 0 && arenas[0] != null && arenas[0].transform.parent != null)
             {
                 arenas[0].transform.parent.position = Vector3.zero;
@@ -361,7 +308,7 @@ namespace Badminton.Battle
             CurrentPhase = MatchPhase.NotStarted;
             if (swipeInput != null) swipeInput.InputEnabled = false;
 
-            int arenaCount = arenas != null && arenas.Length > 0 ? arenas.Length : 3;
+            int arenaCount = arenas != null && arenas.Length > 0 ? arenas.Length : StageProgressionCatalog.ArenaCount;
             CurrentStage = StageProgressionCatalog.GetStage(SaveManager.Data.currentStage, arenaCount);
             SetArena(CurrentStage.arenaIndex);
             ApplySavedPlayerProfile();
@@ -396,7 +343,7 @@ namespace Badminton.Battle
         public void StartStageMatch(int stageNumber)
         {
             IsInHomeMenu = false;
-            int arenaCount = arenas != null && arenas.Length > 0 ? arenas.Length : 3;
+            int arenaCount = arenas != null && arenas.Length > 0 ? arenas.Length : StageProgressionCatalog.ArenaCount;
             CurrentStage = OfflineOpponent.Roll(StageProgressionCatalog.GetStage(stageNumber, arenaCount),SaveManager.Data);
 
             SetArena(CurrentStage.arenaIndex);
@@ -1037,7 +984,7 @@ namespace Badminton.Battle
             float cloverBonus = Gadgets.GetModifiers(PlayerType.PlayerOne).coinBonusPercent;
             StageConfig stageForReward = CurrentStage.stageNumber > 0
                 ? CurrentStage
-                : StageProgressionCatalog.GetStage(SaveManager.Data.currentStage, arenas != null ? arenas.Length : 3);
+                : StageProgressionCatalog.GetStage(SaveManager.Data.currentStage, arenas != null ? arenas.Length : StageProgressionCatalog.ArenaCount);
             MatchRewardResult reward = SaveManager.RecordMatchResult(p1Won, stageForReward, _goldenBonusCoinsEarned, cloverBonus);
 
             matchOverUI?.ShowWithRewards(_stats, reward, stageForReward);

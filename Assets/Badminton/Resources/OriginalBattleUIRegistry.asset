@@ -1546,21 +1546,3 @@ MonoBehaviour:
     linkedGadgetId: shoes_flex
     prefab: {fileID: 1709254077376921, guid: 445c403758c87daf44aa89b30f4992ec, type: 3}
     icon: {fileID: 21300000, guid: 850937f4713ada34998c33d0b7a1d1c6, type: 2}
-  extraArenaPrefabs:
-  - {fileID: 1000050, guid: f76ac7b5d78475758776528bf74711fd, type: 3}
-  - {fileID: 1000046, guid: 6249338a2fbad96c85ca691c33fc7c68, type: 3}
-  - {fileID: 1000048, guid: 719a4277fea5006ce9221bf1495e8ca5, type: 3}
-  - {fileID: 1000049, guid: 9847d06ce64359078ac84a512d41c413, type: 3}
-  - {fileID: 1000046, guid: 4c6d1b189d9748f69ae9228b9c925b33, type: 3}
-  - {fileID: 1000034, guid: 6610b089c05b32de2c1fff3b67d81251, type: 3}
-  - {fileID: 1000046, guid: 76de31aa37775f0fb303b579c5874420, type: 3}
-  - {fileID: 1000065, guid: bf3c566b4f3165aa54e858551b3cb1ae, type: 3}
-  extraArenaNames:
-  - Paris
-  - Bangkok
-  - Kuala Lumpur
-  - Taipei
-  - London
-  - Seoul
-  - Boss
-  - Survival

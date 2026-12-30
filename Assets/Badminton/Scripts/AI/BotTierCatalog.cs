@@ -180,7 +180,7 @@ namespace Badminton.Battle
             },
             new BotTierProfile
             {
-                tier=BotTier.Bot_2, botId="bot_2", aliasNote="纽约入门", botRating=150,
+                tier=BotTier.Bot_2, botId="bot_2", aliasNote="校园入门", botRating=150,
                 minShootDelayNextToNet=0.1f, maxShootDelayNextToNet=1f, shootOnMinDistanceFloor=1.5f,
                 shootProbability=1f, chanceReturnFailedShuttlecock=0.025f, replaceAtCenterAfterJumpedProbability=0f,
                 strategicReplacementPrecision=0.2f, shootAngle=15f, intelligentSendFarOnEnemyDistanceFromCenter=0.5f,
@@ -240,7 +240,7 @@ namespace Badminton.Battle
             },
             new BotTierProfile
             {
-                tier=BotTier.Bot_4, botId="bot_4", aliasNote="悉尼入门", botRating=250,
+                tier=BotTier.Bot_4, botId="bot_4", aliasNote="街头入门", botRating=250,
                 minShootDelayNextToNet=0.1f, maxShootDelayNextToNet=1f, shootOnMinDistanceFloor=1.5f,
                 shootProbability=1f, chanceReturnFailedShuttlecock=0f, replaceAtCenterAfterJumpedProbability=0f,
                 strategicReplacementPrecision=0.2f, shootAngle=20f, intelligentSendFarOnEnemyDistanceFromCenter=0.5f,
@@ -270,7 +270,7 @@ namespace Badminton.Battle
             },
             new BotTierProfile
             {
-                tier=BotTier.Bot_5, botId="bot_5", aliasNote="悉尼主力", botRating=400,
+                tier=BotTier.Bot_5, botId="bot_5", aliasNote="街头主力", botRating=400,
                 minShootDelayNextToNet=0.1f, maxShootDelayNextToNet=1f, shootOnMinDistanceFloor=1.5f,
                 shootProbability=1f, chanceReturnFailedShuttlecock=0f, replaceAtCenterAfterJumpedProbability=0f,
                 strategicReplacementPrecision=0.2f, shootAngle=20f, intelligentSendFarOnEnemyDistanceFromCenter=0.5f,
@@ -300,7 +300,7 @@ namespace Badminton.Battle
             },
             new BotTierProfile
             {
-                tier=BotTier.Bot_6, botId="bot_6", aliasNote="东京质变", botRating=500,
+                tier=BotTier.Bot_6, botId="bot_6", aliasNote="公园进阶", botRating=500,
                 minShootDelayNextToNet=0.1f, maxShootDelayNextToNet=1f, shootOnMinDistanceFloor=1.5f,
                 shootProbability=1f, chanceReturnFailedShuttlecock=0f, replaceAtCenterAfterJumpedProbability=0f,
                 strategicReplacementPrecision=0.2f, shootAngle=20f, intelligentSendFarOnEnemyDistanceFromCenter=0.5f,

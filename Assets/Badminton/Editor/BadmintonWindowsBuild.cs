@@ -11,6 +11,7 @@ public static class BadmintonWindowsBuild
     [MenuItem("Badminton/Build Windows x64")]
     public static void Run()
     {
+        YMArenaBuilder.Validate();
         BadmintonAudioBuild.Refresh();
         GadgetAssetBuild.Refresh();
         GadgetChecks.Run();

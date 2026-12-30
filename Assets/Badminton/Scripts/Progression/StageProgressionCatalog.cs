@@ -22,7 +22,7 @@ namespace Badminton.Battle
 
         public string stageTitle;
         public string opponentName;
-        public int arenaIndex;          // 0=New York, 1=Sydney, 2=Tokyo (auto-scales when P2 adds 7 more arenas)
+        public int arenaIndex;          // Zero-based index in BattleScene/Terrains
         public int pointsToWin;         // ScoreModuleSettings.matchPointAmountDefault
         public int winCoins;
 
@@ -44,12 +44,16 @@ namespace Badminton.Battle
     /// </summary>
     public static class StageProgressionCatalog
     {
-        private static readonly string[] ChapterNames =
+        public const int BossArena = 9;
+        public const int SurvivalArena = 10;
+        public const int ArenaCount = SurvivalArena + 1;
+        private static readonly string[] ArenaNames =
         {
-            "纽约街头赛", "悉尼海湾杯", "东京樱花祭",
-            "巴黎优雅杯", "曼谷热浪赛", "吉隆坡双塔杯",
-            "台北夜市赛", "伦敦温网杯", "首尔星光赛", "世界生存赛"
+            "校园体育馆", "街头球场", "秋叶公园", "水巷春晓", "醒狮会馆", "课间晴空",
+            "灯巷夜市", "长安城下", "浦江露台", "巅峰决赛馆", "冬日雪场"
         };
+
+        public static string ArenaName(int index) => ArenaNames[index];
 
         private static readonly string[] NormalOpponentNames =
         {
@@ -78,10 +82,10 @@ namespace Badminton.Battle
             new BossTemplate { title = "【首领】终极幻影 · 魔王", skinIndex = 10, shoesId = "shoes_tahtan", stringsId = "strings_sacred", drinkId = "drink_smoothie", rewardSkinIndex = 10 },
         };
 
-        public static StageConfig GetStage(int stageNumber, int arenaCount = 3)
+        public static StageConfig GetStage(int stageNumber, int arenaCount = ArenaCount)
         {
             stageNumber = Mathf.Max(1, stageNumber);
-            arenaCount = Mathf.Max(1, arenaCount);
+            arenaCount = Mathf.Clamp(arenaCount, 1, ArenaCount);
 
             int chapter = (stageNumber - 1) / 5 + 1;
             int slot = (stageNumber - 1) % 5 + 1; // 1..5
@@ -96,22 +100,11 @@ namespace Badminton.Battle
             }
 
             bool isBoss = kind == StageKind.BossFight;
-            int arenaIdx;
-            if (isBoss && arenaCount >= 10)
-            {
-                // Official Boss Arena (index 9: Deco_Back Boss)
-                arenaIdx = 9;
-            }
-            else if (arenaCount >= 11)
-            {
-                // 9 world-tour cities (0..8) + Chapter 10 uses Survival Arena (10)
-                int citySlot = (chapter - 1) % 10;
-                arenaIdx = citySlot == 9 ? 10 : citySlot;
-            }
-            else
-            {
-                arenaIdx = (chapter - 1) % arenaCount;
-            }
+            // Repeat after 50 stages. The last chapter plays on snow until its boss.
+            int chapterSlot = (chapter - 1) % 10;
+            int arenaIdx = isBoss && arenaCount > BossArena ? BossArena
+                : arenaCount == ArenaCount ? (chapterSlot == 9 ? SurvivalArena : chapterSlot)
+                : (chapter - 1) % arenaCount;
             int pointsToWin = 5;
 
             // Offline matchmaking rating estimate from Stage 1 (bot_0 Lv.0) -> Stage 50+ (bot_12 Lv.25)
@@ -124,7 +117,7 @@ namespace Badminton.Battle
             else if (kind == StageKind.EliteChallenge) baseCoins = Mathf.RoundToInt(baseCoins * 1.35f);
             else if (isBoss) baseCoins = Mathf.RoundToInt(baseCoins * 2.15f);
 
-            string chapterName = ChapterNames[(chapter - 1) % ChapterNames.Length];
+            string chapterName = ArenaName(arenaIdx);
             int oppSkin;
             string oppName;
             GadgetLoadout botGadgets = GadgetLoadout.Empty;
