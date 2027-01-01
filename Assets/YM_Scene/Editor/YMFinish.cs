@@ -85,26 +85,24 @@ internal sealed partial class YMVenue
         }
     }
 
-    // A continuous tube in the XY plane. The four contrasting wraps are
-    // vertex colours, so no extra renderers or overlapping straps are needed.
-    void BandedRing(V center,float radius,float thickness,int body,int accent,int kind=Matte)
+    // Four optional coloured wraps on one closed surface. Plain hoops share
+    // the same section and normals as the life rings, wheels and wreaths.
+    void BandedRing(V center,float radius,float thickness,int body,int accent,int kind=Matte,
+                    int count=32,int sides=8)
     {
-        const int count=32, sides=8;
         int first=points.Count;
         for(int j=0;j<count;j++)
         {
             float angle=j*Tau/count;
             V outward=P(M.Cos(angle),M.Sin(angle),0);
-            int tint=(j+1)%8<=2?accent:body;
+            int tint=((j*32/count)+1)%8<=2?accent:body;
             for(int k=0;k<sides;k++)
             {
                 float section=k*Tau/sides;
                 V n=outward*M.Cos(section)+Z*M.Sin(section);
                 Vertex(center+outward*radius+thickness*n,n,tint,kind,1);
-                int a=first+j*sides,b=first+((j+1)%count)*sides,m=(k+1)%sides;
-                TriIndex(a+k,b+k,b+m);
-                TriIndex(b+m,a+m,a+k);
             }
+            RingStrip(first+j*sides,first+((j+1)%count)*sides,sides);
         }
     }
 

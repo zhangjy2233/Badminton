@@ -14,6 +14,14 @@ internal sealed partial class YMVenue
             Box(x-w*.5f+w*k/columns,y,z-.081f,.05f,h,.043f,frame);
         for(int k=1;k<rows;k++)
             Box(x,y-h*.5f+h*k/rows,z-.084f,w,.052f,.045f,frame);
+        // Distant frames retain the same sill and window divisions. Do not
+        // bake bevels and two sub-pixel highlights so far from the court.
+        V world=matrix.MultiplyPoint3x4(P(x,y,z));
+        if(world.z>20 || world.z< -6 || M.Abs(world.x)>14)
+        {
+            Box(x,y-h*.5f-.026f,z-.065f,w+.17f,.102f,.232f,frame);
+            return;
+        }
         // Common sill, reveal and a shaded header set the glazing back.
         Chamfer(x,y-h*.5f-.026f,z-.065f,w+.17f,.102f,.232f,.015f,frame);
         Box(x,y+h*.5f-.067f,z-.085f,w-.08f,.049f,.046f,Tone(frame,.71f));
@@ -92,7 +100,11 @@ internal sealed partial class YMVenue
         At(x,y,z,0,()=>
         {
             int strips=M.Clamp(M.RoundToInt(halfWidth*7),12,72);
-            const int facets=5;
+            // Keep tile colours and the seeded layout for every roof. The
+            // shallow back slope needs fewer sections than a prominent eave.
+            V world=matrix.MultiplyPoint3x4(V.zero);
+            bool far=!ornate && world.z>20;
+            int facets=far?3:5;
             foreach(int d in Sides)
             {
                 V Point(int j,int k)
@@ -109,8 +121,8 @@ internal sealed partial class YMVenue
                     {
                         V a=Point(j,k),b=Point(j,k+1),c=Point(j+1,k+1),f=Point(j+1,k);
                         if(d>0)Face(a,b,c,f,tile);else Face(f,c,b,a,tile);
-                        if(ornate || j%3==0)
-                            Rod(a+Y*.019f,b+Y*.019f,.039f,Tone(tiles,1.24f),5);
+                        if(ornate || (d<0 && j%(far?5:3)==0))
+                            Rod(a+Y*.019f,b+Y*.019f,.039f,Tone(tiles,1.24f),5,caps:k==facets-1);
                     }
                     V left=Point(j,facets),right=Point(j+1,facets);
                     Bar(left-Y*.145f,right-Y*.145f,.14f,.23f,wood,Timber);
@@ -146,10 +158,16 @@ internal sealed partial class YMVenue
     {
         int shade=gold?0xFFA136:0xEF3A22;
         Rod(P(x,y+r,z),P(x,y+r*1.74f,z),r*.043f,0x4F3026,5);
-        Oval(x,y,z,r,r*1.16f,r,shade,Glow,10,6);
-        for(int j=0;j<7;j++)
+        // Gold threads on the smaller distant lanterns fall below one pixel.
+        // Keep their warm outline, brass caps and tassel at every distance.
+        V pos=matrix.MultiplyPoint3x4(P(x,y,z));
+        float radius=matrix.MultiplyVector(X*r).magnitude;
+        bool distant=pos.z< -3 || pos.y>8.6f || radius*95<pos.z+8;
+        int ribs=distant?0:7;
+        Oval(x,y,z,r,r*1.16f,r,shade,Glow,distant?8:10,distant?4:6);
+        for(int j=0;j<ribs;j++)
         {
-            float a=Tau*j/7;
+            float a=Tau*j/ribs;
             V last=P(x,y-r*1.145f,z),side=P(-M.Sin(a),0,M.Cos(a))*(r*.023f);
             for(int k=1;k<=5;k++)
             {
@@ -159,9 +177,10 @@ internal sealed partial class YMVenue
                 last=u;
             }
         }
-        Pole(x,y+r,z,r*.39f,r*.24f,0xA65321,9,Metal);
-        Pole(x,y-r*1.22f,z,r*.39f,r*.24f,0xF9B531,9,Lamp);
-        Pole(x,y-r*2.04f,z,r*.128f,r*.95f,0xF79321,7,Lamp,r*.08f);
+        int sides=distant?6:9;
+        Pole(x,y+r,z,r*.39f,r*.24f,0xA65321,sides,Metal);
+        Pole(x,y-r*1.22f,z,r*.39f,r*.24f,0xF9B531,sides,Lamp);
+        Pole(x,y-r*2.04f,z,r*.128f,r*.95f,0xF79321,distant?5:7,Lamp,r*.08f);
     }
 
     // Solid masonry around a walk-through arch. The soffit continues through

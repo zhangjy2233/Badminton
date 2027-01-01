@@ -155,7 +155,7 @@ internal sealed partial class YMVenue
     }
 
     // A tapered, capped cylinder on an arbitrary axis.
-    void Rod(V a, V b, float r, int color, int n = 8, int kind = Matte, float end = -1)
+    void Rod(V a, V b, float r, int color, int n = 8, int kind = Matte, float end = -1, bool caps = true)
     {
         V v=b-a;
         float len=v.magnitude;
@@ -173,7 +173,7 @@ internal sealed partial class YMVenue
         // Give large visible end caps their own flat normals. Small rods
         // keep the shared vertices to limit memory in railings and canopies.
         int startCap=k, endCap=k+1, stride=2;
-        if (n>=8 && M.Max(r,end)>.125f)
+        if (caps && n>=8 && M.Max(r,end)>.125f)
         {
             stride=1;
             startCap=points.Count;
@@ -196,7 +196,7 @@ internal sealed partial class YMVenue
             int p=k+j*2,q=k+((j+1)%n)*2;
             TriIndex(p,q,p+1);
             if (end>.00001f) TriIndex(q,q+1,p+1);
-            if (j==0 || j==n-1) continue;
+            if (!caps || j==0 || j==n-1) continue;
             if (r>.00001f) TriIndex(startCap,startCap+(j+1)*stride,startCap+j*stride);
             if (end>.00001f) TriIndex(endCap,endCap+j*stride,endCap+(j+1)*stride);
         }
@@ -239,24 +239,52 @@ internal sealed partial class YMVenue
         }
     }
 
-    void Hoop(V center,float radius,float width,int color,int kind=Metal,int n=18)
+    // Connect adjacent rings of a continuous tube without internal end caps.
+    void RingStrip(int a,int b,int sides)
     {
-        for(int i=0;i<n;i++)
+        for(int k=0;k<sides;k++)
         {
-            float a=Tau*i/n,b=Tau*(i+1)/n;
-            Rod(center+P(M.Cos(a),M.Sin(a),0)*radius,center+P(M.Cos(b),M.Sin(b),0)*radius,width,color,6,kind);
+            int next=(k+1)%sides;
+            TriIndex(a+k,b+k,b+next);
+            TriIndex(b+next,a+next,a+k);
         }
     }
 
+    void Hoop(V center,float radius,float width,int color,int kind=Metal,int n=18)
+        => BandedRing(center,radius,width,color,color,kind,n,6);
+
     void Cable(V a, V b, float dip, float radius, int color, int count=12)
     {
-        V last=a;
-        for(int i=1;i<=count;i++)
+        const int sides=5;
+        int first=points.Count;
+        V span=b-a, across=V.Cross(span,Y).normalized;
+        if(across.sqrMagnitude<.5f)
+        {
+            Rod(a,b,radius,color,sides);
+            return;
+        }
+        // A hanging cable lies in a vertical plane. Its binormal stays fixed,
+        // even when the end points have different heights.
+        for(int i=0;i<=count;i++)
         {
             float t=(float)i/count;
             V p=V.Lerp(a,b,t)-Y*(4*t*(1-t)*dip);
-            Rod(last,p,radius,color,5);
-            last=p;
+            V tangent=(span-Y*(4*dip*(1-2*t))).normalized;
+            V up=V.Cross(across,tangent);
+            int ring=points.Count;
+            for(int k=0;k<sides;k++)
+            {
+                float angle=Tau*k/sides;
+                V normal=across*M.Cos(angle)+up*M.Sin(angle);
+                Vertex(p+radius*normal,normal,color,Matte,1);
+            }
+            if(i>0) RingStrip(ring-sides,ring,sides);
+        }
+        int last=first+count*sides;
+        for(int k=1;k<sides-1;k++)
+        {
+            TriIndex(first,first+k,first+k+1);
+            TriIndex(last,last+k+1,last+k);
         }
     }
 }

@@ -68,8 +68,10 @@ internal sealed partial class YMVenue
         int bark=season==Pink?0x684044:0x714835;
         float w=h*.039f;
         V root=P(x,-.05f,z),joint=P(x+lean*.32f,h*.33f,z+.05f), crown=P(x+lean,h*.72f,z+.24f);
-        Rod(root,joint,w*1.45f,bark,9,Timber,w);
-        Rod(joint,crown,w,bark,8,Timber,w*.42f);
+        V trunk=matrix.MultiplyPoint3x4(root);
+        bool distant=!detail && (trunk.z>18 || trunk.z< -8 || M.Abs(trunk.x)>13);
+        Rod(root,joint,w*1.45f,bark,distant?7:9,Timber,w);
+        Rod(joint,crown,w,bark,distant?6:8,Timber,w*.42f);
         Shade(x,z,h*.30f,h*.18f);
         int arms=detail?9:5;
         for (int j=0;j<arms;j++)
@@ -79,8 +81,10 @@ internal sealed partial class YMVenue
             V start=V.Lerp(joint,crown,j*.69f/arms);
             V bend=start+(dir*.14f+Y*.113f)*h;
             V tip=crown+dir*(h*.255f*zf)+Y*(Rand(-.08f,.07f)*h);
-            Rod(start,bend,w*.59f,Tone(bark,.92f),6,Timber,w*.38f);
-            Rod(bend,tip,w*.4f,bark,6,Timber,w*.085f);
+            Rod(start,bend,w*.59f,Tone(bark,.92f),distant?4:6,Timber,w*.38f);
+            // Trunk and canopy enclose the ends. Keep the near branches fully
+            // rounded, without changing the silhouette or the random stream.
+            Rod(bend,tip,w*.4f,bark,distant?4:6,Timber,w*.085f,caps:!distant);
             if (detail)
             {
                 Rod(bend,tip+Y*.09f*h-dir*.13f*h,w*.24f,bark,5,Timber,.01f);
@@ -115,7 +119,7 @@ internal sealed partial class YMVenue
         }
         Oval(crown.x,crown.y+h*.115f,crown.z,h*.28f,h*.19f,h*.235f,Foliage(season,1),Leaf,9,5,.18f);
         Oval(crown.x-.08f,crown.y+h*.20f,crown.z,h*.21f,h*.13f,h*.19f,Foliage(season,2),Leaf,8,4,.16f);
-        PruneCanopy(first, matrix.MultiplyPoint3x4(root));
+        PruneCanopy(first,trunk);
     }
 
     // Trim only the inward half of a tree growing alongside the court. Use

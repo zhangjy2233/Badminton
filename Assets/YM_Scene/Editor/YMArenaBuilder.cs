@@ -376,6 +376,7 @@ public static class YMArenaBuilder
                     throw new InvalidOperationException("Invalid scene shader for " + Id(i));
                 var imported = new HashSet<Mesh>(AssetDatabase.LoadAllAssetsAtPath(Model(i)).OfType<Mesh>());
                 long tris = 0;
+                int vertices = 0, largest = 0;
                 int volumes = 0, reflections = 0;
                 bool hasSurface = false;
                 foreach (Transform group in sc)
@@ -406,11 +407,13 @@ public static class YMArenaBuilder
                     Vector3 size=geo.bounds.size;
                     if (size.x>.25f && size.z>.25f && size.y>.25f) volumes++;
                     tris+=geo.GetIndexCount(0)/3;
+                    vertices+=geo.vertexCount;
+                    largest=Mathf.Max(largest,geo.vertexCount);
                 }
                 if (hasSurface!=(i==3 || i==8) || reflections!=(i==3?2:i==8?3:0))
                     throw new InvalidOperationException("Water group mismatch on "+Id(i));
                 if (imported.Count!=0 || volumes<4 || tris<1200) throw new InvalidOperationException("Incomplete scene "+Id(i));
-                Debug.Log($"[YM3D] {Id(i)} groups={sc.childCount} solidGroups={volumes} triangles={tris} reflections={reflections}");
+                Debug.Log($"[YM3D] {Id(i)} groups={sc.childCount} solidGroups={volumes} triangles={tris} reflections={reflections} vertices={vertices} maxGroupVertices={largest}");
                 foreach (var path in AssetDatabase.GetDependencies(PathOf(i)))
                 {
                     if (!path.StartsWith("Assets/", StringComparison.Ordinal)) continue;
