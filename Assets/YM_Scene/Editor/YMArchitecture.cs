@@ -14,7 +14,10 @@ internal sealed partial class YMVenue
             Box(x-w*.5f+w*k/columns,y,z-.081f,.05f,h,.043f,frame);
         for(int k=1;k<rows;k++)
             Box(x,y-h*.5f+h*k/rows,z-.084f,w,.052f,.045f,frame);
-        Box(x,y-h*.5f-.026f,z-.065f,w+.17f,.092f,.225f,frame);
+        // Common sill, reveal and a shaded header set the glazing back.
+        Chamfer(x,y-h*.5f-.026f,z-.065f,w+.17f,.102f,.232f,.015f,frame);
+        Box(x,y+h*.5f-.067f,z-.085f,w-.08f,.049f,.046f,Tone(frame,.71f));
+        Box(x,y-h*.5f+.033f,z-.137f,w+.051f,.027f,.103f,Tone(frame,1.33f));
     }
 
     void Skyline(float z,bool night=false,int count=27)

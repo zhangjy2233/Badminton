@@ -212,7 +212,9 @@ public static class YMArenaBuilder
             var group=Part(scenery.transform, geometry.name, geometry, material);
             if (!YMVenue.Reflected(geometry.name)) continue;
             // Reflect only the landmark meshes. MeshFilter shares the same asset.
-            var mirror=Part(group, "Reflection", geometry, Require<Material>(ReflectedMat));
+            // SaveAsPrefabAsset matches existing children by name across the
+            // entire prefab. Duplicate names used to reshuffle IDs on rebuild.
+            var mirror=Part(group, "Reflection - "+geometry.name, geometry, Require<Material>(ReflectedMat));
             mirror.localPosition=Vector3.up*(2*YMVenue.Level(i+1));
             mirror.localScale=new Vector3(1,-1,1);
         }
@@ -237,6 +239,11 @@ public static class YMArenaBuilder
     public static void Rebuild()
     {
         if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        // A script and the dependent recipe can both change in one refresh.
+        // Tuanjie may first import the recipe with the previous editor assembly.
+        // A manual rebuild must always bake the currently compiled geometry.
+        for (int i=0;i<StageProgressionCatalog.ArenaCount;i++)
+            AssetDatabase.ImportAsset(Model(i), ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport);
         var court = Require<GameObject>(CourtPath);
         var shader = Require<Shader>("Assets/YM_Common/CourtLines/YM_CourtLines.shader");
         var scene = EditorSceneManager.NewPreviewScene();
@@ -388,7 +395,7 @@ public static class YMArenaBuilder
                     }
                     if (YMVenue.Reflected(group.name))
                     {
-                        var copy=group.Find("Reflection");
+                        var copy=group.Find("Reflection - "+group.name);
                         if (!copy || !copy.gameObject.activeSelf || copy.GetComponent<MeshFilter>().sharedMesh!=geo
                             || copy.GetComponent<MeshRenderer>().sharedMaterial!=mirror
                             || copy.localScale!=new Vector3(1,-1,1) || copy.localPosition!=Vector3.up*(2*YMVenue.Level(i+1)))

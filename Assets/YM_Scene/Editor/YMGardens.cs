@@ -220,6 +220,89 @@ internal sealed partial class YMVenue
         },true);
     }
 
+    void LodgeEntry()
+    {
+        const int trim=0xF3CF95, sprucetone=0x205C5B;
+        // Uprights and a recessed red plank door with a wreath.
+        Chamfer(0,1.369f,-2.896f,1.034f,1.959f,.113f,.035f,0x9B4034,Timber);
+        for(int k=-2;k<=2;k++)
+            Box(.197f*k,1.311f,-2.954f,.024f,1.82f,.019f,0x703227,Timber);
+        foreach(int d in Sides)
+        {
+            Box(.617f*d,1.289f,-2.869f,.144f,2.28f,.228f,trim,Timber);
+            foreach(int side in Sides)
+            {
+                float x=1.56f*d+.733f*side;
+                Box(x,1.79f,-2.821f,.342f,1.378f,.128f,sprucetone,Timber);
+                for(int k=0;k<4;k++)
+                    Box(x,1.264f+.337f*k,-2.892f,.324f,.078f,.056f,0x4C8880);
+            }
+            Rod(P(d*2.83f,3.134f,-3.372f),P(0,5.266f,-3.372f),.084f,trim,8,Timber);
+            for(int j=1;j<=9;j++)
+            {
+                float x=j*.302f,y=5.225f-x*.746f;
+                float drip=.063f+.19f*(.5f+.5f*M.Sin(2.64f*j+d));
+                Pole(x*d,y-drip-.078f,-3.277f,.006f,drip+.12f,0xBFDFF3,6,Snow,.053f);
+            }
+            Box(1.56f*d,2.468f,-2.816f,1.265f,.101f,.208f,trim,Timber);
+            Oval(1.56f*d,2.521f,-2.853f,.721f,.079f,.133f,0xF6FCFF,Snow,8,4);
+        }
+        Chamfer(0,2.426f,-2.998f,1.735f,.168f,.731f,.045f,sprucetone,Timber);
+        Oval(0,2.537f,-3.018f,.876f,.129f,.426f,0xFCFDFF,Snow,12,5);
+        BandedRing(P(0,1.713f,-3.025f),.254f,.079f,0x2B7252,0x559347,Leaf);
+        foreach(int d in Sides)
+            Oval(.066f*d,1.479f,-3.108f,.096f,.054f,.045f,0xEB3F29,Matte,7,4);
+        Oval(.39f,1.174f,-3.011f,.074f,.077f,.094f,0xEFAA52,Metal,8,4);
+        Chamfer(0,.1f,-3.858f,1.937f,.197f,.49f,.059f,0x956442,Timber);
+        Box(0,.198f,-4.016f,1.937f,.033f,.177f,0xE6F3FF,Snow);
+        foreach (int d in Sides)
+            for(int j=0;j<3;j++)
+                Oval(d*(.92f+j*.48f),.107f,-3.257f+j*.157f,.664f,.33f+.055f*j,.459f,0xDAEBFF,Snow,8,5);
+    }
+
+    void Snowman()
+    {
+        // Keep the warm hat and scarf just inside the fence and well clear of
+        // the playing area. A small footprint ties the figure to the drift.
+        At(2.899f,0,10.227f,21,()=>
+        {
+            const int white=0xEDF7FF, red=0xD84230, coal=0x362D39;
+            Oval(0,.105f,0,.664f,.148f,.498f,white,Snow,12,5);
+            Oval(0,.507f,0,.497f,.526f,.464f,white,Snow,14,8);
+            Oval(0,1.217f,0,.368f,.37f,.368f,0xFBFDFF,Snow,16,9);
+            for(int j=0;j<3;j++)
+            {
+                float y=j*.182f+.343f;
+                Oval(0,y,-.452f+.88f*(y-.50f)*(y-.5f),.043f,.045f,.041f,coal,Matte,7,5);
+            }
+            Oval(0,.963f,0,.397f,.121f,.366f,red,Matte,14,5);
+            At(P(.231f,.795f,-.367f),Q.Euler(-12,0,17),()=>
+            {
+                Chamfer(0,0,0,.174f,.495f,.085f,.032f,red);
+                Box(0,-.156f,-.003f,.179f,.048f,.088f,0xFFCF6D);
+            });
+            foreach(int d in Sides)
+            {
+                V a=P(.365f*d,.644f,0),b=P(.672f*d,.889f,0);
+                Rod(a,b,.039f,0x825038,7,Timber,.027f);
+                Rod(V.Lerp(a,b,.73f),b-X*d*.076f+Y*.092f,.026f,0x80563A,6,Timber,.014f);
+                Oval(.128f*d,1.257f,-.342f,.04f,.049f,.036f,coal,Matte,8,4);
+                Oval(.184f*d,1.164f,-.309f,.055f,.032f,.029f,0xF29B87,Matte,7,4);
+            }
+            Rod(P(0,1.19f,-.338f),P(-.076f,1.166f,-.561f),.067f,0xFF7828,8,Matte,.006f);
+            for(int j=-2;j<=2;j++)
+                Oval(j*.041f,1.085f+.008f*j*j,-.345f+.004f*j*j,.014f,.016f,.014f,coal,Matte,5,3);
+            At(P(0,1.463f,0),Q.Euler(0,0,-11),()=>
+            {
+                Oval(0,.099f,0,.304f,.28f,.309f,red,Matte,14,7);
+                Pole(0,-.041f,0,.366f,.122f,0xA6232E,16,Matte,.328f);
+                Pole(0,.025f,0,.355f,.023f,0xFFD57E,16);
+                Oval(.02f,.396f,0,.102f,.101f,.104f,0xFFCC74,Matte,9,5);
+            });
+            Shade(0,0,.99f,.717f,.661f);
+        });
+    }
+
     void Cabin(float x,float z,float yaw)
     {
         At(x,0,z,yaw,()=>
@@ -248,6 +331,7 @@ internal sealed partial class YMVenue
             Box(0,.189f,-3.08f,1.615f,.374f,1.157f,0xCCA078);
             Box(1.29f,4.944f,.34f,.619f,2.048f,.756f,0x834D3B,Stone);
             Box(1.29f,5.972f,.34f,.877f,.179f,.984f,0xE8F6FF,Snow);
+            LodgeEntry();
             Shade(0,-2.9f,3.8f,2,.64f);
         });
     }
@@ -264,16 +348,20 @@ internal sealed partial class YMVenue
             V dir=P(M.Sin(a),0,M.Cos(a));
             float e=j*.091f;
             V start=fork+P(.385f,h*.596f,.088f)*(e*.93f);
-            V elbow=start+h*(dir*(.143f-.084f*e)+Y*.074f);
+            V elbow=start+h*(dir*(.146f-.086f*e)+Y*.074f);
             V end=elbow+h*(dir*(.101f-.074f*e)+Y*(.178f-.075f*e));
             Rod(start,elbow,.047f,0x8D786B,6,Matte,.038f);
             Rod(start+Y*.037f,elbow+Y*.026f,.05f,0xF5FBFF,5,Snow,.041f);
             Rod(elbow,end,.041f,0x968475,6,Matte,.014f);
             for(int q=0;q<3;q++)
             {
-                V branch=V.Lerp(elbow,end,.22f*q);
-                Rod(branch,branch+h*(dir*(q==1?-.054f:.053f)+Y*.102f+Z*.02f),.025f,0xB9A294,5,Matte,.007f);
-                Oval(branch.x,branch.y+.044f,branch.z,.167f,.093f,.116f,0xEFF6FF,Snow,6,3,.07f);
+                V branch=V.Lerp(elbow,end,.228f*q);
+                float spread=.053f+.017f*M.Sin(j*1.958f+q);
+                Rod(branch,branch+h*(dir*(q==1?-spread:spread)+Y*(.084f+.011f*q)+Z*.02f),.028f,0xA88A74,5,Matte,.008f);
+                // A narrow mantle follows the limb. No floating balls of snow.
+                V along=end-elbow;
+                At(branch+along*.094f+Y*.029f,Q.FromToRotation(X,along),()=>
+                    Oval(0,0,0,along.magnitude*.143f,.047f,.054f,0xEFF6FF,Snow,6,3,.07f));
             }
         }
     }
@@ -297,7 +385,10 @@ internal sealed partial class YMVenue
                 for(int k=0;k<11;k++)
                 {
                     float x=d*(1.61f+1.295f*k);
-                    Box(x,.58f,11.048f,.145f,1.159f,.166f,0x7E563A,Timber);
+                    Chamfer(x,.58f,11.048f,.145f,1.159f,.166f,.024f,0x7E563A,Timber);
+                    Box(x,1.072f,11.048f,.182f,.082f,.191f,0x55515B,Metal);
+                    foreach(int m in new[]{0,1})
+                        Rod(P(x,.425f+.443f*m,10.954f),P(x,.425f+.443f*m,10.933f),.027f,0xECC289,6,Metal);
                     Oval(x,1.165f,11.046f,.168f,.118f,.184f,0xEDF8FF,Snow,7,4);
                     Oval(x,.031f,11.18f,Rand(.393f,.984f),Rand(.178f,.31f),.755f,0xC5DDF6,Snow,8,4,.07f);
                 }
@@ -312,6 +403,7 @@ internal sealed partial class YMVenue
                 Bench(4.29f*d,8.61f,37*d,true);
             }
             StreetLamp(-3.029f,11.524f,.99f);
+            Snowman();
         },true);
         Group("Snow laden firs",()=>
         {

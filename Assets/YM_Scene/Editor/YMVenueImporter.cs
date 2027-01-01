@@ -5,7 +5,7 @@ using UnityEngine;
 
 // Each small source file builds editable, named mesh sub-assets in the editor.
 // The GUID and stable section keys keep prefab links intact on reimport.
-[ScriptedImporter(8, "ymvenue")]
+[ScriptedImporter(9, "ymvenue")]
 public sealed class YMVenueImporter : ScriptedImporter
 {
     [Serializable]
@@ -13,7 +13,7 @@ public sealed class YMVenueImporter : ScriptedImporter
 
     public override void OnImportAsset(AssetImportContext ctx)
     {
-        string[] sources = { "YMVenue", "YMBakedLight", "YMPlayLight", "YMOutdoors", "YMArchitecture",
+        string[] sources = { "YMVenue", "YMFinish", "YMBakedLight", "YMPlayLight", "YMOutdoors", "YMArchitecture",
                              "YMInteriors", "YMTowns", "YMGardens", "YMWaterfront" };
         foreach (string file in sources) ctx.DependsOnSourceAsset("Assets/YM_Scene/Editor/"+file+".cs");
         var recipe=JsonUtility.FromJson<Recipe>(File.ReadAllText(ctx.assetPath));

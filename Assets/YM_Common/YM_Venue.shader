@@ -89,8 +89,15 @@ Shader "YM/Venue"
                 float kind=floor(i.surface.x+.5);
                 half up=saturate(.5+.5*n.y);
                 half sun=saturate(dot(n,half3(-.48,.82,-.31)));
-                half3 ambient=lerp(half3(.32,.31,.42),half3(.93,1,1.08),up);
-                half3 lit=ambient+half3(.76,.61,.35)*sun;
+                // Shared warm key, cool bounce and a soft terminator. Use the
+                // same light direction in timber, foliage, brick and hardware.
+                half3 ambient=lerp(half3(.286,.257,.34),half3(.90,.974,1.05),up);
+                half wrap=smoothstep(.01,.76,sun);
+                half3 lit=ambient+half3(.73,.584,.347)*(.58*sun+.42*wrap);
+                half edge=1-saturate(dot(n,eye));
+                edge=edge*edge*edge;
+                half rim=edge*up*(.18+.82*sun);
+                lit+=half3(.16,.114,.064)*rim;
                 half3 rgb=c*lit*i.surface.y;
                 float dist=distance(GetCameraPositionWS(),w);
                 float2 faceUV=abs(n.z)>.5 ? w.xy : w.zy;
@@ -98,21 +105,34 @@ Shader "YM/Venue"
 
                 if (kind==1) // window panes
                 {
-                    half light=saturate(.45+r.y*.95+.11*sin(w.x*.85+w.z*.31));
-                    half gleam=smoothstep(.72,.94,sin(faceUV.x*.87+faceUV.y*1.74));
-                    rgb=lerp(c*.57,c*1.18+_Horizon.rgb*.16,light);
-                    rgb=rgb*(.87+.14*sin(.95*w.y+faceUV.x*.55))+.085*gleam;
-                    rgb+=.13*pow(saturate(1-dot(n,eye)),3);
+                    half light=saturate(.48+r.y*1.28+.075*sin(w.x*.61+w.z*.53));
+                    float pane=faceUV.x*.61+faceUV.y*.85+dot(r.xz,float2(.75,.67));
+                    float band=frac(pane*.43);
+                    float aa=min(.16,fwidth(pane)*.25+.01);
+                    half streak=smoothstep(.022-aa,.022+aa,band)*(1-smoothstep(.18-aa,.18+aa,band));
+                    streak+=.74*smoothstep(.242-aa,.242+aa,band)*(1-smoothstep(.268-aa,.268+aa,band));
+                    half3 skyTint=lerp(half3(.33,.73,1),half3(.44,.32,.68),_Evening);
+                    rgb=lerp(c*half3(.47,.52,.66),c*1.08+skyTint*.24,light);
+                    rgb*=.96+.08*sin(.96*w.y+faceUV.x*.49);
+                    rgb+=_Horizon.rgb*(.143*streak*(1-.64*_Evening)+.11*edge);
                 }
                 else if (kind==2 || kind==11)
                 {
                     rgb=c*lerp(1.08,1.48,_Evening);
                     if (_Venue==7) rgb*=.77+.24*abs(sin(1.81*w.y+w.x*.38+w.z*.65));
-                    if (kind==11) rgb+=half3(.27,.10,.02)*(.55+.45*n.y);
+                    if (kind==11)
+                    {
+                        // Warm paper shades fade to deeper red at the rims.
+                        half belt=1-saturate(abs(n.y));
+                        rgb*=.67+.41*belt;
+                        rgb+=half3(.25,.106,.024)*(.24+.76*belt);
+                    }
                 }
                 else if (kind==3)
                 {
-                    rgb+=.22*c*up+.30*pow(saturate(dot(r,half3(-.63,.71,-.31))),12);
+                    half shine=saturate(dot(r,half3(-.63,.71,-.31)));
+                    rgb+=.185*c*up+half3(.98,.935,.81)*(.32*pow(shine,14)+.093*rim);
+                    rgb+=_Horizon.rgb*.075*edge;
                 }
                 else if (kind==4 || kind==10)
                 {
@@ -120,12 +140,21 @@ Shader "YM/Venue"
                     if (kind==4)
                     {
                         float2 leaves=w.xy+w.zy*float2(.41,.33);
-                        float cluster=fieldNoise(leaves*5.2);
-                        float fleck=fieldNoise(leaves*17.1);
-                        rgb*=.83+.28*cluster+.13*fleck;
-                        rgb+=half3(.134,.101,.019)*smoothstep(.56,.79,cluster*.6+fleck*.4)*up;
+                        float cluster=fieldNoise(leaves*4.1);
+                        float fleck=fieldNoise(leaves*14.4);
+                        half detail=saturate(1-max(fwidth(leaves.x),fwidth(leaves.y))*9);
+                        half flecks=smoothstep(.58,.79,cluster*.67+fleck*.33)*detail;
+                        rgb*=.84+.28*cluster+.077*fleck;
+                        rgb=lerp(rgb*half3(.81,.89,1.04),rgb*half3(1.12,1.066,.94),up);
+                        rgb+=half3(.122,.092,.016)*flecks*up;
+                        rgb+=edge*up*c*.20;
                     }
-                    rgb+=pow(saturate(1-dot(eye,n)),3)*up*c*.22;
+                    else
+                    {
+                        rgb=lerp(rgb*half3(.67,.787,.975),rgb*half3(.98,.992,1),.13+.87*sun);
+                        rgb+=half3(.10,.115,.165)*rim;
+                        rgb=lerp(rgb,min(1.06,.684+.33*rgb),smoothstep(.58,1.13,rgb));
+                    }
                 }
                 else if (kind==8 || kind==9)
                 {
@@ -140,13 +169,17 @@ Shader "YM/Venue"
                     }
                     else
                     {
-                        rgb*=1+.05*sin(faceUV.y*36+2*sin(faceUV.x*2)+sin(faceUV.y*17));
+                        float2 grainUV=faceUV*float2(2.16,21.64);
+                        float bend=1.74*sin(grainUV.x+sin(faceUV.y*1.46))+sin(grainUV.y*.79);
+                        half detail=saturate(1-.47*fwidth(grainUV.y));
+                        rgb*=1+(.054*sin(grainUV.y*1.84+bend)+.023*sin(grainUV.y*3.84+2*bend))*detail;
                     }
                 }
                 if (kind!=2 && kind!=11)
                 {
                     half shade=occlusion(w);
-                    rgb*=1-shade*half3(.42,.355,.235);
+                    rgb*=1-shade*half3(.447,.363,.231);
+                    rgb+=c*half3(.054,.031,.013)*saturate(1-.33*w.y)*(1-shade*.75);
                     if (_Venue==1 || _Venue==5)
                     {
                         float sunbeam=smoothstep(.25,.6,sin(.87*w.x-.73*w.y+.36*w.z));

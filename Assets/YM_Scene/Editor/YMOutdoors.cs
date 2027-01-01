@@ -151,11 +151,12 @@ internal sealed partial class YMVenue
         {
             // A continuous ridge with staggered peaks, shaded gullies and an
             // irregular snowline. There are no intersecting postcard planes.
-            const int count=142;
+            const int count=284;
             V RingPoint(int i,int level)
             {
                 float t=Tau*i/count;
                 float peak=7.16f+2.41f*M.Sin(t*9+.67f)+2.11f*M.Sin(t*17-.1f)+1.38f*M.Sin(t*32);
+                peak+=.512f*M.Cos(47*t+.4f)+.383f*M.Sin(73*t-.8f);
                 float radius=72+4.88f*M.Cos(t*13)+2.89f*M.Cos(t*28);
                 float h;
                 if(level==0){ h=-2; radius-=14; }
@@ -169,7 +170,8 @@ internal sealed partial class YMVenue
                 for(int j=0;j<3;j++)
                 {
                     V a=RingPoint(k,j),b=RingPoint(k,j+1),c=RingPoint(k+1,j+1),d=RingPoint(k+1,j);
-                    int col=j==1?0xF6FAFF:0x6F91BE;
+                    int col=j==1?0xF3F8FF:0x537BA4;
+                    if (j==1 && b.y<c.y) col=0xBDD6F2;
                     Tri(a,b,c,col,Snow);
                     Tri(c,d,a,Tone(col,.945f),Snow);
                 }
@@ -203,10 +205,31 @@ internal sealed partial class YMVenue
                 Face(left,Radial(k,2),Radial(k+1,2),right,cold,Leaf);
                 Face(Radial(k,2),Radial(k,3),Radial(k+1,3),Radial(k+1,2),0xE2EEFF,Snow);
                 Tri(Radial(k,3),Apex,Radial(k+1,3),0xF1FAFF,Snow);
-                if(near && k%2==0)
+                if(near)
                 {
-                    V p=Radial(k,2);
-                    Oval(p.x,p.y+.013f*h,p.z,r*.116f,h*.016f,r*.123f,0xE9F4FF,Snow,6,3,.078f);
+                    // Roll a continuous cap over the needles instead of placing
+                    // a separate snow lump on each point of the fir.
+                    V root=P(x,bottom,z);
+                    V a=Radial(k,2),b=Radial(k+1,2);
+                    V Edge(int i,V top)
+                    {
+                        V ray=P(top.x-x,0,top.z-z);
+                        float sag=.068f+.025f*M.Sin(3*i*Tau/count+j*1.47f);
+                        return top+.045f*ray-Y*(sag*dy);
+                    }
+                    V edge=Edge(k,a),end=Edge(k+1,b);
+                    V front=edge,back=V.Lerp(edge,root,.119f);
+                    for(int seg=1;seg<=3;seg++)
+                    {
+                        float t=seg/3f,drop=seg==3?0:.016f*dy;
+                        float irregular=Rand(.64f,1.41f),tuck=Rand(.068f,.147f);
+                        V next=V.Lerp(edge,end,t)-Y*drop*irregular;
+                        V inside=V.Lerp(next,root,seg==3?.119f:tuck);
+                        V outer0=V.Lerp(a,b,(seg-1)/3f),outer1=V.Lerp(a,b,t);
+                        Face(front,outer0,outer1,next,0xE5F0FF,Snow,.91f,1.05f);
+                        Face(back,front,next,inside,0xC5DEF5,Snow);
+                        front=next;back=inside;
+                    }
                 }
             }
         }
@@ -231,7 +254,8 @@ internal sealed partial class YMVenue
                 float a=j*2.39996f,u=Rand(.2f,1.1f);
                 float xx=x+r*u*M.Sin(a),zz=z+r*u*M.Cos(a);
                 float yy=y+r*(1.38f-.46f*u+Rand(-.12f,.19f));
-                Oval(xx,yy,zz,r*.177f,r*.155f,r*.17f,c,Matte,5,3,.23f);
+                Flower(P(xx,yy,zz),r*.219f,c,a);
+                if(j%3==0) Sprig(P(xx,yy-r*.18f,zz),r*.267f,a,season==Dark?0x5DA881:0x99C947);
             }
         }
         Shade(x,z,r*1.64f,r*1.35f);
@@ -244,8 +268,13 @@ internal sealed partial class YMVenue
             const int iron=0x394047;
             for(int j=0;j<4;j++)
             {
-                Box(0,.52f,-.27f+j*.177f,2.25f,.095f,.155f,j%2==0?0xC67B39:0xA95E2B,Timber);
-                Box(0,.72f+j*.153f,.29f+j*.019f,2.25f,.12f,.09f,j%2==0?0xCA8040:0xB66C38,Timber);
+                Chamfer(0,.52f,-.27f+j*.177f,2.25f,.095f,.155f,.021f,j%2==0?0xCA8444:0xB56B32,Timber);
+                Chamfer(0,.72f+j*.153f,.29f+j*.019f,2.25f,.126f,.095f,.023f,j%2==0?0xD6914F:0xBE703C,Timber);
+                foreach (int s in Sides)
+                {
+                    V bolt=P(.92f*s,.72f+j*.153f,.244f+j*.019f);
+                    Rod(bolt,bolt-Z*.018f,.021f,0xD9BE96,7,Metal);
+                }
             }
             foreach(int d in Sides)
             {
@@ -253,6 +282,9 @@ internal sealed partial class YMVenue
                 Bar(P(dx,.02f,-.32f),P(dx,.51f,-.18f),.09f,.09f,iron,Metal);
                 Bar(P(dx,.02f,.32f),P(dx,.51f,.16f),.09f,.09f,iron,Metal);
                 Box(dx,.419f,0,.095f,.12f,.68f,iron);
+                foreach(int end in Sides)
+                    Chamfer(dx,.031f,end*.32f,.19f,.062f,.191f,.016f,0x293A43,Metal);
+                Rod(P(dx,.721f,-.218f),P(dx,.759f,-.215f),.057f,0xC58548,8,Metal);
                 Bar(P(dx,.42f,.28f),P(dx,1.27f,.44f),.084f,.08f,iron,Metal);
                 Rod(P(dx,.52f,-.2f),P(dx,.765f,-.215f),.044f,iron,8,Metal);
                 Rod(P(dx,.762f,-.23f),P(dx,.84f,.32f),.056f,iron,8,Metal);
@@ -260,7 +292,7 @@ internal sealed partial class YMVenue
             }
             if (snow)
             {
-                Box(0,.596f,0,2.24f,.075f,.6f,0xF4FBFF,Snow);
+                Chamfer(0,.596f,0,2.24f,.075f,.6f,.033f,0xF4FBFF,Snow);
                 Oval(0,1.247f,.36f,1.18f,.09f,.13f,0xF2FBFF,Snow);
             }
             Shade(0,0,1.82f,.81f,.66f);
@@ -285,7 +317,10 @@ internal sealed partial class YMVenue
                 V u=P(M.Sin(a),0,M.Cos(a));
                 Rod(u*.236f+Y*3.26f,u*.33f+Y*3.92f,.023f,iron,5,Metal);
             }
+            Pole(0,3.276f,0,.259f,.047f,0xC08B53,8,Metal);
+            Pole(0,3.78f,0,.324f,.034f,iron,8,Metal);
             Pole(0,3.87f,0,.408f,.087f,iron,8,Metal);
+            Pole(0,3.954f,0,.36f,.038f,0xB27B45,8,Metal);
             Pole(0,3.95f,0,.384f,.27f,iron,8,Metal,.062f);
             Oval(0,4.25f,0,.09f,.112f,.09f,0xC59152,Metal);
             Shade(0,0,.49f,.37f,.68f);
