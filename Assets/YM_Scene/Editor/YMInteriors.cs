@@ -43,7 +43,6 @@ internal sealed partial class YMVenue
 
     void BeyondGym()
     {
-        Atmosphere();
         Group("Outside the gym windows",()=>
         {
             foreach(int d in Sides)

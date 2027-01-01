@@ -28,7 +28,7 @@ internal sealed partial class YMPlayLight
             {
                 int a=start+tris[i],b=start+tris[i+1],c=start+tris[i+2];
                 int kind=(int)surfaces[a].x;
-                if (kind==5 || kind==7 || kind==6 || kind==11) continue;
+                if (kind==6 || kind==11) continue;
                 if (vertices[a].y>roof && vertices[b].y>roof && vertices[c].y>roof) continue;
                 faces.Add(a);faces.Add(b);faces.Add(c);
             }
@@ -73,7 +73,7 @@ internal sealed partial class YMPlayLight
             for(int j=0;j<uv.Length;j++)
             {
                 int k=startIndex+j,kind=(int)uv[j].x;
-                if (kind==2 || kind==5 || kind==7 || kind==6 || kind==11)continue;
+                if (kind==2 || kind==6 || kind==11)continue;
                 float contact=M.Max(0,1-vertices[k].y*2.6f);
                 float occlusion=amount[k]/M.Max(1,weight[k]);
                 uv[j].y*=M.Max(.45f,1-.38f*occlusion-.16f*M.Min(1,contact));

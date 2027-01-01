@@ -4,44 +4,6 @@ using M = UnityEngine.Mathf;
 
 internal sealed partial class YMVenue
 {
-    // The sky encloses the whole playable space. Daylight and distant cloud
-    // volumes are deliberately separate from the nearer scenery.
-    void Atmosphere(bool night=false)
-    {
-        Group("Sky dome",()=>Oval(0,0,0,134,128,134,0xFFFFFF,Sky,40,24));
-        if (night)
-        {
-            Group("Moon and stars",()=>
-            {
-                Oval(-21,23,91,3.4f,3.4f,3.4f,0xFFF3BF,Lamp,18,10);
-                for (int i=0;i<230;i++)
-                {
-                    float a=Rand(-M.PI,M.PI),r=Rand(.045f,.17f);
-                    Oval(M.Sin(a)*88,Rand(10,49),M.Cos(a)*88,r,r,r,0xF2DFBD,Lamp,4,2);
-                }
-            });
-            return;
-        }
-        Group("Cumulus banks",()=>
-        {
-            for(int i=0;i<19;i++)
-            {
-                float a=Tau*(i+.18f)/19;
-                At(89*M.Sin(a),Rand(6.5f,28),89*M.Cos(a),a*M.Rad2Deg,()=>
-                {
-                    float w=Rand(5,12);
-                    Oval(0,0,0,w,1.2f,3.2f,0xF5F8FF,Cloud,11,5,.1f);
-                    for(int j=0;j<7;j++)
-                    {
-                        float r=Rand(1.7f,3.65f);
-                        Oval(Rand(-w*.78f,w*.78f),Rand(.2f,2.5f),Rand(-2,2),
-                            r*1.1f,r,r,0xFFFEF9,Cloud,8,5,.04f);
-                    }
-                });
-            }
-        });
-    }
-
     void Hills(bool night=false)
     {
         Group("Distant hills",()=>

@@ -34,7 +34,6 @@ internal sealed partial class YMVenue
 
     void MaplePark()
     {
-        Atmosphere();
         Hills();
         Group("Promenade curbs and grass",()=>
         {
@@ -139,7 +138,6 @@ internal sealed partial class YMVenue
 
     void Campus()
     {
-        Atmosphere();
         At(0,0,12.8f,0,SchoolBuildings,.768f);
         Schoolyard();
     }
@@ -282,7 +280,6 @@ internal sealed partial class YMVenue
 
     void Winter()
     {
-        Atmosphere();
         MountainBelt();
         Group("Log cabins and chimneys",()=>
         {

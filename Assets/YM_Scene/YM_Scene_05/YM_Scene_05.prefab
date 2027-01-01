@@ -587,6 +587,7 @@ GameObject:
   serializedVersion: 7
   m_Component:
   - component: {fileID: 1817560759913843384}
+  - component: {fileID: 7225206930394794869}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: YM_Scene_05
@@ -614,6 +615,19 @@ Transform:
   - {fileID: 8464980185493480713}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7225206930394794869
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7129391955743352763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89f190d89239d924fb95a07aa71579b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  picture: {fileID: 0}
 --- !u!1 &7771472536539692753
 GameObject:
   m_ObjectHideFlags: 0

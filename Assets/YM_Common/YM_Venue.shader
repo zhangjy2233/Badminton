@@ -3,7 +3,6 @@ Shader "YM/Venue"
     Properties
     {
         _Horizon("Horizon",Color)=(.85,.94,1,1)
-        _HighSky("Zenith",Color)=(.18,.53,.93,1)
         _Evening("Evening",Range(0,1))=0
         _BakedLight("Depth and light",2D)="black" {}
         _Venue("Venue number",Float)=1
@@ -22,7 +21,7 @@ Shader "YM/Venue"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl"
             CBUFFER_START(UnityPerMaterial)
-            half4 _Horizon, _HighSky;
+            half4 _Horizon;
             half _Evening, _Mist;
             float _Venue;
             CBUFFER_END
@@ -97,15 +96,6 @@ Shader "YM/Venue"
                 float2 faceUV=abs(n.z)>.5 ? w.xy : w.zy;
                 if (abs(n.y)>.65) faceUV=w.xz;
 
-                if (kind==5)
-                {
-                    // World-space sky dome. The clouds and horizon silhouettes
-                    // are separate volumes in front of it.
-                    half h=saturate(-eye.y*2.75+.08);
-                    half3 sky=lerp(_Horizon.rgb,_HighSky.rgb,1-pow(1-h,2.2));
-                    half glint=saturate(dot(-eye,half3(-.41,.30,.86)));
-                    return half4(sky+half3(1,.89,.63)*pow(glint,28)*.19*(1-_Evening),1);
-                }
                 if (kind==1) // window panes
                 {
                     half light=saturate(.45+r.y*.95+.11*sin(w.x*.85+w.z*.31));
@@ -137,10 +127,6 @@ Shader "YM/Venue"
                     }
                     rgb+=pow(saturate(1-dot(eye,n)),3)*up*c*.22;
                 }
-                else if (kind==7)
-                {
-                    rgb=lerp(_Horizon.rgb,c,.27+.72*up)*(.85+.16*sun);
-                }
                 else if (kind==8 || kind==9)
                 {
                     if (kind==8)
@@ -157,7 +143,7 @@ Shader "YM/Venue"
                         rgb*=1+.05*sin(faceUV.y*36+2*sin(faceUV.x*2)+sin(faceUV.y*17));
                     }
                 }
-                if (kind!=2 && kind!=11 && kind!=7)
+                if (kind!=2 && kind!=11)
                 {
                     half shade=occlusion(w);
                     rgb*=1-shade*half3(.42,.355,.235);
@@ -178,7 +164,6 @@ Shader "YM/Venue"
                 }
                 half fog=saturate((dist-13)*.0122*_Mist);
                 fog=fog*fog*(2.4-1.5*fog);
-                if (kind==7) fog*=.18;
                 rgb=lerp(rgb,_Horizon.rgb,fog);
                 return half4(rgb,1);
             }

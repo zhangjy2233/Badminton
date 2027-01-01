@@ -50,7 +50,6 @@ internal sealed partial class YMVenue
 
     void Canal()
     {
-        Atmosphere();
         Hills();
         River(44.5f,8,72,0x167D8C);
         Group("Canal and granite embankments",()=>
@@ -176,7 +175,6 @@ internal sealed partial class YMVenue
 
     void Riverside()
     {
-        Atmosphere();
         River(89,12,83,0x196CA4);
         Group(Quay,()=>
         {

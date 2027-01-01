@@ -79,6 +79,55 @@ public static class YMArenaBuilder
     const string WaterMat="Assets/YM_Common/YM_Water.mat";
     const string ReflectedMat="Assets/YM_Common/YM_Reflection.mat";
 
+    const string SkyFolder = "Assets/YM_Common/Sky/";
+    // Each venue frames the painting around its own landmarks. The two
+    // enclosed halls deliberately clear the previous camera override.
+    static readonly (string art, float angle, float horizon, float pitch)[] Skies =
+    {
+        ("Clear",     -8, .130f, 1.29f), // gym windows
+        ("Clear",    -16, .094f, 1.18f),
+        ("Autumn",    19, .148f, 1.27f),
+        ("Clear",     23, .107f, 1.16f),
+        (null,         0, 0,     0),
+        ("Clear",    -19, .081f, 1.12f),
+        ("Twilight",-4.8f,.210f, 1.29f),
+        ("Autumn",    -7, .122f, 1.18f),
+        ("Clear",    -12, .119f, 1.29f),
+        (null,         0, 0,     0),
+        ("Frost",     15, .088f, 1.14f)
+    };
+
+    static string Painting(int i) => SkyFolder+"YM_Sky_"+Skies[i].art+".png";
+    static string SkyMat(int i) => Folder(i)+"Mat/"+Id(i)+"_Sky.mat";
+
+    static Material PrepareSky(int i)
+    {
+        var setting=Skies[i];
+        if (setting.art == null) return null;
+        var mat=MaterialAt(SkyMat(i),Require<Shader>(SkyFolder+"YM_PaintedSky.shader"));
+        mat.SetTexture("_MainTex", Require<Texture2D>(Painting(i)));
+        float a=setting.angle*Mathf.Deg2Rad;
+        mat.SetVector("_Heading",new Vector4(Mathf.Cos(a),Mathf.Sin(a),0,0));
+        mat.SetFloat("_Horizon",setting.horizon);
+        mat.SetFloat("_PitchScale",setting.pitch);
+        return mat;
+    }
+
+    static void CheckSky(GameObject arena, int i)
+    {
+        var sky=arena.GetComponent<YMArenaSky>();
+        bool outside=Skies[i].art!=null;
+        if (!sky || !sky.enabled || (bool)sky.picture != outside)
+            throw new InvalidOperationException("Missing or unexpected arena sky on "+Id(i));
+        if (!outside) return;
+        var art=Require<Texture2D>(Painting(i));
+        if (sky.picture!=Require<Material>(SkyMat(i)) || !sky.picture.shader
+            || sky.picture.shader.name!="YM/PaintedSky" || ShaderUtil.ShaderHasError(sky.picture.shader)
+            || sky.picture.GetTexture("_MainTex")!=art || art.wrapMode!=TextureWrapMode.Clamp
+            || art.width<1024 || art.isReadable || art.mipmapCount<2)
+            throw new InvalidOperationException("Invalid painted sky on "+Id(i));
+    }
+
     static void PrepareWater()
     {
         Shader shader=Require<Shader>("Assets/YM_Common/YM_Water.shader");
@@ -142,12 +191,12 @@ public static class YMArenaBuilder
         bool night = i==6 || i==9;
         finish.SetTexture("_BakedLight", light);
         finish.SetFloat("_Venue", i+1);
-        finish.SetColor("_HighSky", RGB(i==6 ? 0x192863 : i==10 ? 0x568FE2 : 0x3189E2));
         finish.SetColor("_Horizon", RGB(i==6 ? 0x9D739C : i==9 ? 0x6963A0 : i==10 ? 0xE4F5FF : 0xC5E7FC));
         finish.SetFloat("_Evening",night ? 1 : 0);
         finish.SetFloat("_Mist",night ? .8f : i==10 ? 1.05f : i==8 ? .60f : .84f);
         var root = new GameObject(Id(i));
         SceneManager.MoveGameObjectToScene(root, scene);
+        root.AddComponent<YMArenaSky>().picture=PrepareSky(i);
         var surface = (GameObject)PrefabUtility.InstantiatePrefab(court, root.transform);
         var renderer = surface.GetComponent<MeshRenderer>();
         renderer.sharedMaterial = mat;
@@ -294,6 +343,7 @@ public static class YMArenaBuilder
                     || arena.name != Id(i) || arena.activeSelf != (i == 0) || arena.transform.position != Vector3.zero
                     || arena.transform.rotation != Quaternion.identity || arena.transform.lossyScale != Vector3.one)
                     throw new InvalidOperationException("Invalid arena slot " + Id(i));
+                CheckSky(arena, i);
                 var surface = arena.transform.Find("YM_CourtLines");
                 var net = arena.transform.Find("YM_Net");
                 var surround = arena.transform.Find("Surround");
@@ -323,6 +373,8 @@ public static class YMArenaBuilder
                 bool hasSurface = false;
                 foreach (Transform group in sc)
                 {
+                    if (group.name=="Sky dome" || group.name=="Cumulus banks" || group.name=="Moon and stars")
+                        throw new InvalidOperationException("Legacy sky mesh on "+Id(i));
                     var geo = group.GetComponent<MeshFilter>().sharedMesh;
                     bool isWater=group.name==YMVenue.SurfaceName;
                     if (!geo || geo.name!=group.name || !imported.Remove(geo) || !group.GetComponent<MeshRenderer>().enabled ||
@@ -371,7 +423,7 @@ public static class YMArenaBuilder
                 if (stage.arenaIndex != expected || !stage.stageTitle.Contains(StageProgressionCatalog.ArenaName(expected)))
                     throw new InvalidOperationException("Wrong arena or name at stage " + n);
             }
-            Debug.Log($"[YM] PASS: 11 prefabs, {deps.Count} local dependencies, 3D environments, no image walls, stage routing 1-100");
+            Debug.Log($"[YM] PASS: 11 prefabs, {deps.Count} local dependencies, 3D environments, 9 painted skies, 2 indoor halls, no image walls, stage routing 1-100");
         }
         finally
         {

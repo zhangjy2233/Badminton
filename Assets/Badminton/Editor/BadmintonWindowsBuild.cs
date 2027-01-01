@@ -11,7 +11,18 @@ public static class BadmintonWindowsBuild
     [MenuItem("Badminton/Build Windows x64")]
     public static void Run()
     {
-        if (Environment.GetCommandLineArgs().Contains("-rebuildYMArenas"))
+        var args = Environment.GetCommandLineArgs();
+        Build(args.Contains("-rebuildYMArenas"), args.Contains("-verifyTutorial"));
+    }
+
+    // For an already open editor. Uses the exact same player settings and path
+    // as the command-line arena check. Run Build Windows x64 again for release.
+    [MenuItem("Badminton/Art/Build Windows x64 Arena Test")]
+    static void BuildArenaTest() => Build(true, true);
+
+    static void Build(bool rebuildArenas, bool test)
+    {
+        if (rebuildArenas)
             YMArenaBuilder.Rebuild();
         else
             YMArenaBuilder.Validate();
@@ -27,7 +38,6 @@ public static class BadmintonWindowsBuild
         string root = Directory.GetParent(Application.dataPath).FullName;
         string destination = root + "_Windows";
         Directory.CreateDirectory(destination);
-        var test = Environment.GetCommandLineArgs().Contains("-verifyTutorial");
         var mode = PlayerSettings.fullScreenMode;
         var width = PlayerSettings.defaultScreenWidth;
         var height = PlayerSettings.defaultScreenHeight;

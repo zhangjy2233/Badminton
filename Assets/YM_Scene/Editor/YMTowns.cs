@@ -79,7 +79,6 @@ internal sealed partial class YMVenue
 
     void StreetCourt()
     {
-        Atmosphere();
         Group("Downtown skyline",()=>At(0,0,22,0,()=>Skyline(40),.58f));
         Group("Brownstones and exterior stairs",()=>
         {
@@ -191,7 +190,6 @@ internal sealed partial class YMVenue
 
     void LanternMarket()
     {
-        Atmosphere(true);
         Hills(true);
         Group("Dusk skyline",()=>
         {
@@ -286,7 +284,6 @@ internal sealed partial class YMVenue
 
     void ChangAn()
     {
-        Atmosphere();
         Hills();
         At(0,0,14.4f,0,Fortifications,.82f);
         PalaceGarden();

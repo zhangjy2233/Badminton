@@ -10,8 +10,8 @@ using M = UnityEngine.Mathf;
 // meshes, never the generator, and keeps the same coordinate system as the court.
 internal sealed partial class YMVenue
 {
-    const int Matte = 0, Glass = 1, Lamp = 2, Metal = 3, Leaf = 4, Sky = 5, Water = 6,
-              Cloud = 7, Stone = 8, Timber = 9, Snow = 10, Glow = 11;
+    const int Matte = 0, Glass = 1, Lamp = 2, Metal = 3, Leaf = 4, Water = 6,
+              Stone = 8, Timber = 9, Snow = 10, Glow = 11;
     const float Tau = M.PI * 2;
     static readonly int[] Sides = { -1, 1 };
     static readonly V X = V.right, Y = V.up, Z = V.forward;
@@ -26,10 +26,13 @@ internal sealed partial class YMVenue
     public readonly List<Mesh> Meshes = new List<Mesh>();
     public Texture2D PlayLight => lighting.Bake();
 
-    public YMVenue(int number, int seed)
+    public YMVenue(int number, int seed, int layoutOffset)
     {
         id = number;
         random = new System.Random(seed);
+        // Old recipes shared their random stream with the removed sky meshes.
+        // Start trees, windows and lanes at the same point as the approved art.
+        for (int j=0;j<layoutOffset;j++) random.NextDouble();
     }
 
     public void Construct()

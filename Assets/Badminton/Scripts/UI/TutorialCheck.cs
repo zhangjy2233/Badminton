@@ -49,6 +49,19 @@ namespace Badminton.Battle
             {
                 // A hidden Windows player may skip presentation, so never depend
                 // on its swap chain. Render the game camera (no overlay UI) to an RT.
+                if (inspect)
+                {
+                    var active = match.arenas[number - 1].GetComponent<YMArenaSky>();
+                    var sky = cam.GetComponent<Skybox>();
+                    bool outdoor = number != 5 && number != 10;
+                    if (!active || !active.isActiveAndEnabled || (bool)active.picture != outdoor ||
+                        cam.clearFlags != (outdoor ? CameraClearFlags.Skybox : CameraClearFlags.SolidColor) ||
+                        (outdoor ? !sky || !sky.enabled || sky.material != active.picture : sky && sky.enabled))
+                    {
+                        Application.Quit(1);
+                        throw new InvalidOperationException($"[ArenaCheck] Incorrect camera sky {number}/{view}");
+                    }
+                }
                 var previous = RenderTexture.active;
                 var oldTarget = cam.targetTexture;
                 var target = RenderTexture.GetTemporary(Screen.width, Screen.height, 24, RenderTextureFormat.ARGB32,
