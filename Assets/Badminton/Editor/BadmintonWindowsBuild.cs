@@ -11,7 +11,10 @@ public static class BadmintonWindowsBuild
     [MenuItem("Badminton/Build Windows x64")]
     public static void Run()
     {
-        YMArenaBuilder.Validate();
+        if (Environment.GetCommandLineArgs().Contains("-rebuildYMArenas"))
+            YMArenaBuilder.Rebuild();
+        else
+            YMArenaBuilder.Validate();
         BadmintonAudioBuild.Refresh();
         GadgetAssetBuild.Refresh();
         GadgetChecks.Run();

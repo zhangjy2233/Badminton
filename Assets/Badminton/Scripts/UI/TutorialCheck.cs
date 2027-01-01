@@ -41,6 +41,8 @@ namespace Badminton.Battle
             var camera = match.cameraController;
             var cam = camera.GetComponent<Camera>();
             bool motion = Environment.GetCommandLineArgs().Contains("-verifyArenaMotion");
+            bool sweep = Environment.GetCommandLineArgs().Contains("-verifyArenaSweep");
+            bool inspect = Environment.GetCommandLineArgs().Contains("-verifyVenue3D");
             var folder = System.IO.Directory.CreateDirectory(
                 Screen.width > Screen.height ? "Logs/ArenaCheck/Landscape" : "Logs/ArenaCheck").FullName;
             void Capture(int number, string view)
@@ -99,6 +101,98 @@ namespace Badminton.Battle
                 Debug.Log($"[ArenaCheck] {match.CurrentStage.stageTitle} => {match.arenas[i].name} {cam.transform.position}");
                 // Exercise limits of the moving camera, without adjusting live framing.
                 camera.enabled = false;
+                if (inspect)
+                {
+                    // These oblique inspection views are only in the test build.
+                    // They reveal missing sides and false flat backgrounds.
+                    var scene = match.arenas[i].transform.Find("Venue3D");
+                    if (!scene || scene.childCount < 4 || !scene.gameObject.activeInHierarchy)
+                    {
+                        Debug.LogError("[ArenaCheck] Missing geometry " + i);
+                        Application.Quit(1);
+                        yield break;
+                    }
+                    var pose = cam.transform.position;
+                    var rotation = cam.transform.rotation;
+                    var fov = cam.fieldOfView;
+                    cam.fieldOfView = cam.aspect >= 1 ? 56 : 70;
+                    foreach (int side in new[] { -1, 1 })
+                    {
+                        cam.transform.position = new Vector3(3.16f * side, 2.33f, 3.51f);
+                        cam.transform.LookAt(new Vector3(0, 2.55f, 11.67f));
+                        Capture(i + 1, side < 0 ? "InspectLeft" : "InspectRight");
+                    }
+                    cam.transform.position = new Vector3(-3.22f, 5.86f, -3.69f);
+                    cam.transform.LookAt(new Vector3(.08f, 1.4f, 8.8f));
+                    Capture(i + 1, "Overview");
+
+                    // Unlike the fixed corner stress views, move the actual player
+                    // and shuttle, then let the gameplay camera frame its targets.
+                    // Exercise the two pitch endpoints without waiting on damping.
+                    var player = match.playerOne.transform;
+                    var shuttle = match.shuttlecock.transform;
+                    var oldPlayer = player.position;
+                    var oldShuttle = shuttle.position;
+                    var pitch = camera.initialPitch;
+                    var bounds = match.config.GetCourtBounds(PlayerType.PlayerOne);
+                    try
+                    {
+                        foreach (int side in new[] { -1, 1 })
+                        {
+                            var at = new Vector3(side * (bounds.extents.x + .45f), 0, bounds.min.z - .45f);
+                            player.position = at;
+                            shuttle.position = new Vector3(at.x, side < 0 ? camera.rotateMaxHeight : 1.6f, -.52f);
+                            camera.initialPitch = side < 0 ? camera.highLobTargetPitch : pitch;
+                            camera.SetGameplayView();
+                            var feet = cam.WorldToViewportPoint(at);
+                            var head = cam.WorldToViewportPoint(at + Vector3.up * 1.78f);
+                            if (feet.z <= 0 || head.z <= 0 || feet.x < .05f || feet.x > .95f ||
+                                head.x < .05f || head.x > .95f || feet.y < .02f || head.y > .98f)
+                            {
+                                Application.Quit(1);
+                                throw new InvalidOperationException($"[ArenaCheck] Player not in frame: {i+1} {side} {feet} {head}");
+                            }
+                            Debug.Log($"[ArenaCheck] follow {i+1:00} side={side} camera={cam.transform.position} feet={feet} head={head}");
+                            Capture(i + 1, side < 0 ? "FollowLeft" : "FollowRight");
+                        }
+                    }
+                    finally
+                    {
+                        camera.initialPitch = pitch;
+                        player.position = oldPlayer;
+                        shuttle.position = oldShuttle;
+                        camera.SetGameplayView();
+                    }
+                    cam.fieldOfView = fov;
+                    cam.transform.SetPositionAndRotation(pose, rotation);
+                }
+                if (sweep)
+                {
+                    // Repeat the same lateral move at fixed height and pitch. Large
+                    // steps reveal layers sliding apart that subpixel tests miss.
+                    var pose = cam.transform.position;
+                    var rotation = cam.transform.rotation;
+                    Debug.Log($"[ArenaCheck] sweep {i + 1:00} fov={cam.fieldOfView} aspect={cam.aspect} vsync={QualitySettings.vSyncCount}");
+                    for (int frame = 0; frame <= 8; ++frame)
+                    {
+                        cam.transform.SetPositionAndRotation(new Vector3((frame - 4) * .6f, 5.3f, -11.8f),
+                            Quaternion.Euler(20, 0, 0));
+                        Capture(i + 1, "Sweep" + frame);
+                    }
+                    // Stress the nearest visible floor and highest visible wall
+                    // at the back of the player's allowed movement range.
+                    var court = match.config.GetCourtBounds(PlayerType.PlayerOne);
+                    float distance = camera.maxDistance;
+                    float height = (2f * camera.screenY - 1f) * distance * Mathf.Tan(cam.fieldOfView * Mathf.Deg2Rad * .5f);
+                    foreach (int side in new[] { -1, 1 })
+                    {
+                        var tilt = Quaternion.Euler(side < 0 ? camera.highLobTargetPitch : camera.initialPitch, 0, 0);
+                        var corner = new Vector3(side * 3.5f, 0, court.min.z - .5f);
+                        cam.transform.SetPositionAndRotation(corner + tilt * new Vector3(0, height, -distance), tilt);
+                        Capture(i + 1, side < 0 ? "CornerLob" : "Corner");
+                    }
+                    cam.transform.SetPositionAndRotation(pose, rotation);
+                }
                 if (motion)
                 {
                     // Subpixel motion over an otherwise identical frame exposes

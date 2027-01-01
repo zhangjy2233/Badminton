@@ -1,0 +1,215 @@
+using System;
+using V = UnityEngine.Vector3;
+using Q = UnityEngine.Quaternion;
+using M = UnityEngine.Mathf;
+
+internal sealed partial class YMVenue
+{
+    // Window frame sits proud of the wall with a separate inset pane and sill.
+    void Window(float x,float y,float z,float w,float h,int frame,int glass,int columns=2,int rows=2,bool on=false)
+    {
+        Box(x,y,z,w,h,.092f,frame);
+        Box(x,y,z-.053f,w-.10f,h-.105f,.038f,glass,on?Lamp:Glass);
+        for(int k=1;k<columns;k++)
+            Box(x-w*.5f+w*k/columns,y,z-.081f,.05f,h,.043f,frame);
+        for(int k=1;k<rows;k++)
+            Box(x,y-h*.5f+h*k/rows,z-.084f,w,.052f,.045f,frame);
+        Box(x,y-h*.5f-.026f,z-.065f,w+.17f,.092f,.225f,frame);
+    }
+
+    void Skyline(float z,bool night=false,int count=27)
+    {
+        for(int j=0;j<count;j++)
+        {
+            float x=(j-(count-1)*.5f)*3.9f+Rand(-.7f,.7f);
+            float dz=z+Rand(0,15),w=Rand(2.45f,5.5f),h=Rand(4.9f,14.2f);
+            int c=night ? Pick(0x2F3056,0x393065,0x414468) : Pick(0x6695B4,0x8AB0CC,0x96A5B7,0x637DA2,0x5184AB);
+            Box(x,h*.5f-1,dz,w,h,4,c);
+            Box(x,h-.84f,dz,w*.79f,.43f,3.2f,Tone(c,1.12f));
+            if(j%3==0)
+            {
+                Box(x-.12f*w,h-.15f,dz,w*.38f,1.3f,2.35f,Tone(c,1.11f));
+                Pole(x,h+.4f,dz,.055f,1.17f,0xCBD0D5,5);
+            }
+            if(j%2==0 && !night)
+            {
+                for(int k=0;k<5;k++)
+                    Box(x+w*(k-2)*.191f,(h-1)*.5f,dz-2.03f,w*.1f,h-1,.075f,Tone(c,.78f),Glass);
+            }
+            else
+            {
+                for(float y=1;y<h-1.3f;y+=.93f)
+                {
+                    Box(x,y,dz-2.02f,w-.29f,.46f,.055f,Tone(c,.72f),Glass);
+                    if (night && Rand(0,1)<.56f)
+                        Box(x+Rand(-.3f,.3f)*w,y,dz-2.06f,w*.22f,.31f,.071f,0xFFB55C,Lamp);
+                }
+            }
+        }
+    }
+
+    // Ridge roof with a curved profile, z-depth, ridge finials, round tile ends
+    // and two upturned corners on each eave.
+    void TileRoof(float x,float y,float z,float halfWidth,float halfDepth,float rise,int tiles=0x405268,
+                  int wood=0x6F3B29,bool ornate=false)
+    {
+        At(x,y,z,0,()=>
+        {
+            int strips=M.Clamp(M.RoundToInt(halfWidth*7),12,72);
+            const int facets=5;
+            foreach(int d in Sides)
+            {
+                V Point(int j,int k)
+                {
+                    float u=2f*j/strips-1, v=k/(float)facets;
+                    float curl=M.Pow(M.Abs(u),5)*v*v*(ornate?.59f:.24f);
+                    float profile=M.Pow(1-v,1.62f)*rise;
+                    return P(u*(halfWidth-.37f*(1-v)),profile+curl,v*d*halfDepth);
+                }
+                for(int j=0;j<strips;j++)
+                {
+                    int tile=Tone(tiles,Rand(.9f,1.08f));
+                    for(int k=0;k<facets;k++)
+                    {
+                        V a=Point(j,k),b=Point(j,k+1),c=Point(j+1,k+1),f=Point(j+1,k);
+                        if(d>0)Face(a,b,c,f,tile);else Face(f,c,b,a,tile);
+                        if(ornate || j%3==0)
+                            Rod(a+Y*.019f,b+Y*.019f,.039f,Tone(tiles,1.24f),5);
+                    }
+                    V left=Point(j,facets),right=Point(j+1,facets);
+                    Bar(left-Y*.145f,right-Y*.145f,.14f,.23f,wood,Timber);
+                    Rod(left,right,.063f,Tone(tiles,1.36f),6);
+                    if (ornate)
+                    {
+                        Rod(left,left+Z*(d*.085f),.071f,0xE5AB56,7,Metal);
+                        Bar(left-Y*.244f,right-Y*.244f,.15f,.053f,0xEFBA60);
+                    }
+                }
+                foreach(int j in new[]{0,strips})
+                {
+                    for(int k=0;k<facets;k++)
+                        Rod(Point(j,k),Point(j,k+1),.095f,tiles,7);
+                    if (ornate)
+                    {
+                        V tip=Point(j,facets);
+                        Rod(tip,tip+P(j==0?-.29f:.29f,.44f,d*.1f),.105f,0xE0A345,7,Metal,.012f);
+                    }
+                }
+            }
+            Box(0,-.2f,0,halfWidth*1.82f,.24f,halfDepth*1.89f,wood,Timber);
+            Rod(P(-halfWidth+.09f,rise,0),P(halfWidth-.09f,rise,0),.136f,tiles,10);
+            foreach(int side in Sides)
+            {
+                float dx=side*(halfWidth-.26f);
+                Rod(P(dx,rise,0),P(dx+side*.27f,rise+.27f,0),.127f,ornate?0xDA9748:tiles,8,Metal,.025f);
+            }
+        });
+    }
+
+    void Lantern(float x,float y,float z,float r,bool gold=false)
+    {
+        int shade=gold?0xFFA136:0xEF3A22;
+        Rod(P(x,y+r,z),P(x,y+r*1.74f,z),r*.043f,0x4F3026,5);
+        Oval(x,y,z,r,r*1.16f,r,shade,Glow,10,6);
+        for(int j=0;j<7;j++)
+        {
+            float a=Tau*j/7;
+            V last=P(x,y-r*1.145f,z),side=P(-M.Sin(a),0,M.Cos(a))*(r*.023f);
+            for(int k=1;k<=5;k++)
+            {
+                float v=k*M.PI/5;
+                V u=P(x+M.Cos(a)*M.Sin(v)*r*1.03f,y-M.Cos(v)*r*1.16f,z+M.Sin(a)*M.Sin(v)*r*1.03f);
+                Face(last-side,u-side,u+side,last+side,0xFFB039,Lamp);
+                last=u;
+            }
+        }
+        Pole(x,y+r,z,r*.39f,r*.24f,0xA65321,9,Metal);
+        Pole(x,y-r*1.22f,z,r*.39f,r*.24f,0xF9B531,9,Lamp);
+        Pole(x,y-r*2.04f,z,r*.128f,r*.95f,0xF79321,7,Lamp,r*.08f);
+    }
+
+    // Solid masonry around a walk-through arch. The soffit continues through
+    // the full depth, so the opening reveals real scenery behind the gate.
+    void Arch(float z,float width,float depth,float radius,float spring,float top,int color,int trim)
+    {
+        float left=z-depth*.5f, right=z+depth*.5f;
+        foreach(int d in Sides)
+            Box(d*(width*.25f+radius*.5f),top*.5f,z,width*.5f-radius,top,depth,color,Stone);
+        const int count=24;
+        for(int i=0;i<count;i++)
+        {
+            float a=M.PI*i/count,b=M.PI*(i+1)/count;
+            V p=P(M.Cos(a),M.Sin(a),0),q=P(M.Cos(b),M.Sin(b),0);
+            V o=P(0,spring,left);
+            V u=o+radius*p,v=o+radius*q,up=P(u.x,top,left),vp=P(v.x,top,left);
+            Face(v,vp,up,u,color,Stone);
+            Face(u+Z*depth,up+Z*depth,vp+Z*depth,v+Z*depth,color,Stone);
+            Face(u,v,v+Z*depth,u+Z*depth,Tone(color,.77f),Stone);
+            Face(vp,vp+Z*depth,up+Z*depth,up,trim);
+            foreach(float face in new[]{left-.032f,right+.032f})
+            {
+                V c=P(0,spring,face);
+                float ext=i==count/2?.4f:.29f;
+                Face(c+q*radius,c+q*(radius+ext),c+p*(radius+ext),c+p*radius,
+                    Tone(trim,i%2==0?1:.93f));
+            }
+        }
+        foreach(int d in Sides)
+        {
+            Box(d*(radius+.141f),spring*.5f,left-.04f,.28f,spring,.12f,trim);
+            Box(d*(radius+.141f),spring,left-.068f,.42f,.159f,.175f,trim);
+        }
+    }
+
+    void TraditionalHouse(float x,float z,float yaw,bool market,float w=6.3f,int floors=2,bool close=true)
+    {
+        int wood=market?0x923F2B:0x693F2E,wall=market?0x803441:0xFBF1D8;
+        At(x,0,z,yaw,()=>
+        {
+            float h=floors*3.08f+.38f;
+            Box(0,h*.5f-.18f,2.32f,w,h+.33f,4.64f,wall,market?Stone:Matte);
+            Box(0,.29f,-.035f,w+.18f,.62f,.26f,market?0x553144:0x858991,Stone);
+            foreach(int d in Sides)
+                Pole(d*(w*.5f-.14f),.07f,-.15f,.137f,h,wood,8,Timber);
+            for(int k=0;k<floors;k++)
+            {
+                float y=.29f+k*3.08f;
+                int glass=market?0xFFAB45:0x758F94;
+                for(int n=-1;n<=1;n++)
+                {
+                    float xx=n*w*.287f;
+                    if(n==0 && k==0)
+                    {
+                        Box(0,1.30f,-.104f,w*.253f,2.55f,.134f,wood,Timber);
+                        Window(0,1.64f,-.195f,w*.2f,1.01f,wood,glass,4,2,market);
+                        Box(0,.113f,-.354f,w*.30f,.22f,.74f,0xA89F98);
+                    }
+                    else Window(xx,y+1.39f,-.096f,w*.246f,1.49f,wood,glass,close?5:2,2,market);
+                }
+                Box(0,y+2.66f,-.173f,w+.08f,.24f,.27f,wood);
+                if (k>0)
+                {
+                    Box(0,y-.22f,-.46f,w+.32f,.22f,1.2f,wood,Timber);
+                    Box(0,y+.43f,-.86f,w,.096f,.11f,wood);
+                    for(int j=-9;j<=9;j++)
+                        Box(w*.051f*j,y+.09f,-.86f,.062f,.73f,.073f,wood);
+                }
+            }
+            if(close)
+            {
+                TileRoof(0,h,2.23f,w*.495f,3.05f,1.16f,market?0x3B3154:0x3C4C59,wood);
+                if (market)
+                {
+                    foreach(int d in Sides) Lantern(d*(w*.5f-.38f),2.31f,-.7f,.29f);
+                    Shade(0,-.5f,3.35f,3.1f,.84f,true);
+                }
+            }
+            else
+            {
+                Box(0,h,2,w+.55f,.39f,5.79f,0x42435C);
+                Box(0,h+.38f,2,w+.25f,.45f,4.5f,0x363558);
+            }
+            Shade(0,-.1f,w*.72f,1.67f,.54f);
+        });
+    }
+}
