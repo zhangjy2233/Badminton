@@ -197,42 +197,80 @@ internal sealed partial class YMVenue
                 float a=k*Tau/count+j*.67f;
                 float ext=(k%2==0?1:.77f)+M.Cos(3*a)*.072f;
                 float drop=k%2==0?-.067f:.046f;
-                if(tier==0){ext*=.81f;drop-=.053f;}
                 if(tier==2){ext*=.973f;drop+=.16f+.064f*M.Sin(5*a);}
                 if(tier==3){ext*=.653f;drop=.493f+.052f*M.Sin(3*a);}
                 return P(x+r*ext*M.Sin(a),bottom+dy*drop,z+r*ext*M.Cos(a));
             }
+            V root=P(x,bottom,z);
+            V Edge(int i,V top)
+            {
+                V ray=P(top.x-x,0,top.z-z);
+                float sag=.068f+.025f*M.Sin(3*i*Tau/count+j*1.47f);
+                return top+.045f*ray-Y*(sag*dy);
+            }
+            V Recess(int k,V top)=>V.Lerp(Edge(k,top),root,.119f);
+
+            // Use five vertices per ray across the entire tier. Keep hard
+            // seams under the branches and where snow meets the needles.
+            // The snow shares its shoulder ring, with normals pointing out
+            // and up so the sun strikes the same side as the nearby houses.
+            const int stride=5;
+            int center=points.Count;
+            Vertex(P(x,bottom+.21f*dy,z),-Y,cold,Leaf,.83f);
+            Vertex(Apex,Y,0xF0F7FF,Snow,.96f);
             for(int k=0;k<count;k++)
             {
-                V left=Radial(k,1),right=Radial(k+1,1);
-                Tri(P(x,bottom+.21f*dy,z),left,right,cold,Leaf);
-                Face(left,Radial(k,2),Radial(k+1,2),right,cold,Leaf);
-                Face(Radial(k,2),Radial(k,3),Radial(k+1,3),Radial(k+1,2),0xE2EEFF,Snow);
-                Tri(Radial(k,3),Apex,Radial(k+1,3),0xF1FAFF,Snow);
+                V skirt=Radial(k,1),snow=Radial(k,2),shoulder=Radial(k,3);
+                V radial=P(skirt.x-x,0,skirt.z-z).normalized;
+                float ridge=k%2==0?1:.87f;
+                V n=(radial+Y*(r/dy*.82f)).normalized;
+                Vertex(skirt,-Y,cold,Leaf,.81f);
+                Vertex(skirt,radial,cold,Leaf,.94f*ridge);
+                // Join the needles to the inner rim below the snow. At the
+                // outer rim, the dark foliage used to bleed into MSAA pixels.
+                Vertex(near?Recess(k,snow):snow,radial,cold,Leaf,.85f*ridge);
+                Vertex(snow,n,0xCDE0F8,Snow,.81f*ridge);
+                Vertex(shoulder,n,0xEDF6FF,Snow,.953f*ridge);
+            }
+            for(int k=0;k<count;k++)
+            {
+                int left=center+2+k*stride,right=center+2+((k+1)%count)*stride;
+                TriIndex(center,right,left);
+                TriIndex(left+1,right+1,right+2);
+                TriIndex(left+1,right+2,left+2);
+                TriIndex(left+3,right+3,right+4);
+                TriIndex(left+3,right+4,left+4);
+                TriIndex(left+4,right+4,center+1);
                 if(near)
                 {
                     // Roll a continuous cap over the needles instead of placing
                     // a separate snow lump on each point of the fir.
-                    V root=P(x,bottom,z);
-                    V a=Radial(k,2),b=Radial(k+1,2);
-                    V Edge(int i,V top)
-                    {
-                        V ray=P(top.x-x,0,top.z-z);
-                        float sag=.068f+.025f*M.Sin(3*i*Tau/count+j*1.47f);
-                        return top+.045f*ray-Y*(sag*dy);
-                    }
-                    V edge=Edge(k,a),end=Edge(k+1,b);
-                    V front=edge,back=V.Lerp(edge,root,.119f);
+                    int nextK=(k+1)%count;
+                    V a=Radial(k,2),b=Radial(nextK,2);
+                    V edge=Edge(k,a),end=Edge(nextK,b);
+                    V front=edge,back=Recess(k,a),backEnd=Recess(nextK,b);
+                    // One unbroken upper edge matches the shoulder exactly.
+                    // Only subdivide the hanging lip. Subdividing the top on
+                    // one side left fine dotted gaps in high-resolution views.
+                    V Outward(V p) => P(p.x-x,0,p.z-z).normalized;
+                    int u=points.Count;
+                    Vertex(a,Outward(a)+Y*.094f,0xDEECFF,Snow,.973f);
+                    Vertex(b,Outward(b)+Y*.094f,0xDEECFF,Snow,.973f);
+                    int last=points.Count;
+                    Vertex(edge,Outward(edge)-Y*.23f,0xD8E8FF,Snow,.889f);
                     for(int seg=1;seg<=3;seg++)
                     {
                         float t=seg/3f,drop=seg==3?0:.016f*dy;
-                        float irregular=Rand(.64f,1.41f),tuck=Rand(.068f,.147f);
-                        V next=V.Lerp(edge,end,t)-Y*drop*irregular;
-                        V inside=V.Lerp(next,root,seg==3?.119f:tuck);
-                        V outer0=V.Lerp(a,b,(seg-1)/3f),outer1=V.Lerp(a,b,t);
-                        Face(front,outer0,outer1,next,0xE5F0FF,Snow,.91f,1.05f);
-                        Face(back,front,next,inside,0xC5DEF5,Snow);
-                        front=next;back=inside;
+                        float irregular=Rand(.64f,1.41f),bulge=Rand(.03f,.24f);
+                        V next=seg==3?end:V.Lerp(edge,end,t)+drop*(bulge*Outward(front)-Y*irregular);
+                        int v=points.Count;
+                        Vertex(next,Outward(next)-Y*.23f,0xD8E8FF,Snow,.889f);
+                        TriIndex(last,v,seg==1?u:u+1);
+                        if(seg==2) TriIndex(last,u+1,u);
+                        last=v;
+                        if(seg==2) Face(back,backEnd,next,front,0xC5DEF5,Snow);
+                        else Tri(seg==1?back:backEnd,next,front,0xC5DEF5,Snow);
+                        front=next;
                     }
                 }
             }
