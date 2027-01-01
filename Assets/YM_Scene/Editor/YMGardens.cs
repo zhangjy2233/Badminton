@@ -15,21 +15,107 @@ internal sealed partial class YMVenue
             {
                 float a=j*Tau/8,b=(j+1)*Tau/8;
                 V u=P(M.Sin(a),0,M.Cos(a)),v=P(M.Sin(b),0,M.Cos(b));
-                Pole(u.x*1.328f,.375f,u.z*1.328f,.087f,2.366f,wood,8,Timber);
+                Pole(u.x*1.328f,.375f,u.z*1.328f,.092f,2.366f,wood,8,Timber);
+                Pole(u.x*1.328f,.469f,u.z*1.328f,.141f,.262f,0xC7975E,8,Metal,.123f);
+                Pole(u.x*1.328f,2.297f,u.z*1.328f,.12f,.209f,0xD39754,8,Timber,.204f);
+                Bar(u*1.328f+Y*2.035f,(u*.789f+v*.54f)+Y*2.545f,.096f,.113f,wood,Timber);
+                Bar(v*1.328f+Y*2.035f,(v*.789f+u*.54f)+Y*2.545f,.096f,.113f,wood,Timber);
                 if(j!=3 && j!=4)
                 {
                     Bar(u*1.328f+Y*1.13f,v*1.328f+Y*1.13f,.101f,.081f,wood);
                     Bar(u*1.328f+Y*.69f,v*1.328f+Y*.69f,.091f,.114f,wood);
+                    Bar(u*1.33f+Y*.729f,v*1.33f+Y*.729f,.327f,.085f,0xAC6D3B,Timber);
+                    for(int k=1;k<5;k++)
+                    {
+                        V rail=V.Lerp(u,v,k*.2f)*1.328f;
+                        Pole(rail.x,.722f,rail.z,.028f,.411f,0xB78043,6,Timber);
+                    }
                 }
                 Bar(u*1.446f+Y*2.568f,v*1.446f+Y*2.568f,.14f,.15f,wood);
                 V rim=u*1.941f+Y*2.713f;
-                Tri(rim,v*1.941f+Y*2.713f,Y*3.954f,j%2==0?0x605D57:0x746659);
-                Rod(rim,Y*3.954f,.067f,wood,6);
+                V Point(V beam,float t)=>beam*(1.941f*(1-t))+Y*(2.713f+1.241f*M.Pow(t,1.37f));
+                for(int k=0;k<5;k++)
+                {
+                    float t=k*.2f,f=t+.2f;
+                    int hue=k%2==0?0x416561:0x517872;
+                    if(k==4) Tri(Point(u,t),Y*3.954f,Point(v,t),hue);
+                    else Face(Point(u,t),Point(u,f),Point(v,f),Point(v,t),hue);
+                    Rod(Point(u,t),Point(u,f),.051f,0x9C6533,6);
+                    Bar(Point(u,t)+Y*.016f,Point(v,t)+Y*.016f,.063f,.038f,0x31534C);
+                }
+                Rod(rim-Y*.052f,v*1.941f+Y*2.661f,.038f,0xCE9041,7,Metal);
                 Bar(rim,v*1.941f+Y*2.713f,.14f,.125f,wood);
             }
             Pole(0,3.92f,0,.159f,.356f,0x54402B,9,Metal,.037f);
+            Oval(0,4.271f,0,.099f,.123f,.099f,0xE7AA54,Metal,9,5);
+            foreach (int d in Sides)
+                Chamfer(0,.09f+.078f*(d+1),-1.735f+.195f*d,1.44f,.173f,.473f,.044f,0xC19672,Stone);
             Shade(0,0,2.94f,2.697f,.61f);
         });
+    }
+
+    void ParkFountain()
+    {
+        At(0,0,42.1f,0,()=>
+        {
+            const int pale=0xDEC99F, stone=0x9B8069, water=0x419FA5;
+            Pole(0,-.063f,0,3.19f,.192f,stone,24,Stone,3.086f);
+            Pole(0,.107f,0,2.814f,.489f,0xB49269,24,Stone,2.96f);
+            Pole(0,.582f,0,3.043f,.139f,pale,24);
+            Pole(0,.713f,0,2.758f,.023f,water,24,Glass);
+            Pole(0,.724f,0,.525f,1.899f,0x857463,12,Stone,.218f);
+            for (int j=0;j<2;j++)
+            {
+                float y=1.281f+.867f*j,r=1.391f-.545f*j;
+                Pole(0,y,0,r*.371f,.375f,0xA58A60,18,Stone,r);
+                Pole(0,y+.368f,0,r*1.024f,.111f,pale,18);
+                Pole(0,y+.479f,0,r*.93f,.024f,water,18,Glass);
+                for(int k=0;k<12;k++)
+                {
+                    float a=k*Tau/12;
+                    V dir=P(M.Cos(a),0,M.Sin(a));
+                    V Lip(float t)=>dir*(r*(.89f+.337f*t))+Y*(y+.498f+.107f*t-(1.164f-j*.199f)*t*t);
+                    for(int u=0;u<3;u++)
+                        Rod(Lip(u/3f),Lip((u+1)/3f),.037f,0xC1E9E6,5,Glass,.03f);
+                }
+            }
+            Pole(0,2.575f,0,.257f,.364f,0x916C44,10,Metal,.115f);
+            Oval(0,2.987f,0,.221f,.217f,.221f,0xE8B55C,Metal);
+        });
+    }
+
+    void AvenueDetails()
+    {
+        foreach(int s in Sides)
+        {
+            for (int j=0;j<18;j++)
+            {
+                float z=14.64f+j*1.32f;
+                Box(3.553f*s,.115f,z,.513f,.126f,1.277f,j%2==0?0xDCB589:0xD4B187,Stone);
+                Box(3.226f*s,.182f,z,.162f,.038f,1.279f,0xECD2A1);
+            }
+            // Dry leaves gather at the curbs, outside the playable lines.
+            for(int k=0;k<46;k++)
+            {
+                float z=7.99f+23.43f*(.5f+.5f*M.Sin(k*2.38f+s));
+                float x=s*(2.765f+.37f*M.Cos(k*.74f+2.15f*s));
+                int color=k%2==0?0xDA622E:0xF1A82F;
+                At(x,.012f,z,k*112.8f,()=>
+                {
+                    float radius=.087f+.04f*M.Sin(3.747f*k);
+                    for(int q=-2;q<=2;q++)
+                    {
+                        float a=q*.654f;
+                        V far=P(M.Sin(a),.238f,M.Cos(a))*radius*(1-.117f*M.Abs(q));
+                        V l=P(M.Sin(a-.427f),0,M.Cos(a-.427f))*radius*.56f;
+                        V r=P(M.Sin(a+.427f),0,M.Cos(a+.427f))*radius*.56f;
+                        Tri(V.zero,l,far,color,Leaf);
+                        Tri(V.zero,far,r,Tone(color,.86f),Leaf);
+                    }
+                });
+            }
+        }
+        ParkFountain();
     }
 
     void MaplePark()
@@ -75,6 +161,7 @@ internal sealed partial class YMVenue
         },true);
         Group("Far hedges and sloped park lawns",()=>
         {
+            AvenueDetails();
             // Low planting beyond the avenue keeps its vanishing point open.
             for(int i=-6;i<=6;i++)
             {
@@ -142,6 +229,62 @@ internal sealed partial class YMVenue
         Schoolyard();
     }
 
+    // The two cloth tails hang forward of the wall. Give them a shallow
+    // crease so the edge still reads from the side of the running track.
+    void CampusBanner(float x,float y,float z,int fabric)
+    {
+        const int cream=0xFFF6D8;
+        Rod(P(x-.668f,y,z),P(x+.668f,y,z),.062f,0x7F593A,8,Timber);
+        foreach(int d in Sides)
+        {
+            Rod(P(x+.527f*d,y,z),P(x+.527f*d,y,z+.527f),.053f,0x4C6470,6,Metal);
+            Oval(x+.669f*d,y,z,.079f,.078f,.078f,0xDB9D3A,Metal,8,4);
+            Face(P(x,y-.052f,z-.026f),P(x+.536f*d,y-.052f,z),
+                P(x+.536f*d,y-2.514f,z-.068f),P(x,y-2.191f,z-.126f),
+                d<0?fabric:Tone(fabric,.897f),Matte,1,.92f);
+            Box(x+.473f*d,y-1.201f,z-.082f,.036f,2.341f,.03f,cream);
+            Bar(P(x,y-2.076f,z-.145f),P(x+.473f*d,y-2.373f,z-.094f),.044f,.057f,cream);
+        }
+        Box(x,y-.269f,z-.046f,.998f,.062f,.024f,cream);
+        ShuttleMark(x,y-1.133f,z-.167f,.825f,-24,cream,0xFFC14E);
+        for(int k=0;k<3;k++) Box(x,y-1.728f-.084f*k,z-.152f,.516f-.125f*k,.038f,.038f,0xFFE9A6);
+    }
+
+    void SchoolFront()
+    {
+        foreach(int d in Sides)
+        {
+            CampusBanner(3.861f*d,7.864f,20.316f,d<0?0x137E89:0xC44A39);
+            Chamfer(d*1.755f,1.412f,17.898f,.204f,2.769f,.215f,.027f,0x2E666D,Metal);
+            Box(d*.247f,1.335f,18.923f,.054f,.685f,.11f,0xE0AE5D,Metal);
+            Box(d*1.196f,1.115f,18.925f,1.024f,.237f,.073f,0x418792,Metal);
+            Box(d*1.755f,.552f,17.898f,.321f,.51f,.304f,0xEDD4A8,Stone);
+            Bar(P(d*1.76f,2.285f,17.91f),P(d*1.76f,2.844f,18.422f),.092f,.092f,0x2E666D,Metal);
+            // Chalk wall board with a projecting rain cap.
+            Box(3.799f*d,1.49f,17.482f,2.027f,1.412f,.182f,0x895D3E,Timber);
+            Box(3.799f*d,1.491f,17.369f,1.847f,1.219f,.102f,0x24726E);
+            for(int k=-1;k<=1;k++)
+            {
+                float sheet=3.799f*d+k*.545f;
+                Box(sheet,1.543f,17.307f,.438f,.76f,.036f,k%2==0?0xFFEFCA:0xFFD397);
+                Box(sheet,1.756f,17.279f,.316f,.114f,.021f,k%2==0?0x2A91A1:0xD97845);
+                for(int row=0;row<3;row++)
+                    Box(sheet,1.532f-row*.1f,17.282f,.266f-.047f*row,.023f,.018f,0x79665B);
+                Box(3.799f*d+k*.835f,.437f,17.502f,.122f,.899f,.139f,0x78543A,Timber);
+            }
+            Chamfer(3.799f*d,2.22f,17.483f,2.24f,.183f,.424f,.036f,0x4C796F,Metal);
+        }
+        Box(0,2.89f,17.407f,4.528f,.182f,.13f,0x23626E,Metal);
+        for(int k=-4;k<=4;k++)
+            Box(k*.474f,3.046f,18.38f,.061f,.107f,1.817f,0x4A8590,Metal);
+        Rod(P(0,7.51f,18.76f),P(0,7.51f,18.654f),.098f,0xC85B35,10);
+        Hoop(P(0,7.51f,18.86f),1.019f,.052f,0xE1A347,Metal,32);
+        // A shallow green roof breaks the rectangular outline around the clock.
+        Box(0,9.554f,21.12f,5.23f,.168f,4.562f,0x23656B,Metal);
+        for(int j=0;j<4;j++)
+            Box(0,9.683f+j*.134f,21.12f,4.936f-.517f*j,.151f,4.32f-.41f*j,0x508783,Metal);
+    }
+
     void SchoolBuildings()
     {
         Group("Classrooms and galleries",()=>
@@ -156,6 +299,7 @@ internal sealed partial class YMVenue
         });
         Group("Clock tower and entrance",()=>
         {
+            SchoolFront();
             Box(0,4.66f,21.219f,5.057f,9.426f,4.117f,0xDF885A,Stone);
             foreach(int d in Sides)
                 Box(d*2.243f,4.527f,19.051f,.378f,9.284f,.428f,0xFFF2CE);
@@ -186,6 +330,12 @@ internal sealed partial class YMVenue
             Box(0,.014f,12.628f,28,.028f,5.47f,0xC55D45);
             for(int k=0;k<15;k++) Box(0,.038f,15.767f+k*.727f,3.866f,.076f,.709f,0xD7C8A3);
             for(int i=-2;i<=2;i++) Box(0,.031f,12.62f+1.174f*i,27.97f,.005f,.046f,0xFCE6CE);
+            for(int i=0;i<4;i++)
+            {
+                float cx=-3.634f+i*.426f,z=10.864f+1.174f*i;
+                Box(cx,.034f,z,.124f,.007f,1.113f,0xFDECCE);
+                Tri(P(cx+.406f,.036f,z+.215f),P(cx+.777f,.036f,z),P(cx+.406f,.036f,z-.215f),0xFFD667);
+            }
             foreach(int d in Sides)
             {
                 Box(d*6.109f,.206f,16.251f,7.06f,.419f,1.222f,0xF3DFB7,Stone);

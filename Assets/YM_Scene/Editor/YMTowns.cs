@@ -16,6 +16,17 @@ internal sealed partial class YMVenue
             Box(0,h-.26f,2.99f,w+.224f,.119f,6.1f,Tone(color,.71f));
             Box(0,.328f,2.99f,w+.16f,.72f,6.15f,0xB79B7D,Stone);
             Box(.968f,h+.39f,2.27f,1.69f,.752f,1.63f,0xA39082);
+            // Street-level canopies sit above the glazed entrances.
+            if (!stairs)
+            {
+                for(int j=-4;j<=4;j++)
+                {
+                    int shade=j%2==0?0x25797A:0xF7D797;
+                    At(P(j*.259f,2.613f,-.593f),Q.Euler(-16,0,0),()=>
+                        Box(0,0,0,.259f,.082f,1.126f,shade));
+                    Box(j*.259f,2.393f,-1.093f,.259f,.205f,.069f,shade);
+                }
+            }
             for(int j=0;j<floors;j++)
             {
                 float y=1.71f+j*2.91f;
@@ -77,6 +88,46 @@ internal sealed partial class YMVenue
         }
     }
 
+    void StreetBicycle()
+    {
+        // Full wheels, frame, pedals and a little carrier leaning on the fence.
+        At(2.51f,0,9.091f,-8,()=>
+        {
+            const int aqua=0x139EAA,steel=0x354458,chrome=0xD0DAD7,seat=0x974629;
+            V crank=P(-.093f,.352f,0),head=P(.394f,.868f,0),post=P(-.264f,.888f,0);
+            foreach(int d in Sides)
+            {
+                V hub=P(.603f*d,.365f,0);
+                BandedRing(hub,.328f,.038f,0x242937,0x242937);
+                Hoop(hub,.283f,.014f,chrome,Metal,16);
+                Rod(hub-Z*.091f,hub+Z*.091f,.052f,steel,8,Metal);
+                for(int i=0;i<6;i++)
+                {
+                    V spoke=P(M.Sin(i*Tau/12),M.Cos(i*Tau/12),0)*.286f;
+                    Rod(hub+spoke,hub-spoke,.006f,chrome,4,Metal);
+                }
+                if (d<0) Rod(hub+Z*.063f,crank,.032f,aqua,7,Metal);
+                Rod(hub-Z*.063f,d<0?post:head,.034f,aqua,7,Metal);
+                Rod(crank+Z*.065f*d,crank+P(.136f*d,.062f*d,.078f*d),.019f,chrome,6,Metal);
+                Box(crank.x+.144f*d,crank.y+.062f*d,.144f*d,.123f,.037f,.141f,steel);
+            }
+            Rod(post,crank,.041f,aqua,9,Metal);
+            Rod(head,crank,.047f,aqua,8,Metal);
+            Rod(head,post-Y*.228f,.034f,0xF7B642,7,Metal);
+            Rod(post,post+Y*.106f,.023f,chrome,6,Metal);
+            Oval(post.x,post.y+.106f,0,.184f,.047f,.084f,seat,Matte,9,4);
+            Rod(head,head+Y*.211f,.027f,chrome,6,Metal);
+            Rod(head+Y*.211f-Z*.252f,head+Y*.211f+Z*.252f,.029f,steel,7,Metal);
+            Rod(crank,crank-Z*.107f,.109f,0x5A6572,12,Metal);
+            Rod(crank-Z*.11f,crank-Z*.131f,.073f,chrome,10,Metal);
+            Chamfer(.597f,.868f,0,.272f,.228f,.348f,.039f,0xD69444,Timber);
+            Box(.597f,.958f,0,.304f,.043f,.365f,0xFFDE85);
+            Box(.597f,.982f,0,.235f,.009f,.294f,0x855339);
+            Rod(crank+Z*.026f,P(-.331f,.019f,.229f),.018f,steel,6,Metal);
+            Shade(0,0,1.129f,.332f,.73f);
+        });
+    }
+
     void StreetCourt()
     {
         Group("Downtown skyline",()=>At(0,0,22,0,()=>Skyline(40),.58f));
@@ -91,6 +142,16 @@ internal sealed partial class YMVenue
                 Apartments(d*5.98f,35.33f,0,0xBFA18A,2);
             }
             Box(0,-.176f,32,42,.34f,29,0x757988);
+            Box(0,.011f,25.632f,5.42f,.039f,29.29f,0x536271);
+            for(int j=0;j<10;j++)
+                Box(0,.038f,12.676f+j*2.85f,.108f,.011f,1.41f,0xEFBD50);
+            foreach(int d in Sides)
+            {
+                Box(d*2.78f,.083f,25.523f,.235f,.193f,28.78f,0xBBB1A4);
+                Box(d*4.749f,.043f,25.523f,3.714f,.213f,28.78f,0xA49682,Stone);
+                for(int j=0;j<5;j++)
+                    Box(d*(.365f+j*.474f),.037f,19.031f,.222f,.011f,1.237f,0xE9DDD1);
+            }
             Box(0,-.21f,-21,38,.36f,6,0x8B919B);
         });
         Group("Water tower and power lines",()=>
@@ -108,6 +169,17 @@ internal sealed partial class YMVenue
                 float z=15.53f+8.06f*k;
                 Pole(-3.3f,0,z,.087f,6.33f,0x734B3A,7,Timber);
                 Box(-3.3f,6.04f,z,1.1f,.127f,.126f,0x764632);
+                foreach(int s in Sides)
+                {
+                    Pole(-3.3f+s*.4f,6.041f,z,.067f,.262f,0x5A757E,7,Metal);
+                    Pole(-3.3f+s*.4f,6.203f,z,.091f,.064f,0xB8CCB4,7);
+                }
+                if(k==0)
+                {
+                    Chamfer(-3.279f,3.43f,z-.226f,.491f,.704f,.296f,.071f,0x688193,Metal);
+                    Pole(-3.3f,1.431f,z,.112f,.537f,0xF7BE46,9,Metal);
+                    Pole(-3.3f,1.651f,z,.114f,.103f,0x424763,9,Metal);
+                }
                 if(k==2)continue;
                 foreach(int side in Sides)Cable(P(-3.3f+side*.4f,6.05f,z),P(-3.3f+side*.4f,6.05f,z+8.06f),.44f,.024f,0x413B4E);
             }
@@ -129,9 +201,17 @@ internal sealed partial class YMVenue
                 Shrub(d*3.54f,0,10.88f,1.16f);
                 Bench(d*5.16f,2.54f,d*90);
             }
+            StreetBicycle();
             Bench(-4.38f,8.39f,0);
             Pole(-3.02f,0,8.94f,.307f,.836f,0x496A57,14,Metal,.352f);
             Pole(-3.02f,.838f,8.94f,.397f,.12f,0x406851,14,Metal);
+            Pole(-3.02f,.952f,8.94f,.302f,.061f,0x355350,14,Metal);
+            Pole(-3.02f,1.01f,8.94f,.244f,.015f,0x26363F,14);
+            for(int j=0;j<12;j++)
+            {
+                float a=j*Tau/12;
+                Pole(-3.02f+.325f*M.Cos(a),.084f,8.94f+.325f*M.Sin(a),.021f,.693f,0x305449,5,Metal);
+            }
             Hoop(P(-2.45f,.39f,9.14f),.336f,.112f,0x31313D,Matte,15);
         },true);
         Group("Painted lightning wall",()=>
@@ -139,7 +219,14 @@ internal sealed partial class YMVenue
             At(5.24f,0,7.35f,64,()=>
             {
                 Box(0,1.68f,0,4.39f,3.35f,.26f,0xD9BD92,Stone);
-                Box(0,3.39f,0,4.49f,.154f,.37f,0xB29673);
+                Chamfer(0,3.39f,0,4.49f,.154f,.37f,.044f,0xB29673);
+                Box(0,.207f,-.032f,4.404f,.401f,.342f,0x82736D,Stone);
+                foreach(int s in Sides)
+                {
+                    Box(0,1.591f+s*1.112f,-.146f,3.876f,.071f,.033f,0x367788);
+                    for (int k=0;k<5;k++)
+                        Box(s*(1.58f-.225f*k),1.614f+s*1.235f,-.154f,.163f,.044f,.035f,0xF7E1A7);
+                }
                 for(int i=-1;i<=1;i++)
                 {
                     int c=i<0?0xD94C6F:i==0?0x25C9D6:0xFFBD27;
