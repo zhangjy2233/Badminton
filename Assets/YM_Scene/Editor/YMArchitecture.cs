@@ -25,6 +25,7 @@ internal sealed partial class YMVenue
         for(int j=0;j<count;j++)
         {
             float x=(j-(count-1)*.5f)*3.9f+Rand(-.7f,.7f);
+            if(night) x+=x<0?-8.25f:8.25f;
             float dz=z+Rand(0,15),w=Rand(2.45f,5.5f),h=Rand(4.9f,14.2f);
             int c=night ? Pick(0x2F3056,0x393065,0x414468) : Pick(0x6695B4,0x8AB0CC,0x96A5B7,0x637DA2,0x5184AB);
             Box(x,h*.5f-1,dz,w,h,4,c);
@@ -48,6 +49,38 @@ internal sealed partial class YMVenue
                         Box(x+Rand(-.3f,.3f)*w,y,dz-2.06f,w*.22f,.31f,.071f,0xFFB55C,Lamp);
                 }
             }
+        }
+    }
+
+    // The far bank and market lane end in the same tiled houses. Only the
+    // visible faces need a deep eave and large, readable window groups here.
+    void DistantHouses(float z,bool night)
+    {
+        for(int j=-3;j<=3;j++)
+        {
+            if(night && j==0) continue;
+            float x=j*4.18f,depth=z+M.Abs(j)*.56f;
+            float h=j%2==0?3.891f:2.871f;
+            int wall=night?0x672F47:0xF0DBB8;
+            int timber=night?0x512031:0x7A4D39;
+            int roof=night?0x3B2646:0x3F5463;
+            Box(x,h*.5f,depth+1.507f,4.216f,h,3.09f,wall);
+            Box(x,h-.19f,depth-.168f,4.331f,.181f,.339f,timber,Timber);
+            foreach(int side in Sides)
+            {
+                At(P(x,h+.321f,depth+1.457f+side*1.052f),Q.Euler(side*19,0,0),()=>
+                {
+                    // The ridge lies along X, with the second pitch behind it.
+                    Box(0,0,0,4.53f,.17f,2.319f,roof);
+                });
+                Box(x+side*1.947f,h*.5f,depth-.103f,.109f,h,.174f,timber);
+                Box(x+side*1.168f,h-1.039f,depth-.091f,1.153f,1.077f,.147f,timber);
+                for(int k=-1;k<=1;k++)
+                    Box(x+side*1.168f+k*.333f,h-1.03f,depth-.192f,.261f,.863f,.062f,
+                        night?0xFF9A4C:0x709CA2,night?Lamp:Glass);
+            }
+            Box(x,h+.707f,depth+1.457f,4.619f,.176f,.234f,roof);
+            if(night)Box(x,h-.179f,depth-.36f,4.063f,.042f,.068f,0xF8A03A,Lamp);
         }
     }
 
@@ -186,6 +219,22 @@ internal sealed partial class YMVenue
                         Box(0,1.30f,-.104f,w*.253f,2.55f,.134f,wood,Timber);
                         Window(0,1.64f,-.195f,w*.2f,1.01f,wood,glass,4,2,market);
                         Box(0,.113f,-.354f,w*.30f,.22f,.74f,0xA89F98);
+                        if(close)
+                        {
+                            int stain=market?0x722529:0x563124;
+                            Box(0,1.303f,-.322f,.066f,2.294f,.082f,stain,Timber);
+                            foreach(int d in Sides)
+                            {
+                                float dx=w*.059f*d;
+                                Box(dx,.647f,-.196f,w*.102f,.682f,.061f,stain,Timber);
+                                Box(dx,.647f,-.232f,w*.082f,.547f,.043f,wood,Timber);
+                                Rod(P(.138f*d,1,-.242f),P(.138f*d,1,-.329f),.062f,0xD7984F,7,Metal);
+                                Box(w*.127f*d,1.433f,-.211f,.096f,2.426f,.143f,stain,Timber);
+                                Box(w*.127f*d,.316f,-.228f,.154f,.277f,.203f,0x8B776C,Stone);
+                            }
+                            Chamfer(0,2.447f,-.213f,w*.277f,.209f,.238f,.027f,stain,Timber);
+                            Box(0,2.422f,-.343f,w*.223f,.036f,.042f,0xD7A855,Metal);
+                        }
                     }
                     else Window(xx,y+1.39f,-.096f,w*.246f,1.49f,wood,glass,close?5:2,2,market);
                 }
@@ -205,6 +254,25 @@ internal sealed partial class YMVenue
                 {
                     foreach(int d in Sides) Lantern(d*(w*.5f-.38f),2.31f,-.7f,.29f);
                     Shade(0,-.5f,3.35f,3.1f,.84f,true);
+                }
+                else
+                {
+                    // Bracketed entry canopy and hanging lamps along the canal.
+                    At(P(0,2.719f,-.517f),Q.Euler(-12,0,0),()=>
+                    {
+                        Box(0,0,0,2.73f,.112f,1.041f,0x3C4C59);
+                        for(int j=-6;j<=6;j++)
+                            Rod(P(j*.214f,.054f,.487f),P(j*.214f,.054f,-.564f),.042f,0x5F6D75,5);
+                        Box(0,-.094f,-.486f,2.782f,.113f,.104f,wood,Timber);
+                    });
+                    foreach(int d in Sides)
+                    {
+                        Bar(P(d*1.022f,2.195f,-.056f),P(d*1.022f,2.576f,-.71f),.073f,.093f,wood,Timber);
+                        Lantern(d*1.156f,2.229f,-.94f,.177f);
+                        Box(d*w*.287f,2.543f,-.187f,w*.269f,.113f,.213f,wood,Timber);
+                        for(int m=-2;m<=2;m++)
+                            Box(d*w*.287f+m*.279f,2.332f,-.209f,.212f,.133f,.047f,0x875537,Timber);
+                    }
                 }
             }
             else

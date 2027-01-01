@@ -244,17 +244,23 @@ internal sealed partial class YMVenue
         At(x,0,z,angle,()=>
         {
             const int timber=0x7F3925,brass=0xDA8845;
-            Box(0,.677f,0,2.33f,.834f,1.077f,timber,Timber);
+            Chamfer(0,.677f,0,2.33f,.834f,1.077f,.046f,timber,Timber);
+            Box(0,.72f,-.567f,2.174f,.532f,.062f,0x56222B,Timber);
+            for (int k=-4;k<=4;k++)
+                Box(k*.216f,.72f,-.608f,.188f,.452f,.031f,k%2==0?0xAD5233:0x9C4027,Timber);
+            Box(0,.941f,-.62f,2.13f,.041f,.054f,0xFFC96E,Lamp);
+            Box(0,.487f,-.62f,2.13f,.041f,.054f,0xC77F38,Metal);
             Box(0,1.097f,0,2.534f,.12f,1.258f,brass);
             foreach(int d in Sides)
             {
-                Hoop(P(d*.767f,.368f,-.594f),.32f,.066f,0x4E2424,Timber,14);
+                Hoop(P(d*.767f,.368f,-.704f),.32f,.066f,0x4E2424,Timber,14);
                 for(int j=0;j<4;j++)
                 {
                     float t=Tau*j/8;
-                    V q=P(.316f*M.Cos(t),.316f*M.Sin(t),0),v=P(d*.767f,.37f,-.594f);
+                    V q=P(.316f*M.Cos(t),.316f*M.Sin(t),0),v=P(d*.767f,.37f,-.704f);
                     Rod(v-q,v+q,.024f,brass,5);
                 }
+                Rod(P(d*.767f,.37f,-.567f),P(d*.767f,.37f,-.781f),.072f,brass,8,Metal);
                 Box(d*1.02f,1.696f,.252f,.098f,1.48f,.1f,timber);
             }
             for(int j=-5;j<=5;j++)
@@ -263,13 +269,42 @@ internal sealed partial class YMVenue
                     int c=j%2==0?0xFFCF8B:0xDD3929;
                     Box(0,0,0,.234f,.094f,1.77f,c);
                     Box(0,-.136f,-.84f,.234f,.28f,.099f,c);
+                    Oval(0,-.271f,-.84f,.117f,.086f,.049f,c,Matte,8,4);
                 });
             Box(0,1.982f,0,1.86f,.077f,.271f,0xFFB75A,Glow);
+            bool tea=x>0;
+            // Steamers, tea jars, skewers and a small lit counter have distinct
+            // shapes even at match distance. Keep the previous layout seed.
             for(int k=0;k<10;k++)
             {
-                float xx=Rand(-.87f,.87f);
-                Pole(xx,1.153f,Rand(-.357f,.31f),.109f,Rand(.14f,.38f),Pick(0xFFE17F,0xD7492C,0xFF9931),7,Lamp);
+                float xx=(k%5-2)*.184f-.533f+Rand(-.022f,.022f);
+                float depth=k<5?-.23f:-.013f;
+                float zz=depth+Rand(-.031f,.031f);
+                float h=Rand(.19f,.286f);
+                int c=Pick(0xFFD68D,0xF5A234,0xE45932);
+                if(tea)
+                {
+                    Pole(xx,1.151f,zz,.072f,h,k%2==0?0x80B7A5:0xE9B778,7,Matte,.085f);
+                    Pole(xx,1.15f+h,zz,.087f,.028f,0xFFEACC,7);
+                }
+                else
+                    Oval(xx,1.303f+.047f*(k/5),zz,.096f,h*.31f,.086f,c,Matte,7,4);
             }
+            if(!tea) Chamfer(-.534f,1.214f,-.131f,.992f,.112f,.532f,.03f,0xD79B5A,Timber);
+            Pole(.497f,1.152f,-.107f,.251f,.163f,0xC98239,12,Timber);
+            Pole(.497f,1.295f,-.107f,.264f,.039f,0xF2BC5C,12,Metal);
+            for(int j=-1;j<=1;j++)
+            {
+                V origin=P(.498f+.067f*j,1.259f,-.122f);
+                V dir=P(.142f*j,.583f,.067f*j);
+                Rod(origin,origin+dir,.017f,0xFFEF9C,5,Timber);
+                for(int k=0;k<3;k++)
+                {
+                    V p=origin+dir*(.221f+.25f*k);
+                    Oval(p.x,p.y,p.z,.083f,.084f,.079f,tea?0xFFA232:0xF34021,Matte,7,4);
+                }
+            }
+            Lantern(.967f,1.774f,-.367f,.121f,tea);
             Shade(0,0,2,.87f,.69f);
             Shade(0,-.42f,2.8f,2.54f,.74f,true);
         });
@@ -281,6 +316,7 @@ internal sealed partial class YMVenue
         Group("Dusk skyline",()=>
         {
             At(0,0,20,0,()=>Skyline(52,true),.72f);
+            DistantHouses(54.129f,true);
             At(0,0,26,0,()=>
             {
                 Pole(0,0,49,.318f,10.5f,0x443F6E,10,Metal,.26f);
@@ -289,11 +325,20 @@ internal sealed partial class YMVenue
                     Box(0,1.05f+i*1.803f,48.136f,4.123f-.619f*i,1.84f,3.017f,0x5C284A);
                     for(int j=-2;j<=2;j++)
                         Box(j*(.71f-.098f*i),1.33f+i*1.808f,46.607f,.478f-.066f*i,.72f,.19f,0xFF8342,Lamp);
-                    Box(0,1.96f+i*1.8f,48.13f,5.342f-.63f*i,.353f,4.26f,0x342341);
-                    Box(0,1.882f+i*1.8f,45.968f,5.33f-.63f*i,.083f,.129f,0xF57F41,Lamp);
+                    float y=1.96f+i*1.8f,half=2.671f-.315f*i;
+                    Box(0,y,48.13f,2*half,.272f,4.26f,0x342341);
+                    for(int k=-4;k<4;k++)
+                    {
+                        V RoofPoint(float t)=>P(t*half,y+.302f*t*t*t*t,45.965f);
+                        V a=RoofPoint(k*.25f),b=RoofPoint((k+1)*.25f);
+                        Face(a,a+Y*.447f+Z*1.437f,b+Y*.447f+Z*1.437f,b,0x352242);
+                        Bar(a,b,.103f,.073f,0xF88A46,Lamp);
+                    }
                 }
-                Oval(0,9.39f,49,1.21f,1.41f,1.23f,0xC85451,Matte);
-                Pole(0,10.45f,49,.12f,3.638f,0xFFC07D,8,Lamp,.027f);
+                Pole(0,7.51f,48.19f,2.133f,1.73f,0x63314E,8,Matte,.224f);
+                Pole(0,9.12f,48.19f,.113f,2.46f,0xFFAC59,8,Lamp,.017f);
+                for(int j=0;j<3;j++)
+                    Oval(0,9.301f+j*.374f,48.19f,.356f-j*.074f,.146f,.35f-j*.078f,0xFE9058,Lamp,9,4);
             },.65f);
         });
         foreach(int side in Sides)
@@ -344,10 +389,27 @@ internal sealed partial class YMVenue
             for(int j=0;j<5;j++)
             {
                 float z=11.67f+j*6.25f,x=(j==0?5:3.62f)*d;
-                Box(x,3.225f,z,1.08f,.086f,.087f,0x934424);
-                Box(x,2.604f,z,.556f,1.144f,.231f,0x9B2825);
-                for(int i=-1;i<=1;i++)
-                    Box(x,2.604f+i*.289f,z-.141f,.28f,.094f,.064f,0xFFD37C,Lamp);
+                Box(x+.206f*d,3.275f,z,1.806f,.086f,.087f,0x934424);
+                Chamfer(x,2.604f,z,.61f,1.189f,.223f,.038f,0x6B2122,Timber);
+                Box(x,2.606f,z-.121f,.531f,1.094f,.052f,d<0?0xB9341A:0x196066);
+                foreach(int side in Sides)
+                {
+                    Box(x+.21f*side,3.211f,z,.048f,.189f,.058f,0xFFB547,Metal);
+                    Box(x,2.606f+.497f*side,z-.158f,.477f,.041f,.074f,0xFFE796,Lamp);
+                }
+                if(d<0)
+                {
+                    Rod(P(x,2.177f,z-.198f),P(x,2.962f,z-.198f),.022f,0xFFCF7A,6,Lamp);
+                    for(int i=-1;i<=1;i++)
+                        Oval(x,2.675f+i*.203f,z-.191f,.118f,.096f,.06f,0xFFBE52,Lamp,7,4);
+                }
+                else
+                {
+                    Pole(x,2.353f,z-.215f,.11f,.272f,0xFFD266,8,Lamp,.183f);
+                    for(int k=-1;k<=1;k++)
+                        Rod(P(x+.077f*k,2.696f,z-.19f),P(x+.077f*k-.021f,2.829f,z-.19f),.016f,0xFFE4A2,5,Lamp);
+                }
+                Pole(x,1.734f,z,.094f,.298f,0xF7A531,7,Glow,.038f);
             }
         });
     }
@@ -381,6 +443,42 @@ internal sealed partial class YMVenue
         Group("City wall and open arch",()=>
         {
             Arch(20.9f,63,4.13f,1.98f,1.77f,5.93f,0xAC9175,0xD4B688);
+            // Stone courses follow the existing gate opening. Side panels use
+            // the same vermilion timber and aged brass as the eaves.
+            Box(0,5.664f,18.768f,62.95f,.167f,.283f,0xE5B984,Stone);
+            Box(0,5.412f,18.765f,62.95f,.111f,.179f,0x87513B,Timber);
+            Chamfer(0,4.794f,18.716f,2.694f,.833f,.286f,.057f,0x743622,Timber);
+            Box(0,4.795f,18.552f,2.435f,.643f,.087f,0x29434A);
+            ShuttleMark(0,4.801f,18.425f,.501f,-25,0xFFE68A,0xD89646);
+            foreach(int d in Sides)
+            {
+                for(int j=0;j<3;j++)
+                    Box(.696f*d,4.687f+j*.106f,18.482f,.493f+.127f*(j%2),.046f,.084f,0xF5CB65,Metal);
+                for(int k=0;k<5;k++)
+                {
+                    float x=d*(2.972f+3.235f*k);
+                    Chamfer(x,2.664f,18.781f,.449f,5.392f,.454f,.044f,0x97765B,Stone);
+                    Box(x,.369f,18.633f,.704f,.756f,.573f,0x726554,Stone);
+                    Box(x,5.16f,18.608f,.733f,.346f,.675f,0xCD9F75);
+                    if(k>2)continue;
+                    Box(x,4.852f,18.181f,.127f,.143f,1.061f,0x592F2A,Timber);
+                    Lantern(x,4.249f,17.779f,.343f);
+                }
+                // Gold borders trace the split tails, clear of the arch.
+                float center=d*4.552f;
+                Rod(P(center-.981f,5.24f,18.442f),P(center+.981f,5.24f,18.442f),.089f,0x5A2B25,8,Timber);
+                Box(center,3.832f,18.441f,1.417f,2.764f,.105f,0xA3221A,Timber);
+                foreach(int side in Sides)
+                {
+                    V tip=P(center+side*.708f,1.861f,18.389f);
+                    V mid=P(center,2.454f,18.389f);
+                    Tri(mid,P(tip.x,mid.y,tip.z),tip,0xA3221A);
+                    Box(center+.628f*side,3.644f,18.362f,.061f,3.121f,.044f,0xF3B550);
+                    Bar(mid-Z*.032f,tip+Y*.071f-Z*.032f,.059f,.056f,0xFFE9A3,Metal);
+                }
+                Hoop(P(center,4.04f,18.322f),.476f,.049f,0xDE9831,Metal,16);
+                ShuttleMark(center,4.05f,18.25f,.773f,-27,0xFFE493,0x9C3021);
+            }
             Box(0,6.04f,20.9f,63.21f,.26f,4.62f,0xD2B388);
             for(int k=-20;k<=20;k++)
             {

@@ -69,6 +69,13 @@ internal sealed partial class YMVenue
             }
             foreach(int d in Sides)
             {
+                for(int k=0;k<6;k++)
+                {
+                    float z=12.63f+4.353f*k;
+                    Pole(4.167f*d,-.66f,z,.129f,1.251f,0x72533C,8,Timber);
+                    Pole(4.167f*d,.338f,z,.159f,.131f,0xD6AD73,8,Timber);
+                    if(k!=5) Cable(P(4.167f*d,.37f,z),P(4.167f*d,.37f,z+4.353f),.234f,.037f,0x986B46,7);
+                }
                 Box(15.368f*d,-.384f,30,22,.927f,43,0x6A7775,Stone);
                 Box(15.36f*d,.136f,30,22.21f,.146f,43,0xBAAC93,Stone);
                 Box(5.45f*d,.137f,0,2.063f,.276f,17.976f,0xA79E8A,Stone);
@@ -77,6 +84,21 @@ internal sealed partial class YMVenue
         Group(Bridge,()=>
         {
             const float z=26.7f;
+            // A run of dressed voussoirs emphasizes the arch in the small match
+            // view. Extend its end posts all the way to the stone landing.
+            foreach(int side in Sides)
+            {
+                float x=3.474f*side;
+                Chamfer(x,.684f,z+.947f,.231f,1.118f,.213f,.034f,0xCEBEA1,Stone);
+                foreach(int face in Sides)
+                {
+                    Chamfer(x,1.243f,z+face*.952f,.272f,.145f,.263f,.025f,0xD4C5A5);
+                    Oval(x,1.371f,z+face*.952f,.093f,.119f,.093f,0xE0D5BF,Matte,8,4);
+                }
+                Pole(x,1.322f,z-.958f,.058f,1.536f,0x70352D,8,Timber);
+                Box(x-side*.255f,2.781f,z-.958f,.687f,.085f,.087f,0x8A4F38,Timber);
+                Lantern(x-side*.494f,2.387f,z-.958f,.215f);
+            }
             // A true curved deck above the boat passage.
             V Point(int j,float y,float dz) => P(j*.4375f,3.214f-.0414f*j*j+y,z+dz);
             for(int j=-8;j<8;j++)
@@ -90,6 +112,11 @@ internal sealed partial class YMVenue
                 {
                     V u=Point(j,0,side*.94f),v=Point(j+1,0,side*.94f);
                     Face(u-drop,u,v,v-drop,j%2==0?0xA79D8C:0xB4A793,Stone);
+                    V end=u+Z*(side*.018f);
+                    Bar(end-Y*.119f,v-Y*.119f+Z*(side*.018f),.061f,.077f,0xE9D9B7);
+                    Bar(end-Y*.503f,v-Y*.503f+Z*(side*.018f),.088f,.091f,0xD3BC97);
+                    if(j%2==0)
+                        Box(end.x,end.y-.312f,end.z,.045f,.368f,.071f,0x7C715F);
                     Bar(u+Y*.56f,v+Y*.56f,.092f,.111f,0xCDC0A5);
                     Bar(u+Y*.29f,v+Y*.29f,.081f,.067f,0xA69981);
                     if (j%2==0)
@@ -133,11 +160,33 @@ internal sealed partial class YMVenue
                     for(int k=-1;k<=1;k++) Rod(p+X*k,q+X*k,.033f,0x694322,5);
                 }
                 Rod(P(-1.266f,.747f,-.45f),P(-2.42f,-.096f,-1.132f),.034f,0x6B4124,6);
+                Bar(P(-2.136f,.111f,-.964f),P(-2.535f,-.177f,-1.191f),.119f,.044f,0xB27841,Timber);
+                foreach(int d in Sides)
+                {
+                    Box(0,.619f,.442f*d,1.859f,.069f,.065f,0xA06333,Timber);
+                    Oval(1.362f,.449f,d*.245f,.164f,.089f,.165f,0xB77B3B,Timber,8,4);
+                }
+                for(int j=-3;j<=3;j++)
+                {
+                    float x=j*.254f;
+                    Rod(P(x,1.079f,-.573f),P(x,1.377f,-.456f),.012f,0x714623,5,Timber);
+                    Rod(P(x,1.374f,-.456f),P(x,1.5f,0),.012f,0x714623,5,Timber);
+                }
                 Lantern(.874f,.851f,-.435f,.125f);
             });
         });
         Group("Willows and spring flowers",()=>
         {
+            // Anchor the view below the bridge with a low, distant garden.
+            // The real canal surface remains visible between the landings.
+            Box(0,-.447f,56.02f,32.12f,1.241f,8.05f,0x807363,Stone);
+            DistantHouses(54.21f,false);
+            Box(0,.207f,52.004f,32.33f,.177f,.479f,0xCEBFA4);
+            for(int i=-5;i<=5;i++)
+            {
+                int c=i%3==0?0xE895A6:0x68A662;
+                Oval(i*1.262f,.83f,53.12f,1.355f,1.157f+.41f*M.Sin(i+.5f),1.22f,c,Leaf,9,4);
+            }
             Tree(-5.144f,7.454f,8.971f,Willow,true,.458f);
             Tree(5.257f,7.833f,8.36f,Pink,true,-.38f);
             foreach(int d in Sides)
