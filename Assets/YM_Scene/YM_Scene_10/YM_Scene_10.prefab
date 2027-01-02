@@ -741,6 +741,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5746759641730899598, guid: 15238f5da3863fb4dba0963c887d157f, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4678534276991697250, guid: b336d5fbb62496c4caa3da93a5c8fb4c, type: 3}
     - target: {fileID: 7735629476078950388, guid: 15238f5da3863fb4dba0963c887d157f, type: 3}
       propertyPath: m_Name
       value: YM_Net

@@ -203,10 +203,11 @@ public static class YMArenaBuilder
         PrefabUtility.RecordPrefabInstancePropertyModifications(renderer);
         var floor = surface.GetComponent<MeshFilter>().sharedMesh;
         Part(root.transform, "Surround", MakeSurround(i, floor.bounds), mat);
-        PrefabUtility.InstantiatePrefab(net, root.transform);
+        var netInstance = (GameObject)PrefabUtility.InstantiatePrefab(net, root.transform);
+        AssignPosts(netInstance.transform, parts.OfType<Mesh>());
         var scenery = new GameObject("Venue3D");
         scenery.transform.SetParent(root.transform, false);
-        foreach (var geometry in parts.OfType<Mesh>().OrderBy(m=>m.name,StringComparer.Ordinal))
+        foreach (var geometry in parts.OfType<Mesh>().Where(m=>m.name!=YMVenue.PostMeshName).OrderBy(m=>m.name,StringComparer.Ordinal))
         {
             var material=geometry.name==YMVenue.SurfaceName?Require<Material>(WaterMat):finish;
             var group=Part(scenery.transform, geometry.name, geometry, material);
@@ -219,6 +220,28 @@ public static class YMArenaBuilder
             mirror.localScale=new Vector3(1,-1,1);
         }
         SavePrefab(root, PathOf(i));
+    }
+
+    static void AssignPosts(Transform net, IEnumerable<Mesh> meshes)
+    {
+        var filter = net.Find(YMVenue.PostMeshName).GetComponent<MeshFilter>();
+        filter.sharedMesh = meshes.Single(m=>m.name==YMVenue.PostMeshName);
+        PrefabUtility.RecordPrefabInstancePropertyModifications(filter);
+    }
+
+    // Only override the combined opaque mesh on each nested net instance.
+    // Preserve the net fabric, renderer settings and all other venue edits.
+    [MenuItem("Badminton/Art/Refresh Net Posts")]
+    public static void RefreshPosts()
+    {
+        for (int i=0; i<StageProgressionCatalog.ArenaCount; ++i)
+        {
+            AssetDatabase.ImportAsset(Model(i),ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport);
+            using (var scope = new PrefabUtility.EditPrefabContentsScope(PathOf(i)))
+                AssignPosts(scope.prefabContentsRoot.transform.Find("YM_Net"),
+                    AssetDatabase.LoadAllAssetsAtPath(Model(i)).OfType<Mesh>());
+        }
+        Validate();
     }
 
     public static GameObject[] InstantiateArenas(Transform parent)
@@ -375,6 +398,18 @@ public static class YMArenaBuilder
                     finish.shader.name!="YM/Venue" || ShaderUtil.ShaderHasError(finish.shader) || ShaderUtil.ShaderHasError(mat.shader))
                     throw new InvalidOperationException("Invalid scene shader for " + Id(i));
                 var imported = new HashSet<Mesh>(AssetDatabase.LoadAllAssetsAtPath(Model(i)).OfType<Mesh>());
+                var posts = net.Find(YMVenue.PostMeshName);
+                var mesh = posts.GetComponent<MeshFilter>().sharedMesh;
+                var fabric = net.Find("Net");
+                if (!mesh || mesh.name!=YMVenue.PostMeshName || !imported.Remove(mesh) ||
+                    net.localToWorldMatrix!=Matrix4x4.identity || posts.localToWorldMatrix!=Matrix4x4.identity ||
+                    fabric.localToWorldMatrix!=Matrix4x4.identity || net.GetComponentInChildren<Collider>(true) ||
+                    posts.GetComponent<MeshRenderer>().sharedMaterial!=netPrefab.transform.Find(YMVenue.PostMeshName).GetComponent<MeshRenderer>().sharedMaterial ||
+                    fabric.GetComponent<MeshFilter>().sharedMesh!=netPrefab.transform.Find("Net").GetComponent<MeshFilter>().sharedMesh ||
+                    fabric.GetComponent<MeshRenderer>().sharedMaterial!=netPrefab.transform.Find("Net").GetComponent<MeshRenderer>().sharedMaterial ||
+                    Mathf.Abs(mesh.bounds.min.y)>.0001f || Mathf.Abs(mesh.bounds.max.y-1.695f)>.0001f ||
+                    Mathf.Abs(mesh.bounds.center.x)>.0001f)
+                    throw new InvalidOperationException("Invalid posts or shared net on "+Id(i));
                 long tris = 0;
                 int vertices = 0, largest = 0;
                 int volumes = 0, reflections = 0;
