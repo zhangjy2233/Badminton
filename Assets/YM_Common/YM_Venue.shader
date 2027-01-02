@@ -177,7 +177,10 @@ Shader "YM/Venue"
                 }
                 if (kind!=2 && kind!=11)
                 {
-                    half shade=occlusion(w);
+                    // Indoor gym fixtures and walls project across the stands.
+                    // Keep the baked vertex contact lighting without that sun pass.
+                    half shade=0;
+                    if (_Venue!=1) shade=occlusion(w);
                     rgb*=1-shade*half3(.447,.363,.231);
                     rgb+=c*half3(.054,.031,.013)*saturate(1-.33*w.y)*(1-shade*.75);
                     if (_Venue==1 || _Venue==5)
