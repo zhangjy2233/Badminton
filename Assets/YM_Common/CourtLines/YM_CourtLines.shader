@@ -134,6 +134,22 @@ Shader "YM/CourtLines"
                 return saturate((min(radius,distanceToAxis+halfPixel)
                     - max(-radius,distanceToAxis-halfPixel))/(2*halfPixel));
             }
+
+            // Both floor meshes share local metres, but the surround has no court UVs.
+            // Use millimetres so stripe's minimum filter width stays sub-millimetre.
+            float outerLine(float2 metres)
+            {
+                float2 pixel = fwidth(metres) * 1000;
+                const float radius = 308;
+                float2 corner = abs(metres) * 1000 - (float2(3875,7453) - radius);
+                float2 normal = max(corner,0);
+                float arc = length(normal);
+                float distance = arc + min(max(corner.x,corner.y),0) - radius;
+                float width = arc > .01 ? dot(pixel,normal) / max(arc,.01)
+                                        : (corner.x > corner.y ? pixel.x : pixel.y);
+                return stripe(abs(distance),26,width);
+            }
+
             half4 Frag(Varyings i):SV_Target
             {
                 // Each half mirrors the original 1024px UV island at the net.
@@ -154,6 +170,7 @@ Shader "YM/CourtLines"
                 // The apron has zero mesh UVs. Compute the net shadow in metres
                 // on both meshes so it cannot darken the entire surround.
                 float2 f = i.local.xz;
+                coverage = max(coverage,outerLine(f));
                 float2 post = (abs(f) - float2(3.52,.03)) / float2(.238,.164);
                 float contact = .11 * exp2(-abs(abs(f.y)-.09)*13.4) + .40*exp2(-dot(post,post));
                 float2 shadow = float2(abs(f.x-.29*f.y)-3.52,f.y);
