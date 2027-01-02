@@ -50,9 +50,12 @@ namespace Badminton.Battle
         public float ServeTimeRemaining { get; private set; }
         public GadgetRuntimeSystem Gadgets { get; } = new GadgetRuntimeSystem();
         public StageConfig CurrentStage { get; private set; }
+        public RankMatchSetup CurrentRankMatch { get; private set; }
         public bool IsInHomeMenu { get; private set; }
         public bool IsCurrentPointGolden { get; private set; }
 
+        private bool _isRankMatchActive;
+        private float _matchStartRealtime;
         private int _currentRallyShots;
         private int _goldenBonusCoinsEarned;
         private bool _goldenAppearedThisMatch;
@@ -134,7 +137,15 @@ namespace Badminton.Battle
             audioManager?.UpdateMute();
             ApplySavedPlayerProfile();
 
-            // Brand-new player (0 matches & FTUE not completed) enters Stage 1 directly for zero-friction onboarding
+            // Cold-start abandon detection: unsettled match (force-kill after 0.8s lock) -> silent defeat settlement
+            if (RankProgressionService.ResolveAbandonedMatchIfAny(out var abandoned))
+            {
+                string lossText = abandoned.newbieProtected ? "新手保护 0 杯"
+                    : (abandoned.floorProtected ? "大段保底 0 杯" : $"{abandoned.trophyDelta} 杯");
+                homeUI?.QueueAbandonNotice($"检测到上次对局异常中断，已按败局结算（奖杯 {lossText}，不退门票）");
+            }
+
+            // Brand-new player (0 matches & FTUE not completed) enters 3-step Tutorial directly (compatible with -verifyTutorial)
             bool isFreshFtue = !SaveManager.Data.ftueBattleDone && SaveManager.Data.totalMatchesPlayed == 0;
             if (startAtHomeMenu && !isFreshFtue)
             {
@@ -142,7 +153,7 @@ namespace Badminton.Battle
             }
             else
             {
-                StartStageMatch(SaveManager.Data.currentStage);
+                StartTutorialOpeningMatch();
             }
         }
 
@@ -194,6 +205,8 @@ namespace Badminton.Battle
             {
                 matchOverUI.OnRematchClicked += HandleMatchOverPrimaryClicked;
                 matchOverUI.OnHomeClicked += EnterHomeMenu;
+                matchOverUI.OnCompareStatsClicked += (setup, summary) => homeUI?.PromoAndCompare?.ShowCompareStats(setup, summary);
+                matchOverUI.OnPostMatchPromotionsReady += HandlePostMatchPromotions;
                 matchOverUI.Hide();
             }
 
@@ -204,7 +217,7 @@ namespace Badminton.Battle
 
             if (hudController != null)
             {
-                hudController.EnsureOriginalHUD(this, hudFont, EnterHomeMenu);
+                hudController.EnsureOriginalHUD(this, hudFont, HandleInMatchAbortToHome);
             }
 
             if (gadgetFeedbackUI == null && hudController != null)
@@ -238,7 +251,8 @@ namespace Badminton.Battle
                             shuttlecock.SetTutorialPaused(false);
                             shuttlecock.SuppressTargetIndicator = false;
                         }
-                        StartStageMatch(SaveManager.Data.currentStage);
+                        // Confirmed Phase 1 FTUE rule: tutorial finishes -> auto enter 1.5s match for R00 (3-point)
+                        BeginRankedMatchFlow();
                     };
                     tutorialOverlay.OnTutorialSkippedToHome += EnterHomeMenu;
                 }
@@ -252,7 +266,7 @@ namespace Badminton.Battle
                 homeObj.transform.SetSiblingIndex(hudController.transform.GetSiblingIndex() + 1);
                 homeUI = homeObj.AddComponent<HomeUIController>();
                 homeUI.Initialize(this, hudFont);
-                homeUI.OnPlayStageClicked += () => StartStageMatch(SaveManager.Data.currentStage);
+                homeUI.OnPlayStageClicked += BeginRankedMatchFlow;
                 homeUI.OnSkinEquipped += idx => SetPlayerSkin(PlayerType.PlayerOne, idx);
                 homeUI.OnStatsUpgraded += ApplySavedPlayerProfile;
             }
@@ -278,17 +292,20 @@ namespace Badminton.Battle
         public void ApplySavedPlayerProfile()
         {
             PlayerSaveData d = SaveManager.Data;
+            // Phase 1: 100% driven by equipped character's Lv.1..5 float stats via WithLevelDeltas (zero change to PlayerStatsProfile)
             if (playerOne != null)
             {
-                playerOne.stats = d.ToStatsProfile();
+                playerOne.stats = RankProgressionService.GetEquippedPlayerStatsProfile();
             }
-            if (d.equippedSkinIndex != PlayerOneSkinIndex)
+            int targetSkin = RankConfigDatabase.GetCharacterSkinIndex(d.equippedCharacterId);
+            d.equippedSkinIndex = targetSkin;
+            if (targetSkin != PlayerOneSkinIndex)
             {
-                SetPlayerSkin(PlayerType.PlayerOne, d.equippedSkinIndex);
+                SetPlayerSkin(PlayerType.PlayerOne, targetSkin);
             }
-            ApplySavedPlayerClothing();
-            ApplySavedPlayerGear();
-            Gadgets.SetLoadout(PlayerType.PlayerOne, d.ToGadgetLoadout());
+            // Phase 1: Disable legacy 34 gadgets & clothing overrides in active matches (code/assets kept intact for Phase 2)
+            Gadgets.ClearLoadout(PlayerType.PlayerOne);
+            Gadgets.ClearLoadout(PlayerType.PlayerTwo);
             Gadgets.ReevaluateAll(playerOne, playerTwo);
             hudController?.RefreshGadgetMiniRacks();
         }
@@ -301,6 +318,7 @@ namespace Badminton.Battle
             shuttlecock?.SetTutorialPaused(false);
             hudController?.SetTopScoreboardVisible(true);
 
+            _isRankMatchActive = false;
             IsInHomeMenu = true;
             audioManager?.PlayHome();
             IsCurrentPointGolden = false;
@@ -308,12 +326,11 @@ namespace Badminton.Battle
             CurrentPhase = MatchPhase.NotStarted;
             if (swipeInput != null) swipeInput.InputEnabled = false;
 
-            int arenaCount = arenas != null && arenas.Length > 0 ? arenas.Length : StageProgressionCatalog.ArenaCount;
-            CurrentStage = StageProgressionCatalog.GetStage(SaveManager.Data.currentStage, arenaCount);
-            SetArena(CurrentStage.arenaIndex);
+            // Phase 1 Option A: Home 3D stage background maps silently to current major tier's YM arena (never regresses due to trophy gate)
+            var curRank = RankProgressionService.GetCurrentRank();
+            int arenaIdx = curRank != null ? curRank.arenaIndex : 0;
+            SetArena(arenaIdx);
             ApplySavedPlayerProfile();
-            if (CurrentStage.opponentSkinIndex != PlayerTwoSkinIndex)
-                SetPlayerSkin(PlayerType.PlayerTwo, CurrentStage.opponentSkinIndex);
 
             // Showcase our hero at exact 1:1 HomeScene.unity PlayerRoot (0.135, 0, -4.357), yaw -169.513°; hide opponent!
             playerOne?.SetRacketTrailEnabled(false);
@@ -334,43 +351,162 @@ namespace Badminton.Battle
             }
             UpdateServiceZoneVisual(false);
 
+            homeUI?.SearchingMatchUI?.ForceClose();
             matchOverUI?.Hide();
             hudController?.Hide();
             homeUI?.Show();
             cameraController?.SetHomeShowcaseView();
         }
 
-        public void StartStageMatch(int stageNumber)
+        private void StartTutorialOpeningMatch()
         {
             IsInHomeMenu = false;
-            int arenaCount = arenas != null && arenas.Length > 0 ? arenas.Length : StageProgressionCatalog.ArenaCount;
-            CurrentStage = OfflineOpponent.Roll(StageProgressionCatalog.GetStage(stageNumber, arenaCount),SaveManager.Data);
-
+            _isRankMatchActive = false;
+            var r00 = RankConfigDatabase.GetRankById("R00");
+            CurrentStage = new StageConfig
+            {
+                stageNumber = 1,
+                chapterNumber = 1,
+                stageInChapter = 1,
+                kind = StageKind.QuickMatch,
+                isBossStage = false,
+                hasGoldenShuttle = false,
+                stageTitle = "新秀教学 · 校园体育馆",
+                opponentName = "教学教练",
+                arenaIndex = r00 != null ? r00.arenaIndex : 0,
+                pointsToWin = r00 != null ? r00.pointsToWin : 3,
+                botTier = BotTier.Bot_0,
+                botStatLevel = 0,
+                opponentSkinIndex = 1,
+                botGadgets = GadgetLoadout.Empty,
+                rewardSkinIndex = -1
+            };
             SetArena(CurrentStage.arenaIndex);
             ApplySavedPlayerProfile();
-
-            SetBotTier(CurrentStage.botTier);
-            SetBotStatLevel(CurrentStage.botStatLevel);
+            SetBotTier(BotTier.Bot_0);
+            SetBotStatLevel(0);
             if (playerTwo != null && !playerTwo.gameObject.activeSelf)
                 playerTwo.gameObject.SetActive(true);
-            SetPlayerSkin(PlayerType.PlayerTwo, CurrentStage.opponentSkinIndex);
-            Gadgets.SetLoadout(PlayerType.PlayerTwo, CurrentStage.botGadgets);
-            ApplyOpponentGearFromLoadout(CurrentStage.botGadgets);
+            SetPlayerSkin(PlayerType.PlayerTwo, 1);
+            playerOne?.SetRacketTrailEnabled(true);
+            playerTwo?.SetRacketTrailEnabled(true);
+            homeUI?.Hide();
+            StartNewMatchInternal(CurrentStage.pointsToWin, false);
+        }
+
+        public void BeginRankedMatchFlow()
+        {
+            if (homeUI == null || homeUI.SearchingMatchUI == null)
+            {
+                var fallbackSetup = RankProgressionService.PrepareMatch();
+                RankProgressionService.CommitMatchLock(fallbackSetup);
+                LaunchLockedRankMatch(fallbackSetup);
+                return;
+            }
+
+            IsInHomeMenu = false;
+            homeUI.Hide();
+            matchOverUI?.Hide();
+            hudController?.Hide();
+
+            RankMatchSetup setup = RankProgressionService.PrepareMatch();
+            homeUI.SearchingMatchUI.BeginSearch(
+                setup,
+                onLocked: () => RankProgressionService.CommitMatchLock(setup),
+                onLaunchMatch: () => LaunchLockedRankMatch(setup),
+                onCancelled: EnterHomeMenu);
+        }
+
+        public void LaunchLockedRankMatch(RankMatchSetup setup)
+        {
+            CurrentRankMatch = setup;
+            _isRankMatchActive = true;
+            _matchStartRealtime = Time.realtimeSinceStartup;
+            IsInHomeMenu = false;
+
+            var rank = setup.rank ?? RankProgressionService.GetCurrentRank();
+            CurrentStage = new StageConfig
+            {
+                stageNumber = 1,
+                chapterNumber = rank.majorTierIndex + 1,
+                stageInChapter = 1,
+                kind = StageKind.QuickMatch,
+                isBossStage = false,
+                hasGoldenShuttle = false, // Phase 1 disables Golden Shuttle rounds
+                stageTitle = $"{rank.displayName} · {rank.arenaName}",
+                opponentName = setup.opponentName,
+                arenaIndex = rank.arenaIndex,
+                pointsToWin = rank.pointsToWin,
+                winCoins = setup.playerWinCoinsPreview,
+                botTier = setup.botTier,
+                botStatLevel = setup.botAvgStatLv,
+                opponentSkinIndex = setup.opponentSkinIndex,
+                botGadgets = GadgetLoadout.Empty,
+                rewardSkinIndex = -1
+            };
+
+            SetArena(rank.arenaIndex);
+            ApplySavedPlayerProfile();
+
+            SetBotTier(setup.botTier);
+            if (playerTwo != null)
+            {
+                playerTwo.stats = setup.botStats;
+                if (!playerTwo.gameObject.activeSelf) playerTwo.gameObject.SetActive(true);
+            }
+            SetPlayerSkin(PlayerType.PlayerTwo, setup.opponentSkinIndex);
+            Gadgets.ClearLoadout(PlayerType.PlayerTwo);
+            Gadgets.ReevaluateAll(playerOne, playerTwo);
             playerOne?.SetRacketTrailEnabled(true);
             playerTwo?.SetRacketTrailEnabled(true);
 
             homeUI?.Hide();
-            StartNewMatchInternal(CurrentStage.pointsToWin, true);
+            StartNewMatchInternal(rank.pointsToWin, false);
+        }
+
+        private void HandleInMatchAbortToHome()
+        {
+            bool inTutorial = tutorialOverlay != null && tutorialOverlay.IsTutorialRunning;
+            if (!inTutorial && _isRankMatchActive && CurrentPhase != MatchPhase.MatchOver &&
+                SaveManager.Data.inProgressMatch != null && SaveManager.Data.inProgressMatch.active)
+            {
+                float dur = Mathf.Max(0f, Time.realtimeSinceStartup - _matchStartRealtime);
+                var settlement = RankProgressionService.SettleMatch(CurrentRankMatch, false, dur, isAbandon: true);
+                string lossText = settlement.newbieProtected ? "新手保护 0 杯"
+                    : (settlement.floorProtected ? "大段保底 0 杯" : $"{settlement.trophyDelta} 杯");
+                homeUI?.QueueAbandonNotice($"中途退出比赛已按败局结算（奖杯 {lossText}，不退门票）");
+            }
+            EnterHomeMenu();
+        }
+
+        private void HandlePostMatchPromotions(RankMatchSettlement settlement)
+        {
+            ShowNextPostMatchPromotion();
+        }
+
+        private void ShowNextPostMatchPromotion()
+        {
+            var d = SaveManager.Data;
+            if (d.pendingPromotions == null || d.pendingPromotions.Count == 0) return;
+            if (homeUI == null || homeUI.PromoAndCompare == null) return;
+            // If player jumped to Character page or returned Home mid-queue, Home will replay remaining promotions
+            if (IsInHomeMenu || (homeUI.CharacterUI != null && homeUI.CharacterUI.IsOpen)) return;
+
+            var next = d.pendingPromotions[0];
+            homeUI.PromoAndCompare.ShowPromotion(
+                next,
+                homeUI.HandleOpenMilestoneChestFromPromo,
+                ShowNextPostMatchPromotion);
+        }
+
+        public void StartStageMatch(int stageNumber)
+        {
+            BeginRankedMatchFlow();
         }
 
         private void HandleMatchOverPrimaryClicked()
         {
-            if (!SaveManager.Data.ftueUpgradeDone && SaveManager.Data.totalMatchesPlayed <= 1)
-            {
-                EnterHomeMenu();
-                return;
-            }
-            StartStageMatch(SaveManager.Data.currentStage);
+            BeginRankedMatchFlow();
         }
 
         public void StartNewMatch()
@@ -513,11 +649,6 @@ namespace Badminton.Battle
             if (target != null)
             {
                 target.SwapCharacterSkin(prefab, defaultRacketPrefab);
-                if (side == PlayerType.PlayerOne)
-                {
-                    ApplySavedPlayerClothing();
-                    ApplySavedPlayerGear();
-                }
                 // Re-attach shuttlecock if this player is currently holding it to serve
                 if (CurrentPhase == MatchPhase.WaitingForServe && CurrentServer == side && shuttlecock != null)
                 {
@@ -672,26 +803,10 @@ namespace Badminton.Battle
 
             bool inTutorial = tutorialOverlay != null && tutorialOverlay.IsTutorialRunning;
 
-            // Exact original GoldenShuttleMatchService / GoldenPointRoller rule adapted for Douyin:
-            // - At most ONCE per match (_goldenAppearedThisMatch), never on Rally 1.
-            // - Escalating probability from Rally 2 (45% -> 70% -> 95%) + Match Point guaranteed fallback.
-            // - Normal +1 point scoring (never +2) + scaled chapter bonus gold on win.
+            // Phase 1 disables Golden Shuttle rounds (reserved for Phase 2/3)
             IsCurrentPointGolden = false;
-            if (!inTutorial && CurrentStage.hasGoldenShuttle && !_goldenAppearedThisMatch && _stats.totalRallies >= 1)
-            {
-                float goldenProb = Mathf.Clamp01(0.45f + (_stats.totalRallies - 1) * 0.25f);
-                if (Score.IsMatchPoint() || UnityEngine.Random.value < goldenProb)
-                {
-                    IsCurrentPointGolden = true;
-                    _goldenAppearedThisMatch = true;
-                }
-            }
-            shuttlecock?.SetGoldenVisual(IsCurrentPointGolden);
-            hudController?.SetGoldenRound(IsCurrentPointGolden);
-            if (IsCurrentPointGolden)
-            {
-                hudController?.ShowBanner($"★ 黄金羽毛球登场! 拿下额外 +{GetGoldenShuttleCoinReward()} 金币 ★", new Color(1f, 0.84f, 0.14f), 1.15f);
-            }
+            shuttlecock?.SetGoldenVisual(false);
+            hudController?.SetGoldenRound(false);
 
             PlacePlayersForServe();
             UpdateServiceZoneVisual(!inTutorial);
@@ -967,6 +1082,7 @@ namespace Badminton.Battle
         private void EnterMatchOver()
         {
             CurrentPhase = MatchPhase.MatchOver;
+            _isRankMatchActive = false;
             tutorialOverlay?.OnMatchOver();
             if (swipeInput != null) swipeInput.InputEnabled = false;
 
@@ -981,13 +1097,10 @@ namespace Badminton.Battle
             _stats.playerTwoScore = Score.PlayerTwoScore;
             _stats.winner = Score.Winner;
 
-            float cloverBonus = Gadgets.GetModifiers(PlayerType.PlayerOne).coinBonusPercent;
-            StageConfig stageForReward = CurrentStage.stageNumber > 0
-                ? CurrentStage
-                : StageProgressionCatalog.GetStage(SaveManager.Data.currentStage, arenas != null ? arenas.Length : StageProgressionCatalog.ArenaCount);
-            MatchRewardResult reward = SaveManager.RecordMatchResult(p1Won, stageForReward, _goldenBonusCoinsEarned, cloverBonus);
-
-            matchOverUI?.ShowWithRewards(_stats, reward, stageForReward);
+            float durationSec = Mathf.Max(0f, Time.realtimeSinceStartup - _matchStartRealtime);
+            RankMatchSetup setup = CurrentRankMatch.rank != null ? CurrentRankMatch : RankProgressionService.PrepareMatch();
+            RankMatchSettlement settlement = RankProgressionService.SettleMatch(setup, p1Won, durationSec, isAbandon: false);
+            matchOverUI?.ShowWithRankResult(_stats, settlement, setup);
         }
     }
 }

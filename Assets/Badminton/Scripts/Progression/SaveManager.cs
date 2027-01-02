@@ -4,12 +4,91 @@ using UnityEngine;
 
 namespace Badminton.Battle
 {
+    public enum ChestSlotState
+    {
+        Empty = 0,
+        Waiting = 1,
+        Counting = 2,
+        Ready = 3
+    }
+
+    [Serializable]
+    public class CharacterProgressEntry
+    {
+        public string id;
+        public bool unlocked;
+        public int level = 1; // 1..5
+        public int shards = 0;
+    }
+
+    [Serializable]
+    public class TimedChestSlot
+    {
+        public int slotIndex;
+        public string chestId = "";
+        public string rankId = "";
+        public int state; // Cast to ChestSlotState
+        public long unlockEndUnixSec;
+
+        public ChestSlotState StateEnum
+        {
+            get => (ChestSlotState)state;
+            set => state = (int)value;
+        }
+    }
+
+    [Serializable]
+    public class PendingChestEntry
+    {
+        public string source = ""; // "rank_up" | "shop"
+        public string chestId = "";
+        public string rankId = "";
+        public string milestoneId = "";
+    }
+
+    [Serializable]
+    public class PendingPromotionEntry
+    {
+        public string milestoneId = "";
+        public string fromRankId = "";
+        public string toRankId = "";
+        public string rewardType = "";
+        public string rewardId = "";
+        public int rewardQty = 0;
+        public bool convertedDuplicateCharacter = false;
+        public int convertedShards = 0;
+    }
+
+    [Serializable]
+    public class DailyShardOffer
+    {
+        public string charId = "";
+        public int qty = 0;
+        public int gemCost = 0;
+        public bool purchased = false;
+    }
+
+    [Serializable]
+    public class InProgressMatchData
+    {
+        public bool active = false;
+        public string rankId = "";
+        public string arenaId = "";
+        public int entryFee = 0;
+        public bool isFreeFallback = false;
+        public int startTrophies = 0;
+        public int botTier = 0;
+        public int botStatLv = 0;
+        public long startedUnixSec = 0;
+    }
+
     [Serializable]
     public class PlayerSaveData
     {
         public int saveVersion = 1;
+        public const int Phase1SaveVersion = 3;
 
-        // Infinite stage progression
+        // Infinite stage progression (legacy, retained for compatibility with GadgetChecks)
         public int currentStage = 1;
         public int highestStageCleared = 0;
 
@@ -21,6 +100,25 @@ namespace Badminton.Battle
         public int bestWinStreak = 0;
         public int totalMatchesPlayed = 0;
         public int totalMatchesWon = 0;
+
+        // === Phase 1 Core Rank & Trophy Road Fields (saveVersion = 3) ===
+        public int trophies = 0;
+        public int peakTrophies = 0;
+        public int loseStreak = 0;
+        public string equippedCharacterId = "character_lucas";
+        public List<string> grantedMilestoneIds = new List<string>();
+        public List<PendingChestEntry> pendingOpenChests = new List<PendingChestEntry>();
+        public List<PendingPromotionEntry> pendingPromotions = new List<PendingPromotionEntry>();
+        public long maxSeenUnixSec = 0;
+        public InProgressMatchData inProgressMatch = new InProgressMatchData();
+        public List<CharacterProgressEntry> characterProgress = new List<CharacterProgressEntry>();
+        public List<TimedChestSlot> chestSlots = new List<TimedChestSlot>();
+        public string dailyShopDateKey = "";
+        public List<DailyShardOffer> dailyShardOffers = new List<DailyShardOffer>();
+
+        // === Phase 2/3 Reserved Fields ===
+        public int totalRewardedAdsWatched = 0;
+        public bool skillModeEnabled = false;
 
         // 4 core stats (0..25)
         public int agilityLevel = 0;
@@ -191,7 +289,11 @@ namespace Badminton.Battle
         public static void Load()
         {
 #if BADMINTON_TUTORIAL_TEST
-            if (TutorialCheck.Enabled) { _cached = new PlayerSaveData(); return; }
+            if (TutorialCheck.Enabled)
+            {
+                _cached = CreateFreshPhase1Save();
+                return;
+            }
 #endif
             string raw = PlayerPrefs.GetString(SaveKey, "");
             if (!string.IsNullOrEmpty(raw))
@@ -206,28 +308,154 @@ namespace Badminton.Battle
                 }
             }
 
-            bool existing = _cached != null;
-            if (_cached == null)
+            // Phase 1 pure fresh save rule: saveVersion < 3 or missing => clean Phase 1 initialization
+            if (_cached == null || _cached.saveVersion < PlayerSaveData.Phase1SaveVersion)
             {
-                _cached = new PlayerSaveData();
+                _cached = CreateFreshPhase1Save();
+            }
+            else
+            {
+                EnsurePhase1FieldsIntegrity(_cached);
+            }
+        }
+
+        public static PlayerSaveData CreateFreshPhase1Save()
+        {
+            var cfg = RankConfigDatabase.Data;
+            var d = new PlayerSaveData
+            {
+                saveVersion = PlayerSaveData.Phase1SaveVersion,
+                coins = cfg.initialCoins,
+                gems = cfg.initialGems,
+                trophies = 0,
+                peakTrophies = 0,
+                winStreak = 0,
+                bestWinStreak = 0,
+                loseStreak = 0,
+                totalMatchesPlayed = 0,
+                totalMatchesWon = 0,
+                equippedCharacterId = "character_lucas",
+                equippedSkinIndex = RankConfigDatabase.GetCharacterSkinIndex("character_lucas"),
+                unlockedSkinIndices = new List<int>
+                {
+                    RankConfigDatabase.GetCharacterSkinIndex("character_lucas"),
+                    RankConfigDatabase.GetCharacterSkinIndex("character_eleanor")
+                },
+                equippedRacketId = "racket_classic",
+                equippedHeadId = "",
+                equippedBackId = "",
+                equippedTopId = "top_official_blue",
+                equippedBottomId = "short_blue",
+                equippedShoesId = "",
+                equippedStringsId = "",
+                equippedDrinkId = "",
+                audioSettingsSet = true
+            };
+            EnsurePhase1FieldsIntegrity(d);
+            return d;
+        }
+
+        public static void EnsurePhase1FieldsIntegrity(PlayerSaveData d)
+        {
+            if (d == null) return;
+            if (d.currentStage < 1) d.currentStage = 1;
+            if (d.trophies < 0) d.trophies = 0;
+            if (d.peakTrophies < d.trophies) d.peakTrophies = d.trophies;
+            if (d.loseStreak < 0) d.loseStreak = 0;
+            if (d.winStreak < 0) d.winStreak = 0;
+            if (d.coins < 0) d.coins = 0;
+            if (d.gems < 0) d.gems = 0;
+
+            if (d.grantedMilestoneIds == null) d.grantedMilestoneIds = new List<string>();
+            if (d.pendingOpenChests == null) d.pendingOpenChests = new List<PendingChestEntry>();
+            if (d.pendingPromotions == null) d.pendingPromotions = new List<PendingPromotionEntry>();
+            if (d.inProgressMatch == null) d.inProgressMatch = new InProgressMatchData();
+            if (d.dailyShardOffers == null) d.dailyShardOffers = new List<DailyShardOffer>();
+            if (d.characterProgress == null) d.characterProgress = new List<CharacterProgressEntry>();
+            if (d.chestSlots == null) d.chestSlots = new List<TimedChestSlot>();
+
+            // Ensure all 18 Phase 1 characters exist in characterProgress
+            var chars = RankConfigDatabase.Data.characters;
+            if (chars != null)
+            {
+                for (int i = 0; i < chars.Length; i++)
+                {
+                    var c = chars[i];
+                    var entry = d.characterProgress.Find(x => x != null && x.id == c.id);
+                    if (entry == null)
+                    {
+                        bool defaultUnlocked = c.id == "character_lucas" || c.id == "character_eleanor";
+                        d.characterProgress.Add(new CharacterProgressEntry
+                        {
+                            id = c.id,
+                            unlocked = defaultUnlocked,
+                            level = 1,
+                            shards = 0
+                        });
+                    }
+                    else
+                    {
+                        entry.level = Mathf.Clamp(entry.level, 1, 5);
+                        if (entry.shards < 0) entry.shards = 0;
+                    }
+                }
             }
 
-            if (_cached.currentStage < 1) _cached.currentStage = 1;
-            if (_cached.unlockedSkinIndices == null || _cached.unlockedSkinIndices.Count == 0)
-                _cached.unlockedSkinIndices = new List<int> { 0, 1, 2, 3 };
-            if (string.IsNullOrEmpty(_cached.equippedRacketId) || _cached.equippedRacketId == "default")
-                _cached.equippedRacketId = "racket_classic";
-            if (_cached.unlockedRacketIds == null) _cached.unlockedRacketIds = new List<string>();
-            if (!_cached.unlockedRacketIds.Contains("racket_classic")) _cached.unlockedRacketIds.Add("racket_classic");
-            if (_cached.unlockedHeadIds == null) _cached.unlockedHeadIds = new List<string>();
-            if (_cached.unlockedBackIds == null) _cached.unlockedBackIds = new List<string>();
-            if (!_cached.audioSettingsSet)
+            if (string.IsNullOrEmpty(d.equippedCharacterId))
+                d.equippedCharacterId = "character_lucas";
+            var eqEntry = d.characterProgress.Find(x => x != null && x.id == d.equippedCharacterId && x.unlocked);
+            if (eqEntry == null)
             {
-                _cached.musicMuted = _cached.soundMuted;
-                _cached.audioSettingsSet = true;
+                d.equippedCharacterId = "character_lucas";
+                var lucas = d.characterProgress.Find(x => x != null && x.id == "character_lucas");
+                if (lucas != null) lucas.unlocked = true;
             }
-            GadgetProgress.Initialize(_cached, existing);
-            _cached.skillPoints=Mathf.Max(0,_cached.skillPoints);
+            d.equippedSkinIndex = RankConfigDatabase.GetCharacterSkinIndex(d.equippedCharacterId);
+
+            // Ensure exactly 4 timed chest slots (slotIndex 0..3)
+            int maxSlots = Mathf.Max(4, RankConfigDatabase.Data.chestSlotsMax);
+            while (d.chestSlots.Count < maxSlots)
+            {
+                d.chestSlots.Add(new TimedChestSlot
+                {
+                    slotIndex = d.chestSlots.Count,
+                    chestId = "",
+                    rankId = "",
+                    state = (int)ChestSlotState.Empty,
+                    unlockEndUnixSec = 0
+                });
+            }
+            if (d.chestSlots.Count > maxSlots)
+                d.chestSlots.RemoveRange(maxSlots, d.chestSlots.Count - maxSlots);
+            for (int i = 0; i < d.chestSlots.Count; i++)
+            {
+                if (d.chestSlots[i] == null) d.chestSlots[i] = new TimedChestSlot();
+                d.chestSlots[i].slotIndex = i;
+            }
+
+            // Phase 1 disables legacy gadgets/clothing slots on active loadout
+            d.equippedShoesId = "";
+            d.equippedStringsId = "";
+            d.equippedDrinkId = "";
+            d.equippedRacketId = "racket_classic";
+            d.equippedHeadId = "";
+            d.equippedBackId = "";
+            d.equippedTopId = "top_official_blue";
+            d.equippedBottomId = "short_blue";
+
+            if (!d.audioSettingsSet)
+            {
+                d.musicMuted = d.soundMuted;
+                d.audioSettingsSet = true;
+            }
+            if (d.unlockedSkinIndices == null) d.unlockedSkinIndices = new List<int>();
+            if (d.unlockedRacketIds == null) d.unlockedRacketIds = new List<string> { "racket_classic" };
+            if (d.unlockedHeadIds == null) d.unlockedHeadIds = new List<string>();
+            if (d.unlockedBackIds == null) d.unlockedBackIds = new List<string>();
+            if (d.gadgetCards == null) d.gadgetCards = new List<GadgetCard>();
+
+            long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            if (now > d.maxSeenUnixSec) d.maxSeenUnixSec = now;
         }
 
         public static void Save()
@@ -244,10 +472,22 @@ namespace Badminton.Battle
 
         public static void ResetSave()
         {
-            _cached = new PlayerSaveData();
-            _cached.audioSettingsSet=true;
-            GadgetProgress.Initialize(_cached, false);
-            if(BattleAudioManager.Current) BattleAudioManager.Current.UpdateMute();
+            _cached = CreateFreshPhase1Save();
+            if (BattleAudioManager.Current) BattleAudioManager.Current.UpdateMute();
+            Save();
+        }
+
+        public static CharacterProgressEntry GetCharacterProgress(string charId)
+        {
+            var d = Data;
+            if (d.characterProgress == null) EnsurePhase1FieldsIntegrity(d);
+            return d.characterProgress.Find(x => x != null && x.id == charId);
+        }
+
+        public static void AddGems(int amount)
+        {
+            if (amount == 0) return;
+            Data.gems = Mathf.Max(0, Data.gems + amount);
             Save();
         }
 

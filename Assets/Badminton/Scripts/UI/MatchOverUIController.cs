@@ -26,12 +26,26 @@ namespace Badminton.Battle
 
         public event Action OnRematchClicked;
         public event Action OnHomeClicked;
+        public event Action<RankMatchSetup, MatchSummaryStats> OnCompareStatsClicked;
+        public event Action<RankMatchSettlement> OnPostMatchPromotionsReady;
 
         private Text _rematchBtnText;
         private Button _homeButton;
         private bool coinsShown, skillsShown;
         private Image _rewardIcon;
         private Sprite _trophyIcon;
+
+        // Phase 1 Rank settlement UI overlays on top of Original MatchOverScreen
+        private GameObject _otherRewardsContainer;
+        private Transform _otherRewardIconSlot;
+        private Text _otherRewardTitleTxt;
+        private Text _otherRewardSubTxt;
+        private Button _compareStatsBtn;
+        private GameObject _rankStreakBannerObj;
+        private Text _rankStreakBannerTxt;
+        private RankMatchSetup _lastRankSetup;
+        private MatchSummaryStats _lastSummary;
+        private RankMatchSettlement _lastRankSettlement;
 
         // ==================== Original MatchOverScreen Bindings ====================
         private bool _usingOriginalUI;
@@ -163,6 +177,17 @@ namespace Badminton.Battle
             DestroyChild(root, "FirstButtons/TapToContinueRoot/TapToContinue/TapToContinueAfterRv");
             DestroyChild(root, "SafeArea/CompareStats");
             DestroyChild(root, "SafeArea/TopElements/StreakCounter");
+
+            // Phase 1: Hide original mid Blue/Red score banner (5:2) and shift Rewards panel slightly up
+            Transform bgColorsTr = root.Find("Versus zone/BG colors");
+            if (bgColorsTr != null) bgColorsTr.gameObject.SetActive(false);
+            Transform vsLayoutTr = root.Find("Versus zone/Versus layout");
+            if (vsLayoutTr != null) vsLayoutTr.gameObject.SetActive(false);
+            Transform scoresTr = root.Find("Versus zone/Scores");
+            if (scoresTr != null) scoresTr.gameObject.SetActive(false);
+            Transform rewardsPanelTr = root.Find("Rewards");
+            if (rewardsPanelTr is RectTransform rewardsRt)
+                rewardsRt.anchoredPosition += new Vector2(0f, 120f);
 
             // Background scrolling pattern & star particles
             Transform patTr = root.Find("Universal BG/BG Basic/PatternScrolling");
@@ -315,11 +340,76 @@ namespace Badminton.Battle
             // Patch Chinese TMP fallback font on all TMP_Text nodes
             BattleHUDController.EnsureTMPChineseFallbackOnTree(_origInst);
 
+            // Build Phase 1 extensions: Streak flame banner, CompareStats button, Expandable Other Rewards container
+            BuildPhase1RankExtensions(_origCanvasRoot.transform);
+
             // Hide legacy placeholder panel children
             HideLegacyPlaceholderChildren();
 
             _origCanvasRoot.SetActive(false);
             _usingOriginalUI = true;
+        }
+
+        private void BuildPhase1RankExtensions(Transform canvasParent)
+        {
+            Font font = Phase1UIHelper.ResolveChineseFont();
+
+            // Win streak flame banner (visible only when won && winStreak >= 3)
+            var streakBg = Phase1UIHelper.CreatePanel(canvasParent, "RankStreakFlame", new Color(0.88f, 0.34f, 0.10f, 0.95f));
+            var stRt = streakBg.rectTransform;
+            stRt.anchorMin = stRt.anchorMax = new Vector2(0.5f, 1f);
+            stRt.pivot = new Vector2(0.5f, 1f);
+            stRt.anchoredPosition = new Vector2(0f, -110f);
+            stRt.sizeDelta = new Vector2(360f, 58f);
+            streakBg.gameObject.AddComponent<Outline>().effectColor = Phase1UIHelper.ColGold;
+            _rankStreakBannerTxt = Phase1UIHelper.CreateText(streakBg.transform, "Txt", "🔥 3连胜 (+1杯)", font, 28, Color.white, TextAnchor.MiddleCenter, true);
+            Phase1UIHelper.StretchFull(_rankStreakBannerTxt.rectTransform);
+            _rankStreakBannerObj = streakBg.gameObject;
+            _rankStreakBannerObj.SetActive(false);
+
+            // Right-side "比较统计数据" button
+            _compareStatsBtn = Phase1UIHelper.CreateButton(canvasParent, "CompareStatsBtn", "比较统计数据", font, 26, new Color(0.14f, 0.42f, 0.78f, 0.95f), out _, out _, () =>
+            {
+                OnCompareStatsClicked?.Invoke(_lastRankSetup, _lastSummary);
+            });
+            var csrt = (RectTransform)_compareStatsBtn.transform;
+            csrt.anchorMin = csrt.anchorMax = new Vector2(1f, 1f);
+            csrt.pivot = new Vector2(1f, 1f);
+            csrt.anchoredPosition = new Vector2(-28f, -108f);
+            csrt.sizeDelta = new Vector2(228f, 64f);
+
+            // Expandable "其他奖励" dark container under the dual reward capsules
+            var otherBg = Phase1UIHelper.CreatePanel(canvasParent, "OtherRewardsContainer", new Color(0.06f, 0.11f, 0.22f, 0.92f));
+            var ort = otherBg.rectTransform;
+            ort.anchorMin = ort.anchorMax = new Vector2(0.5f, 0.5f);
+            ort.anchoredPosition = new Vector2(0f, -172f);
+            ort.sizeDelta = new Vector2(740f, 152f);
+            otherBg.gameObject.AddComponent<Outline>().effectColor = Phase1UIHelper.ColPurple;
+
+            var hdr = Phase1UIHelper.CreateText(otherBg.transform, "Header", "其他奖励", font, 22, Phase1UIHelper.ColMuted, TextAnchor.MiddleLeft);
+            hdr.rectTransform.anchorMin = new Vector2(0.04f, 0.74f);
+            hdr.rectTransform.anchorMax = new Vector2(0.40f, 0.96f);
+            hdr.rectTransform.offsetMin = hdr.rectTransform.offsetMax = Vector2.zero;
+
+            var icoSlot = new GameObject("IconSlot", typeof(RectTransform));
+            icoSlot.transform.SetParent(otherBg.transform, false);
+            var isrt = icoSlot.GetComponent<RectTransform>();
+            isrt.anchorMin = isrt.anchorMax = new Vector2(0.14f, 0.42f);
+            isrt.sizeDelta = new Vector2(96f, 96f);
+            _otherRewardIconSlot = icoSlot.transform;
+
+            _otherRewardTitleTxt = Phase1UIHelper.CreateText(otherBg.transform, "Title", "普通礼盒", font, 32, Phase1UIHelper.ColGold, TextAnchor.MiddleLeft, true);
+            _otherRewardTitleTxt.rectTransform.anchorMin = new Vector2(0.26f, 0.38f);
+            _otherRewardTitleTxt.rectTransform.anchorMax = new Vector2(0.96f, 0.76f);
+            _otherRewardTitleTxt.rectTransform.offsetMin = _otherRewardTitleTxt.rectTransform.offsetMax = Vector2.zero;
+
+            _otherRewardSubTxt = Phase1UIHelper.CreateText(otherBg.transform, "Sub", "已放入主页礼盒槽", font, 24, Color.white, TextAnchor.MiddleLeft);
+            _otherRewardSubTxt.rectTransform.anchorMin = new Vector2(0.26f, 0.08f);
+            _otherRewardSubTxt.rectTransform.anchorMax = new Vector2(0.96f, 0.42f);
+            _otherRewardSubTxt.rectTransform.offsetMin = _otherRewardSubTxt.rectTransform.offsetMax = Vector2.zero;
+
+            _otherRewardsContainer = otherBg.gameObject;
+            _otherRewardsContainer.SetActive(false);
         }
 
         private static void SetupDiagonalScoreBannerMask(Transform root, string sidePath)
@@ -487,6 +577,180 @@ namespace Badminton.Battle
         public void Show(MatchSummaryStats stats)
         {
             ShowWithRewards(stats, default, default);
+        }
+
+        public void ShowWithRankResult(MatchSummaryStats stats, RankMatchSettlement settlement, RankMatchSetup setup)
+        {
+            _lastSummary = stats;
+            _lastRankSettlement = settlement;
+            _lastRankSetup = setup;
+            gameObject.SetActive(true);
+            EnsureOriginalUI();
+
+            if (_usingOriginalUI)
+            {
+                if (_showDelayCo != null) StopCoroutine(_showDelayCo);
+                _showDelayCo = StartCoroutine(ShowOriginalRankMatchOverRoutine(stats, settlement, setup));
+                return;
+            }
+
+            // Fallback when original prefab unavailable
+            ShowWithRewards(stats, new MatchRewardResult { won = settlement.won, totalCoinsEarned = settlement.coinsEarned }, default);
+            OnPostMatchPromotionsReady?.Invoke(settlement);
+        }
+
+        private IEnumerator ShowOriginalRankMatchOverRoutine(MatchSummaryStats stats, RankMatchSettlement settlement, RankMatchSetup setup)
+        {
+            if (_origCanvasRoot != null) _origCanvasRoot.SetActive(false);
+            yield return new WaitForSeconds(0.85f);
+
+            bool won = settlement.won;
+            _origCanvasRoot.SetActive(true);
+            if (_origRootObj != null) _origRootObj.SetActive(true);
+
+            PopulateOriginalRankUI(settlement, won);
+
+            if (_origRootAnim != null)
+            {
+                _origRootAnim.Rebind();
+                _origRootAnim.Play("ShowMessage", 0, 0f);
+            }
+            if (_bgStarsParticle != null)
+            {
+                _bgStarsParticle.gameObject.SetActive(true);
+                _bgStarsParticle.Clear(true);
+                _bgStarsParticle.Play(true);
+            }
+            if (won)
+            {
+                if (_wheelAnim != null) { _wheelAnim.Rebind(); _wheelAnim.Play("WheelSpin", 0, 0f); }
+                PlayParticleArray(_victoryParticles);
+                StopParticleArray(_defeatParticles);
+            }
+            else
+            {
+                StopParticleArray(_victoryParticles);
+                PlayParticleArray(_defeatParticles);
+            }
+
+            if (settlement.coinsEarned > 0)
+            {
+                coinsShown = true;
+                BattleAudioManager.Current?.PlayCurrency(RewardCurrency.Coins, false);
+            }
+
+            // After 0.65s settle pop-in, trigger independent Rank Promotion modal queue if crossed new milestone(s)
+            yield return new WaitForSecondsRealtime(0.65f);
+            if (settlement.newPromotions != null && settlement.newPromotions.Count > 0)
+                OnPostMatchPromotionsReady?.Invoke(settlement);
+
+            _showDelayCo = null;
+        }
+
+        private void PopulateOriginalRankUI(RankMatchSettlement s, bool won)
+        {
+            if (_victoryPanel != null) _victoryPanel.SetActive(won);
+            if (_defeatPanel != null) _defeatPanel.SetActive(!won);
+
+            if (_victoryTitleText != null)
+            {
+                _victoryTitleText.text = "胜利!";
+                _victoryTitleText.alignment = TextAlignmentOptions.Center;
+                StyleTitleText(_victoryTitleText, new Color(1f, 0.96f, 0.62f, 1f), new Color(1f, 0.54f, 0.08f, 1f), new Color(0.36f, 0.13f, 0f, 1f));
+            }
+            if (_defeatTitleText != null)
+            {
+                _defeatTitleText.text = "失败";
+                _defeatTitleText.alignment = TextAlignmentOptions.Center;
+                StyleTitleText(_defeatTitleText, Color.white, new Color(0.56f, 0.66f, 0.84f, 1f), new Color(0.11f, 0.17f, 0.31f, 1f));
+            }
+
+            // Win streak flame banner (visible only on win && streak >= 3)
+            bool showStreak = won && s.newWinStreak >= RankConfigDatabase.Data.streakMinCount;
+            if (_rankStreakBannerObj != null)
+            {
+                _rankStreakBannerObj.SetActive(showStreak);
+                if (showStreak)
+                    _rankStreakBannerTxt.text = $"🔥 {s.newWinStreak}连胜 (额外 +{s.streakBonusTrophy}杯)";
+            }
+            if (_compareStatsBtn != null) _compareStatsBtn.gameObject.SetActive(true);
+
+            // Capsule 1: Trophies
+            if (_yourTrophiesGroup != null) _yourTrophiesGroup.SetActive(true);
+            if (_rewardIcon != null && _trophyIcon != null) _rewardIcon.sprite = _trophyIcon;
+            if (_yourTrophiesTitle != null)
+            {
+                var curRank = RankConfigDatabase.GetRankForTrophies(s.trophiesAfter);
+                _yourTrophiesTitle.text = $"奖杯 · {curRank?.displayName ?? "新秀"}";
+            }
+            if (_yourTrophiesAmount != null)
+            {
+                if (s.newbieProtected)
+                    _yourTrophiesAmount.text = "新手保护 · 0杯";
+                else if (s.floorProtected)
+                    _yourTrophiesAmount.text = "大段保底 · 0杯";
+                else
+                    _yourTrophiesAmount.text = s.trophyDelta >= 0 ? $"+{s.trophyDelta}" : s.trophyDelta.ToString();
+            }
+
+            // Capsule 2: Coins reward
+            if (_priceRewardsGroup != null) _priceRewardsGroup.SetActive(true);
+            if (_priceRewardsTitle != null)
+                _priceRewardsTitle.text = won ? (s.isFreeFallback ? "保底场金币(50%)" : "你的奖励") : "败北保底";
+            if (_priceRewardsAmount != null)
+                _priceRewardsAmount.text = $"+{Phase1UIHelper.FormatNumber(s.coinsEarned)}";
+
+            if (_gsRewardsGroup != null) _gsRewardsGroup.SetActive(false);
+
+            // Layer 2: Expandable "其他奖励" (Timed Chest drop or Full slots notice)
+            if (_otherRewardsContainer != null)
+            {
+                bool showOther = won && (!string.IsNullOrEmpty(s.droppedChestId) || s.chestSlotsWereFull);
+                _otherRewardsContainer.SetActive(showOther);
+                if (showOther)
+                {
+                    for (int i = _otherRewardIconSlot.childCount - 1; i >= 0; i--)
+                        Destroy(_otherRewardIconSlot.GetChild(i).gameObject);
+
+                    if (!string.IsNullOrEmpty(s.droppedChestId))
+                    {
+                        var reg = OriginalBattleUIRegistry.Load();
+                        var bagPrefab = reg?.GetBagRendererPrefab(s.droppedChestId);
+                        if (bagPrefab != null) Phase1UIHelper.SpawnUIPrefabIcon(bagPrefab, _otherRewardIconSlot, 0.34f);
+                        _otherRewardTitleTxt.text = Phase1UIHelper.GetChestShortName(s.droppedChestId);
+                        _otherRewardTitleTxt.color = Phase1UIHelper.GetChestColor(s.droppedChestId);
+                        _otherRewardSubTxt.text = $"已放入主页第 {s.droppedSlotIndex + 1} 号礼盒槽";
+                    }
+                    else
+                    {
+                        _otherRewardTitleTxt.text = "礼盒槽已满，未获得";
+                        _otherRewardTitleTxt.color = Phase1UIHelper.ColOrange;
+                        _otherRewardSubTxt.text = "返回主页开启定时礼盒即可腾出空槽";
+                    }
+                }
+            }
+
+            if (_topCoinsText != null) _topCoinsText.text = Phase1UIHelper.FormatNumber(SaveManager.Data.coins);
+
+            // Bottom buttons: Rematch with next rank's exact entry fee + Back Home (never locked on match 1)
+            var nextRank = RankConfigDatabase.GetRankForTrophies(SaveManager.Data.trophies);
+            bool nextFreeFallback = nextRank != null && nextRank.entryFee > 0 && SaveManager.Data.coins < nextRank.entryFee;
+            string feeLabel = (nextRank == null || nextRank.entryFee == 0)
+                ? "免费入场"
+                : (nextFreeFallback ? "免门票保底场" : $"消耗 {Phase1UIHelper.FormatNumber(nextRank.entryFee)} 金币");
+
+            if (_origPrimaryBtnText != null)
+                _origPrimaryBtnText.text = $"再来一局（{feeLabel}）";
+            if (_origHomeBtnText != null)
+                _origHomeBtnText.text = "返回主页";
+            if (_origHomeBtn != null)
+                _origHomeBtn.gameObject.SetActive(true);
+
+            BattleHUDController.EnsureTMPChineseFallbackOnTree(_origInst);
+            if (won)
+                StyleTitleText(_victoryTitleText, new Color(1f, 0.96f, 0.62f, 1f), new Color(1f, 0.54f, 0.08f, 1f), new Color(0.36f, 0.13f, 0f, 1f));
+            else
+                StyleTitleText(_defeatTitleText, Color.white, new Color(0.56f, 0.66f, 0.84f, 1f), new Color(0.11f, 0.17f, 0.31f, 1f));
         }
 
         public void ShowWithRewards(MatchSummaryStats stats, MatchRewardResult reward, StageConfig stage)

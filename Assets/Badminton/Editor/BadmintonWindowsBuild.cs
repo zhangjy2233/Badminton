@@ -28,8 +28,10 @@ public static class BadmintonWindowsBuild
             YMArenaBuilder.Validate();
         BadmintonAudioBuild.Refresh();
         GadgetAssetBuild.Refresh();
+        RankSystemChecks.RefreshRegistry();
         GadgetChecks.Run();
         BattleParityChecks.Run();
+        RankSystemChecks.Run();
         var registry = Resources.Load<OriginalBattleUIRegistry>("OriginalBattleUIRegistry");
         if (!registry || !registry.gameCanvasPrefab || !registry.tutorialUIPrefab ||
             !registry.matchOverScreenPrefab || !registry.inOutIndicatorPrefab ||

@@ -5,12 +5,14 @@ using UnityEngine.UI;
 namespace Badminton.Battle
 {
     /// <summary>
-    /// Route A (Douyin Mini-Game) streamlined Home overlay over the live 3D court & hero:
-    /// - Clean top bar: Coins, Win Streak badge, Skin Wardrobe button
-    /// - Lightweight floating 5-node Chapter Progress Strip (NO heavy black box, NO verbose rule text)
-    ///   with a reward hook bubble over Node 5 (Boss skin unlock!)
-    /// - Wide open center window showcasing the live 3D character on court
-    /// - Bottom CTA ("开始第 X 关") + 4-Stat coin upgrade cards + first-time upgrade pulse pointer
+    /// Phase 1 Main Home UI Controller (hides legacy HomeTabBar bottom tab bar):
+    /// - Top bar: Coins (+) &amp; Gems (+) -> Shop, top-right Music/SFX toggles
+    /// - Trophy progress bar + Right "Next Unlock Reward" icon (4-type deterministic mapping, MAX at 110,000)
+    /// - Current rank card (IconLeague_1~8) + Win streak pill (>= 3 wins)
+    /// - Symmetrical side entries: Left "角色" (with actionable red-dot count) / Center live 3D hero / Right "商城" ("传说盒" badge)
+    /// - Hero nameplate under 3D model ("{角色名} Lv.{lv} · 战力 {power}" + "可升级" tag) -> Character screen
+    /// - Bottom 4-slot timed chests (Empty / Waiting / Counting / Ready; Epic-only gem instant open) + Play Match CTA
+    /// - Orchestrates TrophyRoad, Phase1Character, Phase1Shop, ChestModals, PromotionAndCompare &amp; SearchingMatch
     /// </summary>
     public class HomeUIController : MonoBehaviour
     {
@@ -18,75 +20,75 @@ namespace Badminton.Battle
         public event Action<int> OnSkinEquipped;
         public event Action OnStatsUpgraded;
 
+        public TrophyRoadUIController TrophyRoad { get; private set; }
+        public Phase1CharacterUIController CharacterUI { get; private set; }
+        public Phase1ShopUIController ShopUI { get; private set; }
+        public ChestModalsUIController ChestModals { get; private set; }
+        public PromotionAndCompareUIController PromoAndCompare { get; private set; }
+        public SearchingMatchUIController SearchingMatchUI { get; private set; }
+
         private MatchController _match;
         private Font _font;
+        private OriginalBattleUIRegistry _reg;
 
-        private Text _coinsText, _skillsText;
+        // Top currencies & audio
+        private Text _coinsTxt;
+        private Text _gemsTxt;
+        private Text _musicToggleTxt;
+        private Image _musicToggleBg;
+        private Text _sfxToggleTxt;
+        private Image _sfxToggleBg;
+
+        // Trophy progress bar & right next reward
+        private Image _trophyFillImg;
+        private Text _trophyProgressTxt;
+        private Transform _nextRewardIconHolder;
+        private Image _nextRewardBg;
+        private Text _nextRewardQtyTxt;
+
+        // Current rank & win streak
+        private Transform _rankBadgeSlot;
+        private Text _rankNameTxt;
         private GameObject _streakPill;
-        private Text _streakText;
+        private Text _streakTxt;
 
-        private Text _chapterHeaderText;
-        private Image[] _nodeBgs;
-        private Text[] _nodeTexts;
-        private RectTransform[] _nodeRects;
-        private Image[] _connectorImgs;
-        private GameObject _bossBubbleObj;
-        private Text _bossBubbleText;
+        // Side entries & hero nameplate
+        private GameObject _charRedDotObj;
+        private Text _charRedDotTxt;
+        private Text _heroNameplateTxt;
+        private GameObject _heroUpgradableBadge;
 
-        private Button _playButton;
-        private Image _playButtonImg;
-        private Text _playButtonText;
+        // 4 Chest slots
+        private readonly Button[] _slotBtns = new Button[4];
+        private readonly Image[] _slotBgs = new Image[4];
+        private readonly Outline[] _slotOutlines = new Outline[4];
+        private readonly Transform[] _slotIconHolders = new Transform[4];
+        private readonly Text[] _slotTopTxts = new Text[4];
+        private readonly Text[] _slotBotTxts = new Text[4];
+        private readonly string[] _slotCachedVisualKey = new string[4];
 
-        private GameObject _upgradeGuidePill;
-        private RectTransform _upgradeGuideRt;
+        // Main Play CTA
+        private Button _playBtn;
+        private Text _playMainTxt;
+        private Text _playSubTxt;
 
-        private Button[] _statBtns;
-        private Image[] _statCardBgs;
-        private Text[] _statLvTexts;
-        private Text[] _statCostTexts;
-        private Image[] _statCostBgs;
+        // Lightweight toast
+        private GameObject _toastObj;
+        private Text _toastTxt;
+        private float _toastTimer;
 
-        // Skin wardrobe drawer (1:1 Original Cadre_Store + fallback)
-        private OriginalWardrobeUIController _originalWardrobe;
-        private GameObject _skinModalRoot;
-        private Image[] _wardrobeCardImgs;
-        private Text[] _wardrobeSubTexts;
-
-        private static readonly string[] StatNames = { "敏捷", "耐力", "力量", "技术" };
-        private static readonly string[] StatDesc = { "移速/飞扑", "体力/回体", "杀球/后场", "吊球/精准" };
-        private static readonly Color[] StatAccent =
-        {
-            new Color(0.16f, 0.70f, 0.92f, 1f),
-            new Color(0.20f, 0.76f, 0.44f, 1f),
-            new Color(0.92f, 0.36f, 0.24f, 1f),
-            new Color(0.76f, 0.42f, 0.94f, 1f)
-        };
+        private float _timerRefreshAccum;
+        private bool _pendingAbandonNotice;
+        private string _abandonNoticeText;
 
         public void Initialize(MatchController match, Font font)
         {
             _match = match;
-            _font = font != null ? font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            BuildUI();
+            _font = Phase1UIHelper.ResolveChineseFont(font);
+            _reg = OriginalBattleUIRegistry.Load();
 
-            GameObject wObj = new GameObject("OriginalWardrobeController");
-            wObj.transform.SetParent(transform.parent, false);
-            _originalWardrobe = wObj.AddComponent<OriginalWardrobeUIController>();
-            if (_originalWardrobe.Initialize(_match))
-            {
-                _originalWardrobe.OnSkinEquipped += idx => OnSkinEquipped?.Invoke(idx);
-                _originalWardrobe.OnClosed += () =>
-                {
-                    if (_match != null && _match.IsInHomeMenu)
-                    {
-                        Show();
-                    }
-                };
-            }
-            else
-            {
-                Destroy(wObj);
-                _originalWardrobe = null;
-            }
+            BuildUI();
+            BuildSubControllers();
 
             SaveManager.OnSaveChanged += RefreshUI;
             RefreshUI();
@@ -97,718 +99,788 @@ namespace Badminton.Battle
             SaveManager.OnSaveChanged -= RefreshUI;
         }
 
-        private void Update()
+        private void BuildSubControllers()
         {
-            if (_upgradeGuidePill != null && _upgradeGuidePill.activeSelf && _upgradeGuideRt != null)
+            Transform parent = transform.parent != null ? transform.parent : transform;
+
+            TrophyRoad = CreateSub<TrophyRoadUIController>(parent, "TrophyRoadController");
+            TrophyRoad.Initialize(_font);
+            TrophyRoad.OnClosed += () => { if (_match != null && _match.IsInHomeMenu) Show(); };
+            TrophyRoad.OnOpenChestPreview += chestId => ChestModals?.ShowChestPreviewOnly(chestId);
+
+            CharacterUI = CreateSub<Phase1CharacterUIController>(parent, "Phase1CharacterController");
+            CharacterUI.Initialize(_match, _font);
+            CharacterUI.OnClosed += () =>
             {
-                float bob = Mathf.Sin(Time.unscaledTime * 5.2f) * 7f;
-                _upgradeGuideRt.anchoredPosition = new Vector2(0f, 224f + bob);
-            }
+                if (_match != null)
+                {
+                    // Confirmed rule: returning from Character page always lands cleanly on Home
+                    // and replays any remaining queued promotion popups!
+                    if (!_match.IsInHomeMenu) _match.EnterHomeMenu();
+                    else
+                    {
+                        Show();
+                        ProcessPendingHomePopups();
+                    }
+                }
+            };
+            CharacterUI.OnNavigateToTrophyRoad += OpenTrophyRoad;
+            CharacterUI.OnNavigateToShop += OpenShop;
+
+            ShopUI = CreateSub<Phase1ShopUIController>(parent, "Phase1ShopController");
+            ShopUI.Initialize(_font);
+            ShopUI.OnClosed += () => { if (_match != null && _match.IsInHomeMenu) Show(); };
+            ShopUI.OnChestPurchased += result => ChestModals?.ShowBagReveal(result, null);
+
+            ChestModals = CreateSub<ChestModalsUIController>(parent, "ChestModalsController");
+            ChestModals.Initialize(_match, _font);
+            ChestModals.OnNavigateToCharacterUpgrade += charId =>
+            {
+                // Close MatchOver if we jumped from rank-up chest reveal -> always return to Home later
+                _match?.matchOverUI?.Hide();
+                OpenCharacterPage(charId);
+            };
+            ChestModals.OnNavigateToShop += OpenShop;
+
+            PromoAndCompare = CreateSub<PromotionAndCompareUIController>(parent, "PromoAndCompareController");
+            PromoAndCompare.Initialize(_match, _font);
+
+            SearchingMatchUI = CreateSub<SearchingMatchUIController>(parent, "SearchingMatchController");
+            SearchingMatchUI.Initialize(_font);
+        }
+
+        private static T CreateSub<T>(Transform parent, string name) where T : Component
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            return go.AddComponent<T>();
+        }
+
+        public void QueueAbandonNotice(string message)
+        {
+            _pendingAbandonNotice = true;
+            _abandonNoticeText = message;
+        }
+
+        public void ShowToast(string msg, float duration = 2.4f)
+        {
+            if (_toastObj == null || _toastTxt == null) return;
+            _toastTxt.text = msg;
+            _toastObj.SetActive(true);
+            _toastTimer = duration;
         }
 
         public void Show()
         {
             gameObject.SetActive(true);
-            _match.audioManager?.PlayHome();
-            if (_skinModalRoot != null) _skinModalRoot.SetActive(false);
+            _match?.audioManager?.PlayHome();
             RefreshUI();
+
+            if (_pendingAbandonNotice)
+            {
+                _pendingAbandonNotice = false;
+                ShowToast(_abandonNoticeText, 3.6f);
+            }
+            ProcessPendingHomePopups();
         }
 
         public void Hide()
         {
-            if (_originalWardrobe != null && _originalWardrobe.IsOpen) _originalWardrobe.Close();
-            if (_skinModalRoot != null) _skinModalRoot.SetActive(false);
+            if (TrophyRoad != null && TrophyRoad.IsOpen) TrophyRoad.Close();
+            if (CharacterUI != null && CharacterUI.IsOpen) CharacterUI.Close();
+            if (ShopUI != null && ShopUI.IsOpen) ShopUI.Close();
+            ChestModals?.CloseInfoModal();
             gameObject.SetActive(false);
         }
 
-        private void AudioToggle(Transform parent, bool music)
+        public void OpenTrophyRoad()
         {
-            var sound=_match.audioManager;
-            if(!sound) return;
-            var button=CreateButton(parent,music ? "ToggleMusic" : "ToggleSFX","",_font,25,Color.white,out var bg);
-            var rect=(RectTransform)button.transform;
-            rect.anchorMin=rect.anchorMax=new Vector2(0f,.5f);
-            rect.anchoredPosition=new Vector2(82,music ? -275 : -350);
-            rect.sizeDelta=new Vector2(114,62);
-            var text=button.GetComponentInChildren<Text>();
-            void RefreshToggle()
-            {
-                bool muted=music ? sound.MusicMuted : sound.SoundMuted;
-                text.text=(music ? "音乐 " : "音效 ")+(muted ? "关" : "开");
-                bg.color=muted ? new Color(.17f,.22f,.31f,.93f) : new Color(.07f,.26f,.45f,.93f);
-            }
-            button.onClick.AddListener(()=>
-            {
-                if(music) sound.SetMusicMuted(!sound.MusicMuted);
-                else sound.SetSoundMuted(!sound.SoundMuted);
-                sound.PlayClick();
-                RefreshToggle();
-            });
-            RefreshToggle();
+            gameObject.SetActive(false);
+            TrophyRoad?.Open();
         }
 
-        private void BuildUI()
+        public void OpenCharacterPage(string focusCharId = null)
         {
-            RectTransform rt = GetComponent<RectTransform>();
-            StretchFull(rt);
-
-            // === 1. TOP RESOURCE BAR ===
-            GameObject topBar = new GameObject("TopBar", typeof(RectTransform));
-            topBar.transform.SetParent(transform, false);
-            RectTransform topRt = topBar.GetComponent<RectTransform>();
-            topRt.anchorMin = new Vector2(0f, 1f);
-            topRt.anchorMax = new Vector2(1f, 1f);
-            topRt.pivot = new Vector2(0.5f, 1f);
-            topRt.anchoredPosition = new Vector2(0f, -20f);
-            topRt.sizeDelta = new Vector2(0f, 72f);
-
-            GameObject coinPill = CreatePill(topBar.transform, "CoinPill", new Vector2(22f, 0f), new Vector2(215f, 62f), new Color(0.08f, 0.12f, 0.22f, 0.86f));
-            _coinsText = CreateText(coinPill.transform, "CoinsText", "金币 120", _font, 28, new Color(1f, 0.86f, 0.24f, 1f), TextAnchor.MiddleCenter);
-            StretchFull(_coinsText.GetComponent<RectTransform>());
-
-            var skills=CreatePill(topBar.transform,"SkillPill",new Vector2(249f,0f),new Vector2(193f,62f),new Color(.04f,.18f,.35f,.94f));
-            _skillsText=CreateText(skills.transform,"SkillsText","",_font,27,new Color(.53f,.9f,1f),TextAnchor.MiddleCenter);
-            StretchFull(_skillsText.rectTransform);
-            _skillsText.resizeTextForBestFit=true;
-            _skillsText.resizeTextMaxSize=27;
-            _skillsText.resizeTextMinSize=19;
-            _streakPill = CreatePill(topBar.transform, "StreakPill", new Vector2(22f, -440f), new Vector2(158f, 62f), new Color(0.86f, 0.34f, 0.12f, 0.92f));
-            _streakText = CreateText(_streakPill.transform, "StreakText", "连胜 ×2", _font, 25, Color.white, TextAnchor.MiddleCenter);
-            StretchFull(_streakText.GetComponent<RectTransform>());
-
-            AudioToggle(topBar.transform,true);
-            AudioToggle(topBar.transform,false);
-
-            // Top-right Skin Wardrobe entry button (uses authentic original T-Shirt icon + Chinese label)
-            GameObject skinBtnObj = new GameObject("WardrobeBtn", typeof(RectTransform), typeof(Image), typeof(Button));
-            skinBtnObj.transform.SetParent(topBar.transform, false);
-            RectTransform skRt = skinBtnObj.GetComponent<RectTransform>();
-            skRt.anchorMin = new Vector2(1f, 0.5f);
-            skRt.anchorMax = new Vector2(1f, 0.5f);
-            skRt.pivot = new Vector2(1f, 0.5f);
-            skRt.anchoredPosition = new Vector2(-22f, 0f);
-            skRt.sizeDelta = new Vector2(168f, 64f);
-            Image skBg = skinBtnObj.GetComponent<Image>();
-            skBg.color = new Color(0.14f, 0.54f, 0.92f, 0.96f);
-            Outline skOl = skinBtnObj.AddComponent<Outline>();
-            skOl.effectColor = new Color(0.05f, 0.14f, 0.30f, 0.92f);
-            skOl.effectDistance = new Vector2(2f, -2f);
-
-            OriginalBattleUIRegistry reg = OriginalBattleUIRegistry.Load();
-            if (reg != null && reg.skinEntryIcon != null)
-            {
-                GameObject icoObj = new GameObject("Icon", typeof(RectTransform), typeof(Image));
-                icoObj.transform.SetParent(skinBtnObj.transform, false);
-                RectTransform irt = icoObj.GetComponent<RectTransform>();
-                irt.anchorMin = new Vector2(0f, 0.5f);
-                irt.anchorMax = new Vector2(0f, 0.5f);
-                irt.pivot = new Vector2(0f, 0.5f);
-                irt.anchoredPosition = new Vector2(14f, 0f);
-                irt.sizeDelta = new Vector2(44f, 44f);
-                Image iimg = icoObj.GetComponent<Image>();
-                iimg.sprite = reg.skinEntryIcon;
-                iimg.preserveAspect = true;
-                iimg.raycastTarget = false;
-            }
-
-            Text skTxt = CreateOutlinedText(skinBtnObj.transform, "Label", "皮肤", _font, 29, Color.white, TextAnchor.MiddleCenter);
-            RectTransform stRt = skTxt.GetComponent<RectTransform>();
-            stRt.anchorMin = new Vector2(0.32f, 0f);
-            stRt.anchorMax = new Vector2(0.96f, 1f);
-            stRt.offsetMin = Vector2.zero;
-            stRt.offsetMax = Vector2.zero;
-
-            Button skinBtn = skinBtnObj.GetComponent<Button>();
-            skinBtn.targetGraphic = skBg;
-            skinBtn.OnGameClick(() =>
-            {
-                _match.audioManager?.PlayStore();
-                if (_originalWardrobe != null)
-                {
-                    gameObject.SetActive(false);
-                    _originalWardrobe.Open();
-                }
-                else if (_skinModalRoot != null)
-                {
-                    _skinModalRoot.SetActive(true);
-                    RefreshWardrobeUI();
-                }
-            });
-
-            var gadget=Instantiate(skinBtnObj,topBar.transform);
-            gadget.name="GadgetButton";
-            ((RectTransform)gadget.transform).anchoredPosition=new Vector2(-208,0);
-            gadget.GetComponent<Image>().color=new Color(.14f,.62f,.43f,1f);
-            gadget.GetComponentInChildren<Text>().text="道具";
-            var icon=gadget.transform.Find("Icon");
-            if(icon) icon.GetComponent<Image>().sprite=BattleHUDController.LoadGadgetSprite("shoes_acrobat");
-            var gadgetBtn=gadget.GetComponent<Button>();
-            gadgetBtn.onClick.RemoveAllListeners();
-            gadgetBtn.OnGameClick(()=>GadgetScreen.Open(_match,_font));
-
-            // === 2. SLIM FLOATING 5-NODE CHAPTER PROGRESS STRIP (Transparent, No Heavy Box!) ===
-            GameObject stripRoot = new GameObject("FloatingStageStrip", typeof(RectTransform));
-            stripRoot.transform.SetParent(transform, false);
-            RectTransform srRt = stripRoot.GetComponent<RectTransform>();
-            srRt.anchorMin = new Vector2(0.08f, 1f);
-            srRt.anchorMax = new Vector2(0.92f, 1f);
-            srRt.pivot = new Vector2(0.5f, 1f);
-            srRt.anchoredPosition = new Vector2(0f, -104f);
-            srRt.sizeDelta = new Vector2(0f, 152f);
-
-            // Crisp outlined header text (no bulky card background)
-            _chapterHeaderText = CreateOutlinedText(stripRoot.transform, "ChapterHeader", "第 1 关 · " + StageProgressionCatalog.ArenaName(0), _font, 34, Color.white, TextAnchor.MiddleCenter);
-            RectTransform chRt = _chapterHeaderText.GetComponent<RectTransform>();
-            chRt.anchorMin = new Vector2(0f, 1f);
-            chRt.anchorMax = new Vector2(1f, 1f);
-            chRt.pivot = new Vector2(0.5f, 1f);
-            chRt.anchoredPosition = Vector2.zero;
-            chRt.sizeDelta = new Vector2(0f, 44f);
-
-            // Nodes track container
-            GameObject track = new GameObject("NodesTrack", typeof(RectTransform));
-            track.transform.SetParent(stripRoot.transform, false);
-            RectTransform trkRt = track.GetComponent<RectTransform>();
-            trkRt.anchorMin = new Vector2(0.04f, 0f);
-            trkRt.anchorMax = new Vector2(0.96f, 0f);
-            trkRt.pivot = new Vector2(0.5f, 0f);
-            trkRt.anchoredPosition = new Vector2(0f, 10f);
-            trkRt.sizeDelta = new Vector2(0f, 92f);
-
-            // 4 horizontal connector lines behind the 5 nodes
-            _connectorImgs = new Image[4];
-            for (int i = 0; i < 4; i++)
-            {
-                float x0 = i * 0.25f;
-                float x1 = (i + 1) * 0.25f;
-                GameObject line = new GameObject("Conn_" + i, typeof(RectTransform), typeof(Image));
-                line.transform.SetParent(track.transform, false);
-                RectTransform lrt = line.GetComponent<RectTransform>();
-                lrt.anchorMin = new Vector2(x0, 0.5f);
-                lrt.anchorMax = new Vector2(x1, 0.5f);
-                lrt.offsetMin = new Vector2(28f, -4f);
-                lrt.offsetMax = new Vector2(-28f, 4f);
-                _connectorImgs[i] = line.GetComponent<Image>();
-                _connectorImgs[i].color = new Color(0.22f, 0.28f, 0.40f, 0.85f);
-                _connectorImgs[i].raycastTarget = false;
-            }
-
-            // 5 compact badge nodes along the track
-            _nodeBgs = new Image[5];
-            _nodeTexts = new Text[5];
-            _nodeRects = new RectTransform[5];
-            for (int i = 0; i < 5; i++)
-            {
-                float ax = i * 0.25f;
-                GameObject node = new GameObject("StageNode_" + i, typeof(RectTransform), typeof(Image));
-                node.transform.SetParent(track.transform, false);
-                RectTransform nrt = node.GetComponent<RectTransform>();
-                nrt.anchorMin = new Vector2(ax, 0.5f);
-                nrt.anchorMax = new Vector2(ax, 0.5f);
-                nrt.pivot = new Vector2(0.5f, 0.5f);
-                nrt.anchoredPosition = Vector2.zero;
-                nrt.sizeDelta = i == 4 ? new Vector2(88f, 68f) : new Vector2(72f, 58f);
-
-                _nodeRects[i] = nrt;
-                _nodeBgs[i] = node.GetComponent<Image>();
-                _nodeBgs[i].raycastTarget = false;
-
-                Outline ol = node.AddComponent<Outline>();
-                ol.effectColor = new Color(0f, 0f, 0f, 0.55f);
-                ol.effectDistance = new Vector2(2f, -2f);
-
-                _nodeTexts[i] = CreateText(node.transform, "Lbl", (i + 1).ToString(), _font, i == 4 ? 22 : 24, Color.white, TextAnchor.MiddleCenter);
-                _nodeTexts[i].verticalOverflow = VerticalWrapMode.Overflow;
-                StretchFull(_nodeTexts[i].GetComponent<RectTransform>());
-            }
-
-            // Reward hook bubble right under Node 5 (Boss skin unlock / reward hook)
-            _bossBubbleObj = new GameObject("BossRewardBubble", typeof(RectTransform), typeof(Image));
-            _bossBubbleObj.transform.SetParent(track.transform, false);
-            RectTransform bbrt = _bossBubbleObj.GetComponent<RectTransform>();
-            bbrt.anchorMin = new Vector2(1f, 0f);
-            bbrt.anchorMax = new Vector2(1f, 0f);
-            bbrt.pivot = new Vector2(0.88f, 1f);
-            bbrt.anchoredPosition = new Vector2(10f, -2f);
-            bbrt.sizeDelta = new Vector2(210f, 38f);
-            Image bbImg = _bossBubbleObj.GetComponent<Image>();
-            bbImg.color = new Color(0.95f, 0.64f, 0.08f, 0.96f);
-            bbImg.raycastTarget = false;
-
-            _bossBubbleText = CreateText(_bossBubbleObj.transform, "BubbleText", "击败送新角色!", _font, 21, new Color(0.14f, 0.06f, 0.02f, 1f), TextAnchor.MiddleCenter);
-            _bossBubbleText.horizontalOverflow = HorizontalWrapMode.Overflow;
-            _bossBubbleText.verticalOverflow = VerticalWrapMode.Overflow;
-            StretchFull(_bossBubbleText.GetComponent<RectTransform>());
-
-            // === 3. BOTTOM PLAY CTA + 4-STAT UPGRADE DECK ===
-            GameObject bottomDock = new GameObject("BottomDock", typeof(RectTransform));
-            bottomDock.transform.SetParent(transform, false);
-            RectTransform bdRt = bottomDock.GetComponent<RectTransform>();
-            bdRt.anchorMin = new Vector2(0.04f, 0f);
-            bdRt.anchorMax = new Vector2(0.96f, 0f);
-            bdRt.pivot = new Vector2(0.5f, 0f);
-            bdRt.anchoredPosition = new Vector2(0f, 26f);
-            bdRt.sizeDelta = new Vector2(0f, 336f);
-
-            VerticalLayoutGroup bdVlg = bottomDock.AddComponent<VerticalLayoutGroup>();
-            bdVlg.spacing = 16f;
-            bdVlg.childControlWidth = true;
-            bdVlg.childControlHeight = true;
-            bdVlg.childForceExpandWidth = true;
-            bdVlg.childForceExpandHeight = false;
-
-            _playButton = CreateButton(bottomDock.transform, "PlayStageBtn", "开始第 1 关", _font, 42, new Color(0.14f, 0.72f, 0.38f, 1f), out _playButtonImg);
-            AddLayoutHeight(_playButton.gameObject, 106f);
-            Outline playOl = _playButton.gameObject.AddComponent<Outline>();
-            playOl.effectColor = new Color(0f, 0f, 0f, 0.45f);
-            playOl.effectDistance = new Vector2(3f, -3f);
-            _playButtonText = _playButton.GetComponentInChildren<Text>();
-            _playButton.OnGameClick(() => OnPlayStageClicked?.Invoke());
-
-            // 4-Stat Upgrade Cards Row
-            GameObject statRow = new GameObject("StatUpgradeRow", typeof(RectTransform), typeof(HorizontalLayoutGroup));
-            statRow.transform.SetParent(bottomDock.transform, false);
-            AddLayoutHeight(statRow, 210f);
-            HorizontalLayoutGroup shlg = statRow.GetComponent<HorizontalLayoutGroup>();
-            shlg.spacing = 12f;
-            shlg.childControlWidth = true;
-            shlg.childControlHeight = true;
-            shlg.childForceExpandWidth = true;
-            shlg.childForceExpandHeight = true;
-
-            _statBtns = new Button[4];
-            _statCardBgs = new Image[4];
-            _statLvTexts = new Text[4];
-            _statCostTexts = new Text[4];
-            _statCostBgs = new Image[4];
-
-            for (int i = 0; i < 4; i++)
-            {
-                int statIdx = i;
-                GameObject card = new GameObject("StatCard_" + i, typeof(RectTransform), typeof(Image), typeof(Button));
-                card.transform.SetParent(statRow.transform, false);
-                _statCardBgs[i] = card.GetComponent<Image>();
-                _statCardBgs[i].color = new Color(0.10f, 0.14f, 0.24f, 0.94f);
-
-                Button btn = card.GetComponent<Button>();
-                btn.targetGraphic = _statCardBgs[i];
-                _statBtns[i] = btn;
-                btn.OnGameClick(() => HandleUpgradeStatClicked(statIdx));
-
-                GameObject bar = new GameObject("Accent", typeof(RectTransform), typeof(Image));
-                bar.transform.SetParent(card.transform, false);
-                RectTransform brt = bar.GetComponent<RectTransform>();
-                brt.anchorMin = new Vector2(0f, 1f);
-                brt.anchorMax = new Vector2(1f, 1f);
-                brt.pivot = new Vector2(0.5f, 1f);
-                brt.sizeDelta = new Vector2(0f, 10f);
-                bar.GetComponent<Image>().color = StatAccent[i];
-                bar.GetComponent<Image>().raycastTarget = false;
-
-                VerticalLayoutGroup cvlg = card.AddComponent<VerticalLayoutGroup>();
-                cvlg.padding = new RectOffset(8, 8, 18, 12);
-                cvlg.spacing = 6f;
-                cvlg.childControlWidth = true;
-                cvlg.childControlHeight = true;
-                cvlg.childForceExpandWidth = true;
-                cvlg.childForceExpandHeight = false;
-
-                Text nm = CreateText(card.transform, "Name", StatNames[i], _font, 30, Color.white, TextAnchor.MiddleCenter);
-                nm.verticalOverflow = VerticalWrapMode.Overflow;
-                AddLayoutHeight(nm.gameObject, 40f);
-
-                Text desc = CreateText(card.transform, "Desc", StatDesc[i], _font, 20, new Color(0.72f, 0.80f, 0.94f, 1f), TextAnchor.MiddleCenter);
-                desc.verticalOverflow = VerticalWrapMode.Overflow;
-                AddLayoutHeight(desc.gameObject, 28f);
-
-                _statLvTexts[i] = CreateText(card.transform, "Lv", "0级", _font, 28, StatAccent[i], TextAnchor.MiddleCenter);
-                _statLvTexts[i].verticalOverflow = VerticalWrapMode.Overflow;
-                AddLayoutHeight(_statLvTexts[i].gameObject, 36f);
-
-                GameObject costPill = new GameObject("CostPill", typeof(RectTransform), typeof(Image));
-                costPill.transform.SetParent(card.transform, false);
-                AddLayoutHeight(costPill, 50f);
-                _statCostBgs[i] = costPill.GetComponent<Image>();
-                _statCostBgs[i].raycastTarget = false;
-
-                _statCostTexts[i] = CreateText(costPill.transform, "CostText", "1 点", _font, 24, Color.white, TextAnchor.MiddleCenter);
-                _statCostTexts[i].verticalOverflow = VerticalWrapMode.Overflow;
-                StretchFull(_statCostTexts[i].GetComponent<RectTransform>());
-            }
-
-            // First-time upgrade floating pointer above stat bar
-            _upgradeGuidePill = new GameObject("FirstUpgradeGuide", typeof(RectTransform), typeof(Image));
-            _upgradeGuidePill.transform.SetParent(bottomDock.transform, false);
-            _upgradeGuideRt = _upgradeGuidePill.GetComponent<RectTransform>();
-            _upgradeGuideRt.anchorMin = new Vector2(0.5f, 0f);
-            _upgradeGuideRt.anchorMax = new Vector2(0.5f, 0f);
-            _upgradeGuideRt.pivot = new Vector2(0.5f, 0f);
-            _upgradeGuideRt.anchoredPosition = new Vector2(0f, 224f);
-            _upgradeGuideRt.sizeDelta = new Vector2(410f, 52f);
-            LayoutElement ugLe = _upgradeGuidePill.AddComponent<LayoutElement>();
-            ugLe.ignoreLayout = true;
-            Image ugBg = _upgradeGuidePill.GetComponent<Image>();
-            ugBg.color = new Color(0.96f, 0.68f, 0.10f, 0.96f);
-            ugBg.raycastTarget = false;
-
-            Text ugTxt = CreateText(_upgradeGuidePill.transform, "Text", "▼ 选择属性，使用技能点升级", _font, 25, new Color(0.14f, 0.06f, 0.02f, 1f), TextAnchor.MiddleCenter);
-            ugTxt.verticalOverflow = VerticalWrapMode.Overflow;
-            StretchFull(ugTxt.GetComponent<RectTransform>());
-            _upgradeGuidePill.SetActive(false);
-
-            // === 4. BUILT-IN SKIN WARDROBE MODAL ===
-            BuildSkinWardrobeModal();
+            gameObject.SetActive(false);
+            CharacterUI?.Open(focusCharId);
         }
 
-        private void BuildSkinWardrobeModal()
+        public void OpenShop()
         {
-            _skinModalRoot = new GameObject("SkinWardrobeModal", typeof(RectTransform), typeof(Image));
-            _skinModalRoot.transform.SetParent(transform, false);
-            StretchFull(_skinModalRoot.GetComponent<RectTransform>());
-            _skinModalRoot.GetComponent<Image>().color = new Color(0.02f, 0.04f, 0.08f, 0.76f);
+            gameObject.SetActive(false);
+            ShopUI?.Open();
+        }
 
-            Button bgClose = _skinModalRoot.AddComponent<Button>();
-            bgClose.transition = Selectable.Transition.None;
-            bgClose.OnGameClick(() => { _skinModalRoot.SetActive(false); _match.audioManager?.PlayHome(); });
+        /// <summary>
+        /// Crash-recovery &amp; mid-queue recovery on entering Home:
+        /// 1. Any unopened instant chests (M03/M07/M15 or shop) -> auto-launch Bag_Reveal
+        /// 2. Any unshown promotion popups -> show sequentially
+        /// </summary>
+        public void ProcessPendingHomePopups()
+        {
+            if (_match == null || !_match.IsInHomeMenu) return;
+            if (ChestModals != null && ChestModals.IsAnyModalOpen) return;
+            if (PromoAndCompare != null && PromoAndCompare.IsPromotionOpen) return;
 
-            GameObject card = new GameObject("WardrobeCard", typeof(RectTransform), typeof(Image));
-            card.transform.SetParent(_skinModalRoot.transform, false);
-            RectTransform crt = card.GetComponent<RectTransform>();
-            crt.anchorMin = new Vector2(0.05f, 0.14f);
-            crt.anchorMax = new Vector2(0.95f, 0.86f);
-            crt.offsetMin = Vector2.zero;
-            crt.offsetMax = Vector2.zero;
-            card.GetComponent<Image>().color = new Color(0.09f, 0.13f, 0.22f, 0.98f);
-
-            GameObject hdr = new GameObject("Header", typeof(RectTransform), typeof(Image));
-            hdr.transform.SetParent(card.transform, false);
-            RectTransform hrt = hdr.GetComponent<RectTransform>();
-            hrt.anchorMin = new Vector2(0f, 1f);
-            hrt.anchorMax = new Vector2(1f, 1f);
-            hrt.pivot = new Vector2(0.5f, 1f);
-            hrt.sizeDelta = new Vector2(0f, 88f);
-            hdr.GetComponent<Image>().color = new Color(0.13f, 0.19f, 0.32f, 1f);
-
-            Text title = CreateText(hdr.transform, "Title", "角色衣柜（点击穿戴或金币解锁）", _font, 32, Color.white, TextAnchor.MiddleLeft);
-            RectTransform trt = title.GetComponent<RectTransform>();
-            trt.anchorMin = Vector2.zero;
-            trt.anchorMax = new Vector2(0.76f, 1f);
-            trt.offsetMin = new Vector2(26f, 0f);
-            trt.offsetMax = Vector2.zero;
-
-            Button closeBtn = CreateButton(hdr.transform, "CloseBtn", "✕ 关闭", _font, 26, new Color(0.76f, 0.26f, 0.26f, 1f), out _);
-            RectTransform clrt = closeBtn.GetComponent<RectTransform>();
-            clrt.anchorMin = new Vector2(1f, 0.5f);
-            clrt.anchorMax = new Vector2(1f, 0.5f);
-            clrt.pivot = new Vector2(1f, 0.5f);
-            clrt.anchoredPosition = new Vector2(-18f, 0f);
-            clrt.sizeDelta = new Vector2(144f, 56f);
-            closeBtn.OnGameClick(() => { _skinModalRoot.SetActive(false); _match.audioManager?.PlayHome(); });
-
-            GameObject body = new GameObject("Body", typeof(RectTransform), typeof(VerticalLayoutGroup));
-            body.transform.SetParent(card.transform, false);
-            RectTransform brt = body.GetComponent<RectTransform>();
-            brt.anchorMin = Vector2.zero;
-            brt.anchorMax = Vector2.one;
-            brt.offsetMin = new Vector2(20f, 20f);
-            brt.offsetMax = new Vector2(-20f, -104f);
-
-            VerticalLayoutGroup bvlg = body.GetComponent<VerticalLayoutGroup>();
-            bvlg.spacing = 12f;
-            bvlg.childControlWidth = true;
-            bvlg.childControlHeight = true;
-            bvlg.childForceExpandWidth = true;
-            bvlg.childForceExpandHeight = true;
-
-            var skins = CharacterSkinCatalog.LocalSkins;
-            _wardrobeCardImgs = new Image[skins.Length];
-            _wardrobeSubTexts = new Text[skins.Length];
-            const int cols = 3;
-            int rows = Mathf.CeilToInt((float)skins.Length / cols);
-
-            for (int r = 0; r < rows; r++)
+            var d = SaveManager.Data;
+            if (d.pendingOpenChests != null && d.pendingOpenChests.Count > 0)
             {
-                GameObject row = new GameObject("Row_" + r, typeof(RectTransform), typeof(HorizontalLayoutGroup));
-                row.transform.SetParent(body.transform, false);
-                HorizontalLayoutGroup rhlg = row.GetComponent<HorizontalLayoutGroup>();
-                rhlg.spacing = 12f;
-                rhlg.childControlWidth = true;
-                rhlg.childControlHeight = true;
-                rhlg.childForceExpandWidth = true;
-                rhlg.childForceExpandHeight = true;
-
-                for (int c = 0; c < cols; c++)
+                if (RankProgressionService.TryOpenPendingChest(0, out var res))
                 {
-                    int idx = r * cols + c;
-                    if (idx < skins.Length)
-                    {
-                        var meta = skins[idx];
-                        GameObject item = new GameObject("Skin_" + idx, typeof(RectTransform), typeof(Image), typeof(Button));
-                        item.transform.SetParent(row.transform, false);
-                        _wardrobeCardImgs[idx] = item.GetComponent<Image>();
-
-                        Button b = item.GetComponent<Button>();
-                        b.targetGraphic = _wardrobeCardImgs[idx];
-                        b.OnGameClick(() =>
-                        {
-                            if (SaveManager.TryBuyOrEquipSkin(idx))
-                            {
-                                OnSkinEquipped?.Invoke(idx);
-                                RefreshWardrobeUI();
-                            }
-                        });
-
-                        VerticalLayoutGroup ivlg = item.AddComponent<VerticalLayoutGroup>();
-                        ivlg.padding = new RectOffset(8, 8, 12, 10);
-                        ivlg.spacing = 4f;
-                        ivlg.childControlWidth = true;
-                        ivlg.childControlHeight = true;
-                        ivlg.childForceExpandWidth = true;
-                        ivlg.childForceExpandHeight = true;
-
-                        Text nTxt = CreateText(item.transform, "Name", $"{meta.chineseName}\n({CharacterSkinCatalog.GetRarityLabel(meta.rarity)})", _font, 24, Color.white, TextAnchor.MiddleCenter);
-                        nTxt.verticalOverflow = VerticalWrapMode.Overflow;
-                        _wardrobeSubTexts[idx] = CreateText(item.transform, "Sub", "可穿戴", _font, 22, new Color(1f, 0.90f, 0.36f, 1f), TextAnchor.MiddleCenter);
-                        _wardrobeSubTexts[idx].verticalOverflow = VerticalWrapMode.Overflow;
-                    }
-                    else
-                    {
-                        GameObject sp = new GameObject("Spacer", typeof(RectTransform));
-                        sp.transform.SetParent(row.transform, false);
-                    }
+                    ChestModals?.ShowBagReveal(res, ProcessPendingHomePopups);
+                    return;
                 }
             }
 
-            _skinModalRoot.SetActive(false);
+            if (d.pendingPromotions != null && d.pendingPromotions.Count > 0)
+            {
+                var nextPromo = d.pendingPromotions[0];
+                PromoAndCompare?.ShowPromotion(nextPromo, HandleOpenMilestoneChestFromPromo, ProcessPendingHomePopups);
+            }
         }
 
-        private void HandleUpgradeStatClicked(int statIdx)
+        public void HandleOpenMilestoneChestFromPromo(string milestoneId, Action onAfterReveal)
         {
-            if (SaveManager.TryUpgradeStat(statIdx))
+            var d = SaveManager.Data;
+            int idx = d.pendingOpenChests != null
+                ? d.pendingOpenChests.FindIndex(x => x != null && x.milestoneId == milestoneId)
+                : -1;
+            if (idx < 0 && d.pendingOpenChests != null && d.pendingOpenChests.Count > 0)
+                idx = 0;
+
+            if (idx >= 0 && RankProgressionService.TryOpenPendingChest(idx, out var res))
+                ChestModals?.ShowBagReveal(res, onAfterReveal);
+            else
+                onAfterReveal?.Invoke();
+        }
+
+        private void Update()
+        {
+            if (_toastTimer > 0f)
             {
-                _match.audioManager?.Play(GameSound.StatsUpgrade);
-                OnStatsUpgraded?.Invoke();
-                RefreshUI();
+                _toastTimer -= Time.unscaledDeltaTime;
+                if (_toastTimer <= 0f && _toastObj != null)
+                    _toastObj.SetActive(false);
+            }
+
+            // Tick 4-slot countdown visuals once every 0.5s
+            _timerRefreshAccum += Time.unscaledDeltaTime;
+            if (_timerRefreshAccum >= 0.5f)
+            {
+                _timerRefreshAccum = 0f;
+                RankProgressionService.RefreshChestTimers();
+                RefreshChestSlotsUI();
             }
         }
 
         public void RefreshUI()
         {
-            PlayerSaveData d = SaveManager.Data;
-            int arenaCount = _match != null && _match.arenas != null && _match.arenas.Length > 0 ? _match.arenas.Length : StageProgressionCatalog.ArenaCount;
-            StageConfig st = StageProgressionCatalog.GetStage(d.currentStage, arenaCount);
-            StageConfig bossOfChapter = StageProgressionCatalog.GetStage(st.chapterNumber * 5, arenaCount);
+            if (_coinsTxt == null) return;
+            var d = SaveManager.Data;
+            var curRank = RankConfigDatabase.GetRankForTrophies(d.trophies);
 
-            if (_skillsText) _skillsText.text="技能点  "+d.skillPoints;
-            if (_coinsText != null)
-                _coinsText.text = $"金币  {d.coins}";
+            // Currencies
+            _coinsTxt.text = Phase1UIHelper.FormatNumber(d.coins);
+            _gemsTxt.text = Phase1UIHelper.FormatNumber(d.gems);
+            RefreshAudioToggles();
 
-            if (_streakPill != null && _streakText != null)
+            // Trophy progress bar + right Next Unlock Reward
+            RefreshTrophyBar(d, curRank);
+
+            // Current rank badge & win streak (>= 3 only)
+            for (int i = _rankBadgeSlot.childCount - 1; i >= 0; i--)
+                Destroy(_rankBadgeSlot.GetChild(i).gameObject);
+            var badgePrefab = _reg?.GetLeagueIconPrefab(curRank != null ? curRank.majorTierIndex : 0);
+            if (badgePrefab != null) Phase1UIHelper.SpawnUIPrefabIcon(badgePrefab, _rankBadgeSlot, 0.36f);
+            _rankNameTxt.text = $"{curRank?.displayName ?? "新秀"}  ·  {curRank?.arenaName ?? "校园体育馆"}";
+
+            int cfgMinStreak = RankConfigDatabase.Data.streakMinCount;
+            bool showStreak = d.winStreak >= cfgMinStreak;
+            _streakPill.SetActive(showStreak);
+            if (showStreak && curRank != null)
             {
-                bool showStreak = d.winStreak >= 2;
-                _streakPill.SetActive(showStreak);
-                if (showStreak) _streakText.text = $"连胜 ×{d.winStreak}";
+                int bonus = RankConfigDatabase.ComputeWinStreakBonus(curRank.trophyMultiplier * RankConfigDatabase.Data.baseWinTrophy, d.winStreak);
+                _streakTxt.text = $"🔥 {d.winStreak}连胜 (+{bonus}杯)";
             }
 
-            if (_chapterHeaderText != null)
+            // Side red-dot & Hero nameplate
+            int actionable = RankProgressionService.GetActionableCharacterCount();
+            _charRedDotObj.SetActive(actionable > 0);
+            if (actionable > 0) _charRedDotTxt.text = actionable.ToString();
+
+            var eqCfg = RankProgressionService.GetEquippedCharacterConfig();
+            var eqProg = RankProgressionService.GetEquippedCharacterProgress();
+            int eqLv = eqProg != null ? Mathf.Clamp(eqProg.level, 1, 5) : 1;
+            int eqPower = eqCfg != null ? eqCfg.GetPowerAtLevel(eqLv) : 400;
+            _heroNameplateTxt.text = $"{eqCfg?.chineseName ?? "卢卡斯"} Lv.{eqLv}  ·  战力 {eqPower}";
+            bool eqCanUpgrade = RankProgressionService.CanCharacterUpgrade(eqProg, eqCfg, d.coins);
+            _heroUpgradableBadge.SetActive(eqCanUpgrade);
+
+            // 4 Chest slots
+            RefreshChestSlotsUI();
+
+            // Main Play CTA button
+            if (curRank != null)
             {
-                // Clean short title: "第 1 关 · 校园体育馆" (no redundant parenthetical labels)
-                int parenIdx = st.stageTitle.IndexOf('（');
-                _chapterHeaderText.text = parenIdx > 0 ? st.stageTitle.Substring(0, parenIdx) : st.stageTitle;
+                int nextWinTotal = RankConfigDatabase.ComputeWinTotalTrophy(curRank, d.winStreak);
+                bool freeFallback = curRank.entryFee > 0 && d.coins < curRank.entryFee;
+                int winCoins = freeFallback
+                    ? (int)Math.Round(curRank.winCoins * RankConfigDatabase.Data.freeFallbackWinCoinRatio, MidpointRounding.AwayFromZero)
+                    : curRank.winCoins;
+                string feeText = curRank.entryFee == 0
+                    ? "免费入场"
+                    : (freeFallback ? "免门票保底场(50%金币)" : $"门票 {Phase1UIHelper.FormatNumber(curRank.entryFee)} 金币");
+                _playMainTxt.text = "开始比赛";
+                _playSubTxt.text = $"胜 +{nextWinTotal}杯 · {Phase1UIHelper.FormatNumber(winCoins)}金币 · {feeText}";
+            }
+        }
+
+        private void RefreshTrophyBar(PlayerSaveData d, RankTierConfig curRank)
+        {
+            var nextNode = RankConfigDatabase.GetNextMilestone(d.peakTrophies, out int prevTrophy);
+
+            for (int i = _nextRewardIconHolder.childCount - 1; i >= 0; i--)
+                Destroy(_nextRewardIconHolder.GetChild(i).gameObject);
+
+            if (nextNode == null)
+            {
+                _trophyFillImg.rectTransform.anchorMax = new Vector2(1f, 1f);
+                _trophyProgressTxt.text = $"{Phase1UIHelper.FormatNumber(d.trophies)}  (MAX)";
+                _nextRewardBg.color = Phase1UIHelper.ColGold;
+                _nextRewardQtyTxt.text = "MAX";
+                var maxBadge = _reg?.GetLeagueIconPrefab(7);
+                if (maxBadge != null) Phase1UIHelper.SpawnUIPrefabIcon(maxBadge, _nextRewardIconHolder, 0.34f);
+                return;
             }
 
-            // Update 5 floating nodes & connector lines
-            if (_nodeBgs != null)
+            float span = Mathf.Max(1, nextNode.requiredTrophy - prevTrophy);
+            float fill = Mathf.Clamp01((d.trophies - prevTrophy) / span);
+            _trophyFillImg.rectTransform.anchorMax = new Vector2(fill, 1f);
+            _trophyProgressTxt.text = $"{Phase1UIHelper.FormatNumber(d.trophies)} / {Phase1UIHelper.FormatNumber(nextNode.requiredTrophy)}";
+
+            // Deterministic 4-type mapping: UnlockCharacter / Gems / Coins / Chest
+            if (nextNode.rewardType == "UnlockCharacter")
             {
-                int chapterStart = (st.chapterNumber - 1) * 5 + 1;
-                for (int i = 0; i < 5; i++)
+                var c = RankConfigDatabase.GetCharacter(nextNode.rewardId);
+                _nextRewardBg.color = c != null ? CharacterSkinCatalog.GetRarityColor(c.RarityEnum) : Phase1UIHelper.ColBlue;
+                SpawnMiniSprite(_nextRewardIconHolder, _reg?.GetCharacterIconById(nextNode.rewardId));
+                _nextRewardQtyTxt.text = c != null ? c.chineseName : "角色";
+            }
+            else if (nextNode.rewardType == "Gems")
+            {
+                _nextRewardBg.color = new Color(0.14f, 0.56f, 0.90f, 1f);
+                SpawnMiniSprite(_nextRewardIconHolder, _reg?.gemIconSprite);
+                _nextRewardQtyTxt.text = Phase1UIHelper.FormatNumber(nextNode.rewardQty);
+            }
+            else if (nextNode.rewardType == "Coins")
+            {
+                _nextRewardBg.color = new Color(0.86f, 0.64f, 0.12f, 1f);
+                SpawnMiniSprite(_nextRewardIconHolder, _reg?.coinIconSprite);
+                _nextRewardQtyTxt.text = Phase1UIHelper.FormatNumber(nextNode.rewardQty);
+            }
+            else // Chest
+            {
+                _nextRewardBg.color = Phase1UIHelper.ColPurple;
+                var bagPrefab = _reg?.GetBagRendererPrefab(nextNode.rewardId);
+                if (bagPrefab != null) Phase1UIHelper.SpawnUIPrefabIcon(bagPrefab, _nextRewardIconHolder, 0.28f);
+                _nextRewardQtyTxt.text = "史诗盒";
+            }
+        }
+
+        private static void SpawnMiniSprite(Transform parent, Sprite sp)
+        {
+            if (sp == null || parent == null) return;
+            var go = new GameObject("Ico", typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(parent, false);
+            var img = go.GetComponent<Image>();
+            img.sprite = sp;
+            img.preserveAspect = true;
+            img.raycastTarget = false;
+            Phase1UIHelper.StretchFull(img.rectTransform);
+            img.rectTransform.offsetMin = new Vector2(5f, 5f);
+            img.rectTransform.offsetMax = new Vector2(-5f, -5f);
+        }
+
+        private void RefreshChestSlotsUI()
+        {
+            var slots = SaveManager.Data.chestSlots;
+            if (slots == null) return;
+
+            for (int i = 0; i < 4 && i < slots.Count; i++)
+            {
+                var s = slots[i];
+                if (_slotBgs[i] == null) continue;
+
+                string visKey = $"{s.state}_{s.chestId}";
+                if (_slotCachedVisualKey[i] != visKey)
                 {
-                    int nodeStage = chapterStart + i;
-                    bool cleared = nodeStage < st.stageNumber;
-                    bool current = nodeStage == st.stageNumber;
-                    bool isBossNode = i == 4;
-                    bool isGoldNode = i == 2;
-
-                    if (current)
-                        _nodeBgs[i].color = isBossNode ? new Color(0.92f, 0.24f, 0.18f, 1f) : new Color(0.14f, 0.68f, 0.98f, 1f);
-                    else if (cleared)
-                        _nodeBgs[i].color = new Color(0.16f, 0.66f, 0.38f, 0.96f);
-                    else
-                        _nodeBgs[i].color = isBossNode ? new Color(0.56f, 0.18f, 0.20f, 0.92f) : new Color(0.16f, 0.22f, 0.34f, 0.88f);
-
-                    _nodeRects[i].localScale = current ? Vector3.one * 1.18f : Vector3.one;
-
-                    string lbl = cleared ? "✓"
-                        : (isBossNode ? "首领" : (isGoldNode ? "金球" : nodeStage.ToString()));
-                    _nodeTexts[i].text = lbl;
-
-                    if (i < 4 && _connectorImgs != null)
+                    _slotCachedVisualKey[i] = visKey;
+                    for (int k = _slotIconHolders[i].childCount - 1; k >= 0; k--)
+                        Destroy(_slotIconHolders[i].GetChild(k).gameObject);
+                    if (s.StateEnum != ChestSlotState.Empty)
                     {
-                        _connectorImgs[i].color = cleared
-                            ? new Color(0.22f, 0.78f, 0.44f, 0.95f)
-                            : new Color(0.18f, 0.24f, 0.36f, 0.78f);
+                        var bagPrefab = _reg?.GetBagRendererPrefab(s.chestId);
+                        if (bagPrefab != null) Phase1UIHelper.SpawnUIPrefabIcon(bagPrefab, _slotIconHolders[i], 0.34f);
                     }
                 }
-            }
 
-            // Boss reward hook bubble (shows skin unlock reward!)
-            if (_bossBubbleObj != null && _bossBubbleText != null)
-            {
-                if (bossOfChapter.rewardSkinIndex >= 0 &&
-                    bossOfChapter.rewardSkinIndex < CharacterSkinCatalog.LocalSkins.Length &&
-                    !d.IsSkinUnlocked(bossOfChapter.rewardSkinIndex))
+                var cfg = s.StateEnum != ChestSlotState.Empty ? RankConfigDatabase.GetChest(s.chestId) : null;
+                Color chestCol = Phase1UIHelper.GetChestColor(s.chestId);
+
+                switch (s.StateEnum)
                 {
-                    string skinZh = CharacterSkinCatalog.LocalSkins[bossOfChapter.rewardSkinIndex].chineseName;
-                    _bossBubbleText.text = $"击败送 {skinZh}!";
-                    _bossBubbleObj.SetActive(true);
-                }
-                else
-                {
-                    _bossBubbleText.text = $"大奖 {bossOfChapter.winCoins} 金币!";
-                    _bossBubbleObj.SetActive(true);
+                    case ChestSlotState.Empty:
+                        _slotBgs[i].color = new Color(0.08f, 0.12f, 0.20f, 0.72f);
+                        _slotOutlines[i].effectColor = new Color(0.26f, 0.34f, 0.48f, 0.65f);
+                        _slotTopTxts[i].text = "";
+                        _slotBotTxts[i].text = "空槽";
+                        _slotBotTxts[i].color = Phase1UIHelper.ColMuted;
+                        break;
+
+                    case ChestSlotState.Waiting:
+                        _slotBgs[i].color = new Color(0.11f, 0.19f, 0.33f, 0.94f);
+                        _slotOutlines[i].effectColor = chestCol;
+                        _slotTopTxts[i].text = cfg?.displayName ?? "礼盒";
+                        _slotTopTxts[i].color = chestCol;
+                        _slotBotTxts[i].text = Phase1UIHelper.FormatDurationShort(cfg != null ? cfg.slotDurationMinutes : 5);
+                        _slotBotTxts[i].color = Color.white;
+                        break;
+
+                    case ChestSlotState.Counting:
+                        long rem = RankProgressionService.GetSlotRemainingSeconds(s);
+                        int gemCost = RankProgressionService.GetSlotInstantOpenGemCost(s);
+                        _slotBgs[i].color = new Color(0.13f, 0.26f, 0.46f, 0.96f);
+                        _slotOutlines[i].effectColor = Phase1UIHelper.ColGold;
+                        _slotTopTxts[i].text = Phase1UIHelper.FormatCountdown(rem);
+                        _slotTopTxts[i].color = Phase1UIHelper.ColGold;
+                        // Strictly: ONLY Epic shows gem cost; Common & Rare NEVER show gem cost
+                        _slotBotTxts[i].text = gemCost > 0 ? $"{gemCost}钻秒开" : "倒计时中";
+                        _slotBotTxts[i].color = gemCost > 0 ? Phase1UIHelper.ColCyan : Color.white;
+                        break;
+
+                    case ChestSlotState.Ready:
+                        _slotBgs[i].color = new Color(0.12f, 0.44f, 0.26f, 0.98f);
+                        _slotOutlines[i].effectColor = Phase1UIHelper.ColGold;
+                        _slotTopTxts[i].text = cfg?.displayName ?? "礼盒";
+                        _slotTopTxts[i].color = Phase1UIHelper.ColGold;
+                        _slotBotTxts[i].text = "可开启!";
+                        _slotBotTxts[i].color = Phase1UIHelper.ColGold;
+                        break;
                 }
             }
+        }
 
-            if (_playButtonText != null && _playButtonImg != null)
+        private void HandleChestSlotClicked(int slotIndex)
+        {
+            RankProgressionService.RefreshChestTimers();
+            var slots = SaveManager.Data.chestSlots;
+            if (slotIndex < 0 || slotIndex >= slots.Count) return;
+            var s = slots[slotIndex];
+
+            switch (s.StateEnum)
             {
-                _playButtonText.text = st.isBossStage ? $"挑战首领（第 {st.stageNumber} 关）" : $"开始第 {st.stageNumber} 关";
-                _playButtonImg.color = st.isBossStage ? new Color(0.88f, 0.28f, 0.16f, 1f) : new Color(0.14f, 0.72f, 0.38f, 1f);
-            }
+                case ChestSlotState.Empty:
+                    ShowToast("赢得比赛即可掉落定时礼盒！");
+                    break;
 
-            // Update 4-stat upgrade cards & first-upgrade guide pointer
-            bool anyAffordable = false;
+                case ChestSlotState.Waiting:
+                    if (RankProgressionService.FindCountingChestSlotIndex() < 0)
+                    {
+                        // One-tap instant countdown start (no confirm modal!)
+                        if (RankProgressionService.TryStartChestCountdown(slotIndex))
+                        {
+                            _match?.audioManager?.PlayClick();
+                            RefreshChestSlotsUI();
+                        }
+                    }
+                    else
+                    {
+                        ChestModals?.ShowSlotChestInfo(slotIndex);
+                    }
+                    break;
+
+                case ChestSlotState.Counting:
+                    ChestModals?.ShowSlotChestInfo(slotIndex);
+                    break;
+
+                case ChestSlotState.Ready:
+                    if (RankProgressionService.TryOpenSlotChest(slotIndex, false, out var res))
+                    {
+                        RefreshChestSlotsUI();
+                        ChestModals?.ShowBagReveal(res, RefreshUI);
+                    }
+                    break;
+            }
+        }
+
+        private void HandlePlayClicked()
+        {
+            if (RankProgressionService.AreAllChestSlotsFull())
+            {
+                ChestModals?.ShowFullSlotsWarning(() => OnPlayStageClicked?.Invoke());
+                return;
+            }
+            OnPlayStageClicked?.Invoke();
+        }
+
+        private void RefreshAudioToggles()
+        {
+            var audio = _match != null ? _match.audioManager : null;
+            if (audio == null) return;
+            if (_musicToggleTxt != null)
+            {
+                _musicToggleTxt.text = audio.MusicMuted ? "音乐 关" : "音乐 开";
+                _musicToggleBg.color = audio.MusicMuted ? Phase1UIHelper.ColDisabled : new Color(0.10f, 0.34f, 0.56f, 0.92f);
+            }
+            if (_sfxToggleTxt != null)
+            {
+                _sfxToggleTxt.text = audio.SoundMuted ? "音效 关" : "音效 开";
+                _sfxToggleBg.color = audio.SoundMuted ? Phase1UIHelper.ColDisabled : new Color(0.10f, 0.34f, 0.56f, 0.92f);
+            }
+        }
+
+        private void BuildUI()
+        {
+            var rt = GetComponent<RectTransform>();
+            Phase1UIHelper.StretchFull(rt);
+
+            // === 1. TOP BAR: Dual Currencies (+) + Top-Right Music/SFX ===
+            var topBar = new GameObject("TopBar", typeof(RectTransform));
+            topBar.transform.SetParent(transform, false);
+            var topRt = topBar.GetComponent<RectTransform>();
+            topRt.anchorMin = new Vector2(0f, 1f);
+            topRt.anchorMax = new Vector2(1f, 1f);
+            topRt.pivot = new Vector2(0.5f, 1f);
+            topRt.anchoredPosition = new Vector2(0f, -20f);
+            topRt.sizeDelta = new Vector2(0f, 76f);
+
+            BuildCurrencyPill(topBar.transform, "CoinPill", 24f, Phase1UIHelper.ColGold, _reg?.coinIconSprite, "币", out _coinsTxt);
+            BuildCurrencyPill(topBar.transform, "GemPill", 282f, Phase1UIHelper.ColCyan, _reg?.gemIconSprite, "钻", out _gemsTxt);
+
+            // Top-right lightweight Music / SFX toggles
+            var sfxBtn = Phase1UIHelper.CreateButton(topBar.transform, "SfxBtn", "音效 开", _font, 24, new Color(0.10f, 0.34f, 0.56f, 0.92f), out _sfxToggleBg, out _sfxToggleTxt, () =>
+            {
+                if (_match?.audioManager != null)
+                {
+                    _match.audioManager.SetSoundMuted(!_match.audioManager.SoundMuted);
+                    RefreshAudioToggles();
+                }
+            });
+            var sfxRt = (RectTransform)sfxBtn.transform;
+            sfxRt.anchorMin = sfxRt.anchorMax = new Vector2(1f, 0.5f);
+            sfxRt.pivot = new Vector2(1f, 0.5f);
+            sfxRt.anchoredPosition = new Vector2(-22f, 0f);
+            sfxRt.sizeDelta = new Vector2(118f, 62f);
+
+            var musBtn = Phase1UIHelper.CreateButton(topBar.transform, "MusicBtn", "音乐 开", _font, 24, new Color(0.10f, 0.34f, 0.56f, 0.92f), out _musicToggleBg, out _musicToggleTxt, () =>
+            {
+                if (_match?.audioManager != null)
+                {
+                    _match.audioManager.SetMusicMuted(!_match.audioManager.MusicMuted);
+                    RefreshAudioToggles();
+                }
+            });
+            var musRt = (RectTransform)musBtn.transform;
+            musRt.anchorMin = musRt.anchorMax = new Vector2(1f, 0.5f);
+            musRt.pivot = new Vector2(1f, 0.5f);
+            musRt.anchoredPosition = new Vector2(-150f, 0f);
+            musRt.sizeDelta = new Vector2(118f, 62f);
+
+            // === 2. TROPHY PROGRESS BAR + RIGHT NEXT UNLOCK REWARD ===
+            var trophyBarGo = new GameObject("TrophyRoadEntry", typeof(RectTransform), typeof(Image), typeof(Button));
+            trophyBarGo.transform.SetParent(transform, false);
+            var tbrt = trophyBarGo.GetComponent<RectTransform>();
+            tbrt.anchorMin = new Vector2(0.05f, 1f);
+            tbrt.anchorMax = new Vector2(0.95f, 1f);
+            tbrt.pivot = new Vector2(0.5f, 1f);
+            tbrt.anchoredPosition = new Vector2(0f, -110f);
+            tbrt.sizeDelta = new Vector2(0f, 108f);
+            var tbBg = trophyBarGo.GetComponent<Image>();
+            tbBg.color = new Color(0.06f, 0.12f, 0.24f, 0.90f);
+            trophyBarGo.AddComponent<Outline>().effectColor = Phase1UIHelper.ColGold;
+            var tbBtn = trophyBarGo.GetComponent<Button>();
+            tbBtn.targetGraphic = tbBg;
+            tbBtn.OnGameClick(OpenTrophyRoad);
+
+            var trophyLbl = Phase1UIHelper.CreateText(trophyBarGo.transform, "Lbl", "🏆 球星之路", _font, 26, Phase1UIHelper.ColGold, TextAnchor.MiddleLeft, true);
+            trophyLbl.rectTransform.anchorMin = new Vector2(0.03f, 0.54f);
+            trophyLbl.rectTransform.anchorMax = new Vector2(0.75f, 0.94f);
+            trophyLbl.rectTransform.offsetMin = trophyLbl.rectTransform.offsetMax = Vector2.zero;
+
+            var track = Phase1UIHelper.CreatePanel(trophyBarGo.transform, "Track", new Color(0.14f, 0.20f, 0.34f, 1f));
+            track.rectTransform.anchorMin = new Vector2(0.03f, 0.12f);
+            track.rectTransform.anchorMax = new Vector2(0.78f, 0.48f);
+            track.rectTransform.offsetMin = track.rectTransform.offsetMax = Vector2.zero;
+
+            _trophyFillImg = Phase1UIHelper.CreatePanel(track.transform, "Fill", Phase1UIHelper.ColGold);
+            _trophyFillImg.rectTransform.anchorMin = Vector2.zero;
+            _trophyFillImg.rectTransform.anchorMax = new Vector2(0f, 1f);
+            _trophyFillImg.rectTransform.offsetMin = _trophyFillImg.rectTransform.offsetMax = Vector2.zero;
+
+            _trophyProgressTxt = Phase1UIHelper.CreateText(track.transform, "ProgressTxt", "0 / 40", _font, 24, Color.white, TextAnchor.MiddleCenter, true);
+            Phase1UIHelper.StretchFull(_trophyProgressTxt.rectTransform);
+
+            // Right Next Unlock Reward Slot
+            _nextRewardBg = Phase1UIHelper.CreatePanel(trophyBarGo.transform, "NextReward", Phase1UIHelper.ColBlue);
+            var nrrt = _nextRewardBg.rectTransform;
+            nrrt.anchorMin = nrrt.anchorMax = new Vector2(1f, 0.5f);
+            nrrt.pivot = new Vector2(1f, 0.5f);
+            nrrt.anchoredPosition = new Vector2(-14f, 0f);
+            nrrt.sizeDelta = new Vector2(144f, 88f);
+
+            var nrIconHolder = new GameObject("IconHolder", typeof(RectTransform));
+            nrIconHolder.transform.SetParent(_nextRewardBg.transform, false);
+            var nirt = nrIconHolder.GetComponent<RectTransform>();
+            nirt.anchorMin = new Vector2(0.04f, 0.28f);
+            nirt.anchorMax = new Vector2(0.96f, 0.96f);
+            nirt.offsetMin = nirt.offsetMax = Vector2.zero;
+            _nextRewardIconHolder = nrIconHolder.transform;
+
+            _nextRewardQtyTxt = Phase1UIHelper.CreateText(_nextRewardBg.transform, "Qty", "苏琪", _font, 20, Color.white, TextAnchor.MiddleCenter, true);
+            _nextRewardQtyTxt.rectTransform.anchorMin = new Vector2(0.04f, 0.02f);
+            _nextRewardQtyTxt.rectTransform.anchorMax = new Vector2(0.96f, 0.32f);
+            _nextRewardQtyTxt.rectTransform.offsetMin = _nextRewardQtyTxt.rectTransform.offsetMax = Vector2.zero;
+
+            // === 3. CURRENT RANK CARD & WIN STREAK PILL ===
+            var rankCardGo = new GameObject("CurrentRankCard", typeof(RectTransform), typeof(Image), typeof(Button));
+            rankCardGo.transform.SetParent(transform, false);
+            var rcrt = rankCardGo.GetComponent<RectTransform>();
+            rcrt.anchorMin = new Vector2(0.16f, 1f);
+            rcrt.anchorMax = new Vector2(0.84f, 1f);
+            rcrt.pivot = new Vector2(0.5f, 1f);
+            rcrt.anchoredPosition = new Vector2(0f, -228f);
+            rcrt.sizeDelta = new Vector2(0f, 76f);
+            var rcBg = rankCardGo.GetComponent<Image>();
+            rcBg.color = new Color(0.07f, 0.14f, 0.26f, 0.84f);
+            var rcBtn = rankCardGo.GetComponent<Button>();
+            rcBtn.targetGraphic = rcBg;
+            rcBtn.OnGameClick(OpenTrophyRoad);
+
+            var badgeSlot = new GameObject("Badge", typeof(RectTransform));
+            badgeSlot.transform.SetParent(rankCardGo.transform, false);
+            var bsrt = badgeSlot.GetComponent<RectTransform>();
+            bsrt.anchorMin = bsrt.anchorMax = new Vector2(0f, 0.5f);
+            bsrt.anchoredPosition = new Vector2(48f, 0f);
+            bsrt.sizeDelta = new Vector2(72f, 72f);
+            _rankBadgeSlot = badgeSlot.transform;
+
+            _rankNameTxt = Phase1UIHelper.CreateText(rankCardGo.transform, "RankName", "新秀（未定级） · 校园体育馆", _font, 28, Color.white, TextAnchor.MiddleCenter, true);
+            _rankNameTxt.rectTransform.anchorMin = new Vector2(0.12f, 0f);
+            _rankNameTxt.rectTransform.anchorMax = new Vector2(0.96f, 1f);
+            _rankNameTxt.rectTransform.offsetMin = _rankNameTxt.rectTransform.offsetMax = Vector2.zero;
+
+            var streakBg = Phase1UIHelper.CreatePanel(transform, "StreakPill", new Color(0.86f, 0.34f, 0.10f, 0.94f));
+            var stRt = streakBg.rectTransform;
+            stRt.anchorMin = stRt.anchorMax = new Vector2(0.5f, 1f);
+            stRt.pivot = new Vector2(0.5f, 1f);
+            stRt.anchoredPosition = new Vector2(0f, -314f);
+            stRt.sizeDelta = new Vector2(280f, 52f);
+            _streakTxt = Phase1UIHelper.CreateText(streakBg.transform, "Txt", "🔥 3连胜 (+1杯)", _font, 25, Color.white, TextAnchor.MiddleCenter, true);
+            Phase1UIHelper.StretchFull(_streakTxt.rectTransform);
+            _streakPill = streakBg.gameObject;
+            _streakPill.SetActive(false);
+
+            // === 4. SYMMETRICAL SIDE ENTRIES: LEFT CHARACTER / RIGHT SHOP (3D HERO CENTERED) ===
+            var charBtn = Phase1UIHelper.CreateButton(transform, "SideCharacterBtn", "角色", _font, 32, new Color(0.14f, 0.52f, 0.92f, 0.94f), out _, out _, () => OpenCharacterPage());
+            var cbrt = (RectTransform)charBtn.transform;
+            cbrt.anchorMin = cbrt.anchorMax = new Vector2(0f, 0.58f);
+            cbrt.pivot = new Vector2(0f, 0.5f);
+            cbrt.anchoredPosition = new Vector2(24f, 0f);
+            cbrt.sizeDelta = new Vector2(148f, 132f);
+
+            var redDot = Phase1UIHelper.CreatePanel(charBtn.transform, "RedDot", Phase1UIHelper.ColRed);
+            var rdrt = redDot.rectTransform;
+            rdrt.anchorMin = rdrt.anchorMax = new Vector2(1f, 1f);
+            rdrt.anchoredPosition = new Vector2(-10f, -10f);
+            rdrt.sizeDelta = new Vector2(42f, 42f);
+            _charRedDotTxt = Phase1UIHelper.CreateText(redDot.transform, "N", "1", _font, 24, Color.white, TextAnchor.MiddleCenter, true);
+            Phase1UIHelper.StretchFull(_charRedDotTxt.rectTransform);
+            _charRedDotObj = redDot.gameObject;
+            _charRedDotObj.SetActive(false);
+
+            var shopBtn = Phase1UIHelper.CreateButton(transform, "SideShopBtn", "商城", _font, 32, new Color(0.60f, 0.28f, 0.88f, 0.94f), out _, out _, OpenShop);
+            var sbrt = (RectTransform)shopBtn.transform;
+            sbrt.anchorMin = sbrt.anchorMax = new Vector2(1f, 0.58f);
+            sbrt.pivot = new Vector2(1f, 0.5f);
+            sbrt.anchoredPosition = new Vector2(-24f, 0f);
+            sbrt.sizeDelta = new Vector2(148f, 132f);
+
+            var shopBadge = Phase1UIHelper.CreatePanel(shopBtn.transform, "LegendBadge", Phase1UIHelper.ColGold);
+            var shbrt = shopBadge.rectTransform;
+            shbrt.anchorMin = new Vector2(0.08f, 0.84f);
+            shbrt.anchorMax = new Vector2(0.92f, 1.12f);
+            shbrt.offsetMin = shbrt.offsetMax = Vector2.zero;
+            var shbTxt = Phase1UIHelper.CreateText(shopBadge.transform, "T", "传说盒", _font, 20, new Color(0.18f, 0.08f, 0f, 1f), TextAnchor.MiddleCenter);
+            Phase1UIHelper.StretchFull(shbTxt.rectTransform);
+
+            // === 5. HERO NAMEPLATE UNDER 3D STAGE ===
+            var plateGo = new GameObject("HeroNameplate", typeof(RectTransform), typeof(Image), typeof(Button));
+            plateGo.transform.SetParent(transform, false);
+            var plrt = plateGo.GetComponent<RectTransform>();
+            plrt.anchorMin = plrt.anchorMax = new Vector2(0.5f, 0f);
+            plrt.pivot = new Vector2(0.5f, 0f);
+            plrt.anchoredPosition = new Vector2(0f, 384f);
+            plrt.sizeDelta = new Vector2(560f, 64f);
+            var plBg = plateGo.GetComponent<Image>();
+            plBg.color = new Color(0.06f, 0.11f, 0.22f, 0.86f);
+            var plBtn = plateGo.GetComponent<Button>();
+            plBtn.targetGraphic = plBg;
+            plBtn.OnGameClick(() => OpenCharacterPage(SaveManager.Data.equippedCharacterId));
+
+            _heroNameplateTxt = Phase1UIHelper.CreateText(plateGo.transform, "Txt", "卢卡斯 Lv.1 · 战力 400", _font, 28, Color.white, TextAnchor.MiddleCenter, true);
+            Phase1UIHelper.StretchFull(_heroNameplateTxt.rectTransform);
+
+            var upBadge = Phase1UIHelper.CreatePanel(plateGo.transform, "UpgradableTag", Phase1UIHelper.ColGreen);
+            var ubrt = upBadge.rectTransform;
+            ubrt.anchorMin = ubrt.anchorMax = new Vector2(1f, 0.5f);
+            ubrt.pivot = new Vector2(0f, 0.5f);
+            ubrt.anchoredPosition = new Vector2(10f, 0f);
+            ubrt.sizeDelta = new Vector2(116f, 48f);
+            var ubTxt = Phase1UIHelper.CreateText(upBadge.transform, "T", "可升级", _font, 23, Color.white, TextAnchor.MiddleCenter, true);
+            Phase1UIHelper.StretchFull(ubTxt.rectTransform);
+            _heroUpgradableBadge = upBadge.gameObject;
+            _heroUpgradableBadge.SetActive(false);
+
+            // === 6. BOTTOM DOCK: PLAY CTA + 4-SLOT TIMED CHESTS (NO BOTTOM TAB BAR) ===
+            var playGo = new GameObject("PlayMatchBtn", typeof(RectTransform), typeof(Image), typeof(Button));
+            playGo.transform.SetParent(transform, false);
+            var pbrt = playGo.GetComponent<RectTransform>();
+            pbrt.anchorMin = new Vector2(0.08f, 0f);
+            pbrt.anchorMax = new Vector2(0.92f, 0f);
+            pbrt.pivot = new Vector2(0.5f, 0f);
+            pbrt.anchoredPosition = new Vector2(0f, 232f);
+            pbrt.sizeDelta = new Vector2(0f, 134f);
+            var playBg = playGo.GetComponent<Image>();
+            playBg.color = Phase1UIHelper.ColGreen;
+            var playOl = playGo.AddComponent<Outline>();
+            playOl.effectColor = new Color(0.04f, 0.28f, 0.12f, 1f);
+            playOl.effectDistance = new Vector2(4f, -4f);
+
+            _playMainTxt = Phase1UIHelper.CreateText(playGo.transform, "Main", "开始比赛", _font, 46, Color.white, TextAnchor.MiddleCenter, true);
+            _playMainTxt.rectTransform.anchorMin = new Vector2(0.04f, 0.42f);
+            _playMainTxt.rectTransform.anchorMax = new Vector2(0.96f, 0.94f);
+            _playMainTxt.rectTransform.offsetMin = _playMainTxt.rectTransform.offsetMax = Vector2.zero;
+
+            _playSubTxt = Phase1UIHelper.CreateText(playGo.transform, "Sub", "胜 +6杯 · 80金币 · 免费入场", _font, 26, new Color(0.92f, 1f, 0.90f, 1f), TextAnchor.MiddleCenter, true);
+            _playSubTxt.rectTransform.anchorMin = new Vector2(0.04f, 0.08f);
+            _playSubTxt.rectTransform.anchorMax = new Vector2(0.96f, 0.44f);
+            _playSubTxt.rectTransform.offsetMin = _playSubTxt.rectTransform.offsetMax = Vector2.zero;
+
+            _playBtn = playGo.GetComponent<Button>();
+            _playBtn.targetGraphic = playBg;
+            _playBtn.OnGameClick(HandlePlayClicked);
+
+            // 4-Slot Timed Chests Row
+            var chestRow = new GameObject("ChestSlotsRow", typeof(RectTransform), typeof(HorizontalLayoutGroup));
+            chestRow.transform.SetParent(transform, false);
+            var csrt = chestRow.GetComponent<RectTransform>();
+            csrt.anchorMin = new Vector2(0.04f, 0f);
+            csrt.anchorMax = new Vector2(0.96f, 0f);
+            csrt.pivot = new Vector2(0.5f, 0f);
+            csrt.anchoredPosition = new Vector2(0f, 28f);
+            csrt.sizeDelta = new Vector2(0f, 184f);
+            var chlg = chestRow.GetComponent<HorizontalLayoutGroup>();
+            chlg.spacing = 14f;
+            chlg.childControlWidth = true;
+            chlg.childControlHeight = true;
+            chlg.childForceExpandWidth = true;
+            chlg.childForceExpandHeight = true;
+
             for (int i = 0; i < 4; i++)
             {
-                int lv = d.GetStatLevel(i);
-                int cost = SaveManager.GetStatUpgradeCost(lv);
-                bool isMax = cost < 0;
-                bool canAfford = SaveManager.CanUpgradeStat(i);
-                _statBtns[i].interactable=canAfford;
-                if (canAfford) anyAffordable = true;
+                int slotIdx = i;
+                var slotGo = new GameObject("ChestSlot_" + i, typeof(RectTransform), typeof(Image), typeof(Button));
+                slotGo.transform.SetParent(chestRow.transform, false);
+                _slotBgs[i] = slotGo.GetComponent<Image>();
+                _slotBgs[i].color = new Color(0.08f, 0.12f, 0.20f, 0.72f);
+                _slotOutlines[i] = slotGo.AddComponent<Outline>();
+                _slotOutlines[i].effectDistance = new Vector2(3f, -3f);
 
-                _statLvTexts[i].text = isMax ? "25级 满级" : $"{lv}级";
-                _statCostTexts[i].text = isMax ? "已满级" : (canAfford ? $"▲ {cost} 点" : $"需 {cost} 点");
-                _statCostBgs[i].color = isMax
-                    ? new Color(0.86f, 0.62f, 0.14f, 1f)
-                    : (canAfford ? new Color(0.16f, 0.68f, 0.38f, 1f) : new Color(0.24f, 0.28f, 0.38f, 1f));
-                _statCardBgs[i].color = canAfford
-                    ? new Color(0.13f, 0.20f, 0.32f, 0.96f)
-                    : new Color(0.09f, 0.13f, 0.22f, 0.90f);
+                _slotBtns[i] = slotGo.GetComponent<Button>();
+                _slotBtns[i].targetGraphic = _slotBgs[i];
+                _slotBtns[i].OnGameClick(() => HandleChestSlotClicked(slotIdx));
+
+                _slotTopTxts[i] = Phase1UIHelper.CreateText(slotGo.transform, "Top", "", _font, 22, Color.white, TextAnchor.MiddleCenter, true);
+                _slotTopTxts[i].rectTransform.anchorMin = new Vector2(0.04f, 0.74f);
+                _slotTopTxts[i].rectTransform.anchorMax = new Vector2(0.96f, 0.96f);
+                _slotTopTxts[i].rectTransform.offsetMin = _slotTopTxts[i].rectTransform.offsetMax = Vector2.zero;
+
+                var iconHolder = new GameObject("IconHolder", typeof(RectTransform));
+                iconHolder.transform.SetParent(slotGo.transform, false);
+                var ihrt = iconHolder.GetComponent<RectTransform>();
+                ihrt.anchorMin = new Vector2(0.15f, 0.26f);
+                ihrt.anchorMax = new Vector2(0.85f, 0.76f);
+                ihrt.offsetMin = ihrt.offsetMax = Vector2.zero;
+                _slotIconHolders[i] = iconHolder.transform;
+
+                _slotBotTxts[i] = Phase1UIHelper.CreateText(slotGo.transform, "Bot", "空槽", _font, 23, Phase1UIHelper.ColMuted, TextAnchor.MiddleCenter, true);
+                _slotBotTxts[i].rectTransform.anchorMin = new Vector2(0.04f, 0.04f);
+                _slotBotTxts[i].rectTransform.anchorMax = new Vector2(0.96f, 0.28f);
+                _slotBotTxts[i].rectTransform.offsetMin = _slotBotTxts[i].rectTransform.offsetMax = Vector2.zero;
             }
 
-            if (_upgradeGuidePill != null)
-            {
-                bool showGuide = !d.ftueUpgradeDone && anyAffordable && d.totalMatchesPlayed >= 1;
-                _upgradeGuidePill.SetActive(showGuide);
-            }
-
-            if (_skinModalRoot != null && _skinModalRoot.activeSelf)
-                RefreshWardrobeUI();
+            // Toast banner
+            var toastBg = Phase1UIHelper.CreatePanel(transform, "HomeToast", new Color(0.05f, 0.08f, 0.14f, 0.94f));
+            var trt = toastBg.rectTransform;
+            trt.anchorMin = new Vector2(0.10f, 0.44f);
+            trt.anchorMax = new Vector2(0.90f, 0.51f);
+            trt.offsetMin = trt.offsetMax = Vector2.zero;
+            toastBg.gameObject.AddComponent<Outline>().effectColor = Phase1UIHelper.ColGold;
+            _toastTxt = Phase1UIHelper.CreateText(toastBg.transform, "Txt", "", _font, 28, Phase1UIHelper.ColGold, TextAnchor.MiddleCenter, true);
+            Phase1UIHelper.StretchFull(_toastTxt.rectTransform);
+            _toastObj = toastBg.gameObject;
+            _toastObj.SetActive(false);
         }
 
-        private void RefreshWardrobeUI()
+        private void BuildCurrencyPill(Transform parent, string name, float xPos, Color accent, Sprite iconSprite, string fallbackGlyph, out Text valueText)
         {
-            PlayerSaveData d = SaveManager.Data;
-            var skins = CharacterSkinCatalog.LocalSkins;
-            for (int i = 0; i < skins.Length; i++)
-            {
-                bool equipped = d.equippedSkinIndex == i;
-                bool unlocked = d.IsSkinUnlocked(i);
-                int cost = SaveManager.GetSkinUnlockCost(i);
-
-                if (equipped)
-                {
-                    _wardrobeCardImgs[i].color = new Color(0.16f, 0.68f, 0.40f, 1f);
-                    _wardrobeSubTexts[i].text = "已穿戴";
-                    _wardrobeSubTexts[i].color = Color.white;
-                }
-                else if (unlocked)
-                {
-                    _wardrobeCardImgs[i].color = Color.Lerp(new Color(0.20f, 0.26f, 0.38f, 1f), CharacterSkinCatalog.GetRarityColor(skins[i].rarity), 0.38f);
-                    _wardrobeSubTexts[i].text = "点击穿戴";
-                    _wardrobeSubTexts[i].color = new Color(0.82f, 0.96f, 0.88f, 1f);
-                }
-                else
-                {
-                    bool canBuy = d.coins >= cost;
-                    _wardrobeCardImgs[i].color = canBuy
-                        ? new Color(0.28f, 0.24f, 0.42f, 1f)
-                        : new Color(0.14f, 0.17f, 0.25f, 0.95f);
-                    _wardrobeSubTexts[i].text = canBuy ? $"解锁 {cost} 金币" : $"需 {cost} 金币";
-                    _wardrobeSubTexts[i].color = canBuy ? new Color(1f, 0.88f, 0.32f, 1f) : new Color(0.60f, 0.66f, 0.78f, 1f);
-                }
-            }
-        }
-
-        // ==================== UI Helpers ====================
-
-        private static GameObject CreatePill(Transform parent, string name, Vector2 pos, Vector2 size, Color bg)
-        {
-            GameObject go = new GameObject(name, typeof(RectTransform), typeof(Image));
-            go.transform.SetParent(parent, false);
-            RectTransform rt = go.GetComponent<RectTransform>();
-            rt.anchorMin = new Vector2(0f, 0.5f);
-            rt.anchorMax = new Vector2(0f, 0.5f);
+            var pill = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
+            pill.transform.SetParent(parent, false);
+            var rt = pill.GetComponent<RectTransform>();
+            rt.anchorMin = rt.anchorMax = new Vector2(0f, 0.5f);
             rt.pivot = new Vector2(0f, 0.5f);
-            rt.anchoredPosition = pos;
-            rt.sizeDelta = size;
-            go.GetComponent<Image>().color = bg;
-            return go;
-        }
+            rt.anchoredPosition = new Vector2(xPos, 0f);
+            rt.sizeDelta = new Vector2(246f, 64f);
+            var bg = pill.GetComponent<Image>();
+            bg.color = new Color(0.07f, 0.12f, 0.22f, 0.90f);
+            var btn = pill.GetComponent<Button>();
+            btn.targetGraphic = bg;
+            btn.OnGameClick(OpenShop);
 
-        private static Button CreateButton(Transform parent, string name, string label, Font font, int fontSize, Color bgColor, out Image img)
-        {
-            GameObject go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
-            go.transform.SetParent(parent, false);
-            img = go.GetComponent<Image>();
-            img.color = bgColor;
-            Button btn = go.GetComponent<Button>();
-            btn.targetGraphic = img;
+            if (iconSprite != null)
+            {
+                var icoGo = new GameObject("Ico", typeof(RectTransform), typeof(Image));
+                icoGo.transform.SetParent(pill.transform, false);
+                var img = icoGo.GetComponent<Image>();
+                img.sprite = iconSprite;
+                img.preserveAspect = true;
+                img.raycastTarget = false;
+                var irt = img.rectTransform;
+                irt.anchorMin = irt.anchorMax = new Vector2(0f, 0.5f);
+                irt.anchoredPosition = new Vector2(28f, 0f);
+                irt.sizeDelta = new Vector2(42f, 42f);
+            }
+            else
+            {
+                var g = Phase1UIHelper.CreateText(pill.transform, "Ico", fallbackGlyph, _font, 26, accent, TextAnchor.MiddleCenter, true);
+                g.rectTransform.anchorMin = g.rectTransform.anchorMax = new Vector2(0f, 0.5f);
+                g.rectTransform.anchoredPosition = new Vector2(28f, 0f);
+                g.rectTransform.sizeDelta = new Vector2(42f, 42f);
+            }
 
-            Text txt = CreateText(go.transform, "Label", label, font, fontSize, Color.white, TextAnchor.MiddleCenter);
-            txt.verticalOverflow = VerticalWrapMode.Overflow;
-            StretchFull(txt.GetComponent<RectTransform>());
-            return btn;
-        }
+            valueText = Phase1UIHelper.CreateText(pill.transform, "Val", "0", _font, 28, accent, TextAnchor.MiddleCenter, true);
+            valueText.rectTransform.anchorMin = new Vector2(0.22f, 0f);
+            valueText.rectTransform.anchorMax = new Vector2(0.76f, 1f);
+            valueText.rectTransform.offsetMin = valueText.rectTransform.offsetMax = Vector2.zero;
 
-        private static Text CreateOutlinedText(Transform parent, string name, string content, Font font, int fontSize, Color color, TextAnchor alignment)
-        {
-            Text txt = CreateText(parent, name, content, font, fontSize, color, alignment);
-            txt.verticalOverflow = VerticalWrapMode.Overflow;
-            Outline ol = txt.gameObject.AddComponent<Outline>();
-            ol.effectColor = new Color(0f, 0f, 0f, 0.78f);
-            ol.effectDistance = new Vector2(2f, -2f);
-            return txt;
-        }
-
-        private static Text CreateText(Transform parent, string name, string content, Font font, int fontSize, Color color, TextAnchor alignment)
-        {
-            GameObject go = new GameObject(name, typeof(RectTransform), typeof(Text));
-            go.transform.SetParent(parent, false);
-            Text txt = go.GetComponent<Text>();
-            txt.font = font;
-            txt.fontSize = fontSize;
-            txt.color = color;
-            txt.alignment = alignment;
-            txt.text = content;
-            txt.raycastTarget = false;
-            return txt;
-        }
-
-        private static void AddLayoutHeight(GameObject go, float h)
-        {
-            LayoutElement le = go.AddComponent<LayoutElement>();
-            le.minHeight = h;
-            le.preferredHeight = h;
-        }
-
-        private static void StretchFull(RectTransform rt)
-        {
-            rt.anchorMin = Vector2.zero;
-            rt.anchorMax = Vector2.one;
-            rt.pivot = new Vector2(0.5f, 0.5f);
-            rt.offsetMin = Vector2.zero;
-            rt.offsetMax = Vector2.zero;
+            var plusBg = Phase1UIHelper.CreatePanel(pill.transform, "Plus", Phase1UIHelper.ColGreen);
+            var prt = plusBg.rectTransform;
+            prt.anchorMin = prt.anchorMax = new Vector2(1f, 0.5f);
+            prt.pivot = new Vector2(1f, 0.5f);
+            prt.anchoredPosition = new Vector2(-8f, 0f);
+            prt.sizeDelta = new Vector2(44f, 44f);
+            var plusTxt = Phase1UIHelper.CreateText(plusBg.transform, "P", "+", _font, 32, Color.white, TextAnchor.MiddleCenter, true);
+            Phase1UIHelper.StretchFull(plusTxt.rectTransform);
         }
     }
 }

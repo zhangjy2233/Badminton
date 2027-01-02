@@ -208,12 +208,12 @@ namespace Badminton.Battle
             tabHlg.childForceExpandWidth = true;
             tabHlg.childForceExpandHeight = true;
 
-            string[] tabTitles = { "场地与AI", "皮肤 (11)", "道具 (34)", "声音 (43)" };
+            string[] tabTitles = { "段位GM", "场地与AI", "皮肤 (11)", "道具 (34)", "声音 (43)" };
             _tabBtnImages = new Image[tabTitles.Length];
             for (int i = 0; i < tabTitles.Length; i++)
             {
                 int tabIdx = i;
-                Button tb = CreateStyledButton(tabBar.transform, "Tab_" + i, tabTitles[i], font, 30, ColBtnIdle, out Image timg);
+                Button tb = CreateStyledButton(tabBar.transform, "Tab_" + i, tabTitles[i], font, 26, ColBtnIdle, out Image timg);
                 _tabBtnImages[i] = timg;
                 tb.onClick.AddListener(() => SetActiveTab(tabIdx));
             }
@@ -280,15 +280,95 @@ namespace Badminton.Battle
 
             // Create tab pages inside Content
             _tabPages = new GameObject[tabTitles.Length];
-            _tabPages[0] = CreateTabPage(content.transform, "Page_Battle");
-            _tabPages[1] = CreateTabPage(content.transform, "Page_Skins");
-            _tabPages[2] = CreateTabPage(content.transform, "Page_Gadgets");
+            _tabPages[0] = CreateTabPage(content.transform, "Page_RankGM");
+            _tabPages[1] = CreateTabPage(content.transform, "Page_Battle");
+            _tabPages[2] = CreateTabPage(content.transform, "Page_Skins");
+            _tabPages[3] = CreateTabPage(content.transform, "Page_Gadgets");
+            _tabPages[4] = CreateTabPage(content.transform, "Page_Audio");
 
-            _tabPages[3] = CreateTabPage(content.transform, "Page_Audio");
-            BuildAudioTab(_tabPages[3].transform,font);
-            BuildBattleTab(_tabPages[0].transform, font);
-            BuildSkinsTab(_tabPages[1].transform, font);
-            BuildGadgetsTab(_tabPages[2].transform, font);
+            BuildRankGmTab(_tabPages[0].transform, font);
+            BuildBattleTab(_tabPages[1].transform, font);
+            BuildSkinsTab(_tabPages[2].transform, font);
+            BuildGadgetsTab(_tabPages[3].transform, font);
+            BuildAudioTab(_tabPages[4].transform, font);
+        }
+
+        private void BuildRankGmTab(Transform parent, Font font)
+        {
+            var secQuick = CreateSection(parent, "SectionRankQuick", "1. 货币 / 礼盒 / 存档快捷测试", font);
+            var row1 = CreateHorizontalRow(secQuick.transform, "Row1", 68f, 12f);
+            CreateStyledButton(row1.transform, "AddCoins", "+5000 金币", font, 24, ColBtnActiveP1Stat, out _).onClick.AddListener(() => SaveManager.AddCoins(5000));
+            CreateStyledButton(row1.transform, "ZeroCoins", "金币归零", font, 24, ColBtnActiveBot, out _).onClick.AddListener(() => { SaveManager.Data.coins = 0; SaveManager.Save(); });
+            CreateStyledButton(row1.transform, "AddGems", "+500 钻石", font, 24, ColBtnActiveArena, out _).onClick.AddListener(() => SaveManager.AddGems(500));
+
+            var row2 = CreateHorizontalRow(secQuick.transform, "Row2", 68f, 12f);
+            CreateStyledButton(row2.transform, "FillChests", "塞满4槽(普/稀/史)", font, 22, ColBtnActiveTab, out _).onClick.AddListener(() =>
+            {
+                string[] ids = { "chest_common", "chest_rare", "chest_epic", "chest_common" };
+                var slots = SaveManager.Data.chestSlots;
+                for (int i = 0; i < slots.Count && i < ids.Length; i++)
+                {
+                    slots[i].chestId = ids[i];
+                    slots[i].rankId = RankProgressionService.GetCurrentRank()?.rankId ?? "R00";
+                    slots[i].StateEnum = ChestSlotState.Waiting;
+                    slots[i].unlockEndUnixSec = 0;
+                }
+                SaveManager.Save();
+            });
+            CreateStyledButton(row2.transform, "FinishTimer", "秒完成计时槽", font, 22, ColBtnEquipped, out _).onClick.AddListener(() =>
+            {
+                var slots = SaveManager.Data.chestSlots;
+                for (int i = 0; i < slots.Count; i++)
+                {
+                    if (slots[i].StateEnum == ChestSlotState.Counting)
+                    {
+                        slots[i].unlockEndUnixSec = RankProgressionService.GetSafeNowUnixSec() - 1;
+                        slots[i].StateEnum = ChestSlotState.Ready;
+                    }
+                }
+                SaveManager.Save();
+            });
+            CreateStyledButton(row2.transform, "ResetSave", "重置v3新号", font, 22, new Color(0.76f, 0.24f, 0.24f, 1f), out _).onClick.AddListener(() =>
+            {
+                SaveManager.ResetSave();
+                SetPanelOpen(false);
+                matchController?.EnterHomeMenu();
+            });
+
+            var secRanks = CreateSection(parent, "SectionAllRanks", "2. 一键跳转全部 22 阶段位 (R00 ~ R21) + 切换 8 套精选 YM 场馆", font);
+            var ranks = RankConfigDatabase.Data.ranks;
+            if (ranks != null)
+            {
+                const int cols = 3;
+                int rows = Mathf.CeilToInt((float)ranks.Length / cols);
+                for (int r = 0; r < rows; r++)
+                {
+                    var rr = CreateHorizontalRow(secRanks.transform, "RankRow_" + r, 72f, 10f);
+                    for (int c = 0; c < cols; c++)
+                    {
+                        int idx = r * cols + c;
+                        if (idx < ranks.Length)
+                        {
+                            var rankCfg = ranks[idx];
+                            string lbl = $"{rankCfg.rankId} {rankCfg.displayName}\n{rankCfg.minTrophies}杯 · {rankCfg.arenaName}";
+                            CreateStyledButton(rr.transform, "Jump_" + rankCfg.rankId, lbl, font, 20, ColBtnIdle, out _).onClick.AddListener(() =>
+                            {
+                                var d = SaveManager.Data;
+                                d.trophies = rankCfg.minTrophies;
+                                if (d.peakTrophies < d.trophies) d.peakTrophies = d.trophies;
+                                SaveManager.Save();
+                                matchController?.SetArena(rankCfg.arenaIndex);
+                                matchController?.homeUI?.RefreshUI();
+                            });
+                        }
+                        else
+                        {
+                            var spacer = new GameObject("Spacer", typeof(RectTransform));
+                            spacer.transform.SetParent(rr.transform, false);
+                        }
+                    }
+                }
+            }
         }
 
         private void BuildBattleTab(Transform parent, Font font)

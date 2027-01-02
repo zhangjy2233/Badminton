@@ -1,5 +1,5 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20,9 +20,8 @@ MonoBehaviour:
   matchOverScreenPrefab: {fileID: 1709254077376921, guid: 30277f9da75220a49b6d20ccf9060e9d, type: 3}
   inOutIndicatorPrefab: {fileID: 503655333665823477, guid: 3323e7c11893e4bb282ca28b11942b71, type: 3}
   swipeTutoScreenPrefab: {fileID: 1202, guid: f3b2f467961f34d46b807e45c2618189, type: 3}
-  tutorialTargetPrefab: {fileID: 721, guid: 5759f914973589ac51a0f16358ae4442, type: 3}
   tutorialUIPrefab: {fileID: 1240, guid: 7f9a9d012864044ba87d825dfc0956d4, type: 3}
-  chineseTtfFont: {fileID: 12800000, guid: 891d03c8df0638742910cc790ba958fa, type: 3}
+  tutorialTargetPrefab: {fileID: 721, guid: 5759f914973589ac51a0f16358ae4442, type: 3}
   cadreStorePrefab: {fileID: 1709254077376921, guid: ca36ed2ab26306747af7a222e8a94a71, type: 3}
   storeItemUIPrefab: {fileID: 1709254077376921, guid: 5a7cd0baf99e34c4992a537efe1d49fd, type: 3}
   storeBackgroundPrefab: {fileID: 2330, guid: be14bf3d8d1b64c03af7250ecc99b9b4, type: 3}
@@ -142,7 +141,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: e546de2c781f5b844b1d78fee2950ff3, type: 2}
   topClothes:
   - id: top_official_blue
-    chineseName: 官方蓝球衣
+    chineseName: "\u5B98\u65B9\u84DD\u7403\u8863"
     rarity: 0
     coinCost: 0
     freeDefault: 1
@@ -150,7 +149,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 10f4ec88f46171d4faf61ac3fe260d85, type: 2}
     icon: {fileID: 21300000, guid: b56e8833162d0d14599de442c5172fcf, type: 2}
   - id: top_billy
-    chineseName: 比利猫
+    chineseName: "\u6BD4\u5229\u732B"
     rarity: 1
     coinCost: 500
     freeDefault: 0
@@ -158,7 +157,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 42eb2ac18620b5146815b515f95e49bd, type: 2}
     icon: {fileID: 21300000, guid: 93ebe868116ce4543a1606574edaf20c, type: 2}
   - id: top_bunny
-    chineseName: 酷兔潮衫
+    chineseName: "\u9177\u5154\u6F6E\u886B"
     rarity: 1
     coinCost: 500
     freeDefault: 0
@@ -166,7 +165,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 7065f8ded5797db49ad2391f1e1285a9, type: 2}
     icon: {fileID: 21300000, guid: c8f2fc715391ab24bb67778c7cbf1147, type: 2}
   - id: top_eagle
-    chineseName: 苍鹰展翅
+    chineseName: "\u82CD\u9E70\u5C55\u7FC5"
     rarity: 3
     coinCost: 800
     freeDefault: 0
@@ -174,7 +173,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 250b06124c93e324ba158706d043d78e, type: 2}
     icon: {fileID: 21300000, guid: 7d9b750a318c01d498bc72c3d7784e54, type: 2}
   - id: top_fox
-    chineseName: 极简灵狐
+    chineseName: "\u6781\u7B80\u7075\u72D0"
     rarity: 1
     coinCost: 500
     freeDefault: 0
@@ -182,7 +181,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: ae60dd729967e2248b6c3c104ca641d2, type: 2}
     icon: {fileID: 21300000, guid: c165f8d787e57864aa31d612e040a299, type: 2}
   - id: top_ghost
-    chineseName: 幽灵派对
+    chineseName: "\u5E7D\u7075\u6D3E\u5BF9"
     rarity: 3
     coinCost: 800
     freeDefault: 0
@@ -190,7 +189,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: c27665f77e5dff841b91a3011cb8baab, type: 2}
     icon: {fileID: 21300000, guid: 0b112530bde5eac4288242d91aacb731, type: 2}
   - id: top_official_red
-    chineseName: 官方红球衣
+    chineseName: "\u5B98\u65B9\u7EA2\u7403\u8863"
     rarity: 0
     coinCost: 150
     freeDefault: 0
@@ -198,7 +197,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 3d3d3a888dfa19247b974818bd70f52f, type: 2}
     icon: {fileID: 21300000, guid: 83ef2e9f7eb365042a1c9e694438b018, type: 2}
   - id: top_dragon
-    chineseName: 神龙降世
+    chineseName: "\u795E\u9F99\u964D\u4E16"
     rarity: 4
     coinCost: 600
     freeDefault: 0
@@ -206,7 +205,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: e7768b8e7f921294ca057986b6e50313, type: 2}
     icon: {fileID: 21300000, guid: 428353ca964703d4591d55edaac202f4, type: 2}
   - id: top_official_green
-    chineseName: 官方绿球衣
+    chineseName: "\u5B98\u65B9\u7EFF\u7403\u8863"
     rarity: 0
     coinCost: 150
     freeDefault: 0
@@ -214,7 +213,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: ac2a5f8018b9ec043ab42dc3169e9f8b, type: 2}
     icon: {fileID: 21300000, guid: 0ed4d0460bf379d4880a0e288e86079e, type: 2}
   - id: top_flamingo
-    chineseName: 悠闲火烈鸟
+    chineseName: "\u60A0\u95F2\u706B\u70C8\u9E1F"
     rarity: 1
     coinCost: 350
     freeDefault: 0
@@ -222,7 +221,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 12fd331b6c6e3fb47899ae8288dbb4d9, type: 2}
     icon: {fileID: 21300000, guid: 83da352faf57f2a4f9eba35123810862, type: 2}
   - id: top_bear
-    chineseName: 萌熊潮衫
+    chineseName: "\u840C\u718A\u6F6E\u886B"
     rarity: 1
     coinCost: 350
     freeDefault: 0
@@ -230,7 +229,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: c9cfa6e23c8fdfd458f382e6e25524cc, type: 2}
     icon: {fileID: 21300000, guid: 48e6b17a034c1114f9d98898dbacdefb, type: 2}
   - id: top_panda
-    chineseName: 功夫熊猫
+    chineseName: "\u529F\u592B\u718A\u732B"
     rarity: 1
     coinCost: 350
     freeDefault: 0
@@ -238,7 +237,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: e11d3d3766e499e418c229f8c1a39b96, type: 2}
     icon: {fileID: 21300000, guid: 6ccb9ba19290e3649b9e08e064b7c6e0, type: 2}
   - id: top_sakura
-    chineseName: 落樱纷飞
+    chineseName: "\u843D\u6A31\u7EB7\u98DE"
     rarity: 3
     coinCost: 650
     freeDefault: 0
@@ -246,7 +245,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: d9c74b73420f8514681cfef0af9c5ee1, type: 2}
     icon: {fileID: 21300000, guid: b1196b02e100c7e44aacd12e56ce891f, type: 2}
   - id: top_wolf
-    chineseName: 孤狼啸月
+    chineseName: "\u5B64\u72FC\u5578\u6708"
     rarity: 3
     coinCost: 650
     freeDefault: 0
@@ -254,7 +253,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 01040bcc65cd23b4982cdadcb9b364e7, type: 2}
     icon: {fileID: 21300000, guid: 144e83c295bdca14db8bd8313f944991, type: 2}
   - id: top_jaguar
-    chineseName: 猎豹突袭
+    chineseName: "\u730E\u8C79\u7A81\u88AD"
     rarity: 3
     coinCost: 650
     freeDefault: 0
@@ -262,7 +261,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: fdbdb72f36ea9c94a93bd352e7c93505, type: 2}
     icon: {fileID: 21300000, guid: 97d66483e463bdf4c858d703607fbfba, type: 2}
   - id: top_nightowl
-    chineseName: 暗夜猫头鹰
+    chineseName: "\u6697\u591C\u732B\u5934\u9E70"
     rarity: 3
     coinCost: 650
     freeDefault: 0
@@ -270,7 +269,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 0b0293190536e5749922d1fd31ff0917, type: 2}
     icon: {fileID: 21300000, guid: d5cec8a61065d594b969890b5db7399d, type: 2}
   - id: top_otter
-    chineseName: 海獭甜心
+    chineseName: "\u6D77\u736D\u751C\u5FC3"
     rarity: 1
     coinCost: 350
     freeDefault: 0
@@ -278,7 +277,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 05771de4bda223a478f2b2ce22032622, type: 2}
     icon: {fileID: 21300000, guid: 61f25a3446c9fe4479d2f046c3e894f6, type: 2}
   - id: top_tree
-    chineseName: 自然之森
+    chineseName: "\u81EA\u7136\u4E4B\u68EE"
     rarity: 1
     coinCost: 350
     freeDefault: 0
@@ -286,7 +285,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: e0823b606370a8d4f92e4e27cefa73b2, type: 2}
     icon: {fileID: 21300000, guid: 435ada9d00f8a5c409cfa129ddb385fb, type: 2}
   - id: top_devil
-    chineseName: 赤焰恶魔
+    chineseName: "\u8D64\u7130\u6076\u9B54"
     rarity: 4
     coinCost: 1200
     freeDefault: 0
@@ -294,7 +293,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: b2d2d7efd02af304a82f1bc35e0eefae, type: 2}
     icon: {fileID: 21300000, guid: dd5e2d00be5d17c49bca8e7c4d5007a7, type: 2}
   - id: top_grad1
-    chineseName: 炫彩渐变·朝霞
+    chineseName: "\u70AB\u5F69\u6E10\u53D8\xB7\u671D\u971E"
     rarity: 1
     coinCost: 350
     freeDefault: 0
@@ -302,7 +301,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 4ad7e2fc78a81e5418ccb1532fb7c954, type: 2}
     icon: {fileID: 21300000, guid: 54d7304f5ff81f544a478e5e7efc4db2, type: 2}
   - id: top_grad2
-    chineseName: 炫彩渐变·海洋
+    chineseName: "\u70AB\u5F69\u6E10\u53D8\xB7\u6D77\u6D0B"
     rarity: 1
     coinCost: 350
     freeDefault: 0
@@ -310,7 +309,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 305430b484a8d29468759be861ba18b4, type: 2}
     icon: {fileID: 21300000, guid: ec188e0dce8722e4086036761ceeed44, type: 2}
   - id: top_grad3
-    chineseName: 炫彩渐变·紫霞
+    chineseName: "\u70AB\u5F69\u6E10\u53D8\xB7\u7D2B\u971E"
     rarity: 1
     coinCost: 350
     freeDefault: 0
@@ -318,7 +317,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: f3c3c970ee8af974cba1a08b44276ca4, type: 2}
     icon: {fileID: 21300000, guid: bc8069eba0da6aa409a7b71ff72d2ee7, type: 2}
   - id: top_grad4
-    chineseName: 炫彩渐变·极光
+    chineseName: "\u70AB\u5F69\u6E10\u53D8\xB7\u6781\u5149"
     rarity: 1
     coinCost: 350
     freeDefault: 0
@@ -326,7 +325,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: f05228122f2a3494d856be25ae9b6462, type: 2}
     icon: {fileID: 21300000, guid: 8e96abba033f15e4c89413e05cc74968, type: 2}
   - id: top_toucan
-    chineseName: 日出巨嘴鸟
+    chineseName: "\u65E5\u51FA\u5DE8\u5634\u9E1F"
     rarity: 3
     coinCost: 800
     freeDefault: 0
@@ -334,7 +333,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: a7b1c2d3e4f5061728394a5b6c7d8e01, type: 2}
     icon: {fileID: 21300000, guid: e83a90fccfda5b44ca9ea0b05b5106e3, type: 2}
   - id: top_duck
-    chineseName: 酷炫鸭鸭
+    chineseName: "\u9177\u70AB\u9E2D\u9E2D"
     rarity: 1
     coinCost: 500
     freeDefault: 0
@@ -342,7 +341,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: a7b1c2d3e4f5061728394a5b6c7d8e02, type: 2}
     icon: {fileID: 21300000, guid: 2cef3d8f48bfb2f4f8a963f286e9126c, type: 2}
   - id: top_classic_white
-    chineseName: 经典纯白
+    chineseName: "\u7ECF\u5178\u7EAF\u767D"
     rarity: 0
     coinCost: 150
     freeDefault: 0
@@ -350,7 +349,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 3935a560215e6404daaeb7ca152942c3, type: 2}
     icon: {fileID: 21300000, guid: 1a2d8f0e0700aec46b2d57781b870ed5, type: 2}
   - id: top_classic_black
-    chineseName: 经典曜黑
+    chineseName: "\u7ECF\u5178\u66DC\u9ED1"
     rarity: 0
     coinCost: 150
     freeDefault: 0
@@ -358,7 +357,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: d2117b4009b1ae74eab5d09f2ec6a9ad, type: 2}
     icon: {fileID: 21300000, guid: e6439efc1198631448b985d51cdae6b0, type: 2}
   - id: top_classic_black2
-    chineseName: 经典暗黑条纹
+    chineseName: "\u7ECF\u5178\u6697\u9ED1\u6761\u7EB9"
     rarity: 0
     coinCost: 150
     freeDefault: 0
@@ -366,7 +365,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: c24ee0847a82e694882e8dca6e602a42, type: 2}
     icon: {fileID: 21300000, guid: d47926e9afd2a77499f5917668b5ed6e, type: 2}
   - id: top_classic_blue
-    chineseName: 经典海蓝
+    chineseName: "\u7ECF\u5178\u6D77\u84DD"
     rarity: 0
     coinCost: 150
     freeDefault: 0
@@ -374,7 +373,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 075d1b3b2ee6eaf49ba2942a670952be, type: 2}
     icon: {fileID: 21300000, guid: 398a8ec8c6c39da40b927d58967b656a, type: 2}
   - id: top_classic_lblue
-    chineseName: 经典天蓝
+    chineseName: "\u7ECF\u5178\u5929\u84DD"
     rarity: 0
     coinCost: 150
     freeDefault: 0
@@ -382,7 +381,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 6804089c6055b844ab8d997251a58dc0, type: 2}
     icon: {fileID: 21300000, guid: c9a839e27007c2d439977180bb55d472, type: 2}
   - id: top_classic_orange
-    chineseName: 经典活力橙
+    chineseName: "\u7ECF\u5178\u6D3B\u529B\u6A59"
     rarity: 0
     coinCost: 150
     freeDefault: 0
@@ -390,7 +389,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 91e0c85d373b70b44a87de389e409f39, type: 2}
     icon: {fileID: 21300000, guid: a9b6f5fc1bfb80e46a20883ee218490a, type: 2}
   - id: top_classic_purple
-    chineseName: 经典魅紫
+    chineseName: "\u7ECF\u5178\u9B45\u7D2B"
     rarity: 0
     coinCost: 150
     freeDefault: 0
@@ -398,7 +397,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 63ac4427e9f61154e96613a1848c8ce3, type: 2}
     icon: {fileID: 21300000, guid: 638d5596cc8b3254cba636ed0b27f56d, type: 2}
   - id: top_classic_red
-    chineseName: 经典烈焰红
+    chineseName: "\u7ECF\u5178\u70C8\u7130\u7EA2"
     rarity: 0
     coinCost: 150
     freeDefault: 0
@@ -406,7 +405,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: e3744ae2b0f1bea47acb0b1a48a0ec32, type: 2}
     icon: {fileID: 21300000, guid: 59e14f42ab1e2df47b4b6001e9a44c81, type: 2}
   - id: top_classic_yellow
-    chineseName: 经典明黄
+    chineseName: "\u7ECF\u5178\u660E\u9EC4"
     rarity: 0
     coinCost: 150
     freeDefault: 0
@@ -414,7 +413,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 630962faf5ba5d74a9386c5712127f7c, type: 2}
     icon: {fileID: 21300000, guid: e90d10b9669de1a4f9c410af43c2680a, type: 2}
   - id: top_classic_yellow2
-    chineseName: 经典暖黄条纹
+    chineseName: "\u7ECF\u5178\u6696\u9EC4\u6761\u7EB9"
     rarity: 0
     coinCost: 150
     freeDefault: 0
@@ -422,7 +421,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 57ef390683d3c4b4e9111c14ccec0477, type: 2}
     icon: {fileID: 21300000, guid: b1dc9b00ea1955c4bb731928d9070654, type: 2}
   - id: top_green
-    chineseName: 森系青绿
+    chineseName: "\u68EE\u7CFB\u9752\u7EFF"
     rarity: 0
     coinCost: 150
     freeDefault: 0
@@ -431,7 +430,7 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: bca90fc0cf594694cba59a62b32d5338, type: 2}
   bottomClothes:
   - id: short_blue
-    chineseName: 经典海蓝短裤
+    chineseName: "\u7ECF\u5178\u6D77\u84DD\u77ED\u88E4"
     rarity: 0
     coinCost: 0
     freeDefault: 1
@@ -439,7 +438,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 8c11b958d2e9d784c86cb9c60b03a662, type: 2}
     icon: {fileID: 21300000, guid: 79050b1136439624998cb875a6946240, type: 2}
   - id: short_red
-    chineseName: 烈焰红短裤
+    chineseName: "\u70C8\u7130\u7EA2\u77ED\u88E4"
     rarity: 1
     coinCost: 200
     freeDefault: 0
@@ -447,7 +446,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: d5392ad496554a74f9e4ace03daa4c33, type: 2}
     icon: {fileID: 21300000, guid: d2e0548f0dd937744b89efa46d6f39a9, type: 2}
   - id: short_black
-    chineseName: 经典曜黑短裤
+    chineseName: "\u7ECF\u5178\u66DC\u9ED1\u77ED\u88E4"
     rarity: 0
     coinCost: 120
     freeDefault: 0
@@ -455,7 +454,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: ab64d0c7d03c747409659dc3260839b5, type: 2}
     icon: {fileID: 21300000, guid: 7d4614a3966ec924093845085bbee1fd, type: 2}
   - id: short_yellow
-    chineseName: 明黄运动短裤
+    chineseName: "\u660E\u9EC4\u8FD0\u52A8\u77ED\u88E4"
     rarity: 0
     coinCost: 120
     freeDefault: 0
@@ -463,7 +462,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 70cf75a06c535e543b2594c1b53f3868, type: 2}
     icon: {fileID: 21300000, guid: a73c12a9320ef4c479ddb95779a81a44, type: 2}
   - id: short_orange
-    chineseName: 活力橙短裤
+    chineseName: "\u6D3B\u529B\u6A59\u77ED\u88E4"
     rarity: 1
     coinCost: 260
     freeDefault: 0
@@ -471,7 +470,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 69f90c18ead64ef40b14c3118b2f7a31, type: 2}
     icon: {fileID: 21300000, guid: 0ea72dfcd48a05f4a889b0f1a334ea27, type: 2}
   - id: short_purple
-    chineseName: 魅紫运动短裤
+    chineseName: "\u9B45\u7D2B\u8FD0\u52A8\u77ED\u88E4"
     rarity: 1
     coinCost: 260
     freeDefault: 0
@@ -479,7 +478,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 84c708c138aa8d8468fa13a3a780016b, type: 2}
     icon: {fileID: 21300000, guid: 5b791c8f324c31d499213ae36f613d8c, type: 2}
   - id: short_green
-    chineseName: 草绿运动短裤
+    chineseName: "\u8349\u7EFF\u8FD0\u52A8\u77ED\u88E4"
     rarity: 0
     coinCost: 120
     freeDefault: 0
@@ -487,7 +486,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 7d7ee7a4dad7d79479008392f76fd9bd, type: 2}
     icon: {fileID: 21300000, guid: 8b05869c38ed10745805179b285561bf, type: 2}
   - id: short_darkgreen
-    chineseName: 墨绿运动短裤
+    chineseName: "\u58A8\u7EFF\u8FD0\u52A8\u77ED\u88E4"
     rarity: 0
     coinCost: 120
     freeDefault: 0
@@ -495,7 +494,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: a5e8b5615be17ff45b2fd170bce7cc3e, type: 2}
     icon: {fileID: 21300000, guid: 68d5bf67911de86409cd997c6ed0d729, type: 2}
   - id: short_lightblue
-    chineseName: 晴空浅蓝短裤
+    chineseName: "\u6674\u7A7A\u6D45\u84DD\u77ED\u88E4"
     rarity: 0
     coinCost: 120
     freeDefault: 0
@@ -503,7 +502,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 10c75dcecc2e0fe45b131e75e931be1f, type: 2}
     icon: {fileID: 21300000, guid: 2041d0345bf132b45b3c914383318ae3, type: 2}
   - id: short_beige
-    chineseName: 米白休闲短裤
+    chineseName: "\u7C73\u767D\u4F11\u95F2\u77ED\u88E4"
     rarity: 0
     coinCost: 120
     freeDefault: 0
@@ -511,7 +510,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 5896a2dd680894b4f9321c732a7e280e, type: 2}
     icon: {fileID: 21300000, guid: 99289a0df2c711c49a3f0a6f57d8f359, type: 2}
   - id: short_grey
-    chineseName: 深灰运动短裤
+    chineseName: "\u6DF1\u7070\u8FD0\u52A8\u77ED\u88E4"
     rarity: 0
     coinCost: 120
     freeDefault: 0
@@ -519,7 +518,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 858faf1e83b3c5240b2a3c3474d7dc8a, type: 2}
     icon: {fileID: 21300000, guid: bf0beffb519a5dd4fbfc6591d2257cab, type: 2}
   - id: short_lightgrey
-    chineseName: 浅灰运动短裤
+    chineseName: "\u6D45\u7070\u8FD0\u52A8\u77ED\u88E4"
     rarity: 0
     coinCost: 120
     freeDefault: 0
@@ -528,7 +527,7 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: 3d33f5c04af5292418f73934eac694c1, type: 2}
   rackets:
   - id: racket_classic
-    chineseName: 经典蓝拍
+    chineseName: "\u7ECF\u5178\u84DD\u62CD"
     slotType: 0
     rarity: 0
     coinCost: 0
@@ -537,7 +536,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 89c15deadf0c9cd40aa2f2abc46ec5a4, type: 3}
     icon: {fileID: 21300000, guid: bf5c5a1ae63598749b62b1c114a80f5a, type: 2}
   - id: racket_technical
-    chineseName: 竞技技术拍
+    chineseName: "\u7ADE\u6280\u6280\u672F\u62CD"
     slotType: 0
     rarity: 0
     coinCost: 250
@@ -546,7 +545,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: f9501eba9bd809d45a89e6b040db6044, type: 3}
     icon: {fileID: 21300000, guid: 29026b2fc8ee7234da409ee8c231d419, type: 2}
   - id: racket_sniper
-    chineseName: 精准狙击拍
+    chineseName: "\u7CBE\u51C6\u72D9\u51FB\u62CD"
     slotType: 0
     rarity: 1
     coinCost: 500
@@ -555,7 +554,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 1a1017f1c93b1a44c8d793b55e3a33b2, type: 3}
     icon: {fileID: 21300000, guid: 7583f0ae99117a745b682bc6f4344a5a, type: 2}
   - id: racket_pan
-    chineseName: 暴躁平底锅
+    chineseName: "\u66B4\u8E81\u5E73\u5E95\u9505"
     slotType: 0
     rarity: 1
     coinCost: 500
@@ -564,7 +563,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 9fc254104c8eb9747872627b56ce3f84, type: 3}
     icon: {fileID: 21300000, guid: 631ea7c00bb677641905fbfcf6978e20, type: 2}
   - id: racket_doomengine
-    chineseName: 毁灭引擎拍
+    chineseName: "\u6BC1\u706D\u5F15\u64CE\u62CD"
     slotType: 0
     rarity: 1
     coinCost: 600
@@ -573,7 +572,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: b957a8fa333fdfb4f8a559583241b8cc, type: 3}
     icon: {fileID: 21300000, guid: a5fd6434c31db6744992c3e65d103575, type: 2}
   - id: racket_blackjackal
-    chineseName: 暗夜胡狼拍
+    chineseName: "\u6697\u591C\u80E1\u72FC\u62CD"
     slotType: 0
     rarity: 3
     coinCost: 1200
@@ -582,7 +581,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 0f3467720dcb5784eb6d3cac008bbf32, type: 3}
     icon: {fileID: 21300000, guid: 6dae5d8c1a084b94399d0f36bb641ff6, type: 2}
   - id: racket_devil
-    chineseName: 深渊恶魔拍
+    chineseName: "\u6DF1\u6E0A\u6076\u9B54\u62CD"
     slotType: 0
     rarity: 3
     coinCost: 1200
@@ -591,7 +590,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 3fb5e648652eba148b9ec795a6aa39af, type: 3}
     icon: {fileID: 21300000, guid: dd5e2d00be5d17c49bca8e7c4d5007a7, type: 2}
   - id: racket_heavens
-    chineseName: 天界之门拍
+    chineseName: "\u5929\u754C\u4E4B\u95E8\u62CD"
     slotType: 0
     rarity: 3
     coinCost: 1300
@@ -600,7 +599,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 588ab120bf6de934aa4d7b3ad4e6a843, type: 3}
     icon: {fileID: 21300000, guid: 71509edc52a2b5a43a2982a1601e066c, type: 2}
   - id: racket_pandalizer
-    chineseName: 捣蛋熊猫拍
+    chineseName: "\u6363\u86CB\u718A\u732B\u62CD"
     slotType: 0
     rarity: 3
     coinCost: 1300
@@ -609,7 +608,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 9179ae53f0229d5409c4bf4d8fe09a87, type: 3}
     icon: {fileID: 21300000, guid: 473a5a2d34f4b5844ab152d9369d12ee, type: 2}
   - id: racket_nanoflame
-    chineseName: 圣火纳米拍
+    chineseName: "\u5723\u706B\u7EB3\u7C73\u62CD"
     slotType: 0
     rarity: 4
     coinCost: 2400
@@ -618,7 +617,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 871ce961778dcfd4c96b46bcdcdca5e0, type: 3}
     icon: {fileID: 21300000, guid: 307ef9232326a6b4ca840f4aeddce1d4, type: 2}
   - id: racket_meteor
-    chineseName: 星陨黑洞拍
+    chineseName: "\u661F\u9668\u9ED1\u6D1E\u62CD"
     slotType: 0
     rarity: 4
     coinCost: 2600
@@ -627,7 +626,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 1ccc3008aa1ccda49aac7eb758762cb5, type: 3}
     icon: {fileID: 21300000, guid: baaece7763ffae24b83f937a09a3d1c2, type: 2}
   - id: racket_chainsaw
-    chineseName: 电锯狂拍
+    chineseName: "\u7535\u952F\u72C2\u62CD"
     slotType: 0
     rarity: 4
     coinCost: 2400
@@ -636,7 +635,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 71e676b43c9cbea45b217825517ff871, type: 3}
     icon: {fileID: 21300000, guid: 3db2916696ad5904baa1e882a55d3ac7, type: 2}
   - id: racket_raquette_asimo_prime
-    chineseName: 阿西莫机甲拍
+    chineseName: "\u963F\u897F\u83AB\u673A\u7532\u62CD"
     slotType: 0
     rarity: 3
     coinCost: 1200
@@ -645,7 +644,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: a006819d70b11674c9811db66e9c894c, type: 3}
     icon: {fileID: 21300000, guid: bd4f787ecb312864faeaed453f8db99b, type: 2}
   - id: racket_raquette_bad_bunny
-    chineseName: 坏坏兔拍
+    chineseName: "\u574F\u574F\u5154\u62CD"
     slotType: 0
     rarity: 1
     coinCost: 500
@@ -654,7 +653,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 220076c3d9f34214898447a8129883ab, type: 3}
     icon: {fileID: 21300000, guid: 2a89239a56df3b44eae916ec6d7d01cc, type: 2}
   - id: racket_raquette_candy_shot
-    chineseName: 糖果甜心拍
+    chineseName: "\u7CD6\u679C\u751C\u5FC3\u62CD"
     slotType: 0
     rarity: 3
     coinCost: 1200
@@ -663,7 +662,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 984cc94d79930264c8d3462fdbe14f91, type: 3}
     icon: {fileID: 21300000, guid: 2d6bb8ffb76cd1840849f3bb6f70adae, type: 2}
   - id: racket_raquette_crusty_flip
-    chineseName: 脆皮翻转拍
+    chineseName: "\u8106\u76AE\u7FFB\u8F6C\u62CD"
     slotType: 0
     rarity: 1
     coinCost: 500
@@ -672,7 +671,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 54fe6e4130b6d524bb54ec9baf215835, type: 3}
     icon: {fileID: 21300000, guid: 12e2ba7d677a35445b420866101caac2, type: 2}
   - id: racket_raquette_cypher
-    chineseName: 赛博密码拍
+    chineseName: "\u8D5B\u535A\u5BC6\u7801\u62CD"
     slotType: 0
     rarity: 3
     coinCost: 1200
@@ -681,7 +680,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 7033adbca1ae18d4e89412a675c76ab9, type: 3}
     icon: {fileID: 21300000, guid: 41ada5ff998497f47aa4737ad7cfdbbc, type: 2}
   - id: racket_raquette_dragon_strike
-    chineseName: 神龙冲击拍
+    chineseName: "\u795E\u9F99\u51B2\u51FB\u62CD"
     slotType: 0
     rarity: 4
     coinCost: 2400
@@ -690,7 +689,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 5a9efca01006fca4cb479636f91f36af, type: 3}
     icon: {fileID: 21300000, guid: 050352c862cb0484eaa0178be32603b9, type: 2}
   - id: racket_raquette_grumpy_rox
-    chineseName: 暴躁摇滚拍
+    chineseName: "\u66B4\u8E81\u6447\u6EDA\u62CD"
     slotType: 0
     rarity: 1
     coinCost: 500
@@ -699,7 +698,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 0d5096b9972b4d243acfea3777409491, type: 3}
     icon: {fileID: 21300000, guid: 83c2ac16aecc2924f9a2f43f32a035dd, type: 2}
   - id: racket_raquette_kitsune
-    chineseName: 灵狐拍
+    chineseName: "\u7075\u72D0\u62CD"
     slotType: 0
     rarity: 3
     coinCost: 1200
@@ -708,7 +707,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: ee6e222a27f349b4ba9c21d430889c7c, type: 3}
     icon: {fileID: 21300000, guid: f5772e669bf2c4e47b15efc21bc0c002, type: 2}
   - id: racket_raquette_little_picker
-    chineseName: 萌鸡啄拍
+    chineseName: "\u840C\u9E21\u5544\u62CD"
     slotType: 0
     rarity: 1
     coinCost: 500
@@ -717,7 +716,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 4d85c173be896ba4da90eb3395e167f8, type: 3}
     icon: {fileID: 21300000, guid: 3613b1025ce913d46bb1ec5962e76ba9, type: 2}
   - id: racket_raquette_neko
-    chineseName: 招财猫拍
+    chineseName: "\u62DB\u8D22\u732B\u62CD"
     slotType: 0
     rarity: 1
     coinCost: 500
@@ -726,7 +725,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 6e8b9d52ec5714e4bad1c337433b35ed, type: 3}
     icon: {fileID: 21300000, guid: 45dcd10d89225e1428b9fdda541c08a9, type: 2}
   - id: racket_raquette_night_owl_deluxe
-    chineseName: 暗夜猫头鹰·豪华
+    chineseName: "\u6697\u591C\u732B\u5934\u9E70\xB7\u8C6A\u534E"
     slotType: 0
     rarity: 4
     coinCost: 2400
@@ -735,7 +734,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 33c7e6676de416345869b7f30db0764e, type: 3}
     icon: {fileID: 21300000, guid: a54d469708f11114ab0ed1f6d77221a1, type: 2}
   - id: racket_raquette_nightowl
-    chineseName: 暗夜猫头鹰
+    chineseName: "\u6697\u591C\u732B\u5934\u9E70"
     slotType: 0
     rarity: 1
     coinCost: 500
@@ -744,7 +743,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: fd9f52c797a224b46bd5d6f59ae723cf, type: 3}
     icon: {fileID: 21300000, guid: a54d469708f11114ab0ed1f6d77221a1, type: 2}
   - id: racket_raquette_origin
-    chineseName: 起源经典拍
+    chineseName: "\u8D77\u6E90\u7ECF\u5178\u62CD"
     slotType: 0
     rarity: 1
     coinCost: 500
@@ -753,7 +752,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 1e0aaf1ef4db5ce4cb63ec2ba2aff24d, type: 3}
     icon: {fileID: 21300000, guid: a00ab5ed926d15b4c91432d6560f8e50, type: 2}
   - id: racket_raquette_paw
-    chineseName: 萌爪拍
+    chineseName: "\u840C\u722A\u62CD"
     slotType: 0
     rarity: 1
     coinCost: 500
@@ -762,7 +761,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 724e76359d3b68b4b894965bd2f534c4, type: 3}
     icon: {fileID: 21300000, guid: 2e21472fe703c9949862629aa1575aae, type: 2}
   - id: racket_raquette_psi_vortex
-    chineseName: 灵能漩涡拍
+    chineseName: "\u7075\u80FD\u6F29\u6DA1\u62CD"
     slotType: 0
     rarity: 4
     coinCost: 2400
@@ -771,7 +770,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 80362d5f86765804982b6b1dd000df67, type: 3}
     icon: {fileID: 21300000, guid: a00ab5ed926d15b4c91432d6560f8e50, type: 2}
   - id: racket_raquette_reaper_sparks
-    chineseName: 死神火花拍
+    chineseName: "\u6B7B\u795E\u706B\u82B1\u62CD"
     slotType: 0
     rarity: 4
     coinCost: 2400
@@ -780,7 +779,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 2623948c4bd04f94e804e01052011f11, type: 3}
     icon: {fileID: 21300000, guid: 9b2f74be5ca273c4e87858b4266fcdfa, type: 2}
   - id: racket_raquette_rotor_swing
-    chineseName: 螺旋桨拍
+    chineseName: "\u87BA\u65CB\u6868\u62CD"
     slotType: 0
     rarity: 1
     coinCost: 500
@@ -789,7 +788,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 5eab41ed19a26e14d8aaf47052574a3c, type: 3}
     icon: {fileID: 21300000, guid: e44650c365bb51748a4d3f30a4999c73, type: 2}
   - id: racket_raquette_sea_guardian
-    chineseName: 海洋守护拍
+    chineseName: "\u6D77\u6D0B\u5B88\u62A4\u62CD"
     slotType: 0
     rarity: 3
     coinCost: 1200
@@ -798,7 +797,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 78f8c44c6d44f604e8380043312ff280, type: 3}
     icon: {fileID: 21300000, guid: b526a229600f55948b59ec1539a2f805, type: 2}
   - id: racket_raquette_season_april
-    chineseName: 四月赛季拍
+    chineseName: "\u56DB\u6708\u8D5B\u5B63\u62CD"
     slotType: 0
     rarity: 3
     coinCost: 1200
@@ -807,7 +806,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: a3aa0c6d47ac6c945b16e2a73d46694d, type: 3}
     icon: {fileID: 21300000, guid: aa4e9e2af6fba9f4a954186f3a49bcca, type: 2}
   - id: racket_raquette_season_august
-    chineseName: 八月赛季拍
+    chineseName: "\u516B\u6708\u8D5B\u5B63\u62CD"
     slotType: 0
     rarity: 3
     coinCost: 1200
@@ -816,7 +815,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 2940cb6e859dbaa41b2d8b701dbd4836, type: 3}
     icon: {fileID: 21300000, guid: aa4e9e2af6fba9f4a954186f3a49bcca, type: 2}
   - id: racket_raquette_season_december
-    chineseName: 十二月赛季拍
+    chineseName: "\u5341\u4E8C\u6708\u8D5B\u5B63\u62CD"
     slotType: 0
     rarity: 3
     coinCost: 1200
@@ -825,7 +824,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: fe47517f58f882f4cbcfcde9acaaf701, type: 3}
     icon: {fileID: 21300000, guid: aa4e9e2af6fba9f4a954186f3a49bcca, type: 2}
   - id: racket_raquette_season_february
-    chineseName: 二月赛季拍
+    chineseName: "\u4E8C\u6708\u8D5B\u5B63\u62CD"
     slotType: 0
     rarity: 3
     coinCost: 1200
@@ -834,7 +833,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 3904acf43e657184dbfa9ea1c3523035, type: 3}
     icon: {fileID: 21300000, guid: aa4e9e2af6fba9f4a954186f3a49bcca, type: 2}
   - id: racket_raquette_season_january
-    chineseName: 一月赛季拍
+    chineseName: "\u4E00\u6708\u8D5B\u5B63\u62CD"
     slotType: 0
     rarity: 3
     coinCost: 1200
@@ -843,7 +842,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 28c703d4436b38140b4d6b24555a413b, type: 3}
     icon: {fileID: 21300000, guid: aa4e9e2af6fba9f4a954186f3a49bcca, type: 2}
   - id: racket_raquette_season_july
-    chineseName: 七月赛季拍
+    chineseName: "\u4E03\u6708\u8D5B\u5B63\u62CD"
     slotType: 0
     rarity: 3
     coinCost: 1200
@@ -852,7 +851,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: d94974f7219a73c44a34bb818f385f60, type: 3}
     icon: {fileID: 21300000, guid: aa4e9e2af6fba9f4a954186f3a49bcca, type: 2}
   - id: racket_raquette_season_june
-    chineseName: 六月赛季拍
+    chineseName: "\u516D\u6708\u8D5B\u5B63\u62CD"
     slotType: 0
     rarity: 3
     coinCost: 1200
@@ -861,7 +860,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 9a56e41e6f105f148bff428a7b9b37a3, type: 3}
     icon: {fileID: 21300000, guid: aa4e9e2af6fba9f4a954186f3a49bcca, type: 2}
   - id: racket_raquette_season_march
-    chineseName: 三月赛季拍
+    chineseName: "\u4E09\u6708\u8D5B\u5B63\u62CD"
     slotType: 0
     rarity: 3
     coinCost: 1200
@@ -870,7 +869,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 33e997f809bac4b4aa438b6d52c2c075, type: 3}
     icon: {fileID: 21300000, guid: aa4e9e2af6fba9f4a954186f3a49bcca, type: 2}
   - id: racket_raquette_season_may
-    chineseName: 五月赛季拍
+    chineseName: "\u4E94\u6708\u8D5B\u5B63\u62CD"
     slotType: 0
     rarity: 3
     coinCost: 1200
@@ -879,7 +878,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: b50d00a9db65ab647850e2e43a8decdd, type: 3}
     icon: {fileID: 21300000, guid: aa4e9e2af6fba9f4a954186f3a49bcca, type: 2}
   - id: racket_raquette_season_november
-    chineseName: 十一月赛季拍
+    chineseName: "\u5341\u4E00\u6708\u8D5B\u5B63\u62CD"
     slotType: 0
     rarity: 3
     coinCost: 1200
@@ -888,7 +887,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 23fd03bc1a7427041a38e5ffef1937b1, type: 3}
     icon: {fileID: 21300000, guid: aa4e9e2af6fba9f4a954186f3a49bcca, type: 2}
   - id: racket_raquette_season_october
-    chineseName: 十月赛季拍
+    chineseName: "\u5341\u6708\u8D5B\u5B63\u62CD"
     slotType: 0
     rarity: 3
     coinCost: 1200
@@ -897,7 +896,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 842761ebc58f4cc44875edaa1f8051cd, type: 3}
     icon: {fileID: 21300000, guid: aa4e9e2af6fba9f4a954186f3a49bcca, type: 2}
   - id: racket_raquette_season_september
-    chineseName: 九月赛季拍
+    chineseName: "\u4E5D\u6708\u8D5B\u5B63\u62CD"
     slotType: 0
     rarity: 3
     coinCost: 1200
@@ -906,7 +905,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 9a90e47798fa99342882cd4d14d970da, type: 3}
     icon: {fileID: 21300000, guid: aa4e9e2af6fba9f4a954186f3a49bcca, type: 2}
   - id: racket_raquette_spring_bird
-    chineseName: 春日飞鸟拍
+    chineseName: "\u6625\u65E5\u98DE\u9E1F\u62CD"
     slotType: 0
     rarity: 1
     coinCost: 500
@@ -915,7 +914,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 90271c12d1685304dbfe36fc6b01e962, type: 3}
     icon: {fileID: 21300000, guid: 3451b67ef8ddd7c4e988a298529ad2d9, type: 2}
   - id: racket_raquette_stratosmasher
-    chineseName: 平流层重杀拍
+    chineseName: "\u5E73\u6D41\u5C42\u91CD\u6740\u62CD"
     slotType: 0
     rarity: 3
     coinCost: 1200
@@ -924,7 +923,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: db25b914adcf473489162e71cfa1b933, type: 3}
     icon: {fileID: 21300000, guid: f9e21c7cbfdb22f40a5509f2163b352a, type: 2}
   - id: racket_raquette_turing_shot
-    chineseName: 图灵矩阵拍
+    chineseName: "\u56FE\u7075\u77E9\u9635\u62CD"
     slotType: 0
     rarity: 3
     coinCost: 1200
@@ -933,7 +932,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 1700fa430f84a6b49a5bbbdf359f42c2, type: 3}
     icon: {fileID: 21300000, guid: 0c664b5c53aa67c438ac7afc933b0a92, type: 2}
   - id: racket_raquette_watson
-    chineseName: 华生侦探拍
+    chineseName: "\u534E\u751F\u4FA6\u63A2\u62CD"
     slotType: 0
     rarity: 1
     coinCost: 500
@@ -942,7 +941,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: bb86451c559ec2b44a840984b2b88fe3, type: 3}
     icon: {fileID: 21300000, guid: a3dcd5dd8dcd9cd488a300a9bc7edfe4, type: 2}
   - id: racket_raquette_the_fan
-    chineseName: 清风折扇拍
+    chineseName: "\u6E05\u98CE\u6298\u6247\u62CD"
     slotType: 0
     rarity: 1
     coinCost: 500
@@ -951,7 +950,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: eb26fcc1b6e8f7f438a71eb0624762a3, type: 3}
     icon: {fileID: 21300000, guid: 1313fbb49b11635468afee25b0364501, type: 2}
   - id: racket_storm_rod
-    chineseName: 风暴权杖拍
+    chineseName: "\u98CE\u66B4\u6743\u6756\u62CD"
     slotType: 0
     rarity: 4
     coinCost: 2400
@@ -960,7 +959,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 876a1ba2f73154148b29576bd35c4b3f, type: 3}
     icon: {fileID: 21300000, guid: fb4cc1f1c5d4ffc48a49877afc4ef8ba, type: 2}
   - id: racket_raquette_good_old_beating
-    chineseName: 奶奶平底板
+    chineseName: "\u5976\u5976\u5E73\u5E95\u677F"
     slotType: 0
     rarity: 1
     coinCost: 500
@@ -969,7 +968,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: d063a3a5ef161044db2348b06063f8bf, type: 3}
     icon: {fileID: 21300000, guid: a00ab5ed926d15b4c91432d6560f8e50, type: 2}
   - id: racket_raquette_space_ranger
-    chineseName: 太空游侠拍
+    chineseName: "\u592A\u7A7A\u6E38\u4FA0\u62CD"
     slotType: 0
     rarity: 4
     coinCost: 2400
@@ -979,7 +978,7 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: a00ab5ed926d15b4c91432d6560f8e50, type: 2}
   headAccessories:
   - id: head_sport_pink
-    chineseName: 活力运动镜
+    chineseName: "\u6D3B\u529B\u8FD0\u52A8\u955C"
     slotType: 1
     rarity: 0
     coinCost: 200
@@ -988,7 +987,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 5fcb523ae41bf8a488a2f9ebcf5a551e, type: 3}
     icon: {fileID: 21300000, guid: f911d7da1a6160a4bb24060705520a2a, type: 2}
   - id: head_pixel_glasses
-    chineseName: 像素潮镜
+    chineseName: "\u50CF\u7D20\u6F6E\u955C"
     slotType: 1
     rarity: 0
     coinCost: 250
@@ -997,7 +996,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: a12a9406db6c9584081d057bfc94d4df, type: 3}
     icon: {fileID: 21300000, guid: ad59e52c6a5146040a1d42f80138051d, type: 2}
   - id: head_diving_mask
-    chineseName: 平衡潜水面罩
+    chineseName: "\u5E73\u8861\u6F5C\u6C34\u9762\u7F69"
     slotType: 1
     rarity: 1
     coinCost: 450
@@ -1006,7 +1005,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 8f617cd9f263bba41bf8779672555143, type: 3}
     icon: {fileID: 21300000, guid: 8e9be91cb8b68394bbb9848748f26b5c, type: 2}
   - id: head_headphones
-    chineseName: 律动耳麦
+    chineseName: "\u5F8B\u52A8\u8033\u9EA6"
     slotType: 1
     rarity: 1
     coinCost: 500
@@ -1015,7 +1014,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 9202e13ce312a494db8153ac6bf4fba2, type: 3}
     icon: {fileID: 21300000, guid: 089169f1f64f2964394b8f978e2ce6f5, type: 2}
   - id: head_lauriers_gold
-    chineseName: 幸运金桂冠
+    chineseName: "\u5E78\u8FD0\u91D1\u6842\u51A0"
     slotType: 1
     rarity: 1
     coinCost: 600
@@ -1024,7 +1023,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: cd9e4b081870dac48bdb54a879bb6a46, type: 3}
     icon: {fileID: 21300000, guid: 65f9073350986664f8149d30b8cb05df, type: 2}
   - id: head_aureole_fire
-    chineseName: 炽焰光环
+    chineseName: "\u70BD\u7130\u5149\u73AF"
     slotType: 1
     rarity: 3
     coinCost: 1100
@@ -1033,7 +1032,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: c54b31aa43a31584ba15c73f64b58877, type: 3}
     icon: {fileID: 21300000, guid: c2029ec43325c8248a1db0d81f2d91d6, type: 2}
   - id: head_kitsune_mask
-    chineseName: 魅惑狐面
+    chineseName: "\u9B45\u60D1\u72D0\u9762"
     slotType: 1
     rarity: 3
     coinCost: 1200
@@ -1042,7 +1041,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: b8510c342904f4740b4c2ce819fb7fbb, type: 3}
     icon: {fileID: 21300000, guid: 2abd3dc0baa429b40b70ac582cc61fd4, type: 2}
   - id: head_horns
-    chineseName: 恶魔双角
+    chineseName: "\u6076\u9B54\u53CC\u89D2"
     slotType: 1
     rarity: 3
     coinCost: 1200
@@ -1051,7 +1050,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 547ad6351a4184a4696b4434139bde4f, type: 3}
     icon: {fileID: 21300000, guid: a8f94eaeef1dba4418816b5736b7aa3b, type: 2}
   - id: head_dragon_helmet
-    chineseName: 龙裔战盔
+    chineseName: "\u9F99\u88D4\u6218\u76D4"
     slotType: 1
     rarity: 3
     coinCost: 1300
@@ -1060,7 +1059,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 20d45ead0deb6374db2d18e24370065c, type: 3}
     icon: {fileID: 21300000, guid: c083a9b1417a2cb4586deadd5ae7d41b, type: 2}
   - id: head_skill_crown
-    chineseName: 王者星冠
+    chineseName: "\u738B\u8005\u661F\u51A0"
     slotType: 1
     rarity: 4
     coinCost: 2400
@@ -1069,7 +1068,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: ab60e20ab27c06443b39f7ac653fe2d9, type: 3}
     icon: {fileID: 21300000, guid: 747749a9ab69a9d4484aa7a17d91ada6, type: 2}
   - id: head_tchernobyl
-    chineseName: 毒雾防毒面具
+    chineseName: "\u6BD2\u96FE\u9632\u6BD2\u9762\u5177"
     slotType: 1
     rarity: 4
     coinCost: 2600
@@ -1078,7 +1077,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 6a1fb7c0bbbbf5f4e96755224ae2262b, type: 3}
     icon: {fileID: 21300000, guid: ce0a81a15ffd5114ca31f457782827f2, type: 2}
   - id: head_aureole_blue_skill
-    chineseName: 湛蓝灵能光环
+    chineseName: "\u6E5B\u84DD\u7075\u80FD\u5149\u73AF"
     slotType: 1
     rarity: 4
     coinCost: 2200
@@ -1087,7 +1086,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: cf554d7f17df2ae40ab217b4a33cdff0, type: 3}
     icon: {fileID: 21300000, guid: 815ab38188cb7764eae47d947473a1da, type: 2}
   - id: head_aureole
-    chineseName: 圣洁天使光环
+    chineseName: "\u5723\u6D01\u5929\u4F7F\u5149\u73AF"
     slotType: 1
     rarity: 4
     coinCost: 2200
@@ -1096,7 +1095,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: f26d1b1fefea2d245a544aa7d608226e, type: 3}
     icon: {fileID: 21300000, guid: 8d866e8e4cf5f0e4b9af7d80610cf855, type: 2}
   - id: head_lauriers_green
-    chineseName: 翡翠桂冠
+    chineseName: "\u7FE1\u7FE0\u6842\u51A0"
     slotType: 1
     rarity: 3
     coinCost: 1100
@@ -1105,7 +1104,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 5ea2814299c597842a07f186b59c7885, type: 3}
     icon: {fileID: 21300000, guid: 3bf52d14a71b73343a98171e45b3f370, type: 2}
   - id: head_diving_mask_alt
-    chineseName: 热带潜水面罩
+    chineseName: "\u70ED\u5E26\u6F5C\u6C34\u9762\u7F69"
     slotType: 1
     rarity: 3
     coinCost: 1100
@@ -1114,7 +1113,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: c9190eed1b57d9846a21e1206f4c765d, type: 3}
     icon: {fileID: 21300000, guid: 8b3819b65ac0edb40a9c82b4042572dc, type: 2}
   - id: head_glasses_black
-    chineseName: 酷黑墨镜
+    chineseName: "\u9177\u9ED1\u58A8\u955C"
     slotType: 1
     rarity: 1
     coinCost: 450
@@ -1123,7 +1122,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: d9055b97c499d7a4586583b54585e061, type: 3}
     icon: {fileID: 21300000, guid: 8bd0c54875ec0ca47af07f8950fe992a, type: 2}
   - id: head_glasses_brown
-    chineseName: 复古茶色镜
+    chineseName: "\u590D\u53E4\u8336\u8272\u955C"
     slotType: 1
     rarity: 1
     coinCost: 450
@@ -1132,7 +1131,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 3f8617b0df309424dbfd681ccc5869bd, type: 3}
     icon: {fileID: 21300000, guid: 997d8951fac63f545b39886f701a612b, type: 2}
   - id: head_glasses_green_geronimo
-    chineseName: 疾风运动绿镜
+    chineseName: "\u75BE\u98CE\u8FD0\u52A8\u7EFF\u955C"
     slotType: 1
     rarity: 1
     coinCost: 450
@@ -1141,7 +1140,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 325563a4fa4d98740afedc48dea57d26, type: 3}
     icon: {fileID: 21300000, guid: ba05b0238bbf020428b57edfe471b547, type: 2}
   - id: head_glasses_green
-    chineseName: 清新绿框镜
+    chineseName: "\u6E05\u65B0\u7EFF\u6846\u955C"
     slotType: 1
     rarity: 1
     coinCost: 450
@@ -1150,7 +1149,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 81e2ac539170c3541a495b0e86b09cd0, type: 3}
     icon: {fileID: 21300000, guid: e546a955264032247ab69d8201cdb465, type: 2}
   - id: head_glasses_blue
-    chineseName: 海洋蓝框镜
+    chineseName: "\u6D77\u6D0B\u84DD\u6846\u955C"
     slotType: 1
     rarity: 1
     coinCost: 450
@@ -1159,7 +1158,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 8e85f583a3755b3428ce1c2e923d2862, type: 3}
     icon: {fileID: 21300000, guid: d046d85b44fe4cd46a1b7bb173dac8c3, type: 2}
   - id: head_glasses_dark_blue
-    chineseName: 深海蓝墨镜
+    chineseName: "\u6DF1\u6D77\u84DD\u58A8\u955C"
     slotType: 1
     rarity: 1
     coinCost: 450
@@ -1168,7 +1167,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 2fd1b35947a457445ba6623e00b2c87a, type: 3}
     icon: {fileID: 21300000, guid: 8f38dcb936edcd24aa05dd3bc20d0a9a, type: 2}
   - id: head_glasses_gold
-    chineseName: 闪耀金框镜
+    chineseName: "\u95EA\u8000\u91D1\u6846\u955C"
     slotType: 1
     rarity: 1
     coinCost: 450
@@ -1177,7 +1176,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 705539cb76acd2a4bba39f6f06e3eecd, type: 3}
     icon: {fileID: 21300000, guid: 5b955db44b8332849836d372b6164626, type: 2}
   - id: head_glasses_red
-    chineseName: 烈焰红框镜
+    chineseName: "\u70C8\u7130\u7EA2\u6846\u955C"
     slotType: 1
     rarity: 1
     coinCost: 450
@@ -1186,7 +1185,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: c0f234ae49514e24e853ae8fa8a68cdd, type: 3}
     icon: {fileID: 21300000, guid: 1723ff0532ceebc4a9191409791fd782, type: 2}
   - id: head_grandma_glasses
-    chineseName: 老奶奶圆镜
+    chineseName: "\u8001\u5976\u5976\u5706\u955C"
     slotType: 1
     rarity: 1
     coinCost: 450
@@ -1195,7 +1194,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 1a9cc663792e3094b899df74aa712729, type: 3}
     icon: {fileID: 21300000, guid: 8a1656380ddaa584eafcdf124d428442, type: 2}
   - id: head_glasses_corporate
-    chineseName: 商务精英镜
+    chineseName: "\u5546\u52A1\u7CBE\u82F1\u955C"
     slotType: 1
     rarity: 1
     coinCost: 450
@@ -1204,7 +1203,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: fe12ce8e3746a234995942db514c6e81, type: 3}
     icon: {fileID: 21300000, guid: a45891f245058af4eb2c2f537f27dc8f, type: 2}
   - id: head_gold_coin
-    chineseName: 悬浮幸运金币
+    chineseName: "\u60AC\u6D6E\u5E78\u8FD0\u91D1\u5E01"
     slotType: 1
     rarity: 4
     coinCost: 2200
@@ -1213,7 +1212,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 4db0520243daa064fb4227c67761ad0c, type: 3}
     icon: {fileID: 21300000, guid: 9e62ec189bd03f1438c2c0067a12e8eb, type: 2}
   - id: head_black_helmet
-    chineseName: 暗黑骑士盔
+    chineseName: "\u6697\u9ED1\u9A91\u58EB\u76D4"
     slotType: 1
     rarity: 3
     coinCost: 1100
@@ -1222,7 +1221,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 827aeb96c41ec99429ea396fefa71fdb, type: 3}
     icon: {fileID: 21300000, guid: 0b4cc81b48c024e479b68d1a71f6ec5b, type: 2}
   - id: head_gold_helmet
-    chineseName: 黄金战盔
+    chineseName: "\u9EC4\u91D1\u6218\u76D4"
     slotType: 1
     rarity: 4
     coinCost: 2200
@@ -1231,7 +1230,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 8e3f9e58cf9bb1b4a932ff6cb57c0b9c, type: 3}
     icon: {fileID: 21300000, guid: fa83646e49544b34cb4a9a05471532c0, type: 2}
   - id: head_mask_black
-    chineseName: 暗夜忍者面罩
+    chineseName: "\u6697\u591C\u5FCD\u8005\u9762\u7F69"
     slotType: 1
     rarity: 3
     coinCost: 1100
@@ -1240,7 +1239,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: fa9d0276dd0405d45b2944220ecc6a8e, type: 3}
     icon: {fileID: 21300000, guid: 0e84474059c95fa48958ab84e0fa015a, type: 2}
   - id: head_mask_maboro_0
-    chineseName: 幻影忍面
+    chineseName: "\u5E7B\u5F71\u5FCD\u9762"
     slotType: 1
     rarity: 3
     coinCost: 1100
@@ -1249,7 +1248,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: aace610190e4b354694d2fb3b6ace82e, type: 3}
     icon: {fileID: 21300000, guid: 568a13ab616804147b355479915c7131, type: 2}
   - id: head_blue_life_mask
-    chineseName: 蔚蓝防护面具
+    chineseName: "\u851A\u84DD\u9632\u62A4\u9762\u5177"
     slotType: 1
     rarity: 3
     coinCost: 1100
@@ -1258,7 +1257,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 3b14c40b5a99549488c3f9beafc7d5e1, type: 3}
     icon: {fileID: 21300000, guid: de08f6616619d6d47b28e249318be311, type: 2}
   - id: head_aviator_mask_0
-    chineseName: 飞行员护目面罩
+    chineseName: "\u98DE\u884C\u5458\u62A4\u76EE\u9762\u7F69"
     slotType: 1
     rarity: 3
     coinCost: 1100
@@ -1267,7 +1266,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: fc77a673f4247904bb7e913ad80d52c1, type: 3}
     icon: {fileID: 21300000, guid: f08ca5a67ca5cbc43a9d4a6aa892e035, type: 2}
   - id: head_flora_gotha_mask
-    chineseName: 哥特花纹面具
+    chineseName: "\u54E5\u7279\u82B1\u7EB9\u9762\u5177"
     slotType: 1
     rarity: 3
     coinCost: 1100
@@ -1276,7 +1275,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 863a18b7f5c6db048ad4572d30216a3b, type: 3}
     icon: {fileID: 21300000, guid: 4b17984c1a5711a4c83e58a24bcb59cb, type: 2}
   - id: head_french_riot_mask
-    chineseName: 特警防暴面罩
+    chineseName: "\u7279\u8B66\u9632\u66B4\u9762\u7F69"
     slotType: 1
     rarity: 3
     coinCost: 1100
@@ -1285,7 +1284,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: e9f304567219dfd4c995dc70600ca1b3, type: 3}
     icon: {fileID: 21300000, guid: fa5e24dfdd876a14bb3cb77e75b8569e, type: 2}
   - id: head_licker_mask
-    chineseName: 吐舌搞怪面具
+    chineseName: "\u5410\u820C\u641E\u602A\u9762\u5177"
     slotType: 1
     rarity: 3
     coinCost: 1100
@@ -1294,7 +1293,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: fab9d969ebe4591419c4546509eedea9, type: 3}
     icon: {fileID: 21300000, guid: 136dea6fe50adcc4a920a9bb88f697e7, type: 2}
   - id: head_mask_neon
-    chineseName: 霓虹黑客面罩
+    chineseName: "\u9713\u8679\u9ED1\u5BA2\u9762\u7F69"
     slotType: 1
     rarity: 4
     coinCost: 2200
@@ -1303,7 +1302,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 5d071ba0981aaa14daa27b4103769bbf, type: 3}
     icon: {fileID: 21300000, guid: 7b212194cac669f418b6d23daf9dec86, type: 2}
   - id: head_moriarty_mask
-    chineseName: 莫里亚蒂面具
+    chineseName: "\u83AB\u91CC\u4E9A\u8482\u9762\u5177"
     slotType: 1
     rarity: 3
     coinCost: 1100
@@ -1312,7 +1311,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 38bdfdb5280e46e47b920492be64434c, type: 3}
     icon: {fileID: 21300000, guid: 9f3e789bbfd8a0945ac0f1be6ff4d548, type: 2}
   - id: head_paintball_mask_0
-    chineseName: 彩弹战术面罩
+    chineseName: "\u5F69\u5F39\u6218\u672F\u9762\u7F69"
     slotType: 1
     rarity: 3
     coinCost: 1100
@@ -1321,7 +1320,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 6f7be53aa12cfad46b51009c1a6ff8fb, type: 3}
     icon: {fileID: 21300000, guid: ab0213b15c3a0d74a8bbf76b46bdf6bc, type: 2}
   - id: head_skull_mask_0
-    chineseName: 骷髅面具
+    chineseName: "\u9AB7\u9AC5\u9762\u5177"
     slotType: 1
     rarity: 3
     coinCost: 1100
@@ -1330,7 +1329,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: f74b8d63613e05646b64cc48cba66265, type: 3}
     icon: {fileID: 21300000, guid: 3636ed17d2e2ff441bc4ed6e4df973b1, type: 2}
   - id: head_venetian_secret
-    chineseName: 威尼斯假面
+    chineseName: "\u5A01\u5C3C\u65AF\u5047\u9762"
     slotType: 1
     rarity: 1
     coinCost: 450
@@ -1339,7 +1338,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 0eeac10bcc53c964abc438bf356f48fa, type: 3}
     icon: {fileID: 21300000, guid: 144dcd75f0f0f7b48b27744697ec9cef, type: 2}
   - id: head_valkyrie_helmet_0
-    chineseName: 女武神羽盔
+    chineseName: "\u5973\u6B66\u795E\u7FBD\u76D4"
     slotType: 1
     rarity: 4
     coinCost: 2200
@@ -1348,7 +1347,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 13db259984f5349468413de6c6fcb050, type: 3}
     icon: {fileID: 21300000, guid: 7eea387e6d7bd8647a2890fcf750443d, type: 2}
   - id: head_glasses_minho
-    chineseName: 敏浩学霸镜
+    chineseName: "\u654F\u6D69\u5B66\u9738\u955C"
     slotType: 1
     rarity: 2
     coinCost: 650
@@ -1357,7 +1356,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: f3b988599b6fe2747bcf422ba8205294, type: 3}
     icon: {fileID: 21300000, guid: 215443f164e200845affc0bd129eaa18, type: 2}
   - id: head_glasses_star_mediator
-    chineseName: 星耀仲裁镜
+    chineseName: "\u661F\u8000\u4EF2\u88C1\u955C"
     slotType: 1
     rarity: 2
     coinCost: 700
@@ -1366,7 +1365,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 90504b007f07812459629159a25a5e7f, type: 3}
     icon: {fileID: 21300000, guid: 5485f69dd79b7d142b58a3bb7cbd9c72, type: 2}
   - id: head_glasses_sniper
-    chineseName: 狙击战术镜
+    chineseName: "\u72D9\u51FB\u6218\u672F\u955C"
     slotType: 1
     rarity: 2
     coinCost: 700
@@ -1375,7 +1374,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: cbd36b57e43194140838d9e0c63dbb14, type: 3}
     icon: {fileID: 21300000, guid: 1849fe56e5efbae4e85e27c620b27609, type: 2}
   - id: head_tech_support
-    chineseName: 科技客服耳麦
+    chineseName: "\u79D1\u6280\u5BA2\u670D\u8033\u9EA6"
     slotType: 1
     rarity: 4
     coinCost: 1800
@@ -1385,7 +1384,7 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: c1a581cc68b2f6e43b3bd2ccc407e128, type: 2}
   backAccessories:
   - id: back_bag_blue
-    chineseName: 蓝焰运动包
+    chineseName: "\u84DD\u7130\u8FD0\u52A8\u5305"
     slotType: 2
     rarity: 0
     coinCost: 200
@@ -1394,7 +1393,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: cd941608d85ca084684634ebf0911e9e, type: 3}
     icon: {fileID: 21300000, guid: b12df8e87f323f6488c273e4716263a9, type: 2}
   - id: back_bag_panda
-    chineseName: 萌趣熊猫包
+    chineseName: "\u840C\u8DA3\u718A\u732B\u5305"
     slotType: 2
     rarity: 0
     coinCost: 250
@@ -1403,7 +1402,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 598bbe9e5d835a040a6eb0ead8b765d2, type: 3}
     icon: {fileID: 21300000, guid: 1f687afe11f3037449f5608a1b9866ec, type: 2}
   - id: back_bag_teddy
-    chineseName: 灵巧泰迪包
+    chineseName: "\u7075\u5DE7\u6CF0\u8FEA\u5305"
     slotType: 2
     rarity: 1
     coinCost: 450
@@ -1412,7 +1411,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: ea2c5e4cc78bd0242b617174b329415e, type: 3}
     icon: {fileID: 21300000, guid: c159b654ad3e29c40b55b532fa211f0a, type: 2}
   - id: back_angel_wings
-    chineseName: 天使之翼
+    chineseName: "\u5929\u4F7F\u4E4B\u7FFC"
     slotType: 2
     rarity: 1
     coinCost: 550
@@ -1421,7 +1420,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: ee5472b50aee88b4b96e41d6178c9718, type: 3}
     icon: {fileID: 21300000, guid: cf226a2119f4e1d45ba9bae4125f057b, type: 2}
   - id: back_sky_warden
-    chineseName: 苍穹守护翼
+    chineseName: "\u82CD\u7A79\u5B88\u62A4\u7FFC"
     slotType: 2
     rarity: 1
     coinCost: 550
@@ -1430,7 +1429,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 7c4293cec8af5554f8baf75cbc7f19d1, type: 3}
     icon: {fileID: 21300000, guid: a119254e2b7bdc44aa4afbff6c3ca5f7, type: 2}
   - id: back_street_bunny
-    chineseName: 街潮兔耳包
+    chineseName: "\u8857\u6F6E\u5154\u8033\u5305"
     slotType: 2
     rarity: 3
     coinCost: 1100
@@ -1439,7 +1438,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 41ccee41e9bcb2245b7cc375cc5f2cdf, type: 3}
     icon: {fileID: 21300000, guid: 275bebd2d5a8a4f428c87883c4bb0830, type: 2}
   - id: back_katanas
-    chineseName: 疾风双刀
+    chineseName: "\u75BE\u98CE\u53CC\u5200"
     slotType: 2
     rarity: 3
     coinCost: 1200
@@ -1448,7 +1447,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: c811a01a99b297a408f9de83d43d9792, type: 3}
     icon: {fileID: 21300000, guid: 34a729462b958374885236ac57115e38, type: 2}
   - id: back_demon_wings
-    chineseName: 烈焰恶魔翼
+    chineseName: "\u70C8\u7130\u6076\u9B54\u7FFC"
     slotType: 2
     rarity: 3
     coinCost: 1200
@@ -1457,7 +1456,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 930b75e84588eda41b810699bca52894, type: 3}
     icon: {fileID: 21300000, guid: f7352d7effda44f46b6e65dd35ab7238, type: 2}
   - id: back_oxy_bottle
-    chineseName: 深海氧气瓶
+    chineseName: "\u6DF1\u6D77\u6C27\u6C14\u74F6"
     slotType: 2
     rarity: 3
     coinCost: 1200
@@ -1466,7 +1465,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 8279e831135b5924893ea58f28c8f530, type: 3}
     icon: {fileID: 21300000, guid: 41dac223962f8ed4cbb4424dd698def9, type: 2}
   - id: back_extincteur
-    chineseName: 干扰灭火器
+    chineseName: "\u5E72\u6270\u706D\u706B\u5668"
     slotType: 2
     rarity: 3
     coinCost: 1300
@@ -1475,7 +1474,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 4c51b00c0d185d245b0e07929b9f9882, type: 3}
     icon: {fileID: 21300000, guid: 6daf242028b167b4d980fb7217ee7d4d, type: 2}
   - id: back_captain_shield
-    chineseName: 泰坦战盾
+    chineseName: "\u6CF0\u5766\u6218\u76FE"
     slotType: 2
     rarity: 4
     coinCost: 2400
@@ -1484,7 +1483,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: f319d68ac6d8889468b17743cac6a707, type: 3}
     icon: {fileID: 21300000, guid: 24e4931b5c55fa848871845f2f84348d, type: 2}
   - id: back_steampunk_wings
-    chineseName: 蒸汽朋克翼
+    chineseName: "\u84B8\u6C7D\u670B\u514B\u7FFC"
     slotType: 2
     rarity: 4
     coinCost: 2600
@@ -1493,7 +1492,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: ad97bbff08f1bf64db005a4639d84c30, type: 3}
     icon: {fileID: 21300000, guid: 2d270e38a0e452240aa0828299a34fca, type: 2}
   - id: back_bag_red
-    chineseName: 赤焰运动包
+    chineseName: "\u8D64\u7130\u8FD0\u52A8\u5305"
     slotType: 2
     rarity: 1
     coinCost: 450
@@ -1502,7 +1501,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 1021d1fbfde81fa489af163a93bac5c3, type: 3}
     icon: {fileID: 21300000, guid: 516443f325cba414dab72f160e01d30d, type: 2}
   - id: back_coffin_0
-    chineseName: 神圣圣棺
+    chineseName: "\u795E\u5723\u5723\u68FA"
     slotType: 2
     rarity: 4
     coinCost: 2200
@@ -1511,7 +1510,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 0d4cafb5777234d41ba26d64fd880941, type: 3}
     icon: {fileID: 21300000, guid: a4ddf1da2f7321146b45cfb3d31b042b, type: 2}
   - id: back_school_satchel
-    chineseName: 学院书包
+    chineseName: "\u5B66\u9662\u4E66\u5305"
     slotType: 2
     rarity: 1
     coinCost: 450
@@ -1520,7 +1519,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: d9d38780b59e38241bb7a6ad16ace855, type: 3}
     icon: {fileID: 21300000, guid: 275eb0c2079b71f40a080b4256324b5f, type: 2}
   - id: back_drone_k2
-    chineseName: K2战术无人机
+    chineseName: "K2\u6218\u672F\u65E0\u4EBA\u673A"
     slotType: 2
     rarity: 2
     coinCost: 800
@@ -1529,7 +1528,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 35343e20040e6f040902f430a718abdd, type: 3}
     icon: {fileID: 21300000, guid: fb7aff94f5443534a8a68717fb7a6231, type: 2}
   - id: back_bouee_canard
-    chineseName: 小黄鸭泳圈
+    chineseName: "\u5C0F\u9EC4\u9E2D\u6CF3\u5708"
     slotType: 2
     rarity: 3
     coinCost: 1200
@@ -1538,7 +1537,7 @@ MonoBehaviour:
     prefab: {fileID: 1709254077376921, guid: 0d796f1455ed04f8ce1c98b4f66b06dd, type: 3}
     icon: {fileID: 21300000, guid: c5eb4bda9cdc76041a76a1458d4810a8, type: 2}
   - id: back_bouee_flamingo
-    chineseName: 火烈鸟泳圈
+    chineseName: "\u706B\u70C8\u9E1F\u6CF3\u5708"
     slotType: 2
     rarity: 3
     coinCost: 1200
@@ -1546,3 +1545,40 @@ MonoBehaviour:
     linkedGadgetId: shoes_flex
     prefab: {fileID: 1709254077376921, guid: 445c403758c87daf44aa89b30f4992ec, type: 3}
     icon: {fileID: 21300000, guid: 850937f4713ada34998c33d0b7a1d1c6, type: 2}
+  tabViewHomePrefab: {fileID: 458913710015495272, guid: 86bed0cf6708c415dadeab5a29558416, type: 3}
+  canvasTopHomePrefab: {fileID: 8785661767440787764, guid: 43a08ea9c9a334c1194c064351c41960, type: 3}
+  bagsSectionPrefab: {fileID: 1709254077376921, guid: d1e8291d34169664eb7f162fe6bc188e, type: 3}
+  noBagSlotsLeftPrefab: {fileID: 1709254077376921, guid: c17f2213d49ef534aaafd508e1848ad4, type: 3}
+  trophyRoadPrefab: {fileID: 3382425457300281805, guid: 6804eab09cfff49c9a082629fec2ab71, type: 3}
+  trophyRoadRewardPrefab: {fileID: 1709254077376921, guid: 9d2db808f9568e944af8b2fbac8ba623, type: 3}
+  trophyRoadEndRewardPrefab: {fileID: 1709254077376921, guid: e85b6759fc5c5e0418f2a315989df3ed, type: 3}
+  searchingMatchPrefab: {fileID: 1709254077376921, guid: 2f01b24b58b10534387a40bd1220251c, type: 3}
+  claimLeagueRewardPrefab: {fileID: 1709254077376921, guid: fffcc68d779df48418a1358d1c1274f5, type: 3}
+  bagRevealPrefab: {fileID: 1709254077376921, guid: 8c4f76e4d20f7ef47be7033e6beeefad, type: 3}
+  singleItemRevealPrefab: {fileID: 1709254077376921, guid: dc12b2b36b65b714babcefe35ad408ce, type: 3}
+  infoBoxPrefab: {fileID: 1709254077376921, guid: 1ed82b0f4e6553f4189e91c886415579, type: 3}
+  tabViewShopPrefab: {fileID: 1596598667986149535, guid: dce4881ab874d4d4f8de12e9f2cefd0d, type: 3}
+  compareStatsPrefab: {fileID: 81645658548272749, guid: 3a6e674bd1573468e917d742256c729b, type: 3}
+  leagueIconPrefabs:
+  - {fileID: 1709254077376921, guid: 014bab35da8e68f448e945993079f114, type: 3}
+  - {fileID: 1709254077376921, guid: 66c81d5a7fa2a8645bece82f050837fa, type: 3}
+  - {fileID: 1709254077376921, guid: 9cacd9dc5a28c9945900d623909a57b5, type: 3}
+  - {fileID: 1709254077376921, guid: bc9cd0e7b8781b74e83bd13b358f3297, type: 3}
+  - {fileID: 1709254077376921, guid: 93adfacb5616d5b458a61de9da482261, type: 3}
+  - {fileID: 1709254077376921, guid: bb0cea6b60082d246b5aa9b1b0f7d170, type: 3}
+  - {fileID: 1709254077376921, guid: e5b2fc4b9c598e54d8315684b66d65ae, type: 3}
+  - {fileID: 1709254077376921, guid: 5d5371ce98a600a4ca1a38c69e0ba892, type: 3}
+  greenBagRendererPrefab: {fileID: 1709254077376921, guid: 5006df5b5e853294a84bd27bb718a010, type: 3}
+  blueBagRendererPrefab: {fileID: 1709254077376921, guid: 02e24e849c7c7204b8f2a4efe22db0be, type: 3}
+  purpleBagRendererPrefab: {fileID: 1709254077376921, guid: efbc2867859669747856b8921d0e7b2e, type: 3}
+  goldenBagRendererPrefab: {fileID: 1709254077376921, guid: 33b6da0d2a1a75a4e8bd28ce1d61e7ec, type: 3}
+  coinIconSprite: {fileID: 21300000, guid: f79fb806ff6665c4a9eb1cd1394b610d, type: 2}
+  gemIconSprite: {fileID: 0}
+  trophyIconSprite: {fileID: 0}
+  lockIconSprite: {fileID: 21300000, guid: ffd4c2c20b957b44c83ecd7709292796, type: 2}
+  checkIconSprite: {fileID: 21300000, guid: 2549d3bd5f2803d4d929c336d8332c93, type: 2}
+  bagGreenIconSprite: {fileID: 0}
+  bagBlueIconSprite: {fileID: 0}
+  bagPurpleIconSprite: {fileID: 0}
+  bagGoldenIconSprite: {fileID: 0}
+  chineseTtfFont: {fileID: 12800000, guid: 891d03c8df0638742910cc790ba958fa, type: 3}

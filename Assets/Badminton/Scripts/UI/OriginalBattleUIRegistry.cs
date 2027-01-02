@@ -78,6 +78,62 @@ namespace Badminton.Battle
         public GearEquipmentEntry[] headAccessories; // 11 3D Head    -> 11 Drinks Buffs
         public GearEquipmentEntry[] backAccessories; // 12 3D Back    -> 12 Shoes Buffs
 
+        [Header("Phase 1 Rank & Trophy Road UI Prefabs (Original)")]
+        public GameObject tabViewHomePrefab;
+        public GameObject canvasTopHomePrefab;
+        public GameObject bagsSectionPrefab;
+        public GameObject noBagSlotsLeftPrefab;
+        public GameObject trophyRoadPrefab;
+        public GameObject trophyRoadRewardPrefab;
+        public GameObject trophyRoadEndRewardPrefab;
+        public GameObject searchingMatchPrefab;
+        public GameObject claimLeagueRewardPrefab;
+        public GameObject bagRevealPrefab;
+        public GameObject singleItemRevealPrefab;
+        public GameObject infoBoxPrefab;
+        public GameObject tabViewShopPrefab;
+        public GameObject compareStatsPrefab;
+        public GameObject[] leagueIconPrefabs;       // IconLeague_1..8
+        public GameObject greenBagRendererPrefab;    // chest_common
+        public GameObject blueBagRendererPrefab;     // chest_rare
+        public GameObject purpleBagRendererPrefab;   // chest_epic
+        public GameObject goldenBagRendererPrefab;   // chest_legend
+        public Sprite coinIconSprite;
+        public Sprite gemIconSprite;
+        public Sprite trophyIconSprite;
+        public Sprite lockIconSprite;
+        public Sprite checkIconSprite;
+        public Sprite bagGreenIconSprite;
+        public Sprite bagBlueIconSprite;
+        public Sprite bagPurpleIconSprite;
+        public Sprite bagGoldenIconSprite;
+
+        public GameObject GetBagRendererPrefab(string chestId)
+        {
+            switch (chestId)
+            {
+                case "chest_rare": return blueBagRendererPrefab;
+                case "chest_epic": return purpleBagRendererPrefab;
+                case "chest_legend": return goldenBagRendererPrefab;
+                default: return greenBagRendererPrefab;
+            }
+        }
+
+        public GameObject GetLeagueIconPrefab(int majorTierIndex)
+        {
+            if (leagueIconPrefabs == null || leagueIconPrefabs.Length == 0) return null;
+            int idx = Mathf.Clamp(majorTierIndex, 0, leagueIconPrefabs.Length - 1);
+            return leagueIconPrefabs[idx];
+        }
+
+        public Sprite GetCharacterIconById(string charId)
+        {
+            int idx = RankConfigDatabase.GetCharacterSkinIndex(charId);
+            if (characterSkinIcons != null && idx >= 0 && idx < characterSkinIcons.Length)
+                return characterSkinIcons[idx];
+            return null;
+        }
+
         public Sprite GetRarityOutlineSprite(ItemRarity rarity)
         {
             if (rarityOutlineSprites == null || rarityOutlineSprites.Length == 0) return null;
@@ -240,7 +296,60 @@ namespace Badminton.Battle
                     if (!string.IsNullOrEmpty(vPaths[i]))
                         variantSwatchIcons[i] = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(vPaths[i]);
             }
+            EnsurePhase1PrefabsEditorLoaded();
 #endif
         }
+
+#if UNITY_EDITOR
+        public void EnsurePhase1PrefabsEditorLoaded()
+        {
+            if (tabViewHomePrefab == null) tabViewHomePrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Badminton/Prefabs/UI/Home/TabView_Home.prefab");
+            if (canvasTopHomePrefab == null) canvasTopHomePrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Badminton/Prefabs/UI/Home/CanvasTopHome.prefab");
+            if (bagsSectionPrefab == null) bagsSectionPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Badminton/Prefabs/UI/Common/BagsSection.prefab");
+            if (noBagSlotsLeftPrefab == null) noBagSlotsLeftPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Badminton/Prefabs/UI/Home/Cadre_No_Bag_Slots_Left_Screen.prefab");
+            if (trophyRoadPrefab == null) trophyRoadPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Badminton/Prefabs/UI/Home/Cadre_Trophy_Road_new.prefab");
+            if (trophyRoadRewardPrefab == null) trophyRoadRewardPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Badminton/Prefabs/UI/Common/TrophyRoadReward.prefab");
+            if (trophyRoadEndRewardPrefab == null) trophyRoadEndRewardPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Badminton/Prefabs/UI/Common/TrophyRoadEndReward.prefab");
+            if (searchingMatchPrefab == null) searchingMatchPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Badminton/Prefabs/UI/Home/SearchingMatchScreen.prefab");
+            if (claimLeagueRewardPrefab == null) claimLeagueRewardPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Badminton/Prefabs/UI/Home/Cadre_Claim_League_Reward.prefab");
+            if (bagRevealPrefab == null) bagRevealPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Badminton/Prefabs/UI/Home/Bag_Reveal.prefab");
+            if (singleItemRevealPrefab == null) singleItemRevealPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Badminton/Prefabs/UI/Home/Single_Item_Reveal.prefab");
+            if (infoBoxPrefab == null) infoBoxPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Badminton/Prefabs/UI/Home/Cadre_Info_Box Variant.prefab");
+            if (tabViewShopPrefab == null) tabViewShopPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Badminton/Prefabs/UI/Home/TabView_Shop.prefab");
+            if (compareStatsPrefab == null) compareStatsPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Badminton/Prefabs/UI/Battle/Cadre_CompareStats.prefab");
+
+            if (leagueIconPrefabs == null || leagueIconPrefabs.Length < 8)
+            {
+                leagueIconPrefabs = new GameObject[8];
+                for (int i = 0; i < 8; i++)
+                    leagueIconPrefabs[i] = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Badminton/Prefabs/UI/Common/IconLeague_{i + 1}.prefab");
+            }
+            if (greenBagRendererPrefab == null) greenBagRendererPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Badminton/Prefabs/UI/Common/Green Bag renderer.prefab");
+            if (blueBagRendererPrefab == null) blueBagRendererPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Badminton/Prefabs/UI/Common/Blue Bag renderer.prefab");
+            if (purpleBagRendererPrefab == null) purpleBagRendererPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Badminton/Prefabs/UI/Common/Purple Bag renderer.prefab");
+            if (goldenBagRendererPrefab == null) goldenBagRendererPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Badminton/Prefabs/UI/Common/Golden Bag renderer.prefab");
+
+            if (coinIconSprite == null) coinIconSprite = FindSpriteByName("ItemIcon_Money_Coin");
+            if (gemIconSprite == null) gemIconSprite = FindSpriteByName("ItemIcon_Money_Diamond");
+            if (trophyIconSprite == null) trophyIconSprite = FindSpriteByName("Icon_Trophy");
+            if (lockIconSprite == null) lockIconSprite = FindSpriteByName("Locker ico");
+            if (checkIconSprite == null) checkIconSprite = FindSpriteByName("Tic");
+        }
+
+        private static Sprite FindSpriteByName(string spriteName)
+        {
+            string[] guids = UnityEditor.AssetDatabase.FindAssets(spriteName + " t:Sprite", new[] { "Assets/Badminton/Art" });
+            for (int i = 0; i < guids.Length; i++)
+            {
+                string path = UnityEditor.AssetDatabase.GUIDToAssetPath(guids[i]);
+                var sp = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(path);
+                if (sp != null && sp.name.Equals(spriteName, StringComparison.OrdinalIgnoreCase))
+                    return sp;
+            }
+            if (guids.Length > 0)
+                return UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(UnityEditor.AssetDatabase.GUIDToAssetPath(guids[0]));
+            return null;
+        }
+#endif
     }
 }
